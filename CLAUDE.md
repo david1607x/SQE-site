@@ -1,0 +1,26 @@
+# CLAUDE.md
+
+Standing rules for all work in this repository.
+
+## Lessons
+
+- Lessons are code-drawn stick-figure cartoons on a 1280x720 canvas.
+- Faceless means no presenter or real person on screen. Stick figures with simple faces are fine.
+- No real brands means no logos or brand art in the cartoons. Naming real organisations in text, such as course providers in a feedback dropdown, is fine.
+
+## Legal content
+
+- Every legal statement needs a citation to a named rule or case.
+- Nothing is marked approved until a solicitor signs off. Until then, content stays labelled as draft.
+
+## Security
+
+- Never write or print any API key, in code, files, commits, logs or chat output.
+
+## Writing style
+
+- No em-dashes in any text: code, comments, captions, copy, commit messages or docs.
+
+## Storage
+
+- Keep all work as plain files in the repo. No external databases, hosted storage or build-only artefacts as the source of truth.

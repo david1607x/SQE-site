@@ -1,3 +1,5 @@
+<!doctype html>
+<meta charset="utf-8">
 <title>The Client Account</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -718,7 +720,7 @@ var CORE=[
  ["The four routes into the client account (rule 2.1)","(a) money for a client's matter; (b) money held for a third party; (c) money held as trustee or holder of an office, such as executor; (d) your fees and unpaid disbursements received before a bill."],
  ["What turns money for your fees from client money into the firm's money?","Delivering the bill. Before it, rule 2.1(d) makes it client money. After it, money for those billed fees belongs to the firm."],
  ["A disbursement the firm has not yet paid. Money for it arrives before a bill. Which account?","Client account. Unpaid disbursements received before a bill fall within rule 2.1(d)."]];
-var S={deck:[],rv:0,use:null,viewerId:null};var db=null;
+var S={deck:[],rv:0,use:null};
 function show(id){["st-watch","st-cards","st-review","st-done"].forEach(function(k){$(k).hidden=(k!==id);});}
 function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i].className=i<n?"done":(i===n?"on":"");}}
 function tile(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
@@ -747,19 +749,21 @@ function payload(extra){var o={completedAt:new Date().toISOString(),
   checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:V.first[i]===true,attempts:V.tries[i]};}),
   grades:S.deck.map(function(c){return {front:c.front,fromMiss:!!c.err,grade:c.grade===undefined?null:c.grade};})};
   if(extra){for(var k in extra)o[k]=extra[k];}return o;}
-function save(extra,done){if(!db||!S.viewerId){if(done)done(false);return;}
-  try{db.collection("runs").doc(S.viewerId).set(payload(extra)).then(function(){if(done)done(true);}).catch(function(){if(done)done(false);});}catch(e){if(done)done(false);}}
+/* TEMPORARY: feedback is kept in this browser's localStorage only, so nothing reaches us yet.
+   This will move to a real database later. Each save appends one run to the stored list. */
+var FB_KEY="flk2-client-account-feedback";
+function save(extra,done){var ok=false;
+  try{var list=JSON.parse(localStorage.getItem(FB_KEY)||"[]");if(!Array.isArray(list))list=[];
+    list.push(payload(extra));localStorage.setItem(FB_KEY,JSON.stringify(list));ok=true;}catch(e){}
+  if(done)done(ok);}
 $("cd-go").onclick=startReview;$("rv-show").onclick=reveal;
 Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.addEventListener("click",function(){grade(parseInt(b.dataset.g,10));});});
 Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(b){b.addEventListener("click",function(){S.use=b.dataset.v;
   Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(x){x.classList.remove("on");});b.classList.add("on");});});
-$("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.textContent="Sending...";
+$("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.textContent="Saving...";
   save({course:$("fb-course").value||null,wouldUse:S.use,comment:$("fb-text").value.slice(0,2000)},function(ok){
-    if(ok){st.className="saved ok";st.textContent="Sent. Thank you, that is the useful part.";$("fb-send").disabled=true;}
-    else{st.className="saved";st.textContent="Could not send from this view. Sign in to Claude to save it, or message your answers to David.";}});};
-(function(){if(!window.claude||!window.claude.use)return;
-  Promise.all([window.claude.use("db"),window.claude.use("user")]).then(function(r){db=r[0];var user=r[1];
-    if(user&&user.id){user.id().then(function(id){S.viewerId=id;}).catch(function(){});}}).catch(function(){});})();
+    if(ok){st.className="saved ok";st.textContent="Saved in this browser. Thank you, that is the useful part.";$("fb-send").disabled=true;}
+    else{st.className="saved";st.textContent="Could not save in this browser. Please message your answers to David.";}});};
 
 /* frame access for automated checks */
 window.__vid={total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
