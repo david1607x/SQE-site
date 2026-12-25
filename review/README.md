@@ -1,10 +1,18 @@
 # The Client Account | Claude review copy
 
+## Latest office exercise
+
+[Watch the 65-second narrated walkthrough](Nadias-Transfer.mp4) · [Read the working plan](../PLAN.md) · [Run or package the interactive lesson](../office/README.md)
+
+In the new exercise, try entering £3,800 when Theo offers to move the whole balance. Check the response against the invoice and then try the amount on the bill. The ungraded practice copy leaves the main lesson and cards alone. The source is in `office/` and uses separate storage.
+
+## First comparison copy
+
 This is a separate experiment for comparison. The lesson is draft material awaiting independent solicitor review. The source snapshot is `bb35990`, based on `8a2b575`. Claude's later work on Theo lives on a different branch. Both versions have a speed control and save progress.
 
 ## Review without changing the current checkout
 
-From the SQE-site repository, these commands read the experiment and export the two review files to a new temporary directory. They leave the current branch, working files and staging area alone.
+From the SQE-site repository, these commands read the experiment and export the review files to a new temporary directory. They leave the current branch, working files and staging area alone.
 
 ```sh
 git fetch --no-tags --no-write-fetch-head origin refs/heads/codex-experiment:refs/remotes/origin/codex-experiment

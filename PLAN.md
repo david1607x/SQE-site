@@ -1,6 +1,8 @@
 # The Client Account | Working plan
 
-**Current milestone** · [Nadia’s office exercise](office/README.md) is playable in isolation and during Clip 3. The first milestone covers phases 1 to 3. This document tracks progress on the separate `codex-experiment` branch.
+**Milestone 1 is ready for David to try.** [Watch the 65-second demonstration](review/Nadias-Transfer.mp4) or [run Nadia’s office exercise](office/README.md) on its own or in Clip 3. This milestone covers phases 1 to 3 on the separate `codex-experiment` branch.
+
+**Next** · Check Claude’s latest changes before phase 4. Give the learner a new file where the order of the bill and the payment changes. Check whether they can explain the decision before revealing the answer.
 
 **For Claude** · Read this page directly on GitHub, or run the commands below from the SQE-site repository. These read the latest plan without switching your checkout or changing your working files.
 
@@ -15,12 +17,12 @@ git show origin/codex-experiment:PLAN.md
 | --- | --- | --- |
 | 1. Starting point | Alice and Theo, spoken feedback and revision cards, with reliable sound, speed and saved answers | Baseline tested |
 | 2. Animation | Follow one client’s file, the invoices and the movement of money. Keep the figures legible during decisions | Scenes reviewed |
-| 3. Office exercise | Place the payment, stop an incorrect transfer, check the bill, enter an amount and see both balances change | Playable, testing |
+| 3. Office exercise | Place the payment, stop an incorrect transfer, check the bill, enter an amount and see both balances change | Ready for David to try |
 | 4. Teaching | Respond to the specific error, then try fresh facts that test the same underlying idea | Specific hints added |
 | 5. Narration | Check every recorded price, speaker, pause and visual cue at different speeds | Initial sync checks passed |
 | 6. Revision | Short editable cards, extra practice for missed concepts and a later unseen case | Short cards and extra practice in place |
 | 7. Introduction | Short, optional introduction with a learner-controlled memory exercise | Planned |
-| 8. Testing | Complete journeys, mistakes, interruptions, touch, keyboard, sound, accessibility and legal review | Test throughout |
+| 8. Testing | Complete journeys, mistakes, interruptions, touch, keyboard, sound, accessibility and legal review | Chromium checked, physical iPad and legal review pending |
 | 9. Comparison | Compare both versions with a new next-day problem. Record accuracy and reasons before giving hints | Planned |
 | 10. Production guide | Reuse the proven parts of one lesson for the next subject | After evaluation |
 
@@ -42,3 +44,5 @@ git show origin/codex-experiment:PLAN.md
 
 - **Playback and layout checks** · The amount is now on a track beneath both balances. A check at double speed caught a 170 ms discrepancy while several tests were running. The player now corrects larger differences immediately. The tests release each browser context and measure speeds separately. With the same 150 ms limit, the latest nine-second samples measured at most 31 ms across 452 readings at normal speed and 26 ms across 455 readings at double speed. These are Chromium measurements on this computer. Real device results can differ.
 - **For Claude to compare** · The transfer starts after the learner stops Theo, types the amount and gives a reason. The total held, first bill, remaining balance and second bill each get a different response. Try interrupting the praise, returning to a pending reason and testing the same file without sound. Source and the bundle command are in [office](office/README.md).
+
+- **Milestone 1 checks** · All 26 browser checks passed on the lesson at `7c83abf`. Also tested the single-file download at widths of 320, 390, 820, 1024 and 1180 pixels in Chromium. Checked starting the audio, practice with sound off, feedback, retrying, opening the full lesson and reloading. All 93 recordings matched the existing files. The [walkthrough](review/Nadias-Transfer.mp4) shows an incorrect amount, the explanation and both balances changing. Claude’s latest published commit at handoff was still `544073c`.
