@@ -232,10 +232,10 @@ test("the lesson", { concurrency: 4 }, async (t) => {
   add("the first recording starts inside the tap, which Safari needs", async () => {
     const page = await open({ init: () => {
       const real = HTMLMediaElement.prototype.play;
-      window.asked = 0;
-      HTMLMediaElement.prototype.play = function () { window.asked++; return real.call(this); };
+      window.playCalls = 0;
+      HTMLMediaElement.prototype.play = function () { window.playCalls++; return real.call(this); };
     } });
-    const inTap = () => page.evaluate(() => { window.asked = 0; document.querySelector("#p-play").click(); return window.asked; });
+    const inTap = () => page.evaluate(() => { window.playCalls = 0; document.querySelector("#p-play").click(); return window.playCalls; });
     assert.equal(await inTap(), 1);
     await page.waitForTimeout(1500);
     assert.equal(await inTap(), 0);

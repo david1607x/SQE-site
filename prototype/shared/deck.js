@@ -1,0 +1,149 @@
+"use strict";
+/* The flashcards: when each one is due, and answering them one at a time. The lessons and the home page share this, so there is one deck.
+   A lesson knows only its own cards. The home page knows every lesson's.
+
+   A card's full name is its lesson's name, a slash, and its own id, such as flk2-ledger/core3.
+   Each page also has its own watchClip(name), ended() and deckChanged(), for what happens around the cards. */
+var MIN=60000,DAY=86400000;
+var ALL=[],FIND={};
+Object.keys(CARDS).forEach(function(lesson){CARDS[lesson].cards.forEach(function(c){c.lesson=lesson;c.name=lesson+"/"+c.id;ALL.push(c);FIND[c.name]=c;});});
+/* The answers so far in this session: which cards are left, the grades given, and what is showing. few: only a few of the cards that are due, so the rest don't join by themselves. */
+var S={queue:[],log:[],tired:[],shown:false,open:0,got:[],use:null,few:false,since:0};
+function show(id){document.querySelectorAll("section[id^='st-']").forEach(function(s){s.hidden=s.id!==id;});}
+/* A new case joins the deck about a week after the lesson, so it isn't listed or counted before then. */
+function waiting(c){var m=has(c.name);return !!c.later&&!!m&&m.state==="new"&&m.due>Date.now();}
+/* An extra card is only for somebody who got one of its points wrong. */
+function needed(c,misses){return !c.needs||c.needs.some(function(k){return misses[k];});}
+/* What has been saved about each card: when it's due, how it has gone, and any changes to its wording. */
+var BANK={};
+function readBank(){var bad=[];BANK={};
+  Object.keys(CARDS).forEach(function(lesson){var b=fetchSaved(saveName(lesson,"deck"),function(b){return typeof b==="object"&&!Array.isArray(b);},"We couldn't read your saved flashcards. You'll get a new set when you finish the lesson.")||{};
+    Object.keys(b).forEach(function(id){var m=b[id],n=lesson+"/"+id;if(m&&["new","learn","review"].indexOf(m.state)>=0&&isFinite(m.due)&&typeof m.due==="number"&&(m.front==null||typeof m.front==="string")&&(m.back==null||typeof m.back==="string"))BANK[n]=m;else{BANK[n]={state:"new",due:Date.now()};bad.push(n);}});});
+  if(bad.length){lost("Some of your saved flashcards couldn't be read, so they've gone back to the original wording and start again as new.");keep(bad);}}
+/* Save these cards, or all of them. The site may be open twice, so read what's there now and change only these. */
+function keep(names){var by={},ok=true;(names||Object.keys(BANK)).forEach(function(n){var i=n.lastIndexOf("/"),lesson=n.slice(0,i);(by[lesson]=by[lesson]||{})[n.slice(i+1)]=BANK[n];});
+  Object.keys(by).forEach(function(lesson){var key=saveName(lesson,"deck"),b=null;try{b=JSON.parse(localStorage.getItem(key));}catch(e){}
+    if(!b||typeof b!=="object"||Array.isArray(b))b={};Object.keys(by[lesson]).forEach(function(id){b[id]=by[lesson][id];});ok=store(key,b)&&ok;});return ok;}
+function built(){return Object.keys(BANK).length>0;}
+function card(id){var o=FIND[id],m=BANK[id];
+  return {id:id,lesson:o.lesson,pic:o.pic,clip:o.clip,list:o.list,mode:o.list&&(m.mode||(o.list==="steps"?"one":"all")),front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
+/* A card never comes back before the time on its button. soon: also count cards still being learned that are due within 20 minutes. */
+/* A deleted card stays in the bank, marked as gone, so it can be put back and doesn't return by itself. */
+function has(id){return BANK[id]&&!BANK[id].gone?BANK[id]:null;}
+/* The cards that are due now. soon: also count cards still being learned that are due within 20 minutes, because a card never comes back before the time on its button. */
+function dueIds(soon){var now=Date.now();return ALL.map(function(c){return c.name;}).filter(function(id){var m=has(id);return m&&(m.due<=now||soon&&m.state==="learn"&&m.due<=now+20*MIN);})
+  .sort(function(a,b){return BANK[a].due-BANK[b].due;});}
+function sortQueue(){var now=Date.now();function rank(id){var m=BANK[id];return m.due>now?2:m.state==="learn"?0:1;}
+  S.queue=S.queue.map(function(id,i){return [id,i];}).sort(function(a,b){var x=rank(a[0]),y=rank(b[0]);return x-y||(x===1?a[1]-b[1]:BANK[a[0]].due-BANK[b[0]].due);}).map(function(q){return q[0];});}
+/* What each grade would do to a card: returns its next state. A card marked Again four times without a Good in between rests until tomorrow, because going round and round isn't helping. */
+function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease||2.5,again:g===0?(m.again||0)+1:g===1?m.again||0:0},wait;
+  if(m.state!=="review"){
+    if(g===3){n.state="review";n.ivl=Math.max(4,n.ivl);}
+    else if(g===2&&n.step>=1){n.state="review";n.ivl=Math.max(1,n.ivl);}
+    else{n.state="learn";n.step=g===2?1:(g===0?0:n.step);wait=g===0?MIN:(g===1?6*MIN:10*MIN);}}
+  else if(g===0){n.state="learn";n.step=1;n.ivl=1;n.ease=Math.max(1.3,n.ease-0.2);wait=10*MIN;}
+  else{var v=n.ivl;
+    if(g===1){n.ivl=Math.max(v+1,Math.round(v*1.2));n.ease=Math.max(1.3,n.ease-0.15);}
+    else if(g===2){n.ivl=Math.max(v+2,Math.round(v*n.ease));}
+    else{n.ivl=Math.max(v+3,Math.round(v*n.ease*1.3));n.ease+=0.15;}}
+  if(n.again>3){n.state="learn";n.step=n.again=0;n.rests=true;wait=DAY;}
+  if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
+function span(ms){return ms<59.5*MIN?Math.max(1,Math.round(ms/MIN))+"m":ms<DAY?Math.max(1,Math.round(ms/MIN/60))+"h":Math.round(ms/DAY)+"d";}
+/* Put a lesson's cards in the deck, once it's finished. first: whether each question was right first time. misses: the points they got wrong.
+   New cards on those points come first. A card they are already studying keeps the time on its button. */
+function addCards(lesson,first,misses){var now=Date.now(),names=[];
+  ALL.forEach(function(c){if(c.lesson!==lesson)return;var m=BANK[c.name];
+    if(/^q\d+$/.test(c.id)){if(!m){m=BANK[c.name]={state:"new",due:now};names.push(c.name);}
+      if(first[c.clip]!==true&&!m.missed){m.missed=true;if(m.state==="new")m.due=Math.min(m.due,now-1);names.push(c.name);}}
+    else if(!m&&needed(c,misses)){BANK[c.name]={state:"new",due:now+(c.later?7*DAY:0)};names.push(c.name);}});
+  if(names.length)keep(names);}
+/* Redraw the counts when the next card falls due, even if the page is left open. */
+var DUE=0;
+function watchDeck(){clearTimeout(DUE);var now=Date.now(),nx=Infinity;ALL.forEach(function(c){var m=has(c.name);if(m&&m.due>now)nx=Math.min(nx,m.due);});
+  if(nx<Infinity)DUE=setTimeout(function(){deckChanged();watchDeck();},Math.min(MIN,nx-now+50));}
+/* Somebody coming back to this page may have done some cards on another one. */
+function comeBackTo(){if(document.hidden)return;if($("st-review").hidden)readBank();deckChanged();watchDeck();}
+document.addEventListener("visibilitychange",comeBackTo);
+window.addEventListener("pageshow",function(e){if(e.persisted)comeBackTo();});
+function nextText(){var n=dueIds().length,now=Date.now(),nx=Infinity;ALL.forEach(function(c){var m=has(c.name);if(m)nx=Math.min(nx,m.due);});
+  if(nx===Infinity)return "There are no cards in your deck.";
+  return n?(n===1?"1 card is":n+" cards are")+" ready to study now.":"Your next card is due in "+span(nx-now).replace(/^(\d+)(.)$/,function(x,v,u){return v+" "+{m:"minute",h:"hour",d:"day"}[u]+(v==="1"?"":"s");})+".";}
+/* ---------- how long the cards take ----------
+   People have minutes, not cards. So the time each card really takes is kept, by day, and used to say how long the rest will take. A day ends at 4 in the morning. */
+var STUDY_KEY="sqe-study";
+function dayName(t){var d=new Date((t||Date.now())-4*60*MIN);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function study(){var s=null;try{s=JSON.parse(localStorage.getItem(STUDY_KEY));}catch(e){}if(!s||typeof s!=="object"||Array.isArray(s))s={};
+  if(!(s.minutes>0))s.minutes=10;if(!Array.isArray(s.off))s.off=[];if(!s.days||typeof s.days!=="object")s.days={};return s;}
+function spent1(sec){var s=study(),d=s.days[dayName()]||(s.days[dayName()]={cards:0,seconds:0});d.cards++;d.seconds=Math.round((d.seconds+sec)*10)/10;
+  var names=Object.keys(s.days).sort();while(names.length>60)delete s.days[names.shift()];store(STUDY_KEY,s);}
+/* Seconds for one card: their own average over the last two weeks they studied, or 20 until there's enough to go on. */
+function perCard(){var s=study(),n=0,t=0;Object.keys(s.days).sort().slice(-14).forEach(function(d){n+=+s.days[d].cards||0;t+=+s.days[d].seconds||0;});return n<15?20:Math.min(60,Math.max(8,t/n));}
+/* A new card usually comes up twice. */
+function secondsFor(names){var p=perCard();return names.reduce(function(t,n){return t+p*(BANK[n].state==="new"?2:1);},0);}
+/* Start a session with these cards, or with everything that's due. */
+function startReview(names){var due=dueIds(true);S.few=!!names;S.queue=names||due;if(!S.queue.length)return;sortQueue();S.log=[];S.tired=[];$("rv-gone").hidden=$("rv-stuck").hidden=true;show("st-review");renderCard();window.scrollTo({top:0,behavior:"smooth"});}
+function line(cls,text){$("rv-card").appendChild(el("div",cls,text));}
+/* The question. Words inside {{ }} are a blank, which is filled in when the answer is shown. */
+var BLANK=/\{\{(.+?)\}\}/g;
+function face(c,open){var d=el("div","front");c.front.split(BLANK).forEach(function(s,i){d.appendChild(i%2?el("mark",open?"on":"",open?s:"[...]"):document.createTextNode(s));});return d;}
+/* A picture with one part covered. The cover comes off when the answer is shown. */
+function picture(p,open){var cv=el("canvas"),was=[X,BIG],small=Math.min(560,window.innerWidth-60)<420;cv.width=1280;cv.height=p.h*2;cv.setAttribute("role","img");cv.setAttribute("aria-label",open?p.shown:p.alt);
+  X=cv.getContext("2d");X.scale(2,2);BIG=small?1.2:1;p.draw(open);X=was[0];BIG=was[1];return cv;}
+function cover(x,y,w,h,open){X.save();if(open){X.strokeStyle="#2f8a5b";X.lineWidth=4;rr(x+2,y+2,w-4,h-4,10);X.stroke();}else{blob(x,y,w,h,10,"#2b3a67");txt("?",x+w/2,y+h/2+2,Math.min(44,h*0.62),700,"#ffffff");}X.restore();}
+/* How the session is going. A new card comes back a few minutes later, so it isn't done the first time it is graded. */
+function tally(){var seen={},n=[0,0,0];S.log.forEach(function(x){if(has(x.id))seen[x.id]=true;});S.queue.forEach(function(id){n[seen[id]?1:0]++;});Object.keys(seen).forEach(function(id){if(S.queue.indexOf(id)<0)n[2]++;});return n;}
+function progress(){var n=tally(),all=Math.max(1,n[0]+n[1]+n[2]);$("rv-count").textContent=[[n[0],"to see"],[n[1],"to see again"],[n[2],"done"]].filter(function(x){return x[0];}).map(function(x){return x.join(" ");}).join(", ");$("rv-done").style.width=n[2]/all*100+"%";$("rv-back2").style.width=n[1]/all*100+"%";}
+/* Everything due has been answered, but some cards come back in a few minutes. Wait for them, with the time showing. */
+var REST=0;
+function rest(){clearTimeout(REST);if($("st-review").hidden||!S.rest)return;
+  var left=Math.ceil((BANK[S.queue[0]].due-Date.now())/1000);if(left<=0){sortQueue();renderCard();return;}
+  $("rv-card").innerHTML="";line("front","Next card in "+fmt(left));line("why","You've done every card that's due. The next one will appear here by itself, or you can come back to it later.");
+  REST=setTimeout(rest,500);}
+function renderCard(){clearTimeout(REST);if(!S.queue.length)return finish();var c=card(S.queue[0]);S.shown=false;S.since=Date.now();S.rest=BANK[S.queue[0]].due>Date.now();$("rv-rest").hidden=!S.rest;$("rv-foot").hidden=S.rest;
+  progress();
+  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",CARDS[c.lesson].topic);$("rv-card").appendChild(face(c));S.open=0;S.got=[];if(c.list&&!S.rest)$("rv-card").appendChild(listed(c));$("rv-show").textContent=c.list?nextItem(c):"Show answer";$("rv-mode").hidden=!c.list||S.rest;$("rv-mode").textContent=c.mode==="one"?"All at once instead":"One at a time instead";if(c.pic&&!S.rest)$("rv-card").appendChild(picture(c.pic));
+  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=$("rv-drop").hidden=$("rv-src").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
+/* Show the answer: fill in a blank, uncover a picture, or write it underneath. A long answer has its first sentence in bold. */
+/* ---------- list cards ----------
+   The answer has one item on each line. A set can be remembered in any order, so it is shown all at once. Steps have an order, so they come one at a time.
+   The student can swap between the two. Once an item is showing, they can tick it if they remembered it, and the ticks suggest a grade. */
+function itemsOf(c){return c.back.split("\n").map(function(s){return s.trim();}).filter(Boolean);}
+function nextItem(c){return c.mode==="one"?(S.open?"Show the next one":"Show the first one"):"Show the list";}
+function listed(c){var its=itemsOf(c),n=S.got.filter(Boolean).length,d=el("div","lst "+c.list),ol=el("ol");
+  d.appendChild(el("p","hint",S.shown?(n?"You remembered "+n+" of "+its.length+".":"Tick the ones you remembered."):c.mode==="one"?"Try to say each one before you show it.":"Say all "+(["","one","two","three","four","five","six"][its.length]||its.length)+" to yourself, or write them down"+(c.list==="set"?", in any order.":".")));
+  its.forEach(function(s,i){var li=el("li");if(i<S.open){var b=btn(s,"",function(){S.got[i]=!S.got[i];relist();});b.setAttribute("aria-pressed",String(!!S.got[i]));li.appendChild(b);}else li.appendChild(el("span","slot","\u00a0"));ol.appendChild(li);});
+  d.appendChild(ol);return d;}
+function relist(){var c=card(S.queue[0]),its=itemsOf(c),n=S.got.filter(Boolean).length,at=Array.prototype.indexOf.call($("rv-card").querySelectorAll(".lst button"),document.activeElement);
+  $("rv-card").replaceChild(listed(c),$("rv-card").querySelector(".lst"));if(at>=0)$("rv-card").querySelectorAll(".lst button")[at].focus();
+  var g=!S.shown||!n?-1:n===its.length?2:n*2>=its.length?1:0;Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.classList.toggle("rec",+b.dataset.g===g);});}
+function swapMode(){var id=S.queue[0],c=card(id);BANK[id].mode=c.mode==="one"?"all":"one";keep([id]);renderCard();}
+function reveal(){if(S.shown||S.rest)return;var lc=card(S.queue[0]);
+  if(lc.list){$("rv-mode").hidden=true;S.open=lc.mode==="one"?S.open+1:itemsOf(lc).length;S.shown=S.open>=itemsOf(lc).length;relist();$("rv-show").textContent=nextItem(lc);if(!S.shown)return;}
+  S.shown=true;var id=S.queue[0],c=card(id),bk=c.back,cutAt=bk.search(/[.?] /),box=$("rv-card"),old=box.querySelector("canvas");
+  if(c.list){}else if(c.front.search(BLANK)>=0){box.replaceChild(face(c,true),box.querySelector(".front"));if(bk)line("note",bk);}
+  else{line("back",cutAt>0&&cutAt<62?bk.slice(0,cutAt+1):bk);if(cutAt>0&&cutAt<62)line("why",bk.slice(cutAt+2));}
+  if(old)box.replaceChild(picture(c.pic,true),old);$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
+  Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.querySelector(".iv").textContent=span(next(BANK[id],+b.dataset.g).wait);});}
+/* Delete the card on the screen. Undo puts it back where it was. */
+var CUTID=null;
+function dropCard(){CUTID=S.queue.shift();BANK[CUTID].gone=true;keep([CUTID]);renderCard();$("rv-gone").hidden=false;}
+function undoDrop(){delete BANK[CUTID].gone;keep([CUTID]);S.queue.unshift(CUTID);$("rv-gone").hidden=true;renderCard();}
+function grade(g){$("rv-gone").hidden=true;var id=S.queue.shift(),m=BANK[id],n=next(m,g);
+  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;m.again=n.again;keep([id]);spent1(Math.min(60,Math.max(1,(Date.now()-S.since)/1000)));S.log.push({id:id,g:g});if(n.rests)S.tired.push(id);$("rv-stuck").hidden=!n.rests;S.stuck=id;
+  if(n.wait<=20*MIN)S.queue.push(id);dueIds().forEach(function(d){if(S.queue.indexOf(d)<0&&(!S.few||BANK[d].state==="learn"))S.queue.push(d);});sortQueue();renderCard();}
+function editCard(){var c=card(S.queue[0]);$("rv-gone").hidden=true;$("rv-tip").hidden=!c.list&&c.front.search(BLANK)<0;$("rv-tip").textContent=c.list?"Put each item of the answer on its own line.":"The words inside {{ }} are hidden until you show the answer.";$("rv-front").value=c.front;$("rv-back").value=c.back;
+  $("rv-editor").hidden=false;$("rv-card").hidden=true;$("rv-showrow").hidden=true;$("rv-grades").hidden=true;$("rv-edit").hidden=$("rv-drop").hidden=$("rv-src").hidden=$("rv-mode").hidden=true;}
+function saveCard(){var id=S.queue[0],o=FIND[id],f=$("rv-front").value.trim(),b=$("rv-back").value.trim();
+  if(!f||!b&&f.search(BLANK)<0)return;if(f===o.front)delete BANK[id].front;else BANK[id].front=f;if(b===o.back)delete BANK[id].back;else BANK[id].back=b;keep([id]);renderCard();}
+function restoreCard(){var id=S.queue[0],m=BANK[id];delete m.front;delete m.back;keep([id]);renderCard();}
+function finish(){show("st-done");window.scrollTo({top:0,behavior:"smooth"});ended();watchDeck();}
+/* Cards the student has deleted, with a way back. */
+function bin(){var old=ALL.filter(function(c){return BANK[c.name]&&BANK[c.name].gone;}),ul=$("cd-old");ul.innerHTML="";$("cd-bin").hidden=!old.length;$("cd-binned").textContent="Deleted cards ("+old.length+")";
+  old.forEach(function(c){var li=el("li");li.appendChild(el("span",null,card(c.name).front.replace(BLANK,"[...]")));li.appendChild(btn("Put back","psmall",function(){delete BANK[c.name].gone;keep([c.name]);deckChanged();}));ul.appendChild(li);});}
+$("rv-later").onclick=function(){S.rest=false;finish();};$("rv-show").onclick=reveal;
+$("rv-edit").onclick=editCard;$("rv-mode").onclick=swapMode;$("rv-src").onclick=function(){watchClip(S.queue[0]);};$("rv-look").onclick=function(){watchClip(S.stuck);};$("rv-drop").onclick=dropCard;$("rv-undo").onclick=undoDrop;$("rv-save").onclick=saveCard;$("rv-cancel").onclick=renderCard;$("rv-restore").onclick=restoreCard;
+document.addEventListener("keydown",function(e){if($("st-review").hidden||!$("rv-editor").hidden)return;
+  if(e.target.closest&&e.target.closest(".lst")&&(e.key===" "||e.key==="Enter"))return;
+  if(e.key===" "&&!S.shown){e.preventDefault();reveal();}else if(S.shown&&e.key>="1"&&e.key<="4"){grade(+e.key-1);}});
+Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.addEventListener("click",function(){grade(parseInt(b.dataset.g,10));});});
+readBank();

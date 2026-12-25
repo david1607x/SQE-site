@@ -4,6 +4,7 @@ For example: PAGE=ledger python3 tools/narrate.py
 """
 import os
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = os.environ.get("PAGE", "lesson")
@@ -13,8 +14,13 @@ FILES = {"lesson": ("flk2-client-account.html", "citations.md"), "intro": ("intr
          "money-out": ("flk2-money-going-out.html", "money-out-citations.md")}
 PAGE, NOTES = (ROOT / "prototype" / f for f in FILES[NAME])
 AUDIO = ROOT / "prototype" / "audio" / NAME
-# The lessons share one player, so tools/check.py keeps the code they share the same.
-LESSONS = [ROOT / "prototype" / FILES[n][0] for n in ("lesson", "money-in", "money-out", "ledger")]
+
+
+def parts(page=PAGE):
+    """The files a page loads from this folder: the shared player and deck, and its flashcards."""
+    return [page.parent / src for src in re.findall(r'<script src="([^"]+)"', page.read_text())]
+
+
 # What each shared copy says about itself, so its owner can find it again. tools/bundle.py adds it to the page.
 SEARCH = {
     "lesson": "Draft animated lesson on when money counts as client money, for solicitor exam revision. Watch narrated cartoon clips, "

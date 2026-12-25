@@ -3,7 +3,7 @@
    REVIEW is the list in plan/changes/, with the old wording added. Each change says what to play:
    lines ["1-1","1-2"], question 0 to 3, mid 0 to 2 (the surprise questions), clip 1 to 5, cards [ids], or show "skip". */
 (function(){
-var ALL=[],SEG=null,NOW=-1,RUN=false,SEEN={},SEEN_KEY=DECK_KEY+"-seen-"+REVIEW.since;
+var ALL=[],SEG=null,NOW=-1,RUN=false,SEEN={},SEEN_KEY=saveName(LESSON.key,"deck")+"-seen-"+REVIEW.since;
 try{SEEN=JSON.parse(localStorage.getItem(SEEN_KEY)||"{}")||{};}catch(e){}
 /* Everything counts as watched, so nothing is locked and no question comes up unless it was asked for. */
 function free(){V.solved=CHS.map(function(){return true;});V.first=CHS.map(function(){return true;});V.mid=MIDS.map(function(){return true;});V.rt=0;V.look=true;V.far=TOTAL;MISSES={};}
@@ -18,7 +18,7 @@ function span(p){var i,c,k,a,b;
 function leave(){stop();closeQ();unload();SEG=null;$("p-nope").hidden=true;}
 /* Play one change. go is the list's own number for it, or -1 for a whole clip. */
 function run(p,no,name){leave();NOW=no;free();stage(0);
-  if(p.cards){BANK={};p.cards.forEach(function(id){BANK[id]={state:"new",due:Date.now()-1};});keep();S.queue=p.cards.slice();S.log=[];stage(2);show("st-review");renderCard();done(no);base(name,true);$("st-review").scrollIntoView({block:"start",behavior:"smooth"});return;}
+  if(p.cards){var names=p.cards.map(function(id){return LESSON.key+"/"+id;});BANK={};names.forEach(function(n){BANK[n]={state:"new",due:Date.now()-1};});keep();S.queue=names;S.log=[];stage(2);show("st-review");renderCard();done(no);base(name,true);$("st-review").scrollIntoView({block:"start",behavior:"smooth"});return;}
   show("st-watch");V.started=true;
   if(p.show){V.g=ST[1]+CAPS[1][0][0]+2;paint();$("p-nope").hidden=false;setTimeout(function(){$("p-nope").hidden=true;},5000);done(no);base(name,true);view();return;}
   var s=span(p);SEG={from:s[0],to:s[1],no:no,name:name};V.g=s[0]+0.001;paint();view();base(name,false);play(true);}

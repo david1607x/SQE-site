@@ -4,9 +4,9 @@
 Looks for: misspelt words, repeated words, em-dashes, rule numbers on screen or
 in the voice, recordings that do not match their caption, and captions with no
 row in citations.md, and two functions with one name (the second silently replaces the
-first). It also checks that tools/listen.py has heard every recording
-and that each one says the right words, numbers and currency, and that code
-shared by two lessons is the same in both, so a fix in one is not forgotten in the other. tools/narrate.py and tools/bundle.py stop if this fails.
+first), in the page or in the shared files it loads. It also checks that tools/listen.py
+has heard every recording and that each one says the right words, numbers and currency.
+tools/narrate.py and tools/bundle.py stop if this fails.
 
 Needs hunspell with British English: apt-get install hunspell hunspell-en-gb
 Names and legal terms that are correct go in tools/allowed-words.txt.
@@ -18,24 +18,27 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from which import AUDIO, LESSONS, NOTES as CITES, PAGE, ROOT
+from which import AUDIO, NOTES as CITES, PAGE, ROOT, parts
 
 ALLOWED = ROOT / "tools" / "allowed-words.txt"
 # The British dictionary also accepts "organize", so American spellings are looked for by name.
 AMERICAN = re.compile(r"\b((?!size|prize|seize|capsize)\w+(?:iz|yz)(?:e|es|ed|er|ing|ation|ations)|(?:col|fav|hon|lab|neighb|behavi)or\w*|"
                       r"cent(?:er|ers|ered)|theaters?|defense|offense|license[sd]?|catalog|program|gray|judgment|fulfill|enroll|"
                       r"toward|gotten|attorneys?|canceled|traveled|labeled|modeled|learned)\b", re.I)
-CODE = re.compile(r"rgba?\(|[{}=;]|^[#.\[]|^[a-z0-9-]+( [a-z0-9-]+)?$|https?:|\.mp3|^\w+:|\w\.\w+\(|^\d+px|^M?\d|Segoe|^sev |png|^Dk$|^Arrow|^\\s*ok$")
+CODE = re.compile(r"rgba?\(|[{}=;]|^[#.\[]|^[a-z0-9-]+( [a-z0-9-]+)?$|https?:|\.html$|\.mp3|^\w+:|\w\.\w+\(|^\d+px|^M?\d|Segoe|^sev |png|^Dk$|^Arrow|^\\s*ok$")
 
 
 def student_text():
-    """Every piece of wording in the page: the markup, and the strings the script shows."""
+    """Every piece of wording in the page and the files it loads: the markup, and the strings the script shows."""
     page = PAGE.read_text()
     body = re.sub(r"<style>.*?</style>", " ", page, flags=re.S)
-    markup = re.sub(r"<script>.*?</script>", " ", body, flags=re.S)
+    markup = re.sub(r"<script\b.*?</script>", " ", body, flags=re.S)
+    script = "\n".join([*re.findall(r"<script>(.*?)</script>", body, re.S), *(f.read_text() for f in parts())])
+    # The shared page's markup is kept in backticks.
+    markup += " ".join(re.sub(r"\$\{(?:[^{}]|\{[^{}]*\})*\}", " ", t) for t in re.findall(r"`([^`]*)`", script))
+    script = re.sub(r"`[^`]*`", '""', script)
     markup = re.sub(r"<!--.*?-->", " ", markup, flags=re.S)
     found = [html.unescape(t).strip() for t in re.split(r"<[^>]+>", markup)]
-    script = "\n".join(re.findall(r"<script>(.*?)</script>", body, re.S))
     script = re.sub(r"/\*.*?\*/", " ", script, flags=re.S)
     for quoted in re.findall(r'"((?:[^"\\\n]|\\.)*)"', script):
         text = json.loads(f'"{quoted}"') if "\\'" not in quoted else quoted
@@ -55,24 +58,24 @@ def spelling(texts):
     return sorted({w for w in run.stdout.split() if w not in allowed and not re.fullmatch(r"\d+(px|x)", w)})
 
 
-# These do the same job in each lesson but are meant to be written differently.
-OWN = {"question", "mid", "ch1", "ch2", "ch3", "ch4", "ch5", "drawFrame", "openQ", "begin", "showTask", "amount", "closeQ", "lay", "pose"}
+def clashes():
+    """Names that two of the page's files both use. The second would silently replace the first."""
+    owner = {}
+    for file in [*parts(), PAGE]:
+        for name in re.findall(r"^(?:function |var )(\w+)", file.read_text(), re.M):
+            if name in owner:
+                yield f"{name} is in both {owner[name]} and {file.name}. Give one of them another name"
+            owner[name] = file.name
 
 
-def functions(page):
-    """The code of every function in a page, by name."""
-    parts = re.split(r"^(?=function |var |/\*|\(function|\$\(|\}\)|[\w.$]+(?:\(|=))", page.read_text(), flags=re.M)
-    return {m[1]: p.strip() for p in parts if (m := re.match(r"function (\w+)\(", p))}
-
-
-def drift():
-    """Shared functions that are no longer the same in every lesson."""
-    here = functions(PAGE)
-    for other in LESSONS:
-        if PAGE in LESSONS and other != PAGE:
-            there = functions(other)
-            yield from (f"{n}() is different in {other.name}. Change both, or add it to OWN in tools/check.py"
-                        for n in here if n in there and n not in OWN and here[n] != there[n])
+def cards():
+    """Flashcards need an id of their own, and a clip that exists."""
+    for file in parts():
+        if file.parent.name == "cards":
+            ids = re.findall(r'^  \{id:"([^"]+)"', file.read_text(), re.M)
+            yield from (f"Two cards in {file.name} are both called {i}" for i in sorted(set(ids)) if ids.count(i) > 1)
+            if not ids:
+                yield f"No cards found in {file.name}"
 
 
 def problems(audio=True):
@@ -94,9 +97,8 @@ def problems(audio=True):
             out.append(f"Em-dash: {t}")
         if re.search(r"\brules? \d|\bAccounts Rules\b", t, re.I):
             out.append(f"Rule reference shown: {t}")
-    named = re.findall(r"^(?:function |var )(\w+)", PAGE.read_text(), re.M)
-    out += [f"Two things in the page are both called {n}" for n in sorted(set(named)) if named.count(n) > 1]
-    out += drift()
+    out += clashes()
+    out += cards()
     for name, text in lines:
         if f"| {text} |" not in cites:
             out.append(f"No matching row in {CITES.name}: {name}: {text}")

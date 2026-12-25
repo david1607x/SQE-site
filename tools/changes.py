@@ -47,8 +47,8 @@ def add_review(page):
     code = (ROOT / "tools" / "review.js").read_text().replace("</", "<\\/")
     mark = "/* frame access for automated checks */"
     assert page.count(mark) == 1 and page.count("</style>") == 1
-    page = page.replace(mark, f"var REVIEW={json.dumps(todo)};\n{code}{mark}")
+    page = page.replace(mark, f"(function(){{\nvar REVIEW={json.dumps(todo)};\n{code}}})();\n{mark}")
     page = page.replace("</style>", (ROOT / "tools" / "review.css").read_text() + "</style>")
     # The review copy keeps its own place and its own deck.
-    page = re.sub(r'"flk2-[a-z-]+-(progress|deck|feedback)"', rf'"review-{NAME}-\1"', page)
+    page = page.replace("<script>", f'<script>window.SAVE_AS="review-{NAME}";</script>\n<script>', 1)
     return page.replace("<title>", "<title>Review: ", 1)
