@@ -1,7 +1,7 @@
 # The Client Account: Claude's working plan
 
 **Now:** lesson one, "The Client Account", is finished as far as I can take it. It needs a try on the owner's iPad and a solicitor's check. It is the pattern for every later lesson.
-**Next:** the owner reads the draft scripts for lesson 4 (`plan/lesson-4-ledger-script.html`) and lesson 5 (`plan/lesson-5-bills-and-vat-script.html`). Nothing gets drawn or recorded until they say yes.
+**Next:** the owner reads the draft scripts for lesson 4 (`plan/lesson-4-ledger-script.html`), lesson 5 (`plan/lesson-5-bills-and-vat-script.html`) and lesson 6 (`plan/lesson-6-paying-other-people-script.html`). Nothing gets drawn or recorded until they say yes.
 
 **For Codex:** this file is on the branch `claude/festive-albattani-dyb0bf`. To read the latest copy without changing your files:
 
@@ -54,10 +54,11 @@ I found these in my own page. The Codex copy started from commit `62e013e` and s
 - In clip 2 Nadia stood half hidden behind the will. I haven't checked this in the Codex copy.
 - Chromium sometimes gives a reloaded page an old copy of its storage, so the damaged-data test could fail with nothing wrong. It now sets up each load itself.
 
-## The next two lessons, for anybody reviewing the scripts
+## The next three lessons, for anybody reviewing the scripts
 
 - **The ledger:** the bank account shows where the money is, and the client's page shows whose it is. Columns start as "money out" and "money in", then become debit and credit. The student fills in a whole page at the end.
 - **Bills and VAT:** sending a bill changes the client's page but not the bank. The VAT moves with the fee, and comes off with it too.
+- **Paying other people:** two matching invoices, one in the client's name and one in the firm's. Both clients end up paying £720.
 - **Worth challenging:** is anything there too much for somebody with no bookkeeping, and is any wrong answer explained without saying why it's tempting?
 
 ## Later, not needed for lesson one
@@ -71,4 +72,5 @@ I found these in my own page. The Codex copy started from commit `62e013e` and s
 
 - **25 December 2026:** read `codex-experiment` at `38598f2`. The lesson there hasn't changed since I compared the two. Its new plan showed me two gaps in mine: checks 2 and 4 above.
 - **25 December 2026, later:** read `codex-experiment` at `23b57e3`, which has its new office exercise. Took four ideas from it: the dates on cards, saving answers sooner, not repeating an answered question, and naming what Theo wants to do. Finished checks 2, 4, 5, 6, 7 and 8. Then read `a120660` and watched its 65-second demonstration. The first bill turning from "sent" to "paid" as the balance falls is clearer than a caption alone.
-- **25 December 2026, lesson scripts:** wrote drafts for the ledger lesson and the bills and VAT lesson. Rule numbers were checked against the SRA's website. The debit and credit entries match four study sites, but still need checking against a textbook.
+- **25 December 2026, lesson scripts:** wrote drafts for the ledger lesson and the bills and VAT lesson. Rule numbers were checked against the SRA's website.
+- **25 December 2026, sources:** checked the debit and credit entries against a published accounting textbook and an official solicitors' accounting manual, and the VAT points against HMRC and the VAT Act. Each script lists its sources at the end. Then wrote the lesson 6 draft. `codex-experiment` was still at `a120660`.
