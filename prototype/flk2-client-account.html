@@ -134,6 +134,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .screen{border-radius:20px;margin-top:14px;background:#1d2642;touch-action:pan-y}
 .eyebrow{text-transform:none;letter-spacing:0;font-size:13px}
 .psmall{border:0;background:var(--surface);border-radius:999px;padding:9px 14px;font-size:13px;letter-spacing:0}
+.pctl .psmall{min-height:42px}
+#p-speed{color:var(--accent);font-weight:600}
+#p-sound{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--ink)}
+#sound-message{flex:1 1 200px}
+@media(max-width:680px),(max-height:600px){
+  .pctl{gap:8px}
+  .pctl .psmall{flex:auto;padding:8px 9px}
+  #p-speed{flex:none}
+  .pctl::after{content:"";flex-basis:100%;order:1;height:0;margin-top:-8px}
+  #p-replay,#p-narr,#p-full{order:2}
+}
 .btn{border-radius:999px;padding:12px 22px}
 .pbar{height:6px}
 .qpanel{border:0;border-radius:20px;padding:22px 24px;background:var(--surface);box-shadow:0 10px 34px rgba(29,38,66,.10)}
@@ -179,12 +190,24 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <button class="pplay" id="p-play" aria-label="Play">&#9654;</button>
       <span class="ptime" id="p-time">0:00 / 0:00</span>
       <span class="spacer"></span>
+      <select class="psmall" id="p-speed" aria-label="Playback speed">
+        <option value="0.75">Speed 0.75×</option>
+        <option value="1" selected>Speed 1×</option>
+        <option value="1.25">Speed 1.25×</option>
+        <option value="1.5">Speed 1.5×</option>
+        <option value="1.75">Speed 1.75×</option>
+        <option value="2">Speed 2×</option>
+      </select>
       <button class="psmall" id="p-replay">Replay clip</button>
       <button class="psmall" id="p-narr">Narration on</button>
       <button class="psmall off" id="p-full">Captions off</button>
     </div>
 
-    <p class="saved" id="p-sound" role="status" hidden>The narration could not load, so captions are on. Keep the audio folder next to this page, and unzip the download before opening it.</p>
+    <div class="saved" id="p-sound" hidden>
+      <p id="sound-message" role="status"></p>
+      <button class="btn" id="p-retry">Enable sound</button>
+      <button class="btn ghost" id="p-silent">Use captions</button>
+    </div>
 
     <ul class="chapters" id="chapters"></ul>
     <div class="btnrow" id="retake" hidden>
@@ -818,7 +841,7 @@ function saveProgress(){
     time:complete?(ST[i+1]||TOTAL-0.001):V.g,
     question:i>=0&&!complete,
     deck:(complete&&i===QS.length-1)||!$("st-cards").hidden||!$("st-review").hidden,
-    passed:V.passed,tries:V.tries,narr:V.narr,full:FULL
+    passed:V.passed,tries:V.tries,narr:V.narr,full:FULL,speed:speed
   });
 }
 function validProgress(p){
@@ -841,6 +864,7 @@ function restoreProgress(){
   V.tries=p.tries;
   V.started=p.started;
   V.g=lastSave=Math.min(p.time,maxG());
+  setSpeed(p.speed);
   setNarration(p.narr);
   setFull(p.full);
   if(p.question&&firstUnsolved()>=0){
@@ -885,25 +909,105 @@ function ui(){
 }
 /* Narration is one recorded file per caption, made by tools/narrate.py. */
 var AU=new Audio();AU.preload="auto";
-AU.addEventListener("error",function(){if(!AU.getAttribute("src"))return;$("p-sound").hidden=false;if(!FULL)setFull(true);});
+var speed=1,playRequest=0;
+function setSpeed(value){
+  var select=$("p-speed");
+  select.value=String(value);
+  if(!select.value)select.value="1";
+  speed=Number(select.value);
+  AU.defaultPlaybackRate=AU.playbackRate=speed;
+  AU.preservesPitch=true;
+}
+$("p-speed").onchange=function(){setSpeed(this.value);saveProgress();};
+
+/* A browser may require another tap to allow audio. Keep the current line
+   in place so the student can retry it or choose captions. */
+function soundFailed(blocked){
+  if(!V.narr||!AU.getAttribute("src")||(!V.playing&&(!V.line||V.held)))return;
+  if(V.line)hold();else stop();
+  $("sound-message").textContent=blocked?"Your browser paused the narration. Tap Enable sound to continue.":
+    window.LESSON_AUDIO?"The recording could not play. Try again or continue with captions.":
+    "The recording could not load. Open the copy with built-in audio or keep the audio folder beside the lesson.";
+  $("p-retry").textContent=blocked?"Enable sound":"Retry sound";
+  $("p-sound").hidden=false;
+}
+AU.addEventListener("error",function(){if(AU.error)soundFailed(false);});
 AU.addEventListener("playing",function(){$("p-sound").hidden=true;});
 function speaking(){return !AU.paused&&!AU.ended&&!AU.error;}
-function sound(){var p=AU.play();if(p&&p.catch)p.catch(function(){});}
-function hush(){AU.pause();}
-function unload(){hush();AU.removeAttribute("src");V.lastCap="";}
+function sound(){
+  if(loadingSeek)return;
+  var request=++playRequest;
+  if(AU.error){
+    if(!V.narr)return;
+    AU.load();
+  }
+  AU.playbackRate=speed;
+  var p=AU.play();
+  if(p)p.catch(function(error){
+    if(request===playRequest)soundFailed(error.name==='NotAllowedError');
+  });
+}
+function hush(){playRequest++;AU.pause();}
+var seekURL=null,loadingSeek=null;
+function clearSeek(){
+  AU.onseeked=null;
+  if(seekURL)URL.revokeObjectURL(seekURL);
+  seekURL=null;
+  if(loadingSeek)loadingSeek.abort();
+  loadingSeek=null;
+}
+function unload(){hush();clearSeek();AU.removeAttribute("src");V.lastCap="";$("p-sound").hidden=true;}
+
+/* Some static servers always return a whole MP3 and silently seek to zero.
+   In that case give the browser a seekable local copy of this one line. */
+async function recoverSeek(offset){
+  AU.onseeked=null;
+  if(AU.currentTime>=offset-0.2)return;
+  hush();
+  var request=loadingSeek=new AbortController();
+  try{
+    var response=await fetch(AU.src,{signal:request.signal});
+    if(!response.ok)throw new Error();
+    var data=await response.blob();
+    if(request!==loadingSeek)return;
+    seekURL=URL.createObjectURL(data);
+    AU.src=seekURL;
+    AU.currentTime=offset;
+    loadingSeek=null;
+    if(V.playing)sound();
+  }catch(e){
+    if(request!==loadingSeek)return;
+    loadingSeek=null;
+    soundFailed(false);
+  }
+}
 function narrate(){var i=chAt(V.g),lt=V.g-ST[i],c=capAt(i,lt),key=i+":"+c.idx;
   if(c.idx<0||key===V.lastCap)return;
+  clearSeek();
   V.lastCap=key;var into=lt-CAPS[i][c.idx][0];
-  var name="c"+(i+1)+"-"+(c.idx+1);AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";if(into>0.3)AU.currentTime=into;sound();}
-/* If a line runs longer than its caption, hold the picture there until the voice has nearly finished. */
-function holdFor(i,g,ng){var c=capAt(i,g-ST[i]);if(c.idx<0||!speaking())return ng;
-  var at=ST[i]+CAPS[i][c.idx][1]-0.25,left=isNaN(AU.duration)?Infinity:AU.duration-AU.currentTime;
-  return (g<=at&&ng>=at&&left>0.25)?at:ng;}
+  var name="c"+(i+1)+"-"+(c.idx+1);
+  AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";
+  if(into>0.3){
+    if(AU.src.startsWith("http"))AU.onseeked=function(){recoverSeek(into);};
+    AU.currentTime=into;
+  }
+  sound();
+}
+/* Follow the recording while it plays so a slow frame or a speed change
+   cannot put the pictures ahead of the words. */
+function holdFor(i,g,ng){
+  if(loadingSeek)return g;
+  var c=capAt(i,g-ST[i]);if(c.idx<0||!speaking())return ng;
+  var line=CAPS[i][c.idx],spoken=ST[i]+line[0]+AU.currentTime;
+  return Math.max(g,Math.min(spoken,ST[i]+line[1]-0.001));}
 function play(){if(V.atQ>=0)return;if(!V.started){V.started=true;V.g=0;}
   if(V.g>=TOTAL-0.001&&firstUnsolved()<0){V.g=0;unload();saveProgress();}
+  // Start the first recording inside the Play tap, as required on iPad.
+  var i=chAt(V.g);
+  V.g=Math.max(V.g,ST[i]+CAPS[i][0][0]+0.001);
   V.playing=true;V.last=performance.now();if(AU.getAttribute("src")&&!AU.ended)sound();narrate();ui();cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(tick);}
 function stop(){V.playing=false;cancelAnimationFrame(V.raf);hush();ui();saveProgress();}
-function tick(now){if(!V.playing)return;var dt=Math.min(0.1,(now-V.last)/1000);V.last=now;
+function tick(now){if(!V.playing)return;var dt=Math.min(0.1,(now-V.last)/1000)*speed;V.last=now;
   var i=chAt(V.g),end=ST[i]+CHS[i].dur,ng=holdFor(i,V.g,V.g+dt);
   if(ng>=end-0.001){
     if(!solved(i)){V.g=end-0.001;stop();openQ(i);paint();saveProgress();return;}
@@ -913,7 +1017,7 @@ function tick(now){if(!V.playing)return;var dt=Math.min(0.1,(now-V.last)/1000);V
 /* Speak a recap line, then carry on by itself. Pause works here too. Carries on anyway if the sound cannot play. */
 function recap(n,then){var tok=V.tok,name="recap-"+n,w=WORDS[name],left=w[w.length-1]+4,done=false;
   function fin(){if(done||tok!==V.tok)return;done=true;clearInterval(timer);AU.onended=AU.onerror=null;V.line=0;unload();ui();then();}
-  var timer=setInterval(function(){if(tok!==V.tok){clearInterval(timer);return;}if(!V.held&&(left-=0.5)<=0)fin();},500);
+  var timer=setInterval(function(){if(tok!==V.tok){clearInterval(timer);return;}if(!V.held&&(left-=0.5*speed)<=0)fin();},500);
   V.line=n;V.held=document.hidden;AU.onended=fin;AU.onerror=null;AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";if(!V.held)sound();ui();}
 function hold(){V.held=!V.held;if(V.held)hush();else sound();ui();}
 function later(ms,f){var tok=V.tok;setTimeout(function(){if(tok===V.tok)f();},ms);}
@@ -926,7 +1030,7 @@ var TASK=0;
 function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function btn(txt,cls,fnc){var b=el("button",cls,txt);b.onclick=fnc;return b;}
 var IDR=0;
-function idle(now){if(V.atQ<0)return;if(!V.held)IDLE+=Math.min(0.1,Math.max(0,(now-V.last)/1000));V.last=now;paint();IDR=requestAnimationFrame(idle);}
+function idle(now){if(V.atQ<0)return;if(!V.held)IDLE+=Math.min(0.1,Math.max(0,(now-V.last)/1000))*(V.line?speed:1);V.last=now;paint();IDR=requestAnimationFrame(idle);}
 function wake(){cancelAnimationFrame(IDR);V.last=performance.now();IDR=requestAnimationFrame(idle);}
 /* how big the waiting money is, and where each account is */
 var SPOT={rx:180,ry:80,client:[200,625],firm:[655,1080],top:275};
@@ -996,7 +1100,20 @@ $("restart").onclick=function(){
   V.tries.fill(0);
   seekTo(0,true);
 };
-$("p-narr").onclick=function(){setNarration(!V.narr);saveProgress();};
+function retrySound(on){
+  setNarration(on);
+  $("p-sound").hidden=true;
+  if(V.line)hold();else play();
+  saveProgress();
+}
+$("p-retry").onclick=function(){retrySound(true);};
+$("p-silent").onclick=function(){retrySound(false);};
+$("p-narr").onclick=function(){
+  if(!$("p-sound").hidden){retrySound(false);return;}
+  setNarration(!V.narr);
+  if(V.narr&&(V.playing||V.line&&!V.held)&&AU.getAttribute("src")&&AU.paused&&!AU.ended)sound();
+  saveProgress();
+};
 function setNarration(on){V.narr=on;$("p-narr").textContent=V.narr?"Narration on":"Narration off";$("p-narr").classList.toggle("off",!V.narr);AU.muted=!V.narr;if(!V.narr)setFull(true);}
 function setFull(on){FULL=on;$("p-full").textContent=on?"Captions on":"Captions off";$("p-full").classList.toggle("off",!on);paint();}
 $("p-full").onclick=function(){setFull(!FULL);saveProgress();};

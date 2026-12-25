@@ -20,6 +20,16 @@ browser profile or port for a comparison copy so it has its own data.
 Clearing site data removes progress. Opening a downloaded HTML file directly
 can also restrict browser storage.
 
+## Sound and speed
+
+Tap Play to start narration. If the browser requires permission, tap Enable
+sound. Use captions continues the lesson without sound. The Speed menu
+adjusts the narration, animation and spoken feedback from 0.75× to 2×.
+The browser remembers the selected speed alongside lesson progress.
+
+When sharing a single file, use the bundle command below. The source page
+expects its recordings in the adjacent `audio/lesson` directory.
+
 ## Behaviour to check
 
 - Pause or switch away during playback. Reopen the lesson and press Play

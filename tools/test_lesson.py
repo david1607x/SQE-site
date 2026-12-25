@@ -253,6 +253,113 @@ class Lesson(unittest.TestCase):
         self.assertEqual(self.page.evaluate("key => localStorage.getItem(key)", PROGRESS), "{broken")
         expect(self.find("#chapters button:disabled")).to_have_count(3)
 
+    def test_tap_starts_audible_recording_and_speed_persists(self):
+        # Measure decoded samples on the audio path, not just the play event.
+        self.page.add_init_script("""
+            const play = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function() {
+                if (!window.meter) {
+                    window.voice = this;
+                    const audio = new AudioContext();
+                    const meter = audio.createAnalyser();
+                    audio.createMediaElementSource(this).connect(meter);
+                    meter.connect(audio.destination);
+                    window.meter = meter;
+                    window.startedOnTap = !!window.event && window.event.type === "click";
+                }
+                return play.call(this);
+            };
+        """)
+        self.open()
+        self.tap("#p-play")
+        self.page.wait_for_function("""() => {
+            if (!window.meter || voice.muted || voice.volume === 0) return false;
+            const samples = new Float32Array(meter.fftSize);
+            meter.getFloatTimeDomainData(samples);
+            return samples.some(x => Math.abs(x) > 0.01);
+        }""")
+        self.assertTrue(self.page.evaluate("startedOnTap"))
+        for rate in ("0.75", "1", "1.25", "1.5", "1.75", "2"):
+            self.page.select_option("#p-speed", rate)
+            self.assertEqual(self.page.evaluate("voice.playbackRate"), float(rate))
+        self.page.wait_for_function("voice.src.endsWith('c1-2.mp3') && voice.currentTime > 0.1",
+                                    timeout=8000)
+        self.assertEqual(self.page.evaluate("voice.playbackRate"), 2)
+        self.tap("#p-play")
+        self.assertAlmostEqual(self.record(PROGRESS)["time"],
+                               self.page.evaluate("__vid.caps[0][1][0] + voice.currentTime"), delta=0.3)
+        self.page.reload()
+        expect(self.find("#p-speed")).to_have_value("2")
+        self.tap("#p-play")
+        self.page.wait_for_function("voice.currentTime > 0.25 && !voice.paused")
+        self.assertEqual(self.page.evaluate("voice.playbackRate"), 2)
+
+    def test_blocked_audio_can_be_enabled(self):
+        self.page.add_init_script("""
+            const play = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function() {
+                window.voice = this;
+                HTMLMediaElement.prototype.play = play;
+                return Promise.reject(new DOMException("Tap required", "NotAllowedError"));
+            };
+        """)
+        self.open()
+        self.tap("#p-play")
+        expect(self.find("#p-retry")).to_have_text("Enable sound")
+        expect(self.find("#p-sound")).to_be_visible()
+        expect(self.find("#p-play")).to_have_attribute("aria-label", "Play")
+        self.tap("#p-retry")
+        self.page.wait_for_function("!voice.muted && !voice.paused && voice.currentTime > 0.2")
+        expect(self.find("#p-sound")).to_be_hidden()
+
+    def test_missing_recording_offers_captions(self):
+        self.page.route("**/audio/lesson/*.mp3", lambda route: route.fulfill(status=404))
+        self.open()
+        self.tap("#p-play")
+        expect(self.find("#p-retry")).to_have_text("Retry sound")
+        self.tap("#p-silent")
+        expect(self.find("#p-full")).to_have_text("Captions on")
+        expect(self.find("#p-narr")).to_have_text("Narration off")
+        expect(self.find("#p-sound")).to_be_hidden()
+        self.page.wait_for_function("document.getElementById('p-time').textContent.startsWith('0:01')")
+
+    def test_seek_inside_line_on_static_server(self):
+        self.page.add_init_script("""
+            const play = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function() {
+                window.voice = this;
+                return play.call(this);
+            };
+        """)
+        self.open()
+        self.tap("#p-play")
+        bar = self.find("#p-bar")
+        width = bar.bounding_box()["width"]
+        total = self.page.evaluate("__vid.total")
+        bar.tap(position={"x": width * 4 / total, "y": 3})
+        self.page.wait_for_function("voice.currentTime > 3 && !voice.paused", timeout=2200)
+        self.tap("#p-play")
+        self.assertAlmostEqual(self.record(PROGRESS)["time"],
+                               self.page.evaluate("__vid.caps[0][0][0] + voice.currentTime"), delta=0.3)
+
+    def test_speed_applies_to_checkpoint_feedback(self):
+        self.page.add_init_script("""
+            const play = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function() {
+                window.voice = this;
+                return play.call(this);
+            };
+        """)
+        self.open()
+        self.page.select_option("#p-speed", "1.5")
+        self.tap("#p-play")
+        self.seek_to_checkpoint()
+        self.tap(".chipb:text-is('Business account')")
+        self.page.wait_for_function("voice.src.endsWith('recap-5.mp3') && voice.currentTime > 0.1")
+        self.assertEqual(self.page.evaluate("voice.playbackRate"), 1.5)
+        self.page.select_option("#p-speed", "0.75")
+        self.assertEqual(self.page.evaluate("voice.playbackRate"), 0.75)
+
     def test_storage_blocked(self):
         self.page.add_init_script("""
             Object.defineProperty(window, "localStorage", {
