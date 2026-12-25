@@ -1,0 +1,24 @@
+/* The owner's review copy only. See tools/review.js. */
+.rvw{background:#1d2642;color:#f3f5fb;border-radius:18px;padding:20px 22px;margin-bottom:18px}
+.rvw h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:600;color:#fff}
+.rvw h3{font-size:15px;margin:18px 0 2px;font-weight:600;color:#c3cdea}
+.rvw p{margin:0;font-size:15px;line-height:1.45;color:#d5dbef}
+.rvw button,.rvbase button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:12px;border:0;cursor:pointer;background:#fff;color:#1d2642}
+.rvw button.quiet,.rvbase button.quiet{background:#34406a;color:#fff}
+.rvw button:focus-visible,.rvbase button:focus-visible{outline:3px solid #ffb648;outline-offset:2px}
+.rvclips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rvclips button{text-align:left}
+.rvw label{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+.rvw input{width:20px;height:20px;accent-color:#ffb648}
+.rvw ul{list-style:none;margin:0;padding:0}
+.rvw li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid #3a466f}
+.rvw li b{display:block;font-size:16px;font-weight:600;color:#fff}
+.rvw li.now b{color:#ffb648}
+.rvw .seen{font-size:13px;font-weight:500;color:#8fd6bd;margin-left:8px}
+.rvw details{grid-column:1/-1;font-size:15px}
+.rvw summary{cursor:pointer;color:#c3cdea;padding:4px 0}
+.rvw details p{padding:3px 0}.rvw details p b{display:inline;font-size:15px}
+.rvbase{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#1d2642;color:#fff;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:15px}
+.rvbase[hidden]{display:none}.rvbase span{flex:0 1 auto;margin-right:6px}
+.rvpad{padding-bottom:110px}
+.rvpad #p-look,.rvpad #retake,.rvpad #p-intro,.rvpad #p-kept,.rvpad #deck-open{display:none!important}

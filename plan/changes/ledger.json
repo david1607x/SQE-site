@@ -1,0 +1,26 @@
+{
+  "title": "Review copy: The Ledger",
+  "since": "173a42c",
+  "about": "since you first watched it",
+  "groups": [
+    {"name": "Words", "items": [
+      {"title": "The opening", "what": "It explains why Leo needs to know whose money it is, without leaning on lesson one.", "play": {"lines": ["1-1", "1-2"]}},
+      {"title": "The cloakroom", "what": "It makes sense even if you've never seen the cloakroom before.", "play": {"lines": ["1-6"]}},
+      {"title": "Clip 4: whose money is it?", "what": "Two lines no longer ask you to remember lesson one.", "play": {"lines": ["4-3", "4-4"]}}
+    ]},
+    {"name": "Questions, now led into and set out in writing", "items": [
+      {"title": "Clip 1: adding up the pages", "what": "Alice sets it up first. The facts, the question and what to do are beside the picture.", "play": {"question": 0}},
+      {"title": "Clip 2: Theo and the £1,200", "what": "\"Let's stop there.\" Alice says what Theo is about to do before she asks.", "play": {"mid": 0}},
+      {"title": "Clip 2: Ruth's £150", "what": "It tells you whose page it is and what Leo has to write.", "play": {"question": 1}},
+      {"title": "Clip 3: has Theo got it right?", "what": "The same lead-in, for the time that he's right.", "play": {"mid": 1}},
+      {"title": "Clip 3: one debit and one credit", "what": "It names the two records, so you know what you're choosing between.", "play": {"question": 2}},
+      {"title": "Clip 4: Grace pays her bill", "what": "The same lead-in, then you pick the reason.", "play": {"mid": 2}},
+      {"title": "Clip 4: the last question", "what": "Each step repeats the facts you need, so you don't have to carry them in your head.", "play": {"question": 3}}
+    ]},
+    {"name": "New", "items": [
+      {"title": "The summary", "what": "Four main points, just before the flashcards.", "play": {"clip": 5}},
+      {"title": "The skip message", "what": "\"You can go back, but not skip ahead\" sits beside the clock now, so it doesn't cover the captions.", "play": {"show": "skip"}},
+      {"title": "The flashcards", "what": "Reworded, with blanks and covered pictures. Every card has Delete card and Undo, and the count moves as you go.", "play": {"cards": ["core1", "core3", "core5", "core11", "core6"]}}
+    ]}
+  ]
+}

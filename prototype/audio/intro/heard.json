@@ -1,0 +1,110 @@
+{
+ "c1-1": {
+  "sha256": "b12078b7d7efeed2b8f08fcd8f381b54f69a5a29d0aa281dbb232830b068f69d",
+  "heard": "This is Theo. He has an exam coming up and a lot to remember."
+ },
+ "c1-2": {
+  "sha256": "e4fb3a5f9cbf913e6c28373bfa4fc399ddaf8c861e793de296d44b05be6f5eb1",
+  "heard": "Before we start, here's the code for his bike lock, four seven two. Try to hold on to that, we'll come back to it."
+ },
+ "c1-3": {
+  "sha256": "91ce9673cfe9595911393e2005efd8db80a06491ec69cee2107b64d4fa395434",
+  "heard": "Every lesson here starts with a short cartoon. It shows you one idea at a time in everyday words."
+ },
+ "c1-4": {
+  "sha256": "efa9051478432d2c42b165ef71f357bae3b1a158cfc9e7fcf42132d28f3c922e",
+  "heard": "Now and then, the cartoon stops and asks you a question."
+ },
+ "c1-5": {
+  "sha256": "565ed4b2824f50efe4d459086c5f0e4adff7054f770483cb1317159b8cb5f070",
+  "heard": "What if I get it wrong?"
+ },
+ "c1-6": {
+  "sha256": "be3bd177cbc6aafc5e497433d4a6485f5ed41c8c3e0c780356d4a244e23bc1d5",
+  "heard": "Then it tells you why and asks you again. A wrong answer is useful, it shows you what to practice."
+ },
+ "c1-7": {
+  "sha256": "badd55370189f538bfdc593f48442e586fc2d8c2a508917ac0b5a11786cf27bb",
+  "heard": "When the lesson ends, its main points are ready for you as flashcards. If you got something wrong, you'll get extra cards on it."
+ },
+ "c1-8": {
+  "sha256": "ef62983111fde8ee11a15e4292734146cd7e8888f05b2f93a1667a24774dc0c2",
+  "heard": "The two do different jobs. The cartoon helps you understand it. The flashcards help you keep it."
+ },
+ "c2-1": {
+  "sha256": "f75cf7ac074b77d6ca49a1f53186b99e541b11cd475f5a61827bf647699ff694",
+  "heard": "I knew all of this on Monday, now it's Friday and half of it has gone."
+ },
+ "c2-2": {
+  "sha256": "54e928e67218bacc458094740de13ad8987ceb5262eb30aa72e4e409ea1aa884",
+  "heard": "That isn't because he's bad at this, it's how memory works."
+ },
+ "c2-3": {
+  "sha256": "82b0f5d571d7f58157b97f0f3c6c86ee0256cab578465575ba875c21f4040c57",
+  "heard": "Over a hundred years ago, a psychologist called Herman Ebbinghaus tested his own memory. He memorised lists of made-up syllables, then checked how much he'd kept."
+ },
+ "c2-4": {
+  "sha256": "7eb7b59105170628abcd1b78cf39cf4b90c21b8ed05ad4a37c4eb50aede5ddbc",
+  "heard": "He forgot a lot very quickly. After that, what was left faded more slowly."
+ },
+ "c2-5": {
+  "sha256": "673e3fd77dcae2355371c20c3d64fa0272c752cbb09bc06990f22f427efaaecc",
+  "heard": "That shape is called the forgetting curve. Nobody's is exactly the same, but the pattern is very common."
+ },
+ "c2-6": {
+  "sha256": "c2515c5a04cc7599b3c516e7814e6b5941b2dccfca571b8d0b0d5e7ecb4d2f26",
+  "heard": "So I'm going to forget it all anyway?"
+ },
+ "c2-7": {
+  "sha256": "9acc4c3f3639a2b10f8395aca805c8ef2cf7e554cf2781e0bca1af3f9afdea28",
+  "heard": "Not if you come back to it at the right time."
+ },
+ "c3-1": {
+  "sha256": "aa9b54d96323f7b2956a84506b9e4c44468cddb2fabdbc4984366cbfc3a20bb0",
+  "heard": "Each time you bring something back to mind, it tends to stick for longer, so the curve gets flatter."
+ },
+ "c3-2": {
+  "sha256": "9956bd1d9a3108b736b5d4b673c5a1c2cd74bec8709b6c74c7053cb7575d6d03",
+  "heard": "That means you don't have to go over everything every day, the gaps can grow. A day, then a few days, then a few weeks."
+ },
+ "c3-3": {
+  "sha256": "efb7c3b26a04f09954f80ec339899162be549c737e4ad7e68129fd383a4f445f",
+  "heard": "Leaving longer and longer gaps like that is called spaced repetition."
+ },
+ "c3-4": {
+  "sha256": "b239671e0a92654f4382155d0b24a2ec071c3bc128fb438ef0602ca646f99a5b",
+  "heard": "There's one more thing that helps. Try to remember the answer before you look at it."
+ },
+ "c3-5": {
+  "sha256": "bbdf07c4d60cb6da4172dc85aa3d0430144c05f28109e5b5667959a953566501",
+  "heard": "So what was the code for Theo's bike lock?"
+ },
+ "c3-6": {
+  "sha256": "245975be3d67a7be15cabc8e7782a7f10e4df1dae3fe7350aa9e35c08f618f79",
+  "heard": "It was four seven two. Trying to remember it usually does more for you than reading it again. And if it had gone, now you've seen it once more."
+ },
+ "c3-7": {
+  "sha256": "1c74ba78595bc41e0ad904c96c94189b203a9af335a5bc98ee1b3cc68634d0bc",
+  "heard": "That's how the flashcards work. Read the question, answer it in your head, then look."
+ },
+ "c3-8": {
+  "sha256": "6f46ef9354b12171fa8d0f2c679e57e5da95ce6a1a5550e6aae10b162ef053c1",
+  "heard": "Then say how it went. Again if you'd forgotten it. Hard if it was a struggle. Good if you got it. Easy if you barely had to think."
+ },
+ "c3-9": {
+  "sha256": "12a47e3d3d3d91dac674ac923230366843eabad9ce0d953ad318194ead1416bd",
+  "heard": "Each button tells you when that card will come back. If it was hard, you'll see it soon. If it was easy, it stays away for longer."
+ },
+ "c3-10": {
+  "sha256": "ee9ddd957b25745c8f936f1a085aff66a26bfa8cf34acef226e2edfeb69c2083",
+  "heard": "So come back when your cards are due, even if you've only got a few minutes. Little and often usually beats one long night before the exam."
+ },
+ "c3-11": {
+  "sha256": "810cff5e9ad4de6e5c57fca2b725d0e3bf7fd202920791ccc9e7bcd8ad5e24c9",
+  "heard": "Right, same time tomorrow then."
+ },
+ "c3-12": {
+  "sha256": "1053b3ef6ecd90606e35a42753813bd4bfb21e141163d2ab54feefa2b72a1793",
+  "heard": "That's everything. Let's get started."
+ }
+}

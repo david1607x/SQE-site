@@ -1,0 +1,418 @@
+{
+ "c1-1": {
+  "sha256": "dde4d11a7f015cf3eb4dd7801ab7491f7e5c844c9936549307704576cf757db3",
+  "heard": "Leo is looking after money for Nadia in the client account. He can only spend what's hers, so he has to know exactly how much that is."
+ },
+ "c1-2": {
+  "sha256": "925d8eacf72d5406f252f270e993432444eacd2132fd0cce0ca71ecb74dfb4b6",
+  "heard": "That would be easy if she were his only client. But say he's looking after money for three, Nadia, Omar and Ruth. They don't each need their own bank account. Their money can share one client account."
+ },
+ "c1-3": {
+  "sha256": "45f1da331874bbdda04e3531f6a15871e079f9834782361d09748e0eda328059",
+  "heard": "the bank says there's four thousand five hundred pounds in that account. That's true, but the bank can't tell Leo how much of it is Nadia's."
+ },
+ "c1-4": {
+  "sha256": "af1ca82c6c95cb6fe90e061a7d7e7cfce326de68482f53e7c5338abbfdb1e472",
+  "heard": "So, how do we know whose is whose?"
+ },
+ "c1-5": {
+  "sha256": "386ecd911ef7f088bf475eee7607f260e9fbb1b9cd2b83c03fb1f0abe6d84552",
+  "heard": "The firm keeps its own records. Each client has a page that keeps track of their money. That page is called a client ledger."
+ },
+ "c1-6": {
+  "sha256": "0894b0e51831af846503b7861e6d4b6539dd99794d0a0390da729834ff0090d8",
+  "heard": "It works like a cloakroom. All the coats hang on one rail and the tickets show who's is who's. The bank account is the rail. The ledgers are the tickets."
+ },
+ "c1-7": {
+  "sha256": "a6897d1c02bb89fbed49e46ab45e291f1f368b6f1d4e49536c9481d1a3ae9c8f",
+  "heard": "Nadia's page says three thousand three hundred pounds, Omar's says nine hundred pounds and Ruth's says three hundred pounds. Add them up and you get four thousand five hundred pounds. That's the same as the bank."
+ },
+ "c1-8": {
+  "sha256": "e2a2d53fe388a113264cedf51276ec8a3d6119c92a1dfb49ea49c46b43b3e6db",
+  "heard": "they should match. If they don't, the firm has to find out why and put it right."
+ },
+ "c1-9": {
+  "sha256": "1addc2e7cb03a15465eaea4be4e949047b3edd86878f5ef65afe10fa59af7172",
+  "heard": "Each job has its own page too. When Leo helped Nadia buy a house that had a separate page. The seller has been paid now so there's nothing left on it."
+ },
+ "c1-10": {
+  "sha256": "0b192144c7a5cb6266bbff690f164a87b5e618c8f7d2642188d0323fb811ee83",
+  "heard": "Your turn. A different firm has two thousand pounds in its client account. It's looking after money for two clients, Grace and Ben. Grace's page says one thousand four hundred pounds. How much should Ben's page say?"
+ },
+ "c2-1": {
+  "sha256": "caade81a6f33ce943d976df455494badbc15e707d90f4a129c02f8b16b900049",
+  "heard": "So how did Nadia's page get to three thousand three hundred pounds? Let's build it, one line at a time."
+ },
+ "c2-2": {
+  "sha256": "ba0cc6e7db0bfe74483f16439127591842785fe580e7d81246fb7110458634c3",
+  "heard": "Each line has a date, a few words about what happened and an amount. The amount goes under money out or money in. The last column shows what's left."
+ },
+ "c2-3": {
+  "sha256": "5b1aac121f3e2899734472da3ac5fc7fafa0ed462a3fe329aa190c486e43e8f9",
+  "heard": "On the third of March, Nadia pays five thousand pounds towards her fees. That's money in. So now there's five thousand pounds on her page."
+ },
+ "c2-4": {
+  "sha256": "2a7f0fb45d188c35db070521b5a305e5e4693ffc17a31b269fe395b10f67ecea",
+  "heard": "On the twentieth of March, Leo sends her a bill for one thousand two hundred pounds. So he moves one thousand two hundred pounds from the client account to the business account."
+ },
+ "c2-5": {
+  "sha256": "5a8cdced01dfe21254145b1f39aa26a6246467957e3566d17d12fb82cf057e20",
+  "heard": "The business account has gone up by one thousand two hundred pounds. So on Nadia's page, I'll put it under money in."
+ },
+ "c2-6": {
+  "sha256": "6094d12b5c7c6e357cb208379e48694bd534d9489b98c8b86362add332499049",
+  "heard": "So here's a quick check. If money has left, the last column should go down. If it goes up, the amount is in the wrong place."
+ },
+ "c2-7": {
+  "sha256": "90c543a86771ce0d82607b60cba7e3e7c3b32f81faff94b036ce8a0b451ccf70",
+  "heard": "On the fourteenth of April, Leo sends a second bill for five hundred pounds and moves that too. It's money out again. So three thousand eight hundred pounds goes down to three thousand three hundred pounds. And that's what her page says today."
+ },
+ "c2-8": {
+  "sha256": "d592dd660a6170f28f204d0abc6fe400d3f5c2e86dc1844fc831aec775a509ed",
+  "heard": "There's one more step. Firms don't write money in and money out at the top. They use the words debit and credit."
+ },
+ "c2-9": {
+  "sha256": "23b7ed408f25fe9c2b06c2d675a92b487dd10017bfae5e8eaec2d65fa61f34e7",
+  "heard": "On a client's page, money in is a credit and money out is a debit. You'll often see them shortened to CR and DR."
+ },
+ "c2-10": {
+  "sha256": "aa64f15a6fae0ef5df5e4141febc2f73cef1de62f4319fa6d33a2af91dcd8cfc",
+  "heard": "It works like your own bank statement. When your wages go in, that's a credit. When you pay for your shopping, that's a debit."
+ },
+ "c2-11": {
+  "sha256": "e8159853c17c263a40ff7a55a7549d0b1c07de0d67e8334be640d06a98f91a16",
+  "heard": "Your turn. This is Ruth's page. Leo is looking after three hundred pounds for her and she's agreed that he can pay the court one hundred and fifty pounds out of it. He has to write that one hundred and fifty pounds on her page. Is it a debit or a credit?"
+ },
+ "c3-1": {
+  "sha256": "64714cd34ee31cebf3af13631ac38b1591adbac0f3781f1c242e5c286a3c9909",
+  "heard": "Nadia's page shows whose the money is, but the firm also needs to know where it is."
+ },
+ "c3-2": {
+  "sha256": "9d5ce1960b1ef55b81ed00ff531e2aca76f14144ec8feb29eb124fa6dd4018f5",
+  "heard": "So it keeps a second record of everything that goes in and out of the bank account. That's called the cash book. Some people call it the cash sheet."
+ },
+ "c3-3": {
+  "sha256": "ded555e0041a5e4ef3cf81ef8ae63342cc3b4c30363c53919b26c0950cf1e341",
+  "heard": "It isn't about notes and coins, it's a record of the money in the bank."
+ },
+ "c3-4": {
+  "sha256": "5cc74e5a4b9c10bf0592630e7b1883fb0f8a64360f5b8db9b415e8db969722dc",
+  "heard": "So each payment is written down twice. The cashbook shows where the money is and the client's page shows whose it is. That's called double entry."
+ },
+ "c3-5": {
+  "sha256": "06f2c144c492f00e2ac48124828b5e3636813a61134d1523318cbc0270e3d886",
+  "heard": "Nadia's five thousand pounds is a credit on her page, so is it a credit in the cash book as well?"
+ },
+ "c3-6": {
+  "sha256": "c4c45acc679273581ada717a412c7ca2aff3325c5d96ecb327c50402888bf63c",
+  "heard": "No, it's the other way round. In the cash book, Money In is a debit."
+ },
+ "c3-7": {
+  "sha256": "c3904940a5e3015bb93469d368727845c809cd66840f8f84ba15f45c24a9b88e",
+  "heard": "Here's why. When you hand over your coat, the cloakroom has one more coat on its rail. But it also has one more coat to give back. That's one coat and two different facts."
+ },
+ "c3-8": {
+  "sha256": "d95adb682418fba0ee30757b5dff265dadec94c36c78d995b47233b5c27aa6c1",
+  "heard": "It's the same with Nadia's five thousand pounds. The firm has five thousand pounds more in the bank. It also has five thousand pounds more to look after for Nadia. One is a debit and the other is a credit."
+ },
+ "c3-9": {
+  "sha256": "0223666b40b6c2b0c0ac444143f1a6cc0130803059a782b44b8fdddc683f8cb1",
+  "heard": "So when client money comes in, debit the cash book and credit the client's page. When it goes out, swap them."
+ },
+ "c3-10": {
+  "sha256": "8d8095fec730cac1ee2e0343106024292b22d50a2fbf34a965809877e0fb78fa",
+  "heard": "there's always one of each for the same amount, so if you know one, you can work out the other."
+ },
+ "c3-11": {
+  "sha256": "a0dc164f056df568deebe2478e6526a9b297fdaba819a49f555492f9a340036b",
+  "heard": "The court has been paid Ruth's one hundred and fifty pounds. So, I'll debit Ruth's page and credit the cash book."
+ },
+ "c3-12": {
+  "sha256": "d58e7bfd8681065c85ee06905e83cce42fd47dcd00daec1a707397fccd1beb77",
+  "heard": "Now one for you. Omar pays nine hundred pounds towards his fees. There's no bill yet, so it's client money. Leo writes it down twice, in the cash book and on Omar's page. Which one gets the debit and which one gets the credit?"
+ },
+ "c4-1": {
+  "sha256": "cea3f0e65ff06aa7b31b3aa4450fa34041a7f7a71b71d4a38a972464fa6297bd",
+  "heard": "There's one more thing to know about Nadia's page. So far, you've only seen half of it."
+ },
+ "c4-2": {
+  "sha256": "1c979d1c7b844bf064f820953aa28fcdc99cc37e347fdbc632df82d0f03e3085",
+  "heard": "This half is the client side, it's for client money. The other half is the business side, and that's for the firm's own money."
+ },
+ "c4-3": {
+  "sha256": "4dd0612f4715feea9ee961adf5c069af9fff52fd16b356c1c1e53aef38d6beb2",
+  "heard": "So before you write anything down, ask one question. Whose money is it? The answer tells you which half to use."
+ },
+ "c4-4": {
+  "sha256": "667d4c486cd7eeac5d7ea0c9aa3126b1c015e4add9a7a2980e2ae7c54944e57b",
+  "heard": "Nadia's case needed an expert's report. The firm paid four hundred and fifty pounds for it out of its own money, so that goes on the business side."
+ },
+ "c4-5": {
+  "sha256": "bc4d252412289cf0b2f159c71591b96ddc40d7faf64dff9c1ac27bc8375cad2d",
+  "heard": "It's still Nadia's page because it was paid for her case, and it's money out, so it's a debit."
+ },
+ "c4-6": {
+  "sha256": "2e8f35fae7c1247be2dbeebff6a845329d6b426e2ce4093c89629d31cb56bc55",
+  "heard": "On this side, the last column shows what the firm is waiting to get back from her. At the moment, that's four hundred and fifty pounds."
+ },
+ "c4-7": {
+  "sha256": "feb60e65faf25d18b378f3b8f3dcbabd3deda8a44bddf2ae9490e9e3e6abccdb",
+  "heard": "Then Nadia pays the four hundred and fifty pounds back. That's money in so it's a credit. Now there's nothing left to come back."
+ },
+ "c4-8": {
+  "sha256": "3dd656e5ebd834cbb86e01441320e42c7632292ee190fef4f838b4d41366e7a1",
+  "heard": "Grace has had her bill for one thousand two hundred pounds, and now she's paid it. The money came from a client, so I'll put it on the client side of her page."
+ },
+ "c4-9": {
+  "sha256": "8823982d24ab907fca24f2f6b6fdc00947f97de56c1dafae26c15f28589fdf37",
+  "heard": "Now let's see if it all adds up. Nadia's page says three thousand three hundred pounds and Omar's says nine hundred pounds. Ruth's went down to one hundred and fifty pounds when the court was paid."
+ },
+ "c4-10": {
+  "sha256": "d9c52df079702e8fd75db72c98f657a7f4899c3628fbf23778d7e1935e982da4",
+  "heard": "That makes four thousand three hundred and fifty pounds and the bank says four thousand three hundred and fifty pounds too. So Leo knows exactly whose money he has and he can prove it."
+ },
+ "c4-11": {
+  "sha256": "d0e61b6e5987fc8dbf6fd6b171e0fdd6c0571c4562e99c51d8b2b8fa8e51b7f5",
+  "heard": "Last one, and this time, you'll fill in the page yourself. Ben is a new client. On the first of May, he pays eight hundred pounds towards the costs of his case. Leo hasn't sent him a bill yet. Where does the eight hundred pounds go?"
+ },
+ "c5-1": {
+  "sha256": "bc2348909efb5d776442d046c98d6511b0c768ffeecdf87fbbb48f4e11aa536d",
+  "heard": "That was the last question. Before the flashcards, here's a quick summary."
+ },
+ "c5-2": {
+  "sha256": "3565f066b17da94f7d6ad0b500027894e63a246f83dc8f0e42a8f5705cc94885",
+  "heard": "One client account can hold money for lots of clients. Each client has a page called a client ledger that shows how much of it is theirs."
+ },
+ "c5-3": {
+  "sha256": "f20385d1d5dd5431c4495a39ebfc16fc24fa7fb8f094ebcd8991b647cd9ded3e",
+  "heard": "Added together, those pages should match the bank. If they don't, the firm has to find out why and put it right."
+ },
+ "c5-4": {
+  "sha256": "1127a7f30060d55235c2a6980f9133935634bf335a48eb6bd0e895cd6f9f334d",
+  "heard": "On a client's page, money in is a credit and money out is a debit. In the cash book, it's the other way round, so every payment is one debit and one credit."
+ },
+ "c5-5": {
+  "sha256": "10401629ab4086ce44e077227878320ed7b3d8e2cc03784750df5b20ebb1909e",
+  "heard": "The page has two halves. The client side is for client money. The business side is for the firm's own money."
+ },
+ "c5-6": {
+  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
+  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+ },
+ "recap-1": {
+  "sha256": "a2c5f586bd2c249be1eb11f9047b7473b382ad95b79e55657d3ccc379395ea2c",
+  "heard": "That's right. The pages have to add up to what's in the account. One thousand four hundred pounds for Grace and six hundred pounds for Ben makes two thousand pounds."
+ },
+ "recap-2": {
+  "sha256": "ad7317f04e49275c00d14d3120a664db2b1a55b32a93e5ee847c784af529d310",
+  "heard": "Two thousand pounds is everybody's money together. One thousand four hundred pounds of it is Grace's, so Ben's page can only show the rest."
+ },
+ "recap-3": {
+  "sha256": "65d6ed6f0dfe7882e1d8071ec4574afef64b572c7ebb6a2236d0992612440b6e",
+  "heard": "One thousand four hundred pounds is Grace's money. Ben's page should show what's left once hers is taken away."
+ },
+ "recap-4": {
+  "sha256": "b8a0a0f1445de7527baadb18ba5a65b0d4d892423718fe15e5a348b4147c5ec9",
+  "heard": "that adds the two figures together. But Grace's one thousand four hundred pounds is already part of the two thousand pounds, so take it away instead."
+ },
+ "recap-5": {
+  "sha256": "02a1bf9b04cf339e6824c61e296dd8761a4aae978524075fd45e40411701aacd",
+  "heard": "Start with the two thousand pounds in the account, then take away Grace's one thousand four hundred pounds. What's left is Ben's."
+ },
+ "recap-6": {
+  "sha256": "ef8b8456d43d49f9bc97315c16537b2b838eda59fa3627365e49e65875ea5b94",
+  "heard": "Let's check that with new figures. This time, there's three thousand pounds in the account. Grace's page says eight hundred pounds. How much should Ben's page say?"
+ },
+ "recap-7": {
+  "sha256": "fff86a775f2b224aaacd555693efa981170fbd5758b0d687c01f713c411ddfe0",
+  "heard": "That's it. Eight hundred pounds for Grace and two thousand two hundred pounds for Ben makes three thousand pounds."
+ },
+ "recap-8": {
+  "sha256": "fc63dea2dcb518790620b736e1d4c2d42faec38f2b33250c9e15ccf1eb507a56",
+  "heard": "Everything in the account belongs to Grace or Ben. Take Grace's eight hundred pounds away from the three thousand pounds and the rest is Ben's."
+ },
+ "recap-9": {
+  "sha256": "58794dea90e43f0e33c2437add6deccebd7e058ba12518ab7716818c92856cfa",
+  "heard": "That's right. One hundred and fifty pounds has left Ruth's money, so it's a debit. Her page goes down from three hundred pounds to one hundred and fifty pounds."
+ },
+ "recap-10": {
+  "sha256": "ac0b912d123cd9b136844bf1fc30b50c8bcf28ad45f9a1919267244f9a9f09a9",
+  "heard": "A credit would take Ruth's page up to four hundred and fifty pounds, but the money has gone to the court, so there's less of hers left."
+ },
+ "recap-11": {
+  "sha256": "d069a54c23b334da71b06a0f8866d66eb86a2cea7ed36f5c9b8a0e35d65d430f",
+  "heard": "Let's check that with Omar. He pays nine hundred pounds towards his fees before Leo has sent him a bill. On Omar's page, is the nine hundred pounds a debit or a credit?"
+ },
+ "recap-12": {
+  "sha256": "5ae74ef0dc46f07feabf057eb815a281bc2ee463141443bb80af0381078c1359",
+  "heard": "That's it. It's money in, so it's a credit. Omar's page goes up to nine hundred pounds."
+ },
+ "recap-13": {
+  "sha256": "1a807d9d1c8c3a4f1ea1885c663de3e68786ce7fd1689c3c0724c89d7bc0a255",
+  "heard": "A debit would mean money had left Omar's page, but he's just paid it in, so Leo has nine hundred pounds to look after for him."
+ },
+ "recap-14": {
+  "sha256": "4419df6e57b98f5b3071edd19b81ff527ee19056ee2a1b22c44b54bd6ac37030",
+  "heard": "That's right. The bank account has nine hundred pounds more so that's a debit in the cash book. Omar's page goes up by nine hundred pounds, so that's a credit."
+ },
+ "recap-15": {
+  "sha256": "34be63327fd7ff7947ae4ae30e1be847dd6bdd48c4143c7796cb51660eee84c0",
+  "heard": "That's the way round for money going out. Omar's money is coming in so his page should go up. It's like wages going into your own bank account. On your statement, that's a credit."
+ },
+ "recap-16": {
+  "sha256": "295c9d6effa1c8ba0ec765fcf7e065db834712a7689dea09e3fa0e06a812d645",
+  "heard": "Let's check that with Grace. A firm is looking after four hundred pounds for her. It pays eighty pounds of that to the court. Where do the debit and the credit go?"
+ },
+ "recap-17": {
+  "sha256": "b83fc9d358d39dcf75370e788a7445248643730f03c499de6c9182978891eaca",
+  "heard": "That's it. Grace has eighty pounds less, so her page gets the debit. The bank account has eighty pounds less, so the cash book gets the credit."
+ },
+ "recap-18": {
+  "sha256": "03267cf47323c0d2abbbf57c836457e738a6d3aaf2e7103b60e5d31962b74321",
+  "heard": "That would be right if the eighty pounds were coming in. This time it's going out, so Grace's page should go down. It's like paying for your shopping. On your bank statement, that's a debit."
+ },
+ "recap-19": {
+  "sha256": "1b9c8f8b107e93eaf2b67aaf0821b52c503e8f27a226bafe5bf716961eac77ea",
+  "heard": "That's right, it came before the bill, so it goes on the client side, and it's money in, so it's a credit."
+ },
+ "recap-20": {
+  "sha256": "30c65213b4257d3e73568fe397dec70b6581d1904f74773d4eb0901c951ba3dd",
+  "heard": "Leo hasn't sent Ben a bill yet. So for now, he's looking after this money for him. That makes it client money, so it goes on the client side."
+ },
+ "recap-21": {
+  "sha256": "83d3558e996b96ecc196a0b5acfd230ea60b8b6d9ca6fb52d77ad0b50e9aa62d",
+  "heard": "You've got the right half. But Ben has just paid this money in, so his page should go up. A debit would take it down."
+ },
+ "recap-22": {
+  "sha256": "aeb2a9c510274f186311238b46fa1479c948c475a4b4e8425eb9f5a78010d968",
+  "heard": "A week later, Leo pays the court two hundred pounds for Ben's case, out of that money. Where does the two hundred pounds go?"
+ },
+ "recap-23": {
+  "sha256": "630255cd547f28f3b4c0c0e321c4b989351a8799bbcbd69f80863b95d7991875",
+  "heard": "That's right. It's client money going out, so it's a debit on the client side."
+ },
+ "recap-24": {
+  "sha256": "5e617bae59ff8fd6ab1294c9ec1bf5e2a0ec8c0e64e6c4152783684d8153c18f",
+  "heard": "Leo didn't use the firm's own money here. He used the money he's looking after for Ben, so stay on the client side."
+ },
+ "recap-25": {
+  "sha256": "7831c29f9b38ba3d6aa81e771d92ff1f320d8b0c56180bf1b3afd67d0c58f66d",
+  "heard": "You've got the right half. But the two hundred pounds has gone to the court so Ben's page should go down, a credit would take it up."
+ },
+ "recap-26": {
+  "sha256": "8c351309f81af9f591c93bcc01edab6211dcac128d7d098d90b6abade5d83a8b",
+  "heard": "So how much is Leo still looking after for Ben?"
+ },
+ "recap-27": {
+  "sha256": "92dde07d1e7c209a9a0559731ec66d70aac5c281ee8f084b282ef2f215b794a4",
+  "heard": "That's right. Eight hundred pounds came in and two hundred pounds went out, so there's six hundred pounds left."
+ },
+ "recap-28": {
+  "sha256": "2bd9ecae1b6e3bf6691ab16e0f13e7b90d79e288d8dde585652043d5dab2716c",
+  "heard": "That adds the two hundred pounds on but it went to the court so take it away."
+ },
+ "recap-29": {
+  "sha256": "20fac264b8a02c27703c2365a31971a8cc93ddd543fea7e9fca171230c7a1c08",
+  "heard": "Eight hundred pounds is what Ben started with. Since then, two hundred pounds has gone to the court."
+ },
+ "recap-30": {
+  "sha256": "ec1dd5f64cf37157f4f5892b2e5e6839c0c2a3b7c21f2b6f2be7e64aa37f6626",
+  "heard": "Two hundred pounds is what went to the court. The question is how much is left?"
+ },
+ "recap-31": {
+  "sha256": "61128b4174cd253895327e455ff6cf970e9d91781fa7ef21997a6cbefd3f777f",
+  "heard": "Start with the eight hundred pounds that came in then take away the two hundred pounds that went out."
+ },
+ "recap-32": {
+  "sha256": "83f07f3a59f527fa726f764ae48acef7c88743ba883081c98be5d4894119cfd3",
+  "heard": "Let's stop there. One thousand two hundred pounds has moved from the client account to the business account to pay Nadia's bill. Theo is about to write it on Nadia's page under Money In. Should he?"
+ },
+ "recap-33": {
+  "sha256": "16b62a81ab33ff56f3746c3065ba6427efb50111c1a2e3b3a4f92263daac2204",
+  "heard": "Good call, but why doesn't it go under money in?"
+ },
+ "recap-34": {
+  "sha256": "271ecf8b7f255eeadcc44bac7e81bb3bd91457d4b55c92a6f32fcecd18f0a4f2",
+  "heard": "That's it. This page is about Nadia's money. One thousand two hundred pounds has left it, so it goes under money out. That leaves three thousand eight hundred pounds."
+ },
+ "recap-35": {
+  "sha256": "47b4b18428359d0887b0b9b52cd7a2e1540e946d0efe38576f3059a9dd98e0f8",
+  "heard": "The amount is right. The bill was for one thousand two hundred pounds and that's how much moved. It's the column that's wrong."
+ },
+ "recap-36": {
+  "sha256": "d7905928d25911a2ae29c059b788eeb0be328a2acf25fda8c80839d98912e01a",
+  "heard": "It does need writing down. The money is still inside the firm, but it isn't nadias anymore. Her page has to show that."
+ },
+ "recap-37": {
+  "sha256": "cfd1a8e2d78cda58241235ccb2b0afcb70a5b82c5b6bb492ae01ad15493d5d7d",
+  "heard": "Look at what would happen. Nadia's page would go up to six thousand two hundred pounds. But one thousand two hundred pounds of her money has just been used, so there should be less on her page. Theo needs stopping."
+ },
+ "recap-38": {
+  "sha256": "6d686fcfeca43b624155108e8980eb22df0c9b195be227864aa38ff8a46723b5",
+  "heard": "Yes, he's got it right. The money has left Ruth's page, so that's a debit. It's left the bank as well, and in the cash book that's a credit."
+ },
+ "recap-39": {
+  "sha256": "9f7ee47839c2b74cf2d18a02057e4cfee10600a8f83ef29477aff6939a36c346",
+  "heard": "He's right this time. Ruth has one hundred and fifty pounds less so her page gets a debit. The bank account has one hundred and fifty pounds less too. In the cash book, money out is a credit."
+ },
+ "recap-40": {
+  "sha256": "c4d49f1c39555b251534136c78624b737cea9b8e74b6e255a67c9694812bd837",
+  "heard": "Good call, but why doesn't it go on the client side?"
+ },
+ "recap-41": {
+  "sha256": "c8758abcc8201673729c0485cfcba28894a500b53821a38bd5eea958971913ca",
+  "heard": "That's it. The bill came first so this is the firm's own money. It goes on the business side of Grace's page."
+ },
+ "recap-42": {
+  "sha256": "c0a2609b21c049265b1b00c098220c1e3c8da7875d9d285de69835a772aeb4d0",
+  "heard": "Grace does have a page, like every other client, it's the half that's wrong."
+ },
+ "recap-43": {
+  "sha256": "ef326bbe69b9a939c9f8427ab84f43f5e3582bbd6e6ae8848ef55d789e7781a5",
+  "heard": "There's nothing to split. All one thousand two hundred pounds pays her bill, so all of it is the firm's own money."
+ },
+ "recap-44": {
+  "sha256": "d026849f0bbbdeb491f9de7ab177fc78a30aa8b54f7d9ddb485fa315e04c270a",
+  "heard": "The money did come from a client. But Grace has already had her bill, so she's paying what she owes. That makes it the firm's own money and Theo needs stopping."
+ },
+ "recap-45": {
+  "sha256": "da9ce8d7181019c56c97034c0bddee6ee301001ffc8f0bb954fbf4a1430c5bf7",
+  "heard": "Drag the money to a column or click one of the buttons."
+ },
+ "recap-46": {
+  "sha256": "48b5844af837b8d6b00c52d531c8c7cea7bc616431e08beb990350e17712973a",
+  "heard": "Drag either amount to one of the records or click one of the buttons."
+ },
+ "recap-47": {
+  "sha256": "8b6450ffee3cfee6ea3017d84eae76ec7eff417b921bc31e8c2a8c0a5d54c405",
+  "heard": "Drag the money to the right place on Ben's page or click one of the buttons."
+ },
+ "recap-48": {
+  "sha256": "d45f3c23e4a83473b7f2690a7098a63cfe4f2274b2c78bd5061f25ad978d70ac",
+  "heard": "drag it or click a button."
+ },
+ "recap-49": {
+  "sha256": "e22a0943f377a645e1202da905193f9d0b1cec7299393a498e86e6cf06f5e026",
+  "heard": "Have another go!"
+ },
+ "recap-50": {
+  "sha256": "5402451f2b0fff9c465e3ce0692ec6d242e09558f21be9271101797d2f4e1a9c",
+  "heard": "Would you stop him or let him? Click one of the buttons."
+ },
+ "recap-51": {
+  "sha256": "0d9501d1910ea9f0b321dc5fd51e807c87c5b9d02546612190c9edfc03c0ac59",
+  "heard": "Choose the right reason."
+ },
+ "recap-52": {
+  "sha256": "ac211ebbd8570046008199e39c3fc9d9a75217d7e31795c657c74be30db1d7b4",
+  "heard": "Type the amount in the box."
+ },
+ "recap-53": {
+  "sha256": "09056e736e237a86f3c54fe329d76c53a858c30ba5edd9c08fab8276b03ceb3a",
+  "heard": "Let's stop there. The firm has just paid the court one hundred and fifty pounds out of Ruth's money. Theo says that's a debit on Ruth's page and a credit in the cash book. Has he got it right?"
+ },
+ "recap-54": {
+  "sha256": "47c3d9f5a579d7c9301cd11929f10878ae5e9618ceae4ffdfbab6aace58c4c46",
+  "heard": "Let's stop there. Leo sent Grace a bill for one thousand two hundred pounds and she's just paid it. Theo is about to write that one thousand two hundred pounds on the client side of her page. Should he?"
+ }
+}
