@@ -12,12 +12,12 @@ Claude builds, Astra is consulted twice, and the owner decides. Fill in your own
 | 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | Reviewed as built, and [all six points answered](plan/claude/answers/lesson-2-built.md). In consultation 2 | Really good. Basically done, and merged with the changes they asked for |
 | 3 Money going out | Built: `prototype/flk2-money-going-out.html`, from [this script](plan/claude/lesson-3-money-going-out-script.html) | [Script reviewed](plan/chatgpt/reviews/lesson-3-script.md), and [all nine points answered](plan/claude/answers/lesson-3-script.md). In consultation 2 | |
 | 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | In consultation 2 | Much better after the changes, on a brief look |
-| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-5). Claude to revise | |
-| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-6). Claude to revise | |
-| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-7). Claude to revise | |
-| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-8). Claude to revise | |
-| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-9). Claude to revise | |
-| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-10). Claude to revise | |
+| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-5), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
+| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-6), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
+| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-7), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
+| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-8), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
+| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-9), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
+| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-10), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
 | Chapter finish | Not written. Two full cases, a house purchase and an estate, with exam-style questions | In consultation 2 | |
 | Introduction film | An experiment: `prototype/intro.html` | Not yet | Likes parts of it |
 
@@ -26,7 +26,7 @@ All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude 
 ## Next steps for Claude
 
 1. **Lesson 3 is finished** and on `main`. The owner still has to watch it.
-2. **Revise 5 to 10 together before recording 5.** Read the [combined review](plan/chatgpt/reviews/scripts-5-to-10.md). Answer the five course points and 30 lesson points once in `plan/claude/answers/scripts-5-to-10.md`.
+2. **The scripts for 5 to 10 are revised.** [Claude's answers](plan/claude/answers/scripts-5-to-10.md) cover all 35 of [Astra's points](plan/chatgpt/reviews/scripts-5-to-10.md). The two checkers read each one just before it's recorded.
 3. **Before lesson 5,** finish the shared player and deck, and check that all four built lessons still work. Prepare the instructions and the next-day question for students trying lesson 1, while the owner finds volunteers.
 4. **Build 5 to 10 in order.** Run the learning and law checks on each script before recording. After each build, save the test results, update the board and log, and name the next unfinished job.
 5. **Finish the chapter.** Shorten and link the introduction, then build the house purchase and estate cases. Hand the complete course to Astra for consultation 2. A solicitor's review can start earlier.
