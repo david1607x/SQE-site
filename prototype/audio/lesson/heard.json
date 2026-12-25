@@ -20,7 +20,7 @@
   "heard": "This is Theo. He's the firm's new trainee, which means he's training to be a solicitor. He's learning this too."
  },
  "c1-6": {
-  "sha256": "c0c7a63628a7546515455729e1877b8aa477fdd9b1744ec613a867a30088353a",
+  "sha256": "7ba0b036dd0670c3c4e53303a8a9bddcfe92abc1faa51859f8ceabb624b5b422",
   "heard": "The money's for Leo's fees, so isn't it Leo's money?"
  },
  "c1-7": {
@@ -76,7 +76,7 @@
   "heard": "Leo can't just hand it to the buyer or the seller, he keeps it safe until the sale goes through. It isn't his, so it's client money."
  },
  "c2-10": {
-  "sha256": "b5e05cfa212e13669c3bab4f350e5fe2753c7373f34f62c2c80cc2043c13585a",
+  "sha256": "d730b5c6e586496f1b63a05c1ef65b9709fbb776d62e531e2306758a28de5dd3",
   "heard": "Why be so strict about it? Couldn't the firm keep everything in one account?"
  },
  "c2-11": {
@@ -84,8 +84,8 @@
   "heard": "It could go badly wrong. If a firm mixed this money with its own, it could be spent by mistake or lost if the firm went bust."
  },
  "c2-12": {
-  "sha256": "ded77b5f43913fb00cb9a53c5fb85d8039cfa044f12fb8f8e08a50b91d466c8e",
-  "heard": "The office rent is due and it's three thousand pounds, there's twenty thousand pounds just sitting in the client account. I'll borrow the rent from there and we'll put it back tomorrow."
+  "sha256": "a9350644bd284146579a0cfdb794e3cf3ebac3973ef88a5435d729c97e7c7843",
+  "heard": "The office rent is due, and it's three thousand pounds. There's twenty thousand pounds just sitting in the client account. I'll borrow the rent from there, and we'll put it back tomorrow."
  },
  "c2-13": {
   "sha256": "c68f11d97f658f6f782c588f7b96ea3ab6ef26cd2bbfe51653e791e448dcd4f2",
@@ -116,7 +116,7 @@
   "heard": "When the work is finished, he sends her a bill for his fees. It comes to one thousand two hundred pounds. Two days later, she pays it."
  },
  "c3-4": {
-  "sha256": "6136f19363583bdc87aa315e627a6165499e9f55b4468c501e89a9c1a7b9cab6",
+  "sha256": "3f96693f1712c85d2efc8860aa88b40dc84bca66dedc8fbd19fc98bed1c36656",
   "heard": "It came from a client, so it goes in the client account, doesn't it?"
  },
  "c3-5": {
@@ -132,16 +132,16 @@
   "heard": "So when money is for fees, check what came first. If the money came before the bill, it's client money. If the bill came before the money, it's the firms."
  },
  "c3-8": {
-  "sha256": "b9a06677f5ef97e5622ca882174bb31eacabc568f5c9d581b6c1bfb0a43c774a",
-  "heard": "What about Nadia's five thousand pounds? It's still in the client account, can Leo have it now?"
+  "sha256": "d1a2e67116b77abc501a479604c3e1f7be31841a96f19417f66231484acb4361",
+  "heard": "What about Nadia's five thousand pounds? It's still in the client account. Can Leo have it now?"
  },
  "c3-9": {
   "sha256": "0a1ebcca2cf90944113d62f4b130794e516f8f3fa2d1c4951296fda3d8b21bbc",
   "heard": "Not yet. Once Leo sends her a bill, he can move the amount on that bill into the business account. The rest stays where it is."
  },
  "c3-10": {
-  "sha256": "2a657d01b6932979c5727332956f8acefeaab40fd98a84a878e9b59bd0b99ed9",
-  "heard": "Leo has just sent Nadia another bill for five hundred pounds, she still has three thousand eight hundred pounds in the client account, so I'll move all of that across."
+  "sha256": "5f00fe1de78dbb006b9e68bf7c37b11ee138c44f3b25405e0638c85e752c3e6f",
+  "heard": "Leo has just sent Nadia another bill, for five hundred pounds. She still has three thousand eight hundred pounds in the client account, so I'll move all of that across."
  },
  "c3-11": {
   "sha256": "980acb2bf0cf3d2d7bbbb463b90a24ded6dc399241be1a6f4460371a46280010",
@@ -176,8 +176,8 @@
   "heard": "It's like buying a friend's cinema ticket. When they pay you back, you're not looking after their money. It's yours."
  },
  "c4-8": {
-  "sha256": "9ead4db6ddb77427aed2fcf089bd58920e86f8a2c2a0906c95ee528424458025",
-  "heard": "So the firm paid the expert four hundred and fifty pounds out of its own money. Now Nadia has paid that four hundred and fifty pounds back. I'll put it in the business account."
+  "sha256": "10bfbc56394664e0259f18102724e9c9631611b52f26b7502fd2bdd64454e9d3",
+  "heard": "So, the firm paid the expert four hundred and fifty pounds out of its own money. Now Nadia has paid that four hundred and fifty pounds back. I'll put it in the business account."
  },
  "c4-9": {
   "sha256": "34783e807b1586eee70fed34e0615c7709310630f39c7ee6a753b78ffc987d5e",

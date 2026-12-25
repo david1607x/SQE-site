@@ -24,8 +24,9 @@ from tts import MODEL_ID, VOICE_ID, VOICE_SETTINGS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "prototype" / "flk2-client-account.html"
 OUT = ROOT / "prototype" / "audio" / "lesson"
-THEO = "TWc7ep5mednt9BzWOs2Q"  # Arthur, a young British voice. Needs a paid plan.
-THEO_SETTINGS = {"stability": 0.45, "similarity_boost": 0.75, "speed": 0.97}
+THEO = "fNYuJl2dBlX9V7NxmjnV"  # Ned, a relaxed young southern English voice, chosen by ear. Needs a paid plan.
+THEO_MODEL = "eleven_v4"  # livelier than the older model Alice uses
+THEO_SETTINGS = {"stability": 0.5, "similarity_boost": 0.75}
 
 
 def captions():
@@ -92,9 +93,9 @@ def main():
             old = json.loads(path.read_text())
             have[key(old)] = (mp3.read_bytes(), old)
     for name, text, theo in lines():
-        voice, settings = (THEO, THEO_SETTINGS) if theo else (VOICE_ID, VOICE_SETTINGS)
+        voice, model, settings = (THEO, THEO_MODEL, THEO_SETTINGS) if theo else (VOICE_ID, MODEL_ID, VOICE_SETTINGS)
         wanted = {"status": "draft", "text": text, "spoken": spoken(text), "voice_id": voice,
-                  "model_id": MODEL_ID, "voice_settings": settings}
+                  "model_id": model, "voice_settings": settings}
         audio, timing = OUT / f"{name}.mp3", OUT / f"{name}.timing.json"
         if key(wanted) in have:
             sound, old = have[key(wanted)]
@@ -103,7 +104,7 @@ def main():
             continue
         req = urllib.request.Request(
             f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
-            data=json.dumps({"text": spoken(text), "model_id": MODEL_ID,
+            data=json.dumps({"text": spoken(text), "model_id": model,
                              "voice_settings": settings}).encode(),
             headers={"Content-Type": "application/json"},
         )
