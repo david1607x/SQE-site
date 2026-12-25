@@ -46,21 +46,35 @@ async function open(o = {}) {
 const heard = (page) => page.evaluate(() => window.heard.slice());
 const saved = (page, key = PROGRESS) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
 const waitHeard = (page, name) => page.waitForFunction((n) => window.heard.includes(n), name, { timeout: 45000 });
-/* Click the button with these words, once it is there. */
+/* Click the button with these words, once Alice has finished telling the question. */
 const press = async (page, words) => {
-  await page.waitForSelector(".chipb", { timeout: 45000 });
+  await page.waitForSelector(".chipb:enabled", { timeout: 45000 });
   await page.waitForTimeout(100);
   assert.ok(await page.locator(".facts li:visible").count() >= 2, "the facts are on the screen while the student decides");
-  await page.click(`.chipb:text-is("${words}")`);
+  assert.match(await page.innerText(".qtext"), /\?$/, "and so is the question");
+  await page.click(`.chipb:enabled:text-is("${words}")`);
 };
 const amount = async (page, n) => {
-  await page.waitForSelector(".amt input", { timeout: 45000 });
+  await page.waitForSelector(".amt input:enabled", { timeout: 45000 });
   await page.fill(".amt input", n);
   await page.keyboard.press("Enter");
 };
+/* The missing word at the end of clip 1. */
+const word = async (page, w) => {
+  await page.waitForSelector(".blank input:enabled", { timeout: 45000 });
+  await page.fill(".blank input", w);
+  await page.keyboard.press("Enter");
+};
+/* Theo's surprise questions: "stop" him or let him "go", then pick a reason. */
+const decide = (page, what) => page.click(`.chipb.${what}:enabled`, { timeout: 45000 });
 const reason = async (page, n) => {
-  await page.waitForSelector(".gap.why button:enabled", { timeout: 45000 });
-  await page.click(`.gap.why button >> nth=${n}`);
+  await page.waitForSelector(".why .chipb:enabled", { timeout: 45000 });
+  await page.click(`.why .chipb >> nth=${n}`);
+};
+/* What Alice says about an answer is also on the page. */
+const written = async (page, n) => {
+  await waitHeard(page, "recap-" + n);
+  assert.equal(await page.innerText(".verdict"), await page.evaluate((k) => window.__vid.recaps[k - 1], n));
 };
 function inOrder(all, wanted) {
   let at = 0;
@@ -77,5 +91,5 @@ const blockSound = () => {
 /* Alice's lines and Theo's for every clip, in order. */
 const LINES = (page) => page.evaluate(() => window.__vid.caps.flatMap((c, i) => c.map((_, k) => `c${i + 1}-${k + 1}`)));
 
-return { open, heard, saved, waitHeard, press, amount, reason, inOrder, blockSound, LINES, PROGRESS, DECK, devices };
+return { open, heard, saved, waitHeard, press, amount, word, decide, reason, written, inOrder, blockSound, LINES, PROGRESS, DECK, devices };
 };

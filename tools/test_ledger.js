@@ -7,7 +7,7 @@
    They cannot check Safari on an iPad: try that by hand. */
 const { test } = require("node:test");
 const assert = require("node:assert");
-const { open, heard, saved, waitHeard, press, amount, reason, inOrder, LINES, PROGRESS, DECK, devices } = require("./play_lesson.js")("flk2-ledger");
+const { open, heard, saved, waitHeard, press, amount, decide, reason, written, inOrder, LINES, PROGRESS, DECK, devices } = require("./play_lesson.js")("flk2-ledger");
 
 const OMAR = ["Debit the cash book, credit Omar's page", "Debit Omar's page, credit the cash book"];
 const GRACE = ["Debit the cash book, credit Grace's page", "Debit Grace's page, credit the cash book"];
@@ -16,7 +16,7 @@ const ipad = { ...devices["iPad (gen 7) landscape"], defaultBrowserType: undefin
 /* The next task has been set out and is waiting for an answer. */
 const asked = (page, words) => page.waitForFunction((w) => {
   const p = document.querySelector("#qpanel");
-  return !p.hidden && p.textContent.includes(w) && p.querySelector(".chipb, .amt");
+  return !p.hidden && p.textContent.includes(w) && p.querySelector(".chipb:enabled, .amt input:enabled");
 }, words, { timeout: 45000 });
 /* Drag on the picture, from one place on the 1280 by 720 canvas to another. */
 const drag = async (page, from, to) => {
@@ -37,12 +37,12 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     const page = await open({ rate: 8 });
     await page.click("#p-play");
     await amount(page, "600");
-    await page.click(".gap.mid .stop", { timeout: 45000 });
+    await decide(page, "stop");
     await reason(page, 1);
     await press(page, "Debit");
-    await page.click(".gap.mid .go", { timeout: 45000 });
+    await decide(page, "go");
     await press(page, OMAR[0]);
-    await page.click(".gap.mid .stop", { timeout: 45000 });
+    await decide(page, "stop");
     await reason(page, 2);
     await press(page, "Client side, credit");
     await asked(page, "£200");
@@ -50,9 +50,9 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await amount(page, "600");
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
     inOrder(await heard(page), await LINES(page));
-    inOrder(await heard(page), ["recap-1", "recap-34", "recap-9", "recap-38", "recap-14", "recap-41", "recap-19", "recap-22", "recap-23", "recap-26", "recap-27", "recap-53"]);
+    inOrder(await heard(page), ["recap-1", "recap-32", "recap-34", "recap-9", "recap-53", "recap-38", "recap-14", "recap-54", "recap-41", "recap-19", "recap-22", "recap-23", "recap-26", "recap-27", "c5-1", "c5-6"]);
     assert.match(await page.innerText("#cd-lede"), /every question right first time/);
-    assert.equal(await page.innerText("#cd-go"), "Study 13 cards");
+    assert.equal(await page.innerText("#cd-go"), "Study 15 cards");
     assert.deepEqual((await saved(page)).misses, {});
     assert.deepEqual(page.errors, []);
   });
@@ -65,15 +65,13 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
     for (const [typed, why] of [["£2,000", 2], ["1400", 3], ["3,400.00", 4], ["77", 5]]) {
       await amount(page, typed);
-      await waitHeard(page, `recap-${why}`);
-      await page.waitForSelector(".amt", { state: "detached" });
+      await written(page, why);
     }
     await amount(page, "600");
     await waitHeard(page, "recap-1");
     await asked(page, "£3,000");
     await amount(page, "3800");
-    await waitHeard(page, "recap-8");
-    await page.waitForSelector(".amt", { state: "detached" });
+    await written(page, 8);
     await amount(page, "2200");
     await waitHeard(page, "c2-1");
     inOrder(await heard(page), ["recap-2", "recap-3", "recap-4", "recap-5", "recap-1", "recap-6", "recap-8", "recap-7", "c2-1"]);
@@ -89,11 +87,11 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     const page = await open({ rate: 4 });
     await page.evaluate((k) => window.__vid.jump(k), i);
     await press(page, q.b);
-    await waitHeard(page, `recap-${q.why}`);
+    await written(page, q.why);
     await press(page, q.a);
     await asked(page, q.alt);
     await press(page, q.altB);
-    await waitHeard(page, `recap-${q.altWhy}`);
+    await written(page, q.altWhy);
     await press(page, q.altA);
     await waitHeard(page, q.next);
     inOrder(await heard(page), [`recap-${q.why}`, `recap-${q.right}`, `recap-${q.say}`, `recap-${q.altWhy}`, `recap-${q.altRight}`, q.next]);
@@ -106,7 +104,7 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await page.evaluate(() => window.__vid.jump(3));
     const wrong = async (words, why) => {
       await press(page, words);
-      await page.waitForSelector(".chipb", { state: "detached" });
+      await page.waitForSelector(".verdict");
       await page.waitForFunction((n) => window.heard[window.heard.length - 1] === n, why, { timeout: 45000 });
     };
     await wrong("Business side, debit", "recap-20");
@@ -120,8 +118,7 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await press(page, "Client side, debit");
     for (const [typed, why] of [["1,000", 28], ["800", 29], ["£200", 30], ["5", 31]]) {
       await amount(page, typed);
-      await waitHeard(page, `recap-${why}`);
-      await page.waitForSelector(".amt", { state: "detached" });
+      await written(page, why);
     }
     await amount(page, "600");
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
@@ -133,23 +130,47 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
   });
 
   for (const [n, plan] of [
-    { wrong: ".go", ok: ".stop", why: 37, ask: 33, bad: [[0, 35], [2, 36]], good: 1, right: 34, next: "c2-6" },
-    { wrong: ".stop", ok: ".go", why: 39, right: 38, next: "c3-12" },
-    { wrong: ".go", ok: ".stop", why: 44, ask: 40, bad: [[0, 42], [1, 43]], good: 2, right: 41, next: "c4-9" },
+    { lead: 32, wrong: "go", ok: "stop", why: 37, ask: 33, bad: [[0, 35], [2, 36]], good: 1, right: 34, next: "c2-6" },
+    { lead: 53, wrong: "stop", ok: "go", why: 39, right: 38, next: "c3-12" },
+    { lead: 54, wrong: "go", ok: "stop", why: 44, ask: 40, bad: [[0, 42], [1, 43]], good: 2, right: 41, next: "c4-9" },
   ].entries()) add(`surprise question ${n + 1}: every wrong choice is explained, then asked again`, async () => {
     const page = await open({ rate: 4, device: phone });
     await page.evaluate((k) => window.__vid.toMid(k), n);
-    await page.click(`.gap.mid ${plan.wrong}`, { timeout: 45000 });
-    await page.click(`.gap.mid ${plan.ok}`, { timeout: 45000 });
-    for (const [b] of plan.bad || []) await reason(page, b);
+    await decide(page, plan.wrong);
+    await written(page, plan.why);
+    await decide(page, plan.ok);
+    for (const [b, why] of plan.bad || []) { await reason(page, b); await written(page, why); }
     if (plan.bad) {
-      const cut = await page.$$eval(".gap.why button", (bs) => bs.some((b) => b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight));
+      const cut = await page.$$eval(".why .chipb", (bs) => bs.some((b) => b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight));
       assert.equal(cut, false, "a reason does not fit on a phone");
       await reason(page, plan.good);
     }
     await waitHeard(page, plan.next);
-    inOrder(await heard(page), ["recap-32", `recap-${plan.why}`, ...(plan.bad ? [`recap-${plan.ask}`, ...plan.bad.map((b) => `recap-${b[1]}`)] : []), `recap-${plan.right}`, plan.next]);
+    inOrder(await heard(page), [`recap-${plan.lead}`, `recap-${plan.why}`, ...(plan.bad ? [`recap-${plan.ask}`, ...plan.bad.map((b) => `recap-${b[1]}`)] : []), `recap-${plan.right}`, plan.next]);
     assert.deepEqual((await saved(page)).misses, { ["m" + n]: true });
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("cards with a blank or a covered picture hide the answer until it is asked for", async () => {
+    const page = await open({ init: (k) => localStorage.setItem(k, JSON.stringify({ core3: { state: "new", due: 1 }, q3: { state: "new", due: 2 }, extra10: { state: "new", due: 3 } })), arg: DECK });
+    await page.click("#deck-open");
+    await page.click("#cd-go");
+    const seen = {};
+    for (let n = 0; n < 3; n++) {
+      const front = await page.innerText("#rv-card"), alt = await page.locator("#rv-card canvas").count() ? await page.getAttribute("#rv-card canvas", "aria-label") : null;
+      assert.match(front, /Solicitors' Accounts, lesson 4/, "the card says where it comes from");
+      await page.click("#rv-show");
+      seen[alt ? alt.slice(0, 16) : "blank"] = [front, await page.innerText("#rv-card"), alt, alt && await page.getAttribute("#rv-card canvas", "aria-label")];
+      await page.keyboard.press("4");
+    }
+    const [front, back] = seen.blank;
+    assert.ok(front.includes("[...]") && !/credit|debit/.test(front), "the blanks are empty: " + front);
+    assert.match(back, /money coming in is a\s+credit\s*, and money going out is a\s+debit/);
+    for (const [a, b] of [["The cash book ha", "£900 in the credit column"], ["The client side ", "balance £650"]]) {
+      assert.ok(seen[a], "a picture card is missing: " + a);
+      assert.match(seen[a][2], /covered/);
+      assert.ok(seen[a][3].includes(b), "the uncovered picture shows " + b);
+    }
     assert.deepEqual(page.errors, []);
   });
 
@@ -206,7 +227,7 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await waitHeard(page, "recap-52");
     await page.evaluate(() => window.__vid.toMid(0));
     await waitHeard(page, "recap-50");
-    await page.click(".gap.mid .stop");
+    await decide(page, "stop");
     await waitHeard(page, "recap-51");
     for (const [i, tip, answer, right] of [[1, "recap-45", "Debit", "recap-9"], [2, "recap-46", OMAR[0], "recap-14"], [3, "recap-47", "Client side, credit", "recap-19"]]) {
       await page.evaluate((k) => window.__vid.jump(k), i);
@@ -240,8 +261,13 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await amount(page, "600");
     await waitHeard(page, "recap-27");
     await page.reload({ waitUntil: "domcontentloaded" });
-    assert.equal(await page.isVisible("#p-fin"), true, "the lesson counts as finished");
-    assert.equal(await page.isVisible("#deck-open"), true, "and the flashcards are ready");
+    assert.equal(await page.isVisible("#deck-open"), true, "the flashcards are ready");
+    await back();
+    await waitHeard(page, "c5-1");
+    await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
+    assert.deepEqual([(await heard(page))[0], (await heard(page)).some((n) => n.startsWith("recap"))], ["c5-1", false], "only the summary was left");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(await page.isVisible("#p-fin"), true, "the lesson counts as finished after the summary");
     assert.deepEqual(page.errors, []);
   });
 
@@ -295,7 +321,7 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
       const bar = () => { const r = $("#p-bar").getBoundingClientRect(); $("#p-bar").dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: r.left + rnd() * r.width })); };
       const any = (q) => { const l = [...document.querySelectorAll(q)].filter(seen); if (l.length) l[Math.floor(rnd() * l.length)].click(); };
       const moves = [bar, () => any("#p-play"), () => $("#screen").click(), () => any("#p-replay"), () => any("#chapters button"), () => any("#script button"),
-        () => any(".chipb"), () => any(".chipb"), () => any(".gap button"), () => any(".gap button"),
+        () => any(".chipb"), () => any(".chipb"), () => any(".chipb"), () => any(".chipb"),
         () => window.__vid.jump(Math.max(0, JSON.parse(localStorage.getItem(KEY)).solved.indexOf(false)), 3),
         () => { const f = $(".amt"); if (f) { f.querySelector("input").value = ["600", "2200", "5"][Math.floor(rnd() * 3)]; f.requestSubmit(); } }];
       for (let n = 0; n < 260; n++) {
@@ -304,7 +330,7 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
         const far = window.__vid.far(), st = JSON.parse(localStorage.getItem(KEY));
         const u = st.solved.indexOf(false), end = u < 0 ? window.__vid.total : window.__vid.starts[u] + window.__vid.durs[u];
         if (far > end + 0.01) bad.push(`move ${n}: past an unanswered question`);
-        if (!$("#qpanel").hidden && !$("#gap").hidden) bad.push(`move ${n}: two questions at once`);
+        if (!$("#qpanel").hidden && !($(".facts li") && $(".qtext").textContent)) bad.push(`move ${n}: a question without its words`);
       }
       return bad;
     }, PROGRESS);

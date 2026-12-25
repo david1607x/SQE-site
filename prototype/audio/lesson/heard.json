@@ -36,8 +36,8 @@
   "heard": "Lawyers call this money on account of costs. That's nothing to do with a bank account. It means money paid towards the firm's charges upfront before the bill."
  },
  "c1-10": {
-  "sha256": "a8c3ed1c3b099731b0238b6302eaead2caf6258ddea9c185aab9eeeeee928cf5",
-  "heard": "So, Nadia's five thousand pounds has arrived and Leo hasn't sent her a bill yet. Where should it go?"
+  "sha256": "cee6ed2b41fddc6a86969774becdd1a903d88f7f7bb030e8be872659b8568d2c",
+  "heard": "Your turn. Nadia's five thousand pounds has arrived and Leo hasn't sent her a bill yet. Which account should it go in?"
  },
  "c2-1": {
   "sha256": "a3dfc7d099e9e865a6d31bc1cba1d5517528c8e23c3c1bc8ee377bd7d76bc3b7",
@@ -100,8 +100,8 @@
   "heard": "So always ask, is the firm looking after this money for somebody else? If it is, it's usually client money."
  },
  "c2-16": {
-  "sha256": "82069e81a9abe405e4f7f65d179ff1c193adeb900729e68b85e0d6a882a1dae0",
-  "heard": "Now Nadia's aunt has died, the aunt's will names Leo's firm as executor, and her bank sends the firm eighty thousand pounds. Where should it go?"
+  "sha256": "22d9067c9af626feeabb7f5a011e6c5430fbfb172e3ae651c2c9f6654e839083",
+  "heard": "Your turn. Nadia's aunt has died. Her will names Leo's firm as executor, so the firm has to sort out her money. Her bank sends the firm eighty thousand pounds. Which account should it go in?"
  },
  "c3-1": {
   "sha256": "6c479230d1977f0d28f2eda2cea3d546e6e71a393e67772242e0b9a3aa521ab6",
@@ -187,6 +187,30 @@
   "sha256": "57a56ec8c635218c940daad7dd0047b44ba050021b2030b9e0fad2bfccfaf3e3",
   "heard": "Last question. The firm has already paid a court fee of three hundred pounds with its own money. Leo hasn't sent Nadia a bill yet. She sends three hundred pounds to cover the court fee. Where should it go?"
  },
+ "c5-1": {
+  "sha256": "e415dce4bd98b6f5906ce7d1e1405113847383ef4984825bbb56874d023faf77",
+  "heard": "That was the last question. Before the flashcards, here's a quick summary."
+ },
+ "c5-2": {
+  "sha256": "f1a04c5a7e957b5e1b35c4ec8bf273acbee4b373c3f5ea32f1ce5f57eb5325ae",
+  "heard": "Client money is money the firm is looking after for somebody else. It normally goes in the client account and it has to stay separate from the firm's own money."
+ },
+ "c5-3": {
+  "sha256": "9fef0f18f59301dbde87f513be9c658c98139d7ee8f0c676d03b0fbc87f3a364",
+  "heard": "When money is for fees, check what came first. If it arrives before the bill, it's client money. If it pays a bill that's already been sent, it's the firm's own money."
+ },
+ "c5-4": {
+  "sha256": "bbdbb0b848412a2bb9d5281135c70430aa3a4b86b99c3265cae2f02b3ae995b8",
+  "heard": "Once there's a bill, the firm can move the amount on that bill and no more."
+ },
+ "c5-5": {
+  "sha256": "d9c3cc3824a25cc49357d9d82423ce62f10e91046486cdf3f01020f1fb2b3e27",
+  "heard": "If the money is for somebody else like a court or an expert, check who has been paid. If the firm is still waiting to pay them, it's client money. If the firm has already paid them itself, it's getting its own money back."
+ },
+ "c5-6": {
+  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
+  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+ },
  "recap-1": {
   "sha256": "9de22e7fc9aa0316abe557cabaa8b29959f62a79baaeb5fd7600c9e8fd1c25e3",
   "heard": "That's right, no bill yet, so it's client money, it goes in the client account."
@@ -232,8 +256,8 @@
   "heard": "There isn't a bill yet. But this money isn't waiting to be paid to anybody. The firm has already paid the court, so Nadia is giving the firm its own three hundred pounds back."
  },
  "recap-12": {
-  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
-  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+  "sha256": "dbfb4d39e57f8028b4367b202c5006b23ea8cd7cd251c4867654c96dbc6c59cf",
+  "heard": "Let's stop there. The firm is looking after three thousand eight hundred pounds for Nadia. Leo has just sent her a bill for five hundred pounds and Theo wants to move all three thousand eight hundred pounds to the business account. Should he?"
  },
  "recap-13": {
   "sha256": "3955fa2aa4dbc15f383d68dd3ace49d65bd58d1965f2fcbe90eace60a0077630",
@@ -296,8 +320,8 @@
   "heard": "This one goes back to the start of the lesson. Ruth paid on Tuesday, but her bill won't go out until next month. Until then, the firm is looking after that seven hundred pounds for her."
  },
  "recap-28": {
-  "sha256": "ef17c41d21c097226fefdebba6198e1794e6fddf092efb6ee8ee7788fdc7672f",
-  "heard": "What do you think? Should Theo do that?"
+  "sha256": "3abf6e9818b66fdcbca317276e406ae263627de5aac55cc58d42c5ceedc53da5",
+  "heard": "Let's stop there. The firm has to pay three thousand pounds rent for its office. Theo wants to borrow it from the twenty thousand pounds that Nadia sent for her house and put it back tomorrow. Should he?"
  },
  "recap-29": {
   "sha256": "d6e57b147c85192c65949d27b29d44bc39190417034608ef61ef5b17ae58087e",
@@ -348,8 +372,8 @@
   "heard": "where it came from doesn't settle it. All three thousand eight hundred pounds came from Nadia and five hundred pounds of it can move now. What matters is the amount on the bill."
  },
  "recap-41": {
-  "sha256": "66eb2a2d9baa9baedc9296bd25f124809970d546a1f39380105736335d6cd0a9",
-  "heard": "Drag the money to the account you choose or click one of the buttons below."
+  "sha256": "106496906af450e45541f6bbcdb002567237cedad1a1e779267940bc8606d823",
+  "heard": "Drag the money to the account you choose or click one of the buttons."
  },
  "recap-42": {
   "sha256": "0ec69669b758466307da96fa1f68aa251d23691ff2ee48c5c9a26d5ff75d1a90",
@@ -394,5 +418,9 @@
  "recap-52": {
   "sha256": "ac211ebbd8570046008199e39c3fc9d9a75217d7e31795c657c74be30db1d7b4",
   "heard": "Type the amount in the box."
+ },
+ "recap-53": {
+  "sha256": "85e1730bcd38aaf94745d152c0b1404d3d8eae25e901b87c5004c4ac8db41cbe",
+  "heard": "Let's stop there. The firm paid Nadia's expert four hundred and fifty pounds with its own money. Now Nadia has paid the four hundred and fifty pounds back and Theo wants to put it in the business account. Should he?"
  }
 }

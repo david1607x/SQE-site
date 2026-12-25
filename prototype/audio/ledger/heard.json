@@ -1,11 +1,11 @@
 {
  "c1-1": {
-  "sha256": "f0d817e0c1e6ea0fcd7fb53c4286772fb1311be3ccc469205233518b97cf7480",
-  "heard": "In lesson one, Nadia's money went in the client account because Leo was looking after it for her. But Nadia isn't his only client."
+  "sha256": "dde4d11a7f015cf3eb4dd7801ab7491f7e5c844c9936549307704576cf757db3",
+  "heard": "Leo is looking after money for Nadia in the client account. He can only spend what's hers, so he has to know exactly how much that is."
  },
  "c1-2": {
-  "sha256": "d2c175741316bf33b273b9df1c5196c2256b9c4bfd41ba7bb061badf1f725568",
-  "heard": "Let's say he's looking after money for three clients, Nadia, Omar and Ruth. They don't each need their own bank account. Their money can share one client account."
+  "sha256": "925d8eacf72d5406f252f270e993432444eacd2132fd0cce0ca71ecb74dfb4b6",
+  "heard": "That would be easy if she were his only client. But say he's looking after money for three, Nadia, Omar and Ruth. They don't each need their own bank account. Their money can share one client account."
  },
  "c1-3": {
   "sha256": "45f1da331874bbdda04e3531f6a15871e079f9834782361d09748e0eda328059",
@@ -20,8 +20,8 @@
   "heard": "The firm keeps its own records. Each client has a page that keeps track of their money. That page is called a client ledger."
  },
  "c1-6": {
-  "sha256": "836304f1e18940c7a8dabe51e8c4230a52902e3f97e0e56ef77e18c1bc7ebd2f",
-  "heard": "Think back to the cloakroom. All the coats hang on one rail and the tickets show whose is whose. The bank account is the rail. The ledgers are the tickets."
+  "sha256": "0894b0e51831af846503b7861e6d4b6539dd99794d0a0390da729834ff0090d8",
+  "heard": "It works like a cloakroom. All the coats hang on one rail and the tickets show who's is who's. The bank account is the rail. The ledgers are the tickets."
  },
  "c1-7": {
   "sha256": "a6897d1c02bb89fbed49e46ab45e291f1f368b6f1d4e49536c9481d1a3ae9c8f",
@@ -80,8 +80,8 @@
   "heard": "It works like your own bank statement. When your wages go in, that's a credit. When you pay for your shopping, that's a debit."
  },
  "c2-11": {
-  "sha256": "0cab8851935ed0ade138ddc7769a10d84b29c7f7c1428df1af348f6e2ac84d83",
-  "heard": "Your turn. With Ruth's page, Leo has to pay the court one hundred and fifty pounds for her case. She's agreed that it can come out of her three hundred pounds. Is the one hundred and fifty pounds a debit or a credit on her page?"
+  "sha256": "e8159853c17c263a40ff7a55a7549d0b1c07de0d67e8334be640d06a98f91a16",
+  "heard": "Your turn. This is Ruth's page. Leo is looking after three hundred pounds for her and she's agreed that he can pay the court one hundred and fifty pounds out of it. He has to write that one hundred and fifty pounds on her page. Is it a debit or a credit?"
  },
  "c3-1": {
   "sha256": "64714cd34ee31cebf3af13631ac38b1591adbac0f3781f1c242e5c286a3c9909",
@@ -128,8 +128,8 @@
   "heard": "The court has been paid Ruth's one hundred and fifty pounds. So, I'll debit Ruth's page and credit the cash book."
  },
  "c3-12": {
-  "sha256": "ef8ae69e3079d83503352918830536b3335ebe6cb8bc37aa03400f892639a31d",
-  "heard": "Now one for you. Omar pays nine hundred pounds towards his fees before Leo has sent a bill. That needs one debit and one credit. Where does each one go?"
+  "sha256": "d58e7bfd8681065c85ee06905e83cce42fd47dcd00daec1a707397fccd1beb77",
+  "heard": "Now one for you. Omar pays nine hundred pounds towards his fees. There's no bill yet, so it's client money. Leo writes it down twice, in the cash book and on Omar's page. Which one gets the debit and which one gets the credit?"
  },
  "c4-1": {
   "sha256": "cea3f0e65ff06aa7b31b3aa4450fa34041a7f7a71b71d4a38a972464fa6297bd",
@@ -140,12 +140,12 @@
   "heard": "This half is the client side, it's for client money. The other half is the business side, and that's for the firm's own money."
  },
  "c4-3": {
-  "sha256": "50550be5fcfa4612e876a1d33ef66b6d5c4ef5edfe658dcd206c8606c0fd279b",
-  "heard": "So, before you write anything down, ask the question from lesson one, whose money is it? The answer tells you which half to use."
+  "sha256": "4dd0612f4715feea9ee961adf5c069af9fff52fd16b356c1c1e53aef38d6beb2",
+  "heard": "So before you write anything down, ask one question. Whose money is it? The answer tells you which half to use."
  },
  "c4-4": {
-  "sha256": "15addd51d78cd2c9fbb0890f0e0fdd870bf50cfa708e1f67ae66c81ee4cf5b83",
-  "heard": "Remember the experts report? The firm paid four hundred and fifty pounds for it out of its own money. So that goes on the business side."
+  "sha256": "667d4c486cd7eeac5d7ea0c9aa3126b1c015e4add9a7a2980e2ae7c54944e57b",
+  "heard": "Nadia's case needed an expert's report. The firm paid four hundred and fifty pounds for it out of its own money, so that goes on the business side."
  },
  "c4-5": {
   "sha256": "bc4d252412289cf0b2f159c71591b96ddc40d7faf64dff9c1ac27bc8375cad2d",
@@ -174,6 +174,30 @@
  "c4-11": {
   "sha256": "d0e61b6e5987fc8dbf6fd6b171e0fdd6c0571c4562e99c51d8b2b8fa8e51b7f5",
   "heard": "Last one, and this time, you'll fill in the page yourself. Ben is a new client. On the first of May, he pays eight hundred pounds towards the costs of his case. Leo hasn't sent him a bill yet. Where does the eight hundred pounds go?"
+ },
+ "c5-1": {
+  "sha256": "bc2348909efb5d776442d046c98d6511b0c768ffeecdf87fbbb48f4e11aa536d",
+  "heard": "That was the last question. Before the flashcards, here's a quick summary."
+ },
+ "c5-2": {
+  "sha256": "3565f066b17da94f7d6ad0b500027894e63a246f83dc8f0e42a8f5705cc94885",
+  "heard": "One client account can hold money for lots of clients. Each client has a page called a client ledger that shows how much of it is theirs."
+ },
+ "c5-3": {
+  "sha256": "f20385d1d5dd5431c4495a39ebfc16fc24fa7fb8f094ebcd8991b647cd9ded3e",
+  "heard": "Added together, those pages should match the bank. If they don't, the firm has to find out why and put it right."
+ },
+ "c5-4": {
+  "sha256": "1127a7f30060d55235c2a6980f9133935634bf335a48eb6bd0e895cd6f9f334d",
+  "heard": "On a client's page, money in is a credit and money out is a debit. In the cash book, it's the other way round, so every payment is one debit and one credit."
+ },
+ "c5-5": {
+  "sha256": "10401629ab4086ce44e077227878320ed7b3d8e2cc03784750df5b20ebb1909e",
+  "heard": "The page has two halves. The client side is for client money. The business side is for the firm's own money."
+ },
+ "c5-6": {
+  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
+  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
  },
  "recap-1": {
   "sha256": "a2c5f586bd2c249be1eb11f9047b7473b382ad95b79e55657d3ccc379395ea2c",
@@ -300,8 +324,8 @@
   "heard": "Start with the eight hundred pounds that came in then take away the two hundred pounds that went out."
  },
  "recap-32": {
-  "sha256": "ef17c41d21c097226fefdebba6198e1794e6fddf092efb6ee8ee7788fdc7672f",
-  "heard": "What do you think? Should Theo do that?"
+  "sha256": "83f07f3a59f527fa726f764ae48acef7c88743ba883081c98be5d4894119cfd3",
+  "heard": "Let's stop there. One thousand two hundred pounds has moved from the client account to the business account to pay Nadia's bill. Theo is about to write it on Nadia's page under Money In. Should he?"
  },
  "recap-33": {
   "sha256": "16b62a81ab33ff56f3746c3065ba6427efb50111c1a2e3b3a4f92263daac2204",
@@ -352,16 +376,16 @@
   "heard": "The money did come from a client. But Grace has already had her bill, so she's paying what she owes. That makes it the firm's own money and Theo needs stopping."
  },
  "recap-45": {
-  "sha256": "81d26bc073b265ecb19a93da159db0261c7e3f34de1f75fa868a3526fcba75c2",
-  "heard": "Drag the money to a column or click one of the buttons below."
+  "sha256": "da9ce8d7181019c56c97034c0bddee6ee301001ffc8f0bb954fbf4a1430c5bf7",
+  "heard": "Drag the money to a column or click one of the buttons."
  },
  "recap-46": {
-  "sha256": "a56979313c53db693bb472c1034b0b072b8a65807eb5415f914f18610ec2eb76",
-  "heard": "Drag either amount to one of the records or click one of the buttons below."
+  "sha256": "48b5844af837b8d6b00c52d531c8c7cea7bc616431e08beb990350e17712973a",
+  "heard": "Drag either amount to one of the records or click one of the buttons."
  },
  "recap-47": {
-  "sha256": "a9b90cd1022c8286f2d507f5b71de785817abafe843093dd5e8cd31b52b5b88d",
-  "heard": "Drag the money to the right place on Ben's page or click one of the buttons below."
+  "sha256": "8b6450ffee3cfee6ea3017d84eae76ec7eff417b921bc31e8c2a8c0a5d54c405",
+  "heard": "Drag the money to the right place on Ben's page or click one of the buttons."
  },
  "recap-48": {
   "sha256": "d45f3c23e4a83473b7f2690a7098a63cfe4f2274b2c78bd5061f25ad978d70ac",
@@ -384,7 +408,11 @@
   "heard": "Type the amount in the box."
  },
  "recap-53": {
-  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
-  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+  "sha256": "09056e736e237a86f3c54fe329d76c53a858c30ba5edd9c08fab8276b03ceb3a",
+  "heard": "Let's stop there. The firm has just paid the court one hundred and fifty pounds out of Ruth's money. Theo says that's a debit on Ruth's page and a credit in the cash book. Has he got it right?"
+ },
+ "recap-54": {
+  "sha256": "47c3d9f5a579d7c9301cd11929f10878ae5e9618ceae4ffdfbab6aace58c4c46",
+  "heard": "Let's stop there. Leo sent Grace a bill for one thousand two hundred pounds and she's just paid it. Theo is about to write that one thousand two hundred pounds on the client side of her page. Should he?"
  }
 }

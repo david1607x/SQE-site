@@ -9,12 +9,12 @@ If a caption changes, update its row here.
 
 | Clip and line | Caption | Rules | For the solicitor |
 |---|---|---|---|
-| 1.1 | In lesson one, Nadia's money went in the client account, because Leo was looking after it for her. But Nadia isn't his only client. | 2.1(d), 4.1 |  |
-| 1.2 | Let's say he's looking after money for three clients: Nadia, Omar and Ruth. They don't each need their own bank account. Their money can share one client account. | 4.1, 8.1(a), 8.1(b) | The rules assume a shared account: they ask for a page for each client, and a list of the balances. |
+| 1.1 | Leo is looking after money for Nadia, in the client account. He can only spend what's hers, so he has to know exactly how much that is. | 2.1(d), 4.1, 5.3 |  |
+| 1.2 | That would be easy if she were his only client. But say he's looking after money for three: Nadia, Omar and Ruth. They don't each need their own bank account. Their money can share one client account. | 4.1, 8.1(a), 8.1(b) | The rules assume a shared account: they ask for a page for each client, and a list of the balances. |
 | 1.3 | The bank says there's £4,500 in that account. That's true, but the bank can't tell Leo how much of it is Nadia's. | 8.1(a) |  |
 | 1.4 (Theo) | So how do we know whose is whose? | 8.1(a) | A question, answered in the next line. |
 | 1.5 | The firm keeps its own records. Each client has a page that keeps track of their money. That page is called a client ledger. | 8.1(a) |  |
-| 1.6 | Think back to the cloakroom. All the coats hang on one rail, and the tickets show whose is whose. The bank account is the rail. The ledgers are the tickets. | Not legal content | An everyday comparison. |
+| 1.6 | It works like a cloakroom. All the coats hang on one rail, and the tickets show whose is whose. The bank account is the rail. The ledgers are the tickets. | Not legal content | An everyday comparison. |
 | 1.7 | Nadia's page says £3,300. Omar's says £900, and Ruth's says £300. Add them up, and you get £4,500. That's the same as the bank. | 8.1(b), 8.3 | Leaves out timing differences, such as a payment that hasn't cleared. |
 | 1.8 | They should match. If they don't, the firm has to find out why, and put it right. | 8.3, 6.1 |  |
 | 1.9 | Each job has its own page too. When Leo helped Nadia buy a house, that had a separate page. The seller has been paid now, so there's nothing left on it. | 8.1(a) | The rule asks for a ledger with an appropriate description of the matter. |
@@ -29,7 +29,7 @@ If a caption changes, update its row here.
 | 2.8 | There's one more step. Firms don't write money in and money out at the top. They use the words debit and credit. | Bookkeeping practice |  |
 | 2.9 | On a client's page, money in is a credit, and money out is a debit. You'll often see them shortened to CR and DR. | Bookkeeping practice | Client money going into and out of the client account. |
 | 2.10 | It works like your own bank statement. When your wages go in, that's a credit. When you pay for your shopping, that's a debit. | Not legal content | An everyday comparison. |
-| 2.11 | Your turn, with Ruth's page. Leo has to pay the court £150 for her case. She's agreed that it can come out of her £300. Is the £150 a debit or a credit on her page? | 5.1(b), 5.3, 8.1(a)(i) | Ruth's agreement is stated so that the payment is clearly allowed. |
+| 2.11 | Your turn. This is Ruth's page. Leo is looking after £300 for her, and she's agreed that he can pay the court £150 out of it. He has to write that £150 on her page. Is it a debit, or a credit? | 5.1(b), 5.3, 8.1(a)(i) | Ruth's agreement is stated so that the payment is clearly allowed. |
 | 3.1 | Nadia's page shows whose the money is. But the firm also needs to know where it is. | 8.1(a), 8.1(c) |  |
 | 3.2 | So it keeps a second record, of everything that goes in and out of the bank account. That's called the cash book. Some people call it the cash sheet. | 8.1(c) | The rules say cash book. An SRA sample question says cash sheet. |
 | 3.3 | It isn't about notes and coins. It's a record of the money in the bank. | 8.1(c) |  |
@@ -41,11 +41,11 @@ If a caption changes, update its row here.
 | 3.9 | So when client money comes in, debit the cash book, and credit the client's page. When it goes out, swap them. | Bookkeeping practice | Client money moving into or out of the client account. |
 | 3.10 | There's always one of each, for the same amount. So if you know one, you can work out the other. | Bookkeeping practice |  |
 | 3.11 (Theo) | The court has been paid Ruth's £150. So I'll debit Ruth's page, and credit the cash book. | 8.1(a)(i), 8.1(c) | Theo is right this time. Which side is a bookkeeping convention. |
-| 3.12 | Now one for you. Omar pays £900 towards his fees, before Leo has sent a bill. That needs one debit and one credit. Where does each one go? | 2.1(d), 8.1(a)(i), 8.1(c) | Which side is a bookkeeping convention. |
+| 3.12 | Now one for you. Omar pays £900 towards his fees. There's no bill yet, so it's client money. Leo writes it down twice: in the cash book, and on Omar's page. Which one gets the debit, and which one gets the credit? | 2.1(d), 8.1(a)(i), 8.1(c) | Which side is a bookkeeping convention. |
 | 4.1 | There's one more thing to know about Nadia's page. So far, you've only seen half of it. | 8.1(a) |  |
 | 4.2 | This half is the client side. It's for client money. The other half is the business side, and that's for the firm's own money. | 8.1(a)(i), 8.1(a)(ii) |  |
-| 4.3 | So before you write anything down, ask the question from lesson one. Whose money is it? The answer tells you which half to use. | 2.1, 4.1, 8.1(a) |  |
-| 4.4 | Remember the expert's report? The firm paid £450 for it, out of its own money. So that goes on the business side. | 2.1(d), 8.1(a)(ii) | The invoice and its VAT are left for lesson 6. |
+| 4.3 | So before you write anything down, ask one question. Whose money is it? The answer tells you which half to use. | 2.1, 4.1, 8.1(a) |  |
+| 4.4 | Nadia's case needed an expert's report. The firm paid £450 for it, out of its own money. So that goes on the business side. | 2.1(d), 8.1(a)(ii) | The invoice and its VAT are left for lesson 6. |
 | 4.5 | It's still Nadia's page, because it was paid for her case. And it's money out, so it's a debit. | 8.1(a)(ii) | Which column is a bookkeeping convention. |
 | 4.6 | On this side, the last column shows what the firm is waiting to get back from her. At the moment, that's £450. | Bookkeeping practice | Our plain description of a debit balance on the business side. |
 | 4.7 | Then Nadia pays the £450 back. That's money in, so it's a credit. Now there's nothing left to come back. | 2.1(d), 4.1, 8.1(a)(ii) | The firm is being repaid, so this isn't client money. |
@@ -53,6 +53,12 @@ If a caption changes, update its row here.
 | 4.9 | Now let's see if it all adds up. Nadia's page says £3,300, and Omar's says £900. Ruth's went down to £150 when the court was paid. | 8.1(b) |  |
 | 4.10 | That makes £4,350. And the bank says £4,350 too. So Leo knows exactly whose money he has, and he can prove it. | 8.1(b), 8.3 | £4,500 less the £150 paid to the court. |
 | 4.11 | Last one, and this time you'll fill in the page yourself. Ben is a new client. On 1 May, he pays £800 towards the costs of his case. Leo hasn't sent him a bill yet. Where does the £800 go? | 2.1(d), 8.1(a)(i) | Which column is a bookkeeping convention. |
+| 5.1 | That was the last question. Before the flashcards, here's a quick summary. | Not legal content |  |
+| 5.2 | One client account can hold money for lots of clients. Each client has a page, called a client ledger, that shows how much of it is theirs. | 8.1(a) |  |
+| 5.3 | Added together, those pages should match the bank. If they don't, the firm has to find out why, and put it right. | 8.1(b), 8.3, 6.1 | Leaves out timing differences. |
+| 5.4 | On a client's page, money in is a credit, and money out is a debit. In the cash book, it's the other way round. So every payment is one debit and one credit. | Bookkeeping practice | For client money moving into or out of the client account. |
+| 5.5 | The page has two halves. The client side is for client money. The business side is for the firm's own money. | 8.1(a)(i), 8.1(a)(ii) |  |
+| 5.6 | And that's the lesson. Your flashcards are ready, so let's make it stick. | Not legal content |  |
 | Recap 1 | That's right. The pages have to add up to what's in the account. £1,400 for Grace and £600 for Ben makes £2,000. | 8.1(a), 8.1(b) |  |
 | Recap 2 | £2,000 is everybody's money together. £1,400 of it is Grace's, so Ben's page can only show the rest. | 8.1(a), 8.1(b) |  |
 | Recap 3 | £1,400 is Grace's money. Ben's page should show what's left once hers is taken away. | 8.1(a), 8.1(b) |  |
@@ -84,7 +90,7 @@ If a caption changes, update its row here.
 | Recap 29 | £800 is what Ben started with. Since then, £200 has gone to the court. | 2.1(d), 5.1(a), 5.3, 8.1(a)(i) |  |
 | Recap 30 | £200 is what went to the court. The question is how much is left. | 2.1(d), 5.1(a), 5.3, 8.1(a)(i) |  |
 | Recap 31 | Start with the £800 that came in, then take away the £200 that went out. | 2.1(d), 5.1(a), 5.3, 8.1(a)(i) |  |
-| Recap 32 | What do you think? Should Theo do that? | Not legal content |  |
+| Recap 32 | Let's stop there. £1,200 has moved from the client account to the business account, to pay Nadia's bill. Theo is about to write it on Nadia's page, under money in. Should he? | 4.3, 8.1(a)(i) | Sets out Theo's first moment. The answer is in recaps 34 and 37. |
 | Recap 33 | Good call. But why doesn't it go under money in? | 4.3, 8.1(a)(i) |  |
 | Recap 34 | That's it. This page is about Nadia's money. £1,200 has left it, so it goes under money out. That leaves £3,800. | 4.3, 8.1(a)(i) |  |
 | Recap 35 | The amount is right. The bill was for £1,200, and that's how much moved. It's the column that's wrong. | 4.3, 8.1(a)(i) |  |
@@ -97,12 +103,48 @@ If a caption changes, update its row here.
 | Recap 42 | Grace does have a page, like every other client. It's the half that's wrong. | 2.1(d), 4.1, 8.1(a)(ii) |  |
 | Recap 43 | There's nothing to split. All £1,200 pays her bill, so all of it is the firm's own money. | 2.1(d), 4.1, 8.1(a)(ii) |  |
 | Recap 44 | The money did come from a client. But Grace has already had her bill, so she's paying what she owes. That makes it the firm's own money, and Theo needs stopping. | 2.1(d), 4.1, 8.1(a)(ii) |  |
-| Recap 45 | Drag the money to a column, or click one of the buttons below. | Not legal content |  |
-| Recap 46 | Drag either amount to one of the records, or click one of the buttons below. | Not legal content |  |
-| Recap 47 | Drag the money to the right place on Ben's page, or click one of the buttons below. | Not legal content |  |
+| Recap 45 | Drag the money to a column, or click one of the buttons. | Not legal content |  |
+| Recap 46 | Drag either amount to one of the records, or click one of the buttons. | Not legal content |  |
+| Recap 47 | Drag the money to the right place on Ben's page, or click one of the buttons. | Not legal content |  |
 | Recap 48 | Drag it, or click a button. | Not legal content |  |
 | Recap 49 | Have another go. | Not legal content |  |
 | Recap 50 | Would you stop him, or let him? Click one of the buttons. | Not legal content |  |
 | Recap 51 | Choose the right reason. | Not legal content |  |
 | Recap 52 | Type the amount in the box. | Not legal content |  |
-| Recap 53 | And that's the lesson. Your flashcards are ready, so let's make it stick. | Not legal content |  |
+| Recap 53 | Let's stop there. The firm has just paid the court £150, out of Ruth's money. Theo says that's a debit on Ruth's page, and a credit in the cash book. Has he got it right? | 8.1(a)(i), 8.1(c) | Sets out Theo's second moment. Theo is right. |
+| Recap 54 | Let's stop there. Leo sent Grace a bill for £1,200, and she's just paid it. Theo is about to write that £1,200 on the client side of her page. Should he? | 2.1(d), 4.1, 8.1(a)(ii) | Sets out Theo's third moment. |
+
+## Questions and flashcards
+
+The facts and the question are also written beside the picture. They repeat what has just been said, so they rely on the same rules.
+Clip 5 is a summary. It repeats points from clips 1 to 4.
+Three cards have a picture with one part covered, and three have a blank. The rest are plain questions. Each card has to make sense on its own.
+"Bookkeeping practice" means the same as in the table above.
+
+| Flashcard | Rules |
+|---|---|
+| Expert's £200, paid out of client money | 8.1(a)(i), bookkeeping practice |
+| What the client side of all the ledgers should add up to | 8.1(b), 8.3, 6.1 |
+| Picture: £900 towards fees, cash book and client's ledger | 2.1(d), 8.1(a)(i), 8.1(c), bookkeeping practice |
+| What the client side and the business side are for | 8.1(a)(i), 8.1(a)(ii) |
+| How the firm knows how much belongs to each client | 8.1(a) |
+| Two jobs for one client | 8.1(a) |
+| Blank: credit and debit on the client side | Bookkeeping practice |
+| What the cash book records | 8.1(c) |
+| £150 court fee, cash book and client's ledger | 8.1(a)(i), 8.1(c), bookkeeping practice |
+| Blank: double entry | Bookkeeping practice |
+| Moving the amount of a bill to the business account | 4.3, 8.1(a)(i), bookkeeping practice |
+| Expert's £450, paid with the firm's own money | 8.1(a)(ii), bookkeeping practice |
+| The balance went up when money was paid out | Bookkeeping practice |
+| Blank: client ledger | 8.1(a), 8.1(c) |
+| Picture: the business side | 8.1(a)(ii) |
+| Extra: £5,000 shared by two clients | 8.1(a), 8.1(b) |
+| Extra: ledgers say £9,000, bank says £9,400 | 8.3, 6.1 |
+| Extra: £900, less a £200 payment to the court | 8.1(a)(i), bookkeeping practice |
+| Extra: compared with your own bank statement | Not legal content |
+| Extra: why a paid bill isn't money in on the client side | 4.3, 8.1(a)(i) |
+| Extra: why a debit in one record is a credit in the other | 8.1(a)(i), 8.1(c), bookkeeping practice |
+| Extra: expert's £300, cash book and client's ledger | 8.1(a)(i), 8.1(c), bookkeeping practice |
+| Extra: a client pays a bill already sent | 2.1(d), 4.1, 8.1(a)(ii) |
+| Extra: £650 before any bill | 2.1(d), 8.1(a)(i) |
+| Extra, picture: £1,000 in, £350 out | 8.1(a)(i), bookkeeping practice |
