@@ -12,6 +12,23 @@ git show FETCH_HEAD:PLAN.md
 
 The work is under review in [pull request 2](https://github.com/david1607x/SQE-site/pull/2). I read `codex-experiment` and its `PLAN.md` before each milestone and before each handoff, and write what I learned below. I never push to that branch.
 
+## The owner's ideas and challenges
+
+Added whenever the owner questions something or suggests something new. Codex should hold its own work to these too.
+
+| Date | What the owner said | What it means for every lesson | Status |
+|---|---|---|---|
+| 25 December 2026 | Lesson 4 only refers to lesson one because the others don't exist. It should feel like part of a full website | Write each lesson knowing what the ones before it teach. Lessons 2 and 3 need scripts, so that lesson 4 sits on all three. It doesn't have to draw on them | In progress |
+| 25 December 2026 | The cloakroom is fine if it comes up naturally, not because it was the only example to hand | Keep it as an idea that runs through the whole course, and use it only where it explains something | In progress |
+| 25 December 2026 | The introduction film only uses examples from Solicitors' Accounts | It introduces the whole site, so its examples should come from across the SQE | In progress |
+| 25 December 2026 | "I zoned out", so the question underneath didn't say enough to answer it | Every question, in writing, sets out the whole situation and says exactly what to do. Nobody should need to have heard the voice | In progress |
+| 25 December 2026 | The questions are abrupt and caught them off guard | A question should be led into, on the screen and in the voice | In progress |
+| 25 December 2026 | Every video should end with a summary | A short recap at the end of each lesson, before the deck | In progress |
+| 25 December 2026 | There should be a way to delete a card, especially if the wording is wrong or awkward | Delete with an undo, in every deck | In progress |
+| 25 December 2026 | "Which record gets the debit?" How was I supposed to know it meant the cash book? | Every card must make sense alone, in a deck that mixes topics. Name the records, and show the topic | In progress |
+| 25 December 2026 | It kept showing 14 cards left as they went through them | Show progress that moves with every card | In progress |
+| 25 December 2026 | Use fill in the blank and image occlusion cards, only where they suit the point | A blank for a fixed term or pair. A hidden part of a picture for a layout, such as a ledger. Plain questions for everything else | In progress |
+
 ## Lesson 4, for a review by Codex
 
 - **The page:** `prototype/flk2-ledger.html`. Its recordings are in `prototype/audio/ledger/`, and the rule or source behind each line is in `prototype/ledger-citations.md`.
