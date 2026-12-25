@@ -6,13 +6,15 @@ For a new chat, in Claude or ChatGPT, with no memory of this project. The owner 
 
 Build it, all the way to a page the owner can open on their iPad. The script is already written: `plan/lesson-2-money-coming-in-script.html`. The same goes for lesson 3, 5 or 6. Asking for the lesson is the go-ahead for that script, so don't ask them to approve it first. They may not have read it, because they like their first look to teach them.
 
-What's built, what's only a script, and who is working on what are all on the board in `PLAN.md`. Before you start, run `git fetch` and `git branch -r`, to see whether the other tool has already begun it. Then make a branch from `main` named after you and the job, such as `claude/lesson-2` or `chatgpt/lesson-2`, put your name on the board, and push it.
+**The owner asks Claude and ChatGPT for the same lesson, and compares the two.** So build your own full version, whatever the other one has done. Finish it before you look at theirs. `AGENTS.md` has the details, and the board in `PLAN.md` shows how far each of you has got.
+
+Run `git fetch`, make a branch from `main` named after you and the job (`claude/lesson-2` or `chatgpt/lesson-2`), and push it.
 
 ## Read these, and not much else
 
 1. `AGENTS.md`, which loads by itself.
 2. In `PLAN.md`: the board, "The owner's ideas and challenges" and "The lesson pattern".
-3. The other tool's log in `plan/log/`, for anything it has asked you to check.
+3. Your own log in `plan/log/`. Leave the other tool's log and its version of this lesson until yours is finished.
 4. The script for the lesson you're building.
 
 Don't read a whole lesson page. Each one is about 200 KB. Search for the part you need, using the map below.
@@ -48,7 +50,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 
 ## Building a lesson
 
-This is how Claude's lessons are built. ChatGPT can use the same tools, or its own in `office/`, as long as the lesson follows the pattern in `PLAN.md`.
+This is how Claude's lessons are built. ChatGPT has its own page and tools in `office/`, and can work in its own way, as long as the lesson follows the pattern in `PLAN.md`.
 
 1. **Set up:** `sh tools/setup.sh`.
 2. **Copy the closest page.** For lessons 2 and 3 that's `prototype/flk2-client-account.html`, which already has the two accounts, the cloakroom, the house, and dragging a payment to an account. For 5 and 6 it's `prototype/flk2-ledger.html`, which has the client's page, the cash book, and typing an amount.

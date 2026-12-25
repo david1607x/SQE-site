@@ -4,21 +4,22 @@ Claude and ChatGPT both keep this up to date. The rules for working together are
 
 ## The board
 
-| Piece of work | Who | Where | State |
-|---|---|---|---|
-| Lesson 1, The Client Account | Claude's version | `prototype/flk2-client-account.html` | Built. The owner has watched it |
-| | ChatGPT's version, with the office exercise | `office/prototype/flk2-client-account.html` | Built. The owner hasn't said yet what to keep from it |
-| Lesson 2, Money coming in | Free | `plan/lesson-2-money-coming-in-script.html` | Script by Claude. Next to build |
-| Lesson 3, Money going out | Free | `plan/lesson-3-money-going-out-script.html` | Script by Claude |
-| Lesson 4, The Ledger | Claude's version | `prototype/flk2-ledger.html` | Built. The owner is happy after a brief look |
-| Lesson 5, Bills and VAT | Free | `plan/lesson-5-bills-and-vat-script.html` | Script by Claude |
-| Lesson 6, Paying other people | Free | `plan/lesson-6-paying-other-people-script.html` | Script by Claude |
-| Lessons 7 to 10 | Free | `plan/solicitors-accounts-lessons.html` | Outlines |
-| Introduction film | Claude's version | `prototype/intro.html` | An experiment. The lessons don't link to it |
+Both tools build every lesson, and the owner compares them. Fill in your own column, and leave the last one for what the owner says.
 
-"Free" means either tool can take it when the owner asks. Put your name on the row in your first commit, and push the branch straight away.
+| Lesson | Script or outline | Claude's version | ChatGPT's version | What the owner says |
+|---|---|---|---|---|
+| 1 The Client Account | In the pages | Built: `prototype/flk2-client-account.html` | Built, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
+| 2 Money coming in | `plan/lesson-2-money-coming-in-script.html` | Not started. **Next** | Not started. **Next** | |
+| 3 Money going out | `plan/lesson-3-money-going-out-script.html` | Not started | Not started | |
+| 4 The Ledger | `plan/lesson-4-ledger-script.html` | Built: `prototype/flk2-ledger.html` | Not started | Of Claude's: much better after the changes, on a brief look |
+| 5 Bills and VAT | `plan/lesson-5-bills-and-vat-script.html` | Not started | Not started | |
+| 6 Paying other people | `plan/lesson-6-paying-other-people-script.html` | Not started | Not started | |
+| 7 to 10 | `plan/solicitors-accounts-lessons.html` | Outlines only | Outlines only | |
+| Introduction film | In the page | An experiment: `prototype/intro.html` | Planned, in its log | Likes parts of Claude's |
 
-**Next:** lesson 2, then lesson 3, so the first four run in order. After that, a look at lesson 1 with the best of both versions in it.
+Claude wrote the scripts so far. They're a shared starting point, not Claude's property.
+
+**Next:** lesson 2 from both, then lesson 3.
 
 ## The owner's ideas and challenges
 
@@ -39,7 +40,8 @@ Added whenever the owner questions something or suggests something new. They app
 | 25 December 2026 | "You can go back, but not skip ahead" covers the captions | Nothing sits on top of the picture or the captions. Messages go beside the controls | Done. It's beside the clock, in both lessons |
 | 25 December 2026 | After a first playthrough, they don't want to watch the whole lesson again to spot what changed | A review copy lists every change and plays only those parts. Anything they didn't mention, they're happy with | Done for lesson 4 (`tools/review.js`, `plan/changes/ledger.json`) |
 | 25 December 2026 | A new chat should know where to pick up from "make lesson two" | Keep `plan/start-here.md` up to date, and use one chat for each lesson to save usage | Done |
-| 25 December 2026 | Claude and ChatGPT should work alongside each other, with neither as the main one, and see each other's work | One set of rules (`AGENTS.md`), one board, one branch for each job, and a log each. `main` holds accepted work from both | Done |
+| 25 December 2026 | Claude and ChatGPT should work alongside each other, with neither as the main one, and see each other's work | One set of rules (`AGENTS.md`), one board, and a branch, a folder and a log each. `main` holds both versions | Done |
+| 25 December 2026 | Both tools are doing the exact same task, and the owner is comparing which does it better. It isn't one lesson each | Both build every lesson in full, in their own folders. Each finishes its own first version before looking at the other's | Done. The first setup got this wrong, and shared the lessons out |
 
 ## The lesson pattern
 
