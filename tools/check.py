@@ -5,7 +5,8 @@ Looks for: misspelt words, repeated words, em-dashes, rule numbers on screen or
 in the voice, recordings that do not match their caption, and captions with no
 row in citations.md, and two functions with one name (the second silently replaces the
 first). It also checks that tools/listen.py has heard every recording
-and that each one says the right words, numbers and currency. tools/narrate.py and tools/bundle.py stop if this fails.
+and that each one says the right words, numbers and currency, and that code
+shared by two lessons is the same in both, so a fix in one is not forgotten in the other. tools/narrate.py and tools/bundle.py stop if this fails.
 
 Needs hunspell with British English: apt-get install hunspell hunspell-en-gb
 Names and legal terms that are correct go in tools/allowed-words.txt.
@@ -17,7 +18,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from which import AUDIO, NOTES as CITES, PAGE, ROOT
+from which import AUDIO, LESSONS, NOTES as CITES, PAGE, ROOT
 
 ALLOWED = ROOT / "tools" / "allowed-words.txt"
 # The British dictionary also accepts "organize", so American spellings are looked for by name.
@@ -54,6 +55,26 @@ def spelling(texts):
     return sorted({w for w in run.stdout.split() if w not in allowed and not re.fullmatch(r"\d+(px|x)", w)})
 
 
+# These do the same job in each lesson but are meant to be written differently.
+OWN = {"question", "mid", "ch1", "ch2", "ch3", "ch4", "drawFrame", "openQ", "begin", "showTask", "amount", "closeQ"}
+
+
+def functions(page):
+    """The code of every function in a page, by name."""
+    parts = re.split(r"^(?=function |var |/\*|\(function|\$\(|\}\)|[\w.$]+(?:\(|=))", page.read_text(), flags=re.M)
+    return {m[1]: p.strip() for p in parts if (m := re.match(r"function (\w+)\(", p))}
+
+
+def drift():
+    """Shared functions that are no longer the same in every lesson."""
+    here = functions(PAGE)
+    for other in LESSONS:
+        if PAGE in LESSONS and other != PAGE:
+            there = functions(other)
+            yield from (f"{n}() is different in {other.name}. Change both, or add it to OWN in tools/check.py"
+                        for n in here if n in there and n not in OWN and here[n] != there[n])
+
+
 def problems(audio=True):
     from narrate import captions
     from listen import HEARD, compare, fingerprint
@@ -75,6 +96,7 @@ def problems(audio=True):
             out.append(f"Rule reference shown: {t}")
     named = re.findall(r"^(?:function |var )(\w+)", PAGE.read_text(), re.M)
     out += [f"Two things in the page are both called {n}" for n in sorted(set(named)) if named.count(n) > 1]
+    out += drift()
     for name, text in lines:
         if f"| {text} |" not in cites:
             out.append(f"No matching row in {CITES.name}: {name}: {text}")

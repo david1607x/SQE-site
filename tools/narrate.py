@@ -3,7 +3,7 @@
 
 Alice teaches. Theo, the trainee, has the second voice: the lines marked 1 in the
 CAPS table. Amounts are sent to the voice in words ("five thousand pounds"), because it read
-"£5,000" as dollars. tools/listen.py then checks what each recording really says.
+"£5,000" as dollars. So are dates ("the third of March"), and CR and DR are spelt out. tools/listen.py then checks what each recording really says.
 
 The captions are read from the lesson page, so the wording lives in one place.
 A line is only sent again if its wording or voice has changed. A line that has
@@ -64,13 +64,30 @@ def in_words(n):
     return in_words(n // 1000) + " thousand" + ((" and " if rest < 100 else " ") + in_words(rest) if rest else "")
 
 
-def say(word):
-    """How one word of a caption is spoken: £5,000 becomes five thousand pounds."""
-    return re.sub(r"£([\d,]*\d)", lambda m: in_words(int(m[1].replace(",", ""))) + " pounds", word)
+MONTHS = "January February March April May June July August September October November December".split()
+ORDINAL = {1: "first", 2: "second", 3: "third", 5: "fifth", 8: "eighth", 9: "ninth", 12: "twelfth", 20: "twentieth", 30: "thirtieth"}
+
+
+def ordinal(n):
+    """A day of the month: 3 becomes third, and 14 becomes fourteenth."""
+    if n in ORDINAL:
+        return ORDINAL[n]
+    return TENS[n // 10] + " " + ordinal(n % 10) if n > 20 else ONES[n] + "th"
+
+
+def said(text):
+    """How each word of a caption is spoken: £5,000 becomes five thousand pounds."""
+    words, out = text.split(), []
+    for i, word in enumerate(words):
+        if word.isdigit() and re.sub(r"\W", "", "".join(words[i + 1:i + 2])) in MONTHS:
+            word = f"the {ordinal(int(word))} of"
+        word = re.sub(r"\b([CD])R\b", r"\1 R", word)
+        out.append(re.sub(r"£([\d,]*\d)", lambda m: in_words(int(m[1].replace(",", ""))) + " pounds", word))
+    return out
 
 
 def spoken(text):
-    return " ".join(say(w) for w in text.split())
+    return " ".join(said(text))
 
 
 def key(line):
@@ -128,9 +145,9 @@ def word_starts(name, text):
     heard = [round(starts[i], 2) for i, c in enumerate(chars)
              if not c.isspace() and (i == 0 or chars[i - 1].isspace())]
     words, at = [], 0
-    for word in text.split():
+    for word in said(text):
         words.append(heard[at])
-        at += len(say(word).split())
+        at += len(word.split())
     if at != len(heard):
         sys.exit(f"{name}: the timing does not match the words")
     return words, round(align["character_end_times_seconds"][-1], 2)

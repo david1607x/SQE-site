@@ -4,78 +4,10 @@
    To run some of them: ONLY="flashcard|deck" node --test tools/test_lesson.js
    Needs Node and Playwright with Chromium. The tests run side by side and take about a minute and a half.
    They cannot check Safari on an iPad: try that by hand. */
-const { test, before, after } = require("node:test");
+const { test } = require("node:test");
 const assert = require("node:assert");
-const path = require("node:path");
-function find(name) {
-  try { return require(name); } catch (e) {
-    return require(path.join(require("node:child_process").execSync("npm root -g").toString().trim(), name));
-  }
-}
-const { chromium, devices } = find("playwright");
-const PAGE = "file://" + path.join(__dirname, "..", "prototype", "flk2-client-account.html");
-const PROGRESS = "flk2-client-account-progress", DECK = "flk2-client-account-deck";
-let browser;
-before(async () => { browser = await chromium.launch(); });
-after(async () => { await browser.close(); });
-
-/* Open the lesson. heard lists each recording as it starts to play. */
-async function open(o = {}) {
-  const page = await (await browser.newContext(o.device || { viewport: { width: 1280, height: 760 } })).newPage();
-  page.errors = [];
-  page.on("pageerror", (e) => page.errors.push(e.message));
-  await page.addInitScript(() => {
-    window.heard = [];
-    const Real = window.Audio;
-    window.Audio = function () {
-      const a = new Real();
-      a.addEventListener("playing", () => {
-        const n = a.src.split("/").pop().replace(".mp3", "");
-        if (window.heard[window.heard.length - 1] !== n) window.heard.push(n);
-      });
-      return a;
-    };
-  });
-  if (o.clock) await page.clock.install({ time: new Date("2027-01-05T10:00:00Z") });
-  if (o.init) await page.addInitScript(o.init, o.arg);
-  if (o.stuck) await page.route(/fonts\.googleapis/, () => {});
-  await page.goto(PAGE, { waitUntil: "domcontentloaded", timeout: 10000 });
-  await page.waitForFunction(() => window.__vid);
-  if (o.rate) await page.evaluate((r) => window.__vid.rate(r), o.rate);
-  return page;
-}
-const heard = (page) => page.evaluate(() => window.heard.slice());
-const saved = (page, key = PROGRESS) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
-const waitHeard = (page, name) => page.waitForFunction((n) => window.heard.includes(n), name, { timeout: 45000 });
-const choose = async (page, account) => {
-  await page.waitForSelector(".chipb", { timeout: 45000 });
-  await page.waitForTimeout(100);
-  assert.ok(await page.locator(".facts li:visible").count() >= 2, "the facts are on the screen while the student decides");
-  await page.click(`.chipb:text-is("${account === "client" ? "Client" : "Business"} account")`);
-};
-const amount = async (page, n) => {
-  await page.waitForSelector(".amt input", { timeout: 45000 });
-  await page.fill(".amt input", n);
-  await page.keyboard.press("Enter");
-};
-const reason = async (page, n) => {
-  await page.waitForSelector(".gap.why button:enabled", { timeout: 45000 });
-  await page.click(`.gap.why button >> nth=${n}`);
-};
-function inOrder(all, wanted) {
-  let at = 0;
-  for (const n of all) if (n === wanted[at]) at++;
-  assert.equal(at, wanted.length, `expected ${wanted[at]} next in: ${all.join(" ")}`);
-}
-const blockSound = () => {
-  const real = HTMLMediaElement.prototype.play;
-  window.blocked = true;
-  HTMLMediaElement.prototype.play = function () {
-    return window.blocked ? Promise.reject(new DOMException("blocked", "NotAllowedError")) : real.call(this);
-  };
-};
-/* Alice's lines and Theo's for every clip, in order. */
-const LINES = (page) => page.evaluate(() => window.__vid.caps.flatMap((c, i) => c.map((_, k) => `c${i + 1}-${k + 1}`)));
+const { open, heard, saved, waitHeard, press, amount, reason, inOrder, blockSound, LINES, PROGRESS, DECK, devices } = require("./play_lesson.js")("flk2-client-account");
+const choose = (page, account) => press(page, (account === "client" ? "Client" : "Business") + " account");
 
 test("the lesson", { concurrency: 4 }, async (t) => {
   const it = (name, fn) => t.test(name, { timeout: 170000 }, fn);

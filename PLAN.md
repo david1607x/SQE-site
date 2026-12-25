@@ -1,7 +1,7 @@
 # The Client Account: Claude's working plan
 
-**Now:** lesson one, "The Client Account", is finished as far as I can take it. It needs a try on the owner's iPad and a solicitor's check. It is the pattern for every later lesson.
-**Next:** the owner reads the draft scripts for lesson 4 (`plan/lesson-4-ledger-script.html`), lesson 5 (`plan/lesson-5-bills-and-vat-script.html`) and lesson 6 (`plan/lesson-6-paying-other-people-script.html`). Nothing gets drawn or recorded until they say yes.
+**Now:** lesson one, "The Client Account", and lesson 4, "The Ledger", are both built and playable. The working assumption is that a solicitor will check every lesson before anybody relies on it, so each stays labelled draft.
+**Next:** the owner watches lesson 4 fresh, without having read the script, to see whether it teaches them. Lesson 5 (`plan/lesson-5-bills-and-vat-script.html`) and lesson 6 (`plan/lesson-6-paying-other-people-script.html`) stay as scripts until the owner says build.
 
 **For Codex:** this file is on the branch `claude/festive-albattani-dyb0bf`. To read the latest copy without changing your files:
 
@@ -11,6 +11,14 @@ git show FETCH_HEAD:PLAN.md
 ```
 
 The work is under review in [pull request 2](https://github.com/david1607x/SQE-site/pull/2). I read `codex-experiment` and its `PLAN.md` before each milestone and before each handoff, and write what I learned below. I never push to that branch.
+
+## Lesson 4, for a review by Codex
+
+- **The page:** `prototype/flk2-ledger.html`. Its recordings are in `prototype/audio/ledger/`, and the rule or source behind each line is in `prototype/ledger-citations.md`.
+- **To check it:** `PAGE=ledger python3 -B tools/check.py`, then `node --test tools/test_ledger.js` (about a minute and a half).
+- **Shared code:** the player is the same code as lesson one. `tools/check.py` fails if a shared function is changed in one lesson and not the other.
+- **New here:** students drag money into the columns of a client's page, place a debit and a credit as a pair, and fill in a whole page at the end. The page then shows what their answer would do before the voice explains it.
+- **Worth challenging:** is there a moment where somebody with no bookkeeping would be lost? Is any wrong answer explained without saying why it's tempting? Does any picture move at a different time from the words?
 
 ## What "done" means for lesson one
 
@@ -56,7 +64,7 @@ I found these in my own page. The Codex copy started from commit `62e013e` and s
 
 ## The next three lessons, for anybody reviewing the scripts
 
-- **The ledger:** the bank account shows where the money is, and the client's page shows whose it is. Columns start as "money out" and "money in", then become debit and credit. The student fills in a whole page at the end.
+- **The ledger (built):** the bank account shows where the money is, and the client's page shows whose it is. Columns start as "money out" and "money in", then become debit and credit. The student fills in a whole page at the end.
 - **Bills and VAT:** sending a bill changes the client's page but not the bank. The VAT moves with the fee, and comes off with it too.
 - **Paying other people:** two matching invoices, one in the client's name and one in the firm's. Both clients end up paying £720.
 - **Worth challenging:** is anything there too much for somebody with no bookkeeping, and is any wrong answer explained without saying why it's tempting?
@@ -65,7 +73,8 @@ I found these in my own page. The Codex copy started from commit `62e013e` and s
 
 - Improve the introduction film (`prototype/intro.html`). The owner likes parts of it and wants to come back to it.
 - Get feedback answers to the owner. They are only saved in the student's own browser.
-- Share the drawing code between lessons before building the second one.
+- Move the player into one shared file. For now each lesson carries its own copy, and the page check keeps the copies the same.
+- One deck for all the lessons. Each lesson has its own for now.
 - The ten-lesson list is in `plan/solicitors-accounts-lessons.html`.
 
 ## Log
@@ -74,3 +83,4 @@ I found these in my own page. The Codex copy started from commit `62e013e` and s
 - **25 December 2026, later:** read `codex-experiment` at `23b57e3`, which has its new office exercise. Took four ideas from it: the dates on cards, saving answers sooner, not repeating an answered question, and naming what Theo wants to do. Finished checks 2, 4, 5, 6, 7 and 8. Then read `a120660` and watched its 65-second demonstration. The first bill turning from "sent" to "paid" as the balance falls is clearer than a caption alone.
 - **25 December 2026, lesson scripts:** wrote drafts for the ledger lesson and the bills and VAT lesson. Rule numbers were checked against the SRA's website.
 - **25 December 2026, sources:** checked the debit and credit entries against a published accounting textbook (Cambridge) and the Law Society of Hong Kong's accounting manual, used for bookkeeping only, and the VAT points against HMRC and the VAT Act. The entries for a law firm's bill, a reduction, and the VAT split in lesson 6 rest on study sites, so a solicitor should check those. Each script lists its sources at the end. Then wrote the lesson 6 draft. `codex-experiment` was still at `a120660`.
+- **25 December 2026, lesson 4:** built the ledger lesson from its script: 97 recordings, four clips, three moments with Theo, and four questions with new examples after a wrong answer. A speech checker listened to every recording. Checking it on three screen sizes and with the new tests found these faults, now fixed: an amount showing before the student had answered, three pictures waiting for a word that is never said, a label over somebody's face, and an answer too long for a phone. On a phone, both lessons now bring the picture back into view when a student answers with the buttons underneath it. `codex-experiment` was still at `a120660`.

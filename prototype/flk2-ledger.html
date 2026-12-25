@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- "print" stops a slow font holding up the page. It switches on when it arrives. -->
+<link id="font" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: one study column, sticky stage rail, a 16:9 cartoon player as the centrepiece, ledger-ruled cards */
+:root{
+  --paper:#eceff5;--surface:#ffffff;--surface-2:#f4f6fa;--ink:#111827;--ink-soft:#5a6480;--rule:#d2d9e6;
+  --accent:#2d4a8a;--on-accent:#ffffff;--client:#a96d16;--client-bg:#f6ecd9;--business:#226f67;--business-bg:#dff0ee;
+  --ok:#1b6f45;--bad:#9c2a2a;
+  --font-display:"Outfit",system-ui,sans-serif;
+  --font-body:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e131d;--surface:#161d2b;--surface-2:#1c2434;--ink:#e7ebf3;--ink-soft:#97a1b8;--rule:#2a3447;
+  --accent:#8ea8ee;--on-accent:#0e131d;--client:#e0a94d;--client-bg:#2e2718;--business:#54c3b7;--business-bg:#15302e;
+  --ok:#4fbd7e;--bad:#ea8484;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e131d;--surface:#161d2b;--surface-2:#1c2434;--ink:#e7ebf3;--ink-soft:#97a1b8;--rule:#2a3447;
+  --accent:#8ea8ee;--on-accent:#0e131d;--client:#e0a94d;--client-bg:#2e2718;--business:#54c3b7;--business-bg:#15302e;
+  --ok:#4fbd7e;--bad:#ea8484;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);margin-inline:-16px;padding:10px 16px 8px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.brand b{font-family:var(--font-display);font-weight:700;font-size:17px}
+.brand span{font-family:var(--font-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+.stages{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.stages li{flex:1;min-width:0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);padding-top:6px;border-top:2px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stages li.on{color:var(--accent);border-top-color:var(--accent)}
+.stages li.done{color:var(--ink);border-top-color:var(--ink-soft)}
+
+.card{background:var(--surface);border-radius:16px;box-shadow:0 8px 30px rgba(17,24,39,.08);padding:22px 20px;margin-top:18px}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.lede{color:var(--ink-soft);margin-top:10px;max-width:62ch}
+.draft{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:var(--ink-soft);border:1px dashed var(--rule);border-radius:3px;padding:5px 9px;margin-top:14px}
+.draft::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--client);flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:3px;padding:11px 18px;font-weight:500;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+/* player */
+.screen{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;margin-top:18px;border-radius:14px;overflow:hidden;background:#44525f;cursor:pointer}
+.screen canvas{display:block;width:100%;height:100%}
+.pbar{position:relative;height:8px;background:var(--rule);border-radius:4px;cursor:pointer;margin-top:14px}
+.pbar::before{content:"";position:absolute;inset:-12px 0}
+.pfill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px;width:0%}.pfill.seen{background:#aab6d3}
+.nope{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:99px;background:#fff;color:#1d2642;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px rgba(20,28,55,0.35);pointer-events:none}
+.pctl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.pplay{width:42px;height:42px;flex:none;border-radius:50%;background:var(--accent);color:var(--on-accent);border:0;cursor:pointer;display:grid;place-items:center;font-size:14px}
+.pplay[disabled]{opacity:.4;cursor:not-allowed}
+.ptime{font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.psmall{background:transparent;border:1px solid var(--rule);border-radius:3px;padding:7px 11px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;cursor:pointer;color:var(--ink-soft)}
+.psmall:hover{border-color:var(--accent);color:var(--accent)}
+.psmall.off{opacity:.55}
+.spacer{flex:1}
+
+.chapters{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--rule)}
+.chapters li{border-bottom:1px solid var(--rule)}
+.chapters button{display:flex;gap:12px;align-items:baseline;width:100%;background:transparent;border:0;padding:10px 2px;text-align:left;cursor:pointer}
+.chapters button[disabled]{cursor:default}
+.chapters .n{font-family:var(--font-mono);font-size:12px;color:var(--accent);flex:none;width:2em}
+.chapters .t{flex:1;min-width:0;font-weight:500}
+.chapters .s{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);flex:none}
+.chapters .s.ok{color:var(--ok)}
+.chapters .s.next{color:var(--client)}
+.chapters li.now .t{color:var(--accent)}
+
+/* question */
+.qpanel{margin-top:18px;border:1px solid var(--client);border-radius:4px;padding:16px;background:var(--surface-2)}
+.qtext{font-size:17px;font-weight:500;margin-top:8px}
+.verdict{margin-top:14px;padding:13px 14px;border-radius:3px;border:1px solid var(--rule);background:var(--surface);font-size:15px}
+.verdict .head{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.verdict.good .head{color:var(--ok)}
+.verdict.bad .head{color:var(--bad)}
+
+/* flashcards + stats */
+.fc{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:3px;padding:20px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:center;margin-top:14px}
+.fc.err{border-left-color:var(--client)}
+.fc .front,.fc .back{white-space:pre-wrap}
+.editor textarea{min-height:70px}
+.fc .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px}
+.fc .front{font-size:17px;font-weight:500}
+.fc .back{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+.grades button{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:9px 4px;cursor:pointer;text-align:center}
+.grades button:hover{border-color:var(--accent)}
+.grades .g{display:block;font-size:13.5px;font-weight:500}
+.grades .iv{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:16px}
+.stat{background:var(--surface);padding:13px 14px}
+.stat .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
+.stat .v{font-family:var(--font-mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px}
+.gaps{list-style:none;margin:16px 0 0;padding:0}
+.gaps li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px;align-items:baseline}
+.gaps .sev{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;flex:none;width:5.6em}
+.gaps .sev.w{color:var(--bad)}
+.gaps .sev.o{color:var(--ok)}
+
+.field{margin-top:15px}
+.field label{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px}
+.field select,.field textarea,.field input{box-sizing:border-box;width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:10px 11px;font:inherit;font-size:15px}
+.field textarea{min-height:88px;resize:vertical}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pills button{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14.5px}
+.pills button.on{border-color:var(--accent);color:var(--accent);font-weight:500}
+.saved{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);margin-top:14px}
+.saved.ok{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:460px){.grades{grid-template-columns:repeat(2,1fr)}.stages li{font-size:9.5px}.card{padding:18px 14px}}
+
+/* calmer page around the video */
+:root{--paper:#f4f5fa;--accent:#2b3a67;--rule:#e1e5f0}
+.wrap{max-width:1040px}
+.rail{position:static;border-bottom:0;padding-top:14px}.brand{margin-bottom:10px}.brand span{text-transform:none;letter-spacing:0;font-size:13px}
+.stages li{text-transform:none;letter-spacing:0;font-size:12.5px;border-top-width:3px}
+#st-watch{background:transparent;box-shadow:none;padding:6px 0 0;max-width:max(560px,calc((100vh - 250px)*1.7778));margin-left:auto;margin-right:auto}
+.screen{scroll-margin-top:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top h1{font-size:30px;font-weight:600;letter-spacing:-.01em}
+.screen{border-radius:20px;margin-top:14px;background:#1d2642;touch-action:pan-y}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:13px}
+.psmall{border:0;background:var(--surface);border-radius:999px;padding:9px 14px;font-size:13px;letter-spacing:0}
+select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
+.btn{border-radius:999px;padding:12px 22px}
+.pbar{height:6px}
+.qpanel{border:0;border-radius:20px;padding:22px 24px;background:var(--surface);box-shadow:0 10px 34px rgba(29,38,66,.10)}
+.qtext{font-size:21px;font-weight:500;margin-top:4px}
+.task{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.hint{color:var(--ink-soft);font-size:15px}
+.chipb{background:var(--surface-2);border:1px solid var(--rule);border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:500}.chipb:hover{border-color:var(--accent)}
+.blank{font-size:20px;line-height:2.1}.blank input{font:inherit;font-weight:600;width:6.5em;text-align:center;color:var(--ink);background:var(--surface-2);border:0;border-bottom:3px solid var(--accent);border-radius:8px 8px 0 0;padding:2px 8px}
+.blank input.ok{border-color:var(--ok)}.blank input.no{border-color:var(--bad)}.blank .btn{margin-left:14px;font-size:16px;line-height:1.4}
+.say .btn{margin-top:14px}.verdict{border:0;border-radius:14px;background:var(--surface-2);font-size:17px;padding:15px 18px}
+.verdict.good{background:color-mix(in srgb,var(--ok) 12%,var(--surface))}.verdict.bad{background:color-mix(in srgb,var(--client) 16%,var(--surface))}
+.fc,.stats,.grades button,.field select,.field textarea,.field input{border-radius:14px}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:0;margin-top:22px}.chapters li{border:0}
+.chapters button{flex-direction:column;gap:2px;height:100%;background:var(--surface);border-radius:14px;padding:12px 14px}
+.chapters .n,.chapters .s{text-transform:none;letter-spacing:0;font-size:12px}.chapters button[disabled]{opacity:.55}
+.draft{border:0;padding:0;font-size:13px}
+@media (max-width:640px){.chapters{grid-template-columns:repeat(2,1fr)}.top h1{font-size:25px}.qpanel{padding:18px 16px}.blank .btn{margin-left:0;display:flex}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121829;--accent:#9db4f5;--rule:#2a3350}}
+:root[data-theme="dark"]{--paper:#121829;--accent:#9db4f5;--rule:#2a3350}
+.screen{position:relative}.gap{position:absolute;inset:0 0 14% 0;margin:auto;width:min(76%,720px);height:max-content;background:#fff;color:#1d2642;border-radius:20px;padding:clamp(10px,3%,28px) clamp(12px,4%,34px);box-shadow:0 14px 50px rgba(15,21,34,.45);cursor:default}
+.gap .blank{font-size:clamp(16px,2.6vw,27px);line-height:1.6;margin:0}.gap .blank input{color:#1d2642;background:#eef1f9;border-color:#2b3a67;opacity:1;-webkit-text-fill-color:#1d2642}.gap .blank input.ok{border-color:#2f8a5b;background:#e0f3e8}.gap .blank input.no{border-color:#c98a1e;background:#fdf0d8}.gap .hint{color:#4a5674;margin:6px 0 0}
+@media (max-width:640px){.gap{width:92%}.gap .blank{line-height:1.45}.gap .blank .btn{display:inline-block;padding:5px 14px;font-size:15px;margin-left:8px}.gap .hint{font-size:13px;margin-top:2px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.big{font-size:26px;font-weight:600}
+.points{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 26px}.points li{font-size:15px;line-height:1.4}.points b{display:block;font-size:12.5px;font-weight:500;color:var(--ok)}.points .more b{color:var(--client)}
+.count{color:var(--ink-soft);font-size:14px;margin-top:16px}
+.all{margin-top:10px}.all summary{cursor:pointer;color:var(--accent);font-size:15px;padding:6px 0}.all ul{list-style:none;margin:6px 0 0;padding:0}.all li{display:flex;gap:16px;padding:8px 0;font-size:14.5px;border-top:1px solid var(--rule)}.all li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.all em{font-style:normal;color:var(--ink-soft);flex:none}.all .now{color:var(--client)}
+#st-review{max-width:640px;margin-left:auto;margin-right:auto}
+#st-review .fc{border:0;padding:8px 0 4px;min-height:190px;text-align:center;align-items:center;margin-top:0}
+.fc .tag{text-transform:none;letter-spacing:0;font-size:13px;margin-bottom:12px}.fc .front{font-size:20px;line-height:1.4;max-width:27em;text-wrap:balance}
+.fc .back{width:100%;font-size:21px;font-weight:600;border-top:1px solid var(--rule);margin-top:18px;padding-top:16px}.fc .why{font-size:16px;color:var(--ink-soft);margin-top:4px;max-width:30em;text-wrap:balance}
+#rv-showrow,#rv-rest{justify-content:center}.grades{grid-template-columns:repeat(4,1fr)!important;gap:8px}.grades button{padding:8px 2px}.foot{justify-content:space-between}.keys{margin:0}@media (hover:none){.keys{display:none}}
+.facts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:3px}.qtext{font-weight:600}.amt label{font-weight:600}.amt input{margin-left:6px;width:5em!important;text-align:left!important}.amt .hint{margin-left:14px;font-size:15px}@media (max-width:640px){.amt .btn{display:inline-block!important;margin-left:10px!important}.amt .hint{display:block;margin:0}}.gap.fin{text-align:center;width:min(84%,560px)}.gap.fin p{font-size:clamp(18px,3vw,28px);font-weight:600;margin:0}.gap.fin .btnrow{justify-content:center;margin-top:14px}.gap.fin .btn{background:#2b3a67;color:#fff}.gap.fin .btn.ghost{color:#1d2642;border-color:#c3cce0;background:#fff}@media (max-width:640px){.gap.fin .btn{padding:8px 14px;font-size:14px}}
+.top+.lede{margin-top:4px}.kept{margin-top:8px;color:var(--ink-soft)}.kept button{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+.kept.warn{color:var(--ink);background:color-mix(in srgb,var(--client) 18%,var(--surface));border-radius:14px;padding:12px 16px}
+.gap.mid{inset:auto 5% 18.5% 30%;margin:0;width:auto;background:none;box-shadow:none;padding:0;display:flex;gap:16px;justify-content:center}
+.gap.mid .btn{flex:1;max-width:250px;font-size:clamp(16px,2.5vw,26px);font-weight:600;padding:.55em .6em;border:0;color:#fff;box-shadow:0 8px 26px rgba(15,21,34,.4)}@media (max-width:640px){.gap.mid{bottom:16.5%;gap:10px}.gap.mid .btn{font-size:14px;padding:4px 6px}}.gap.mid .stop{background:#b8352f}.gap.mid .go{background:#1f7a68}
+.gap.why{inset:2.6% 3.9% 20% 28.3%;margin:0;width:auto;height:auto;border-radius:clamp(5px,1.4vw,14px);padding:2.2% 2.6%;display:flex;flex-direction:column;gap:3.5%}.gap.why p{margin:0;font-size:clamp(15px,2.9vw,30px);font-weight:600;line-height:1.2}
+.gap.why button{flex:1;min-height:0;border:2px solid #c3cce0;border-radius:clamp(6px,1.2vw,12px);background:#f3f5fb;color:#1d2642;font-size:clamp(14px,2.4vw,25px);font-weight:500;text-align:left;padding:0 4%;cursor:pointer}.gap.why button:hover:enabled{border-color:#2b3a67}.gap.why button:disabled{color:#5b6680;cursor:default}.gap.why .no:disabled{border-color:#b8352f;background:#fbe9e7;color:#8c2620}.gap.why .yes:disabled{border-color:#1f7a68;background:#e0f3ee;color:#125446;font-weight:600}
+.gap.snd p{margin:0;font-size:clamp(16px,2.5vw,24px);font-weight:600}.gap.snd .btnrow{margin-top:14px}.gap.snd .btn.ghost{color:#1d2642;border-color:#c3cce0;background:#fff}.gap.snd .btn:not(.ghost){background:#2b3a67;color:#fff}@media (max-width:640px){.gap.snd .btn{padding:8px 14px;font-size:14px}}
+.script{background:var(--surface);border-radius:20px;padding:8px 24px 20px;margin-top:16px;max-height:420px;overflow:auto}.script h3{font-size:16px;margin:18px 0 6px}
+.script button{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 8px;cursor:pointer}.script button:disabled{cursor:default;color:var(--ink-soft)}.script button:hover:enabled{background:var(--surface-2)}.script b{flex:none;width:3.2em;font-weight:600;color:var(--accent)}
+#st-watch.full{max-width:none;margin:0;padding:12px;border-radius:0;background:var(--paper);overflow:auto}#st-watch.full .top,#st-watch.full .chapters,#st-watch.full .draft{display:none}#st-watch.full .screen{width:min(100%,calc((100vh - 110px)*1.7778));margin:0 auto}#st-watch.full .qpanel{max-width:900px;margin-left:auto;margin-right:auto}
+</style>
+
+<div class="wrap">
+  <div class="rail">
+    <div class="brand"><b>The Ledger</b><span>FLK2 &middot; Solicitors' Accounts</span></div>
+    <ul class="stages" id="stages"><li class="on">1 Watch</li><li>2 Deck</li><li>3 Review</li><li>4 Feedback</li></ul>
+  </div>
+
+  <!-- WATCH -->
+  <section id="st-watch" class="card">
+    <div class="top"><h1>Whose money is it?</h1><span class="btnrow" style="margin:0"><button class="psmall" id="retake" hidden>Retake the lesson</button><button class="psmall" id="deck-open" hidden></button></span></div>
+    <p class="lede" id="p-intro">A law firm looks after money for lots of clients in one account. How does it know how much belongs to each of them? The SQE tests this in Solicitors' Accounts. The lesson takes about 9 minutes, and it follows on from the lesson on client money.</p>
+    <p class="kept" id="p-kept" hidden>We've kept your place. Press play to carry on, or <button id="p-again">start again</button>.</p>
+    <p class="kept" id="p-look" hidden>You're looking back, so the questions won't come up. <button id="look-retake">Retake with questions</button></p>
+    <p class="kept warn" id="p-unsaved" role="alert" hidden>This browser isn't saving your progress. If you close this page, you'll lose your place and your flashcards. Private browsing or full storage can cause this.</p>
+    <p class="kept warn" id="p-lost" role="alert" hidden></p>
+    <div class="screen" id="screen"><canvas id="vc" role="img" aria-label="Animated lesson. The words are in the transcript below."></canvas><div class="gap" id="gap" hidden></div>
+      <div class="gap snd" id="p-sound" role="alert" hidden><p id="p-sound-t"></p><div class="btnrow"><button class="btn" id="p-retry"></button><button class="btn ghost" id="p-quiet">Carry on with captions</button></div></div>
+      <div class="gap fin" id="p-fin" hidden><p>You've finished this lesson.</p><div class="btnrow"><button class="btn" id="fin-retake">Retake with questions</button><button class="btn ghost" id="fin-look">Just look back</button></div></div></div>
+    <div class="qpanel" id="qpanel" hidden></div>
+    <div class="pbar" id="p-bar"><div class="pfill seen" id="p-seen"></div><div class="pfill" id="p-fill"></div><p class="nope" id="p-nope" role="status" hidden>You can go back, but not skip ahead.</p></div>
+    <div class="pctl">
+      <button class="pplay" id="p-play" aria-label="Play">&#9654;</button>
+      <span class="ptime" id="p-time">0:00 / 0:00</span>
+      <span class="spacer"></span>
+      <button class="psmall" id="p-replay">Replay clip</button>
+      <select class="psmall" id="p-speed" aria-label="Playback speed"><option value="0.75">Speed 0.75x</option><option value="1" selected>Speed 1x</option><option value="1.25">Speed 1.25x</option><option value="1.5">Speed 1.5x</option><option value="1.75">Speed 1.75x</option><option value="2">Speed 2x</option></select>
+      <button class="psmall" id="p-narr">Narration on</button>
+      <button class="psmall off" id="p-full">Captions off</button>
+      <button class="psmall" id="p-script" aria-expanded="false" aria-controls="script">Transcript</button>
+      <button class="psmall" id="p-big" hidden>Full screen</button>
+    </div>
+
+
+
+    <p class="sr" id="live" role="status"></p>
+    <div class="script" id="script" hidden></div>
+    <ul class="chapters" id="chapters"></ul>
+    <p class="draft">Draft. Not yet checked by a qualified solicitor.</p>
+  </section>
+
+  <!-- DECK -->
+  <section id="st-cards" class="card" hidden>
+    <h2 class="big" id="cd-head">Your flashcards</h2>
+    <p class="lede" id="cd-lede"></p>
+    <ul class="points" id="cd-sum"></ul>
+    <p class="lede" id="cd-more" hidden>This lesson leaves out how the bill itself is written down. That comes in the next lesson.</p>
+    <div class="btnrow"><button class="btn" id="cd-go">Start review</button><button class="btn ghost" id="cd-watch">Back to the lesson</button></div>
+    <p class="count" id="cd-stats"></p>
+    <details class="all"><summary id="cd-all">See all cards</summary><ul id="cd-gaps"></ul></details>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="st-review" class="card" hidden>
+    <p class="eyebrow" id="rv-count"></p>
+    <div class="fc" id="rv-card"></div>
+    <div class="editor" id="rv-editor" hidden>
+      <div class="field"><label for="rv-front">Question</label><textarea id="rv-front"></textarea></div>
+      <div class="field"><label for="rv-back">Answer</label><textarea id="rv-back"></textarea></div>
+      <div class="btnrow"><button class="btn" id="rv-save">Save card</button><button class="btn ghost" id="rv-cancel">Cancel</button><button class="btn ghost" id="rv-restore">Restore original wording</button></div>
+    </div>
+    <div class="btnrow" id="rv-showrow"><button class="btn" id="rv-show">Show answer</button></div>
+    <div class="grades" id="rv-grades" hidden>
+      <button data-g="0"><span class="g">Again</span><span class="iv"></span></button>
+      <button data-g="1"><span class="g">Hard</span><span class="iv"></span></button>
+      <button data-g="2"><span class="g">Good</span><span class="iv"></span></button>
+      <button data-g="3"><span class="g">Easy</span><span class="iv"></span></button>
+    </div>
+    <div class="btnrow" id="rv-rest" hidden><button class="btn ghost" id="rv-later">Finish for now</button></div>
+    <div class="btnrow foot" id="rv-foot"><button class="psmall" id="rv-edit">Edit card</button><span class="saved keys">Space shows the answer. Keys 1 to 4 grade it.</span></div>
+  </section>
+
+  <!-- DONE -->
+  <section id="st-done" class="card" hidden>
+    <p class="eyebrow">Session complete</p>
+    <h2 style="font-size:22px;margin-top:6px">Where you stand on this topic</h2>
+    <div class="stats" id="dn-stats"></div>
+    <ul class="points" id="dn-gaps"></ul>
+    <p class="count" id="dn-next"></p>
+    <div class="btnrow"><button class="btn ghost" id="dn-deck">Your flashcards</button><button class="btn ghost" id="dn-watch">Back to the lesson</button></div>
+    <h3 style="font-size:17px;margin-top:26px">Three quick questions</h3>
+    <div class="field"><label for="fb-course">How are you preparing at the moment</label>
+      <select id="fb-course"><option value="">Choose one</option><option>ULaw</option><option>BPP</option><option>BARBRI</option><option>Self-study</option><option>Not sitting the SQE</option><option>None of the above</option></select></div>
+    <div class="field" id="fb-more" hidden><label for="fb-other">Tell us what you're using</label><input id="fb-other" type="text" maxlength="200" autocomplete="off"></div>
+    <div class="field"><label>Would you use this weekly if it covered all of FLK2</label>
+      <div class="pills" id="fb-use"><button data-v="yes">Yes</button><button data-v="maybe">Maybe</button><button data-v="no">No</button></div></div>
+    <div class="field"><label for="fb-text">What was weakest about it</label>
+      <textarea id="fb-text" placeholder="The part that did not work, or the thing you wanted that was missing."></textarea></div>
+    <div class="btnrow"><button class="btn" id="fb-send">Send feedback</button></div>
+    <p class="saved" id="fb-status"></p>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+
+/* =====================================================================
+   CARTOON ENGINE  (1280 x 720 logical, 16:9)
+   ===================================================================== */
+var W=1280,H=720,FLOOR=600,PI=Math.PI,TAU=Math.PI*2;
+var C={wall:"#44525f",floor:"#3a4652",panel:"#546371",deep:"#2c3743",line:"#8fa1b2",light:"#eef3f7",muted:"#b7c5d2",
+  ink:"#232d3b",soft:"#5b6680",client:"#f0a232",clientDk:"#d1861d",biz:"#2fae9c",bizDk:"#238f80",blue:"#4a78c8",red:"#e0564b",white:"#ffffff",paper:"#fbfaf6",
+  brick:"#d9745a",mortar:"#c4634b",sack:"#ecca86",wood:"#b98046",wood2:"#d09a5e",gold:"#f2c458",counter:"#6b7c8c"};
+var X=null;
+
+function fnt(w,s,fam){if(fam&&w>600)w=700;return w+" "+s+'px "Outfit", system-ui, -apple-system, "Segoe UI", Arial, sans-serif';}
+function cl(x){return x<0?0:x>1?1:x;}
+function eio(x){x=cl(x);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function P(t,a,b){return eio((t-a)/(b-a));}
+function lin(t,a,b){return cl((t-a)/(b-a));}
+function L(a,b,k){return a+(b-a)*k;}
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath();}
+function seg(x1,y1,x2,y2){X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke();}
+function dot(x,y,r){X.beginPath();X.arc(x,y,r,0,TAU);X.fill();}
+function bez(a,c,b,k){var u=1-k;return {x:u*u*a[0]+2*u*k*c[0]+k*k*b[0],y:u*u*a[1]+2*u*k*c[1]+k*k*b[1]};}
+function wrap(txt,maxW){var words=txt.split(" "),lines=[],cur="";for(var i=0;i<words.length;i++){var tst=cur?cur+" "+words[i]:words[i];if(X.measureText(tst).width>maxW&&cur){lines.push(cur);cur=words[i];}else cur=tst;}if(cur)lines.push(cur);return lines;}
+
+/* On a phone the picture is small, so the words on it are drawn larger. */
+var BIG=1;
+/* ---------- scenery ---------- */
+function tag(x,y,txt,o){o=o||{};var size=(o.size||15)*BIG;X.save();X.globalAlpha*=(o.a==null?1:o.a);
+  X.font=fnt(600,size,o.fam||"s");var w=X.measureText(txt).width+(o.padX||22),h=size+14;x=Math.max(w/2+10,Math.min(W-w/2-10,x));
+  X.fillStyle=o.bg||C.white;rr(x-w/2,y-h/2,w,h,h/2);X.fill();
+  if(o.bd){X.strokeStyle=o.bd;X.lineWidth=2;X.stroke();}
+  X.fillStyle=o.fg||C.ink;X.textAlign="center";X.textBaseline="middle";X.fillText(txt,x,y+1);X.restore();}
+
+/* ---------- characters ---------- */
+/* Our own flat-shaded cast: big head, small body, one darker side. */
+var CAST={
+  leo:{skin:"#e9b48f",shade:"#d59a76",hair:"#4a2f22",top:"#3b62a8",topShade:"#2f5190",legs:"#27313f",style:"sweep",tie:"#b8352f"},
+  nadia:{skin:"#b97a52",shade:"#a26643",hair:"#1d1720",top:"#d08a24",topShade:"#b47317",legs:"#4a4f66",style:"bun"},
+  aunt:{skin:"#c08a63",shade:"#a87450",hair:"#ddd8d2",top:"#7a5a8c",topShade:"#664a76",legs:"#4a4f66",style:"bun",glasses:true},
+  seller:{skin:"#f0c4a4",shade:"#dcaa89",hair:"#8a4b2a",top:"#4f7a4a",topShade:"#41663d",legs:"#3a3f55",style:"sweep"},
+  clerk:{skin:"#f0c4a4",shade:"#dcaa89",hair:"#a9adb8",top:"#3b3346",topShade:"#2e2838",legs:"#2a2733",style:"short",tie:"#e8edf4"},
+  other:{skin:"#8d5a3b",shade:"#7a4b30",hair:"#2a1c17",top:"#b4536b",topShade:"#96435a",legs:"#3a3f55",style:"curls"},
+  theo:{skin:"#e2ab84",shade:"#cc9069",hair:"#a5562c",top:"#6a58a6",topShade:"#56478a",legs:"#2f3648",style:"curls",tie:"#f2c458"},
+  omar:{skin:"#a86f48",shade:"#935e3b",hair:"#1f1a1c",top:"#3d7ea6",topShade:"#30688a",legs:"#3a3f55",style:"short"},
+  grace:{skin:"#6f4630",shade:"#5e3a27",hair:"#1d1615",top:"#c4622d",topShade:"#a65023",legs:"#39404f",style:"long"},
+  ben:{skin:"#f2c9ad",shade:"#dfb092",hair:"#d8b26a",top:"#5a7d4c",topShade:"#49683d",legs:"#404a5c",style:"sweep"},
+  ruth:{skin:"#edbf9e",shade:"#d8a583",hair:"#6b3b2a",top:"#2f6f86",topShade:"#265b6e",legs:"#444a5e",style:"long",glasses:true},
+  expert:{skin:"#7d4f37",shade:"#6b422d",hair:"#2a201d",top:"#2f7d73",topShade:"#256860",legs:"#33404a",style:"curls",glasses:true}};
+var SHX=24,SHY=-112;
+function blob(x,y,w,h,r,col){X.fillStyle=col;rr(x,y,w,h,r);X.fill();}
+/* Everybody watches the money: FOCUS is where it was drawn last, and each pair of eyes follows it. */
+var FOCUS=null,NEXTF=null,EYES={};
+function gaze(who,x,y,s){var e=EYES[who]||(EYES[who]=[0,0]),tx=0,ty=0;if(FOCUS){tx=Math.max(-1,Math.min(1,(FOCUS[0]-x)/260))*3;ty=Math.max(-1,Math.min(1,(FOCUS[1]-(y-164*s))/220))*3;}
+  e[0]+=(tx-e[0])*0.12;e[1]+=(ty-e[1])*0.12;return e;}
+function person(x,o){
+  var c=CAST[o.who],s=o.s||1,dir=o.dir||1,t=o.t||0,y=o.y==null?FLOOR:o.y,seed=o.seed||0;
+  var sw=o.walk==null?0:Math.sin(o.walk)*0.5;
+  var aF=o.armF!=null?o.armF:(o.walk!=null?0.1-sw*0.8:0.22);
+  var aB=o.armB!=null?o.armB:(o.walk!=null?0.1+sw*0.8:-0.22);
+  var bob=o.walk==null?Math.sin(t*2.1+seed)*1.2:-Math.abs(Math.cos(o.walk))*4;
+  X.save();X.globalAlpha*=(o.a==null?1:o.a);
+  X.fillStyle="rgba(27,35,51,0.14)";X.beginPath();X.ellipse(x,y+3,46*s,7*s,0,0,TAU);X.fill();
+  X.translate(x,y);X.scale(s,s);X.lineCap="round";X.lineJoin="round";
+  [-1,1].forEach(function(side){var a=side*sw,hx=side*12,fx=hx+dir*Math.sin(a)*42,fy=-48+Math.cos(a)*40;
+    X.strokeStyle=c.legs;X.lineWidth=17;seg(hx,-50,fx,fy);
+    blob(fx-10+dir*4,fy-4,22,13,6,C.ink);});
+  X.translate(0,bob);
+  arm(-dir*SHX,aB,dir,c,true);
+  /* torso */
+  blob(-30,-124,60,82,22,c.top);
+  X.save();rr(-30,-124,60,82,22);X.clip();X.fillStyle=c.topShade;X.fillRect(dir>0?-30:8,-124,22,82);X.restore();
+  X.fillStyle=C.white;X.beginPath();X.moveTo(-13,-123);X.lineTo(13,-123);X.lineTo(0,-98);X.closePath();X.fill();
+  if(c.tie){X.fillStyle=c.tie;X.beginPath();X.moveTo(-5,-120);X.lineTo(5,-120);X.lineTo(8,-84);X.lineTo(0,-72);X.lineTo(-8,-84);X.closePath();X.fill();}
+  X.save();if(o.nod)X.translate(0,Math.max(0,Math.sin(t*7))*7*o.nod);if(o.face==="think"){X.translate(0,-120);X.rotate(-dir*0.07);X.translate(0,120);}head(c,dir,t,seed,o.face,gaze(o.who+(o.s<1?"s":""),x,y,s));X.restore();
+  arm(dir*SHX,aF,dir,c,false);
+  X.restore();
+  var ta=(o.tagA==null?1:o.tagA)*(o.a==null?1:o.a);
+  if(o.name&&ta>0)tag(x,y-s*236,o.name,{bg:o.tagBg||C.ink,fg:"#fff",size:14,a:ta});
+  var by=y+bob*s,hf=handAt(aF,dir),hb=handAt(aB,dir);
+  return {f:{x:x+s*(dir*SHX+hf.x),y:by+s*(SHY+hf.y)},b:{x:x+s*(-dir*SHX+hb.x),y:by+s*(SHY+hb.y)}};
+}
+function head(c,dir,t,seed,face,look){
+  var hy=-164;look=look||[0,0];
+  if(c.style==="long")blob(-50,hy-44,100,93,30,c.hair);
+  if(c.style==="bun"){X.fillStyle=c.hair;dot(-dir*34,hy-30,19);blob(-46,hy-42,92,88,34,c.hair);}
+  blob(-42,hy-44,84,92,34,c.skin);
+  X.save();rr(-42,hy-44,84,92,34);X.clip();X.fillStyle=c.shade;X.beginPath();X.ellipse(-dir*46,hy+8,24,62,0,0,TAU);X.fill();X.restore();
+  X.fillStyle=c.shade;X.beginPath();X.ellipse(-dir*30,hy+6,7,11,0,0,TAU);X.fill();
+  X.fillStyle=c.hair;
+  if(c.style==="curls"){[[-30,-36,17],[-10,-46,19],[14,-45,19],[33,-32,16],[-40,-18,12]].forEach(function(h){dot(h[0]*dir,hy+h[1],h[2]);});}
+  else if(c.style==="short"){blob(-44,hy-48,88,26,14,c.hair);blob(dir>0?-45:31,hy-34,14,34,7,c.hair);}
+  else{X.beginPath();X.moveTo(-43*dir,hy+2);X.quadraticCurveTo(-52*dir,hy-54,0,hy-52);X.quadraticCurveTo(50*dir,hy-54,43*dir,hy-20);
+    X.quadraticCurveTo(14*dir,hy-20,-2*dir,hy-32);X.quadraticCurveTo(-30*dir,hy-20,-32*dir,hy+2);X.closePath();X.fill();}
+  var ex=dir*2+look[0],ex2=dir*27+look[0],ey=hy-2+look[1],blink=((t+seed*1.37)%3.9)<0.14;
+  X.strokeStyle=C.ink;X.fillStyle=C.ink;
+  [ex,ex2].forEach(function(e){
+    if(blink){X.lineWidth=3;seg(e-5,ey,e+5,ey);}else{X.beginPath();X.ellipse(e,ey,4.2,6,0,0,TAU);X.fill();X.fillStyle=C.white;dot(e+dir*1.4,ey-2,1.5);X.fillStyle=C.ink;}
+    X.strokeStyle=c.hair;X.lineWidth=4;var up=face==="o"?17:face==="think"&&e===ex2?19:13;seg(e-7,ey-up,e+7,ey-up-(face==="o"?2:1));X.strokeStyle=C.ink;});
+  if(c.glasses){X.lineWidth=3;X.beginPath();X.arc(ex,ey,11,0,TAU);X.stroke();X.beginPath();X.arc(ex2,ey,11,0,TAU);X.stroke();seg(ex+dir*11,ey,ex2-dir*11,ey);}
+  X.strokeStyle=c.shade;X.lineWidth=4;seg(dir*17,hy+8,dir*20,hy+13);
+  X.strokeStyle=C.ink;X.lineWidth=3.5;
+  if(face==="o"){X.fillStyle="#5a2a2a";X.beginPath();X.ellipse(dir*14,hy+27,6,8,0,0,TAU);X.fill();}
+  else if(face==="talk"){X.fillStyle="#5a2a2a";X.beginPath();X.ellipse(dir*14,hy+26,8,2+6*Math.abs(Math.sin(t*9)*Math.sin(t*4.3+1)),0,0,TAU);X.fill();}
+  else if(face==="think"){seg(dir*9,hy+27,dir*20,hy+25);}
+  else if(face==="flat"){seg(dir*6,hy+26,dir*22,hy+26);}
+  else{X.beginPath();X.arc(dir*14,hy+19,11,0.16*PI,0.84*PI);X.stroke();}
+}
+/* two-part arm: the upper arm stops a little above horizontal, the forearm carries on, so raised hands sit beside the head */
+function elbowAng(a){return a>1.9?1.9:(a<-1.9?-1.9:a);}
+function handAt(a,dir){var e=elbowAng(a);return {x:dir*(Math.sin(e)*30+Math.sin(a)*32),y:Math.cos(e)*30+Math.cos(a)*32};}
+function arm(x0,a,dir,c,back){var e=elbowAng(a),ex=x0+dir*Math.sin(e)*30,ey=SHY+Math.cos(e)*30,hx=ex+dir*Math.sin(a)*32,hy=ey+Math.cos(a)*32;
+  X.strokeStyle=back?c.topShade:c.top;X.lineWidth=16;X.beginPath();X.moveTo(x0,SHY);X.lineTo(ex,ey);X.lineTo(hx,hy);X.stroke();
+  X.fillStyle=back?c.shade:c.skin;dot(hx,hy,9);}
+
+var CAPFS=28,FULL=false;
+function caption(txt,a,key){if(!txt||a<=0)return;X.save();X.globalAlpha*=a;X.textBaseline="middle";
+  if(FULL){X.font=fnt(400,CAPFS);var lines=wrap(txt,1180),lh=Math.round(CAPFS*1.3),top=660-(lines.length-1)*lh/2;
+    if(lines.length*lh>116){X.fillStyle=C.floor;X.fillRect(0,top-lh/2-8,W,H);}
+    X.fillStyle=C.light;X.textAlign="center";lines.forEach(function(l,i){X.fillText(l,W/2,top+i*lh);});}
+  else{var parts=key.split("*"),fs=CAPFS>28?48:40,tw;
+    do{tw=0;parts.forEach(function(q,i){X.font=fnt(i%2?600:300,fs);tw+=X.measureText(q).width;});if(tw<=1200)break;fs-=2;}while(fs>24);
+    var x=W/2-tw/2;X.textAlign="left";
+    parts.forEach(function(q,i){X.font=fnt(i%2?600:300,fs);X.fillStyle=i%2?C.white:C.light;X.fillText(q,x,660);x+=X.measureText(q).width;});}
+  X.restore();}
+/* Amber is client money, green is the firm's own. */
+var K={night:"#1d2642",glow:"#28345a",desk:"#161d35",client:"#ffb54a",clientDk:"#e08f24",firm:"#45cdb4",firmDk:"#2a9f8a",plain:"#fdfbf5"};
+var IDLE=0;
+/* ---------- real places ---------- */
+var LOW=612,SETS={},TMP=null;
+function txt(s,x,y,size,w,col,al){X.fillStyle=col;X.font=fnt(w,size);X.textAlign=al||"center";X.textBaseline="middle";X.fillText(s,x,y);}
+function fit(s,x,y,size,w,col,al,max){X.font=fnt(w,size);var k=X.measureText(s).width;txt(s,x,y,k>max?size*max/k:size,w,col,al);}
+function gr(y0,y1,a,b){var g=X.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g;}
+function box(x,y,w,h,col){X.fillStyle=col;X.fillRect(x,y,w,h);}
+function poly(col,p){X.fillStyle=col;X.beginPath();p.forEach(function(q,i){if(i)X.lineTo(q[0],q[1]);else X.moveTo(q[0],q[1]);});X.closePath();X.fill();}
+function shade(x,y,rx,ry,a){X.save();X.translate(x,y);X.scale(1,ry/rx);var g=X.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,"rgba(30,22,16,"+a+")");g.addColorStop(1,"rgba(30,22,16,0)");X.fillStyle=g;X.fillRect(-rx,-rx,rx*2,rx*2);X.restore();}
+function glow(x,y,r,rgb,a){var g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba("+rgb+","+a+")");g.addColorStop(1,"rgba("+rgb+",0)");X.fillStyle=g;X.fillRect(x-r,y-r,r*2,r*2);}
+function rnd(n){var v=Math.sin(n*127.1+3.7)*43758.5;return v-Math.floor(v);}
+/* a place is painted once, then reused for every frame */
+function place(name,f){var c=SETS[name];if(!c){c=SETS[name]=document.createElement("canvas");c.width=W*2;c.height=LOW*2;var o=X;X=c.getContext("2d");X.scale(2,2);f();X=o;}X.drawImage(c,0,0,W,LOW);}
+/* draw something as one flat layer, so it fades without showing its parts */
+function layer(a,f){if(a<=0)return;if(a>=1){f();return;}var o=X,m=o.getTransform();if(!TMP)TMP=document.createElement("canvas");
+  if(TMP.width!==o.canvas.width||TMP.height!==o.canvas.height){TMP.width=o.canvas.width;TMP.height=o.canvas.height;}
+  X=TMP.getContext("2d");X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,TMP.width,TMP.height);X.setTransform(m);f();X=o;X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha*=a;X.drawImage(TMP,0,0);X.restore();}
+var CALM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+function windowAt(x,y,w,h,a,b,cols){blob(x-12,y-12,w+24,h+24,6,"#f7f2e9");X.save();X.beginPath();X.rect(x,y,w,h);X.clip();X.fillStyle=gr(y,y+h,a,b);X.fillRect(x,y,w,h);if(cols)cols();X.restore();
+  box(x+w/2-4,y,8,h,"#f7f2e9");box(x,y+h*0.45,w,7,"#f7f2e9");}
+function planks(y,a,b){X.fillStyle=gr(y,LOW,a,b);X.fillRect(0,y,W,LOW-y);X.strokeStyle="rgba(50,28,14,0.22)";X.lineWidth=2;for(var i=-9;i<24;i++)seg(640+(i-7)*74,y,640+(i-7)*150,LOW);}
+var BINDER=["#2f4a72","#7a3036","#3d6650","#8a7a5c","#56607a","#a0623a"];
+function paintOffice(){
+  X.fillStyle=gr(0,470,"#efe6d8","#d9c9b0");X.fillRect(0,0,W,470);planks(470,"#a87850","#7d5334");box(0,452,W,20,"#f7f2e9");box(0,470,W,4,"rgba(60,40,25,0.25)");
+  windowAt(70,66,330,300,"#9fcdeb","#e9f3f6",function(){for(var i=0;i<9;i++){var h=70+rnd(i)*130,x=60+i*42;box(x,366-h,38,h,i%2?"#9fb1c4":"#b4c2d0");for(var r=0;r<h/22-1;r++)for(var c=0;c<2;c++)box(x+7+c*15,366-h+10+r*22,8,11,rnd(i*9+r*3+c)>0.4?"#d7e3ec":"#8799ad");}});
+  box(50,378,370,14,"#f7f2e9");shade(235,398,190,14,0.18);
+  poly("rgba(255,244,210,0.20)",[[90,612],[330,474],[560,474],[420,612]]);
+  /* certificate */
+  blob(446,44,124,94,4,"#5b3d28");blob(455,53,106,76,2,"#fbf8f0");[0,1,2].forEach(function(n){box(476,72+n*14,n===2?44:64,4,"#c5bba8");});X.fillStyle="#b8352f";dot(540,112,8);
+  /* shelves of client files */
+  blob(856,40,374,424,6,"#7a5033");box(870,54,346,396,"#4d311f");
+  for(var s=0;s<4;s++){var y=54+s*100;box(870,y+92,346,9,"#8d6040");shade(1043,y+6,170,8,0.4);
+    if(s===1){["House sales","Wills","Deposits"].forEach(function(n,i){var x=880+i*110;blob(x,y+10,104,82,4,BINDER[i]);box(x,y+10,9,82,"rgba(0,0,0,0.18)");X.fillStyle="#e4dccb";dot(x+55,y+76,5);});}
+    else for(var x=878,i=0;x<1186;i++){var w=20+rnd(s*17+i)*14,h=66+rnd(s*31+i)*18;if(rnd(s*7+i)>0.12){blob(x,y+92-h,w,h,3,BINDER[Math.floor(rnd(s*13+i*5)*6)]);box(x+w-5,y+92-h,5,h,"rgba(0,0,0,0.16)");blob(x+5,y+92-h+12,w-12,20,1,"#efe8da");}x+=w+2;}}
+  shade(1043,476,220,16,0.35);
+  /* plant on the window sill */
+  X.save();X.translate(362,379);X.scale(0.62,0.62);X.translate(-795,-470);
+  X.strokeStyle="#4d7d52";X.lineWidth=5;X.lineCap="round";[-46,-26,-6,16,36].forEach(function(d,i){X.beginPath();X.moveTo(795,412);X.quadraticCurveTo(795+d*0.3,330,795+d,290+Math.abs(d)*0.8);X.stroke();X.save();X.translate(795+d,300+Math.abs(d)*0.8);X.rotate(d*0.018);X.fillStyle=i%2?"#5f9a63":"#4f8655";X.beginPath();X.ellipse(0,0,15,44,0,0,TAU);X.fill();X.restore();});
+  poly("#c9774d",[[764,408],[826,408],[816,470],[774,470]]);box(760,402,70,12,"#d98a5f");X.restore();
+}
+function desk(x,w){shade(x+w/2,606,w*0.62,20,0.45);blob(x+18,446,w-36,158,4,"#6b442b");box(x+18,446,w-36,14,"rgba(0,0,0,0.25)");
+  [0,1,2].forEach(function(n){var pw=(w-84)/3;blob(x+30+n*(pw+12),474,pw,112,4,"#7b5135");});
+  blob(x,424,w,26,6,"#96653f");box(x+6,426,w-12,5,"rgba(255,255,255,0.18)");}
+/* a banded bundle of notes */
+function cash(x,y,s,label){if(s<=0.01)return;NEXTF=[x,y];X.save();X.translate(x,y);X.scale(s,s);shade(0,34,70,10,0.3);
+  [[-5,9,-0.07],[4,4,0.05],[0,0,0]].forEach(function(o,i){X.save();X.translate(o[0],o[1]);X.rotate(o[2]);blob(-62,-32,124,64,5,i===2?"#a593cf":"#8a78b6");X.strokeStyle="rgba(255,255,255,0.5)";X.lineWidth=2;rr(-56,-26,112,52,3);X.stroke();X.restore();});
+  blob(-46,-34,92,72,3,"#fbf8f0");fit(label,0,2,label.length<3?46:BIG>1?27:21,700,"#1d2642","center",86);X.restore();}
+function paper(x,y,w,h,title,rot){X.save();X.translate(x,y);X.rotate(rot||0);X.shadowColor="rgba(30,20,10,0.35)";X.shadowBlur=14;X.shadowOffsetY=5;blob(-w/2,-h/2,w,h,4,"#fdfbf5");X.shadowColor="transparent";
+  if(title)txt(title,0,-h/2+h*0.17,Math.min(40,h*0.17),700,"#1d2642");X.restore();}
+function rules(x,y,w,n,gap){for(var i=0;i<n;i++)blob(x,y+i*gap,i===n-1?w*0.6:w,7,3,"#d5cfc2");}
+function nameTag(x,y,s,a){if(a>0)tag(x,y,s,{bg:"#fdfbf5",fg:"#1d2642",size:22,a:a});}
+function office(){place("office",paintOffice);}
+function money(v){return "£"+Math.round(v).toString().replace(/\B(?=(\d{3})+$)/g,",");}
+function coat(x,y,s,col,dk){X.save();X.translate(x,y);X.scale(s,s);X.strokeStyle="#c9b48c";X.lineWidth=4;X.beginPath();X.arc(0,-12,8,PI,TAU+1.2);X.stroke();
+  poly(col,[[-14,0],[14,0],[44,18],[56,150],[34,154],[36,196],[-36,196],[-34,154],[-56,150],[-44,18]]);poly(dk,[[0,18],[36,30],[36,196],[2,196]]);poly(dk,[[-14,0],[0,34],[-22,18]]);poly(col,[[14,0],[0,34],[24,18]]);X.fillStyle="#f3e6c8";[70,104,138].forEach(function(b){dot(-8,b,4);});X.restore();}
+function paintCloak(){X.fillStyle=gr(0,470,"#4f3b52","#392a40");X.fillRect(0,0,W,470);for(var i=0;i<17;i++)box(i*80,0,2,452,"rgba(255,255,255,0.05)");planks(470,"#8d6444","#61402a");box(0,452,W,20,"#d8c3a0");
+  blob(420,34,300,72,8,"#5b3d28");blob(428,42,284,56,5,"#f0dcae");txt("Cloakroom",570,71,36,600,"#3a2a40");
+  box(430,150,810,10,"#c9a35c");[[440,150],[1226,150]].forEach(function(p){box(p[0]-4,110,8,46,"#c9a35c");});
+  [["#4a6580","#3b536c"],["#6d6f78","#585a64"],["#56745f","#455f4e"],null,null,["#8a6a4a","#72563a"],["#39466b","#2d3858"]].forEach(function(c,n){if(c)coat(492+n*114,172,1.05,c[0],c[1]);});
+  glow(570,60,300,"255,222,160",0.22);glow(1080,60,300,"255,222,160",0.22);}
+/* ---------- timing: every move is cued to a spoken word ---------- */
+function bare(w){return w.toLowerCase().replace(/^[^a-z0-9£]+|[^a-z0-9]+$/g,"");}
+/* Seconds into a recording when a word starts. n picks a later use of the same word. */
+function said(name,text,word,n){var ws=text.split(/\s+/),i;for(i=0;i<ws.length;i++)if(bare(ws[i])===bare(word)&&!(n&&--n))return WORDS[name][i];throw new Error("No word "+word+" in "+name);}
+/* For one clip: a(line, seconds or word) is a time; p(line, seconds or word, length) eases from 0 to 1 there. */
+function cues(i,t){function a(k,s,n){var c=CAPS[i][k-1];return c[0]+(typeof s==="string"?said("c"+(i+1)+"-"+k,c[2],s,n)-0.1:s);}
+  return {a:a,p:function(k,s,d,n){var b=a(k,s,n);return P(t,b,b+(d||0.5));}};}
+/* Play a list of [start, draw] scenes, fading from one to the next. */
+function scenes(t,list){var n=0;list.forEach(function(v,i){if(t>=v[0])n=i;});var f=lin(t,list[n][0],list[n][0]+0.35);
+  X.save();X.beginPath();X.rect(0,0,W,LOW);X.clip();if(f<1&&n)list[n-1][1]();layer(n?eio(f):1,list[n][1]);X.restore();box(0,LOW,W,H-LOW,K.desk);}
+function leoDesk(it,o){o=o||{};var h=person(640,{who:"leo",dir:o.dir||-1,s:1.6,y:570,t:it,seed:1,armF:o.f==null?0.7:o.f,armB:o.b==null?-0.7:o.b,face:o.face});desk(390,500);return h;}
+function arrow(x1,y1,x2,y2,k,bend,col){if(k<=0)return;X.save();X.strokeStyle=col||"#fff6de";X.lineWidth=8;X.lineCap="round";X.lineJoin="round";X.beginPath();var e;for(var i=0;i<=20;i++){e=bez([x1,y1],[(x1+x2)/2,Math.min(y1,y2)-bend],[x2,y2],i/20*k);if(i)X.lineTo(e.x,e.y);else X.moveTo(e.x,e.y);}X.stroke();
+  if(k>0.9){var q=bez([x1,y1],[(x1+x2)/2,Math.min(y1,y2)-bend],[x2,y2],k-0.06);X.translate(e.x,e.y);X.rotate(Math.atan2(e.y-q.y,e.x-q.x));X.beginPath();X.moveTo(-18,-14);X.lineTo(0,0);X.lineTo(-18,14);X.stroke();}X.restore();}
+function visitor(it,who,arm,o){o=o||{};return person(o.x||225,{who:who,dir:o.dir||1,s:1.6,y:604,t:it,seed:o.seed||2,armF:arm,face:o.face});}
+function label(x,y,s,k,a){if(a>0)tag(x,y,s,{bg:k==="no"?"#b8352f":K[k],fg:k==="no"?"#fff":"#1d2642",size:26,padX:32,a:a});}
+/* money moving from one place to another along a curve */
+function pay(from,to,k,s,amt,lift){var q=bez(from,[(from[0]+to[0])/2,Math.min(from[1],to[1])-(lift==null?90:lift)],to,k);cash(q.x,q.y,s,amt);}
+function bill(x,y,s,title,amt){if(s<=0.01)return;X.save();X.translate(x,y);X.scale(s,s);X.rotate(-0.02);paper(0,0,150,190,null);txt(title,0,-62,30,700,"#1d2642");rules(-52,-34,104,3,18);if(amt){box(-52,28,104,2,"#d5cfc2");txt(amt,0,58,34,700,"#1d2642");}X.restore();}
+/* a sheet comparing two cases: what is drawn on it, and the verdict underneath */
+function sheet(x,a,title,draw,k,verdict,v){if(a<=0)return;layer(a,function(){paper(x,322,480,392,null);txt(title,x,172,34,600,"#1d2642");draw(x,322);});label(x,466,verdict,k,v);}
+function paintMeeting(){X.fillStyle=gr(0,470,"#e6ebe8","#cfd8d3");X.fillRect(0,0,W,470);planks(470,"#a87850","#7d5334");box(0,452,W,20,"#f7f2e9");box(0,470,W,4,"rgba(60,40,25,0.25)");
+  windowAt(48,60,250,290,"#9fcdeb","#e9f3f6",function(){for(var i=0;i<7;i++){var h=70+rnd(i+20)*120;box(40+i*42,350-h,38,h,i%2?"#9fb1c4":"#b4c2d0");}});
+  poly("rgba(255,244,210,0.18)",[[70,612],[250,474],[430,474],[330,612]]);shade(796,404,420,16,0.3);blob(366,24,860,372,18,"#1a1f2c");blob(382,40,828,340,6,"#f3f5fa");}
+/* ---------- the pages of the ledger ---------- */
+K.bank="#a9bff0";K.bankDk="#5b7cc4";
+var INKY="#1d2642",GREY="#3a4664",ALERT="#b8352f",GOOD="#2f8a5b";
+/* A cell is some words, or [words, how far in, colour]. */
+function cell(c,x,y,size,w,al,max){if(!c)return;var q=typeof c==="string"?[c]:c,a=q[1]==null?1:cl(q[1]);if(a<=0||!q[0])return;X.save();X.globalAlpha*=a;fit(q[0],x,y,size*BIG,w,q[2]||INKY,al,max);X.restore();}
+/* A column heading that can turn over to show a second word. */
+function heading(c,x,y,al,max){var k=Math.cos(PI*cl(c.k||0));X.save();X.translate(0,y);X.scale(1,Math.max(0.03,Math.abs(k)));cell([k<0?c.h2:c.h,c.a],x,0,24,600,al,max);X.restore();}
+/* One page. cols are {h: heading, h2 and k: what it turns over to, w: width, text: true for words, a: how far in, lit: colour of the band behind it}.
+   rows are {c: cells, a: how far in, shake: pixels}. It gives back the middle of any cell and the box of any column. */
+function record(o){var hh=o.hh||60,ch=o.ch||50,rh=o.rh||62,n=o.lines||o.rows.length,h=hh+ch+n*rh+10,xs=[],x=o.x;
+  o.cols.forEach(function(c){xs.push(x);x+=c.w;});
+  X.save();X.shadowColor="rgba(20,28,50,0.35)";X.shadowBlur=16;X.shadowOffsetY=5;blob(o.x,o.y,o.w,h,10,"#fdfbf5");X.restore();
+  X.save();rr(o.x,o.y,o.w,h,10);X.clip();box(o.x,o.y,o.w,hh,o.tint);box(o.x,o.y+hh,o.w,ch,"#e9edf6");
+  o.cols.forEach(function(c,i){if(c.lit){X.save();X.globalAlpha*=c.lit[1];box(xs[i],o.y+hh,c.w,h-hh,c.lit[0]);X.restore();}
+    if(i&&c.a!==0){X.save();X.globalAlpha*=c.a==null?1:c.a;box(xs[i]-1,o.y+hh,2,h-hh,"#d3dae8");X.restore();}
+    heading(c,c.text?xs[i]+18:xs[i]+c.w-18,o.y+hh+ch/2+1,c.text?"left":"right",c.w-26);});
+  for(var i=0;i<n;i++)box(o.x,o.y+hh+ch+(i+1)*rh,o.w,1.5,"#e3e7f0");
+  o.rows.forEach(function(r,j){var y=o.y+hh+ch+(j+0.5)*rh+1;X.save();X.globalAlpha*=r.a==null?1:cl(r.a);
+    r.c.forEach(function(c,i){var k=o.cols[i];cell(c,(k.text?xs[i]+18:xs[i]+k.w-18)+(i===r.c.length-1?r.shake||0:0),y,27,i===r.c.length-1&&!k.text&&!o.even?700:k.text?400:600,k.text?"left":"right",k.w-28);});X.restore();});
+  X.restore();
+  fit(o.title,o.x+20,o.y+hh/2+1,30*Math.min(BIG,1.2),600,INKY,"left",o.w-(o.right?300:40));
+  if(o.right)cell(o.right,o.x+o.w-20,o.y+hh/2+1,24,600,"right",270);
+  return {mid:function(i,j){return [xs[i]+o.cols[i].w/2,o.y+hh+ch+(j+0.5)*rh];},col:function(i){return [xs[i],o.y+hh,o.cols[i].w,h-hh];},h:h};}
+/* The whole page, with both halves: client money on the left, the firm's own money on the right. open goes from 0 to 1 as the right half unfolds. */
+var DUAL=[234,140,140,195,140,140,195];
+function dual(o){var x0=48,y0=o.y||36,w=1184,hh=50,sh=46,ch=44,rh=o.rh||56,n=o.lines||o.rows.length,op=o.open==null?1:o.open,h=hh+sh+ch+n*rh+8,xs=[],x=x0,half=DUAL[0]+DUAL[1]+DUAL[2]+DUAL[3],heads=["What happened","Debit","Credit","What's left","Debit","Credit","To come back"],show=o.names==null?1:o.names;
+  DUAL.forEach(function(d){xs.push(x);x+=d;});
+  function part(from,to){var px=xs[from],pw=(to<6?xs[to+1]:x0+w)-px;
+    X.save();X.beginPath();X.rect(px-(from?0:20),y0-20,pw+(from?20:20),h+44);X.clip();X.shadowColor="rgba(20,28,50,0.35)";X.shadowBlur=16;X.shadowOffsetY=5;blob(from?px-30:px,y0,from?pw+30:pw+(op>0?30:0),h,10,"#fdfbf5");X.shadowColor="transparent";
+    X.beginPath();X.rect(px,y0,pw,h);X.clip();rr(from?px-30:px,y0,from?pw+30:pw+(op>0?30:0),h,10);X.clip();
+    box(px,y0,pw,hh,"#2b3a67");box(px,y0+hh,pw,sh,"#dfe5f2");box(px,y0+hh+sh,pw,ch,"#e9edf6");
+    [["client",1,"Client side"],["firm",4,"Business side"]].forEach(function(s){if(s[1]<from||s[1]>to)return;var sx=xs[s[1]],sw=DUAL[1]+DUAL[2]+DUAL[3];X.save();X.globalAlpha*=show;box(sx,y0+hh,sw,sh,K[s[0]]);X.restore();
+      if(o.lit&&o.lit[0]===s[0]&&o.lit[1]>0){X.save();X.globalAlpha*=o.lit[1]*0.24;box(sx,y0+hh+sh,sw,h,K[s[0]]);X.restore();}
+      cell([s[2],show],sx+sw/2,y0+hh+sh/2+1,26,600,"center",sw-20);});
+    if(o.col&&o.col[0]>=from&&o.col[0]<=to){X.save();X.globalAlpha*=0.4*o.col[1];box(xs[o.col[0]],y0+hh+sh,DUAL[o.col[0]],h,K[o.col[0]>3?"firm":"client"]);X.restore();}
+    for(var i=from;i<=to;i++){if(i)box(xs[i]-1,y0+hh+(i===1||i===4?0:sh),i===4?4:2,h,i===4?"#9aa8c4":"#d3dae8");
+      cell(heads[i],i?xs[i]+DUAL[i]-12:xs[i]+16,y0+hh+sh+ch/2+1,i?23:22,600,i?"right":"left",DUAL[i]-20);}
+    for(var j=0;j<n;j++)box(px,y0+hh+sh+ch+(j+1)*rh,pw,1.5,"#e3e7f0");
+    o.rows.forEach(function(r,j){var y=y0+hh+sh+ch+(j+0.5)*rh+1;X.save();X.globalAlpha*=r.a==null?1:cl(r.a);
+      for(var i=from;i<=to;i++)cell(r.c[i],i?xs[i]+DUAL[i]-12+(i%3===0?r.shake||0:0):xs[i]+16,y,26,i%3===0&&i?700:i?600:400,i?"right":"left",DUAL[i]-(i?20:28));X.restore();});
+    if(!from)fit(o.title,x0+18,y0+hh/2+1,29*Math.min(BIG,1.2),600,"#ffffff","left",600);
+    X.restore();}
+  X.save();X.translate((1-op)*(w-half)/2,0);part(0,3);
+  if(op>0){X.save();X.translate(xs[4],0);X.scale(op,1);X.translate(-xs[4],0);part(4,6);if(op<1){X.save();X.globalAlpha*=0.35*(1-op);box(xs[4],y0,w-half,h,"#1d2642");X.restore();}X.restore();}
+  X.restore();
+  return {mid:function(i,j){return [xs[i]+DUAL[i]/2,y0+hh+sh+ch+(j+0.5)*rh];},col:function(i){return [xs[i],y0+hh+sh,DUAL[i],h-hh-sh];}};}
+
+/* ---------- the room where the pages are shown ---------- */
+/* The page is on the big screen. The people underneath act out what is being written down. */
+function paintWall(){X.fillStyle=gr(0,540,"#e6ebe8","#cfd8d3");X.fillRect(0,0,W,540);planks(536,"#a87850","#7d5334");box(0,522,W,14,"#f7f2e9");box(0,536,W,4,"rgba(60,40,25,0.25)");
+  shade(640,386,620,14,0.3);blob(24,14,1232,364,18,"#1a1f2c");blob(36,26,1208,340,8,"#dfe5f2");}
+function wall(){place("wall",paintWall);}
+function stand(it,who,x,o){o=o||{};var h=person(x,{who:who,dir:o.dir||1,s:0.82,y:604,t:it,seed:o.seed||x*0.01,armF:o.f,armB:o.b,face:o.face,nod:o.nod,walk:o.walk,a:o.a});if(o.name)nameTag(x,403,o.name,o.nameA==null?1:o.nameA);return h;}
+/* the two bank accounts, on a sideboard */
+var BANKAT={client:[700,500],firm:[1060,500]};
+function banks(lit,has){has=has||{};var one=has.only,x0=one?880:520;shade(x0+(1240-x0)/2,606,(1240-x0)*0.54,14,0.4);blob(x0,556,1240-x0,48,6,"#7a5033");box(x0+6,560,1228-x0,5,"rgba(255,255,255,0.18)");
+  ["client","firm"].forEach(function(k){if(one&&k!==one)return;var x=BANKAT[k][0]-160;box(x+140,544,40,14,"#1a1f2c");blob(x,396,320,152,12,"#1a1f2c");blob(x+8,404,304,136,6,"#f3f5fa");box(x+8,404,304,46,K[k]);
+    if(lit===k){X.strokeStyle=K[k+"Dk"];X.lineWidth=6;rr(x-1,395,322,154,13);X.stroke();}
+    fit(k==="client"?"Client account":"Business account",x+160,428,28*BIG,600,INKY,"center",290);if(has[k])cash(BANKAT[k][0]-72,BANKAT[k][1]-4,0.95,has[k]);});}
+/* the front of a court */
+function court(x,y,s,a){if(a<=0)return;X.save();X.globalAlpha*=a==null?1:cl(a);shade(x,y+2,128*s,12,0.35);X.translate(x,y);X.scale(s,s);box(-120,-16,240,16,"#c9c1b2");box(-108,-30,216,14,"#d9d2c5");box(-96,-128,192,98,"#efe9dd");
+  for(var i=0;i<5;i++){var c=-84+i*42;box(c-9,-128,18,98,"#dcd4c6");box(c-9,-128,6,98,"#f8f4ea");}box(-14,-88,28,58,"#5b4334");box(-106,-144,212,18,"#d9d2c5");poly("#e6dfd2",[[-114,-144],[0,-196],[114,-144]]);poly("#cfc7b8",[[-84,-149],[0,-186],[84,-149]]);txt("Court",0,-162,24,700,"#5b5344");X.restore();}
+/* Each client's page, added up to match the bank. pages are {who, name, amt, note, a, hot}; total is {amt, a, hot}. */
+function addUp(it,pages,total,o){o=o||{};wall();var n=pages.length+1,gap=n>3?44:56,w=(1184-gap*(n-1))/n,x=48;
+  pages.forEach(function(p,i){var px=x+i*(w+gap),a=p.a==null?1:cl(p.a);
+    if(p.who)stand(it,p.who,px+w/2,{seed:i+2,dir:i<pages.length/2?1:-1,f:p.f,name:p.tag?p.name:null,nameA:p.tag});
+    if(a<=0)return;X.save();X.globalAlpha*=a;X.translate(0,(1-a)*-30);sheetBox(px,w,p.name,K.client,p.hot);
+    if(p.line)fit(p.line,px+w/2,136,24*BIG,400,GREY,"center",w-30);
+    cell([p.amt,p.k,p.col],px+w/2+(p.shake||0),218,54*Math.min(1,1.25/BIG),700,"center",w-30);
+    if(p.note)fit(p.note,px+w/2,298,23*BIG,400,GREY,"center",w-30);X.restore();
+    if(i&&o.signs!==0)cell(["+",o.signs],px-gap/2,200,52/BIG,600,"center",60);});
+  var tx=x+(n-1)*(w+gap),ta=total.a==null?1:cl(total.a);if(ta>0){X.save();X.globalAlpha*=ta;sheetBox(tx,w,"Client account",K.bank,total.hot);fit("In the bank",tx+w/2,136,24*BIG,400,GREY,"center",w-30);cell([total.amt],tx+w/2,218,54*Math.min(1,1.25/BIG),700,"center",w-30);X.restore();
+    if(o.signs!==0)cell([o.sign||"=",o.signs,o.sign==="\u2260"?ALERT:null],tx-gap/2,200,52/BIG,600,"center",60);}
+  return {w:w,x:function(i){return x+i*(w+gap)+w/2;}};}
+function sheetBox(x,w,title,tint,hot){X.save();X.shadowColor="rgba(20,28,50,0.35)";X.shadowBlur=14;X.shadowOffsetY=4;blob(x,44,w,300,10,"#fdfbf5");X.restore();X.save();rr(x,44,w,300,10);X.clip();box(x,44,w,60,tint);X.restore();
+  if(hot>0){X.save();X.globalAlpha*=hot;X.strokeStyle=tint===K.bank?K.bankDk:K.clientDk;X.lineWidth=7;rr(x-2,42,w+4,304,12);X.stroke();X.restore();}fit(title,x+w/2,75,29*Math.min(BIG,1.2),600,INKY,"center",w-24);}
+/* a tick or a cross, drawn as if by hand */
+function mark(x,y,s,ok,k){if(k<=0)return;X.save();X.translate(x,y);X.scale(s,s);X.fillStyle=ok?GOOD:ALERT;dot(0,0,34*Math.min(1,k*1.6));X.strokeStyle="#fff";X.lineWidth=8;X.lineCap="round";X.lineJoin="round";X.globalAlpha*=cl(k*2-0.6);
+  X.beginPath();if(ok){X.moveTo(-15,1);X.lineTo(-4,13);X.lineTo(16,-12);}else{X.moveTo(-12,-12);X.lineTo(12,12);X.moveTo(12,-12);X.lineTo(-12,12);}X.stroke();X.restore();}
+/* an amount on its way to a page. s is its size; sub is the word above or below the amount. */
+function chit(x,y,s,amt,sub,col,rot){if(s<=0.01)return;NEXTF=[x,y];X.save();X.translate(x,y);X.rotate(rot||0);X.scale(s,s);X.shadowColor="rgba(20,28,50,0.45)";X.shadowBlur=18;X.shadowOffsetY=6;blob(-125,-48,250,96,14,"#ffffff");X.shadowColor="transparent";X.strokeStyle=col||"#b9c4dc";X.lineWidth=4;rr(-125,-48,250,96,14);X.stroke();
+  if(sub){txt(amt,0,-12,42,700,INKY);fit(sub,0,26,25*Math.min(BIG,1.2),400,GREY,"center",226);}else txt(amt,0,2,46,700,INKY);X.restore();}
+/* Theo, with something on the screen behind him. */
+function theoAt(it,draw,o){o=o||{};place("meeting",paintMeeting);draw();
+  person(200,{who:"theo",dir:1,s:1.65,y:604,t:it,seed:6,armF:o.arm==null?0.5:o.arm,face:o.face,nod:o.nod});nameTag(200,206,"Theo, trainee",1);
+  if(o.note)tag(796,428,o.note,{bg:"#fdfbf5",fg:INKY,size:28,padX:36});}
+/* Two records next to each other, each with a debit and a credit column. where is "wood" or "wall" or "theo". */
+function two(o){var s=o.small,w=s?396:570,y=o.y||(s?56:44),out=[];
+  [o.l,o.r].forEach(function(r,i){if(!r||r.a<=0){out.push(null);return;}var x=s?(i?806:390):(i?662:48),cw=s?198:165,cs=r.c||[{},{}];X.save();X.globalAlpha*=r.a==null?1:cl(r.a);
+    var cols=(s?[]:[{h:r.what||"What happened",w:w-2*cw,text:true}]).concat([{h:r.h?r.h[0]:"Debit",h2:"Debit",k:cs[0].k,w:cw,lit:cs[0].lit},{h:r.h?r.h[1]:"Credit",h2:"Credit",k:cs[1].k,w:cw,lit:cs[1].lit}]);
+    out.push(record({x:x,y:y,w:w,title:r.t,tint:r.tint,cols:cols,rows:r.rows.map(function(q){return {a:q.a,c:s?q.c.slice(1):q.c};}),lines:o.lines,rh:o.rh,hh:s?56:60,even:true}));X.restore();});return out;}
+/* the inside of the cloakroom, close up */
+function paintRail(){X.fillStyle=gr(0,LOW,"#4f3b52","#35263c");X.fillRect(0,0,W,LOW);for(var i=0;i<17;i++)box(i*80,0,2,LOW,"rgba(255,255,255,0.05)");glow(640,60,640,"255,222,160",0.22);box(60,92,1160,14,"#c9a35c");box(60,92,1160,4,"#e6c988");[[90,0],[1190,0]].forEach(function(p){box(p[0]-6,30,12,66,"#c9a35c");});}
+var RAILS=[["nadia","Nadia",300,"#c4453f","#a03530"],["omar","Omar",640,"#4f7f9e","#3d6884"],["ruth","Ruth",980,"#5f8f6a","#4b7656"]];
+/* A ticket with a name on it. k turns it over, and the other side is that client's page. */
+function nameTicket(x,y,name,k,s,rot){var c=Math.cos(PI*cl(k)),pg=c<0;X.save();X.translate(x,y);X.rotate(rot||0);X.scale(s*Math.max(0.03,Math.abs(c)),s);X.shadowColor="rgba(20,10,20,0.45)";X.shadowBlur=10;X.shadowOffsetY=4;
+  if(pg){blob(-92,-64,184,150,8,"#fdfbf5");X.shadowColor="transparent";X.save();rr(-92,-64,184,150,8);X.clip();box(-92,-64,184,48,K.client);X.restore();fit(name,0,-39,32*Math.min(BIG,1.15),700,INKY,"center",168);rules(-70,8,140,3,24);}
+  else{blob(-92,-44,184,92,10,"#ffe09a");X.shadowColor="transparent";X.strokeStyle="#c08a2e";X.lineWidth=3;X.setLineDash([7,6]);rr(-84,-36,168,76,6);X.stroke();X.setLineDash([]);fit(name,0,4,40,700,INKY,"center",160);}X.restore();}
+/* brass scales on Leo's desk. l and r are [words, amount, how far in]; the beam tips towards the heavier side. */
+function scales(l,r){var tip=0.13*(r[2]-l[2]),bx=640,by=128;shade(640,424,150,12,0.4);blob(560,402,160,24,8,"#a97f33");blob(576,390,128,16,6,"#c9a35c");box(632,140,16,254,"#c9a35c");box(632,140,5,254,"#e6c988");
+  X.save();X.translate(bx,by);X.rotate(tip);blob(-300,-8,600,16,8,"#c9a35c");blob(-300,-8,600,6,3,"#e6c988");X.restore();X.fillStyle="#a97f33";dot(bx,by,17);X.fillStyle="#e6c988";dot(bx-3,by-3,8);
+  [[-1,l],[1,r]].forEach(function(q){var ex=bx+q[0]*290*Math.cos(tip),ey=by+q[0]*290*Math.sin(tip),py=ey+196;X.strokeStyle="#8a6a30";X.lineWidth=3;seg(ex,ey,ex-110,py);seg(ex,ey,ex+110,py);X.fillStyle="#c9a35c";X.beginPath();X.ellipse(ex,py,128,18,0,0,PI);X.fill();X.fillStyle="#e6c988";X.beginPath();X.ellipse(ex,py,128,8,0,0,TAU);X.fill();
+    var k=q[1][2];if(k>0){X.save();X.globalAlpha*=cl(k*3);chit(ex,py-46-(1-k)*120,0.86,q[1][1],q[1][0],null);X.restore();}});}
+/* ---------- the pages used in this lesson ---------- */
+var MONEYCOLS=function(o){o=o||{};return [{h:"Date",w:182,text:true,a:o.date},{h:"What happened",w:392,text:true,a:o.what},{h:"Money out",h2:o.short?"Debit":"Debit (DR)",k:o.d,w:200,a:o.out,lit:o.litD},{h:"Money in",h2:o.short?"Credit":"Credit (CR)",k:o.c,w:200,a:o.in_,lit:o.litC},{h:"What's left",w:210,a:o.left,lit:o.litL}];};
+/* Nadia's page, one line at a time. o.n is how far each of the three lines has been written. */
+var NADIA=[["3 March","Pays towards her fees","","£5,000","£5,000"],["20 March","First bill paid","£1,200","","£3,800"],["14 April","Second bill paid","£500","","£3,300"]];
+function nadiaPage(o){return record({x:48,y:36,w:1184,title:"Nadia: her case",right:o.right,tint:K.client,cols:MONEYCOLS(o.cols),lines:3,rows:o.rows||NADIA.map(function(r){return {c:r};})});}
+function line3(r,d,w,amt,left,shake){return {c:[[r[0],d],[r[1],w],[r[2],amt],[r[3],amt],left],shake:shake||0};}
+/* Shaking slightly, for a figure that can't be right. */
+function wobble(s){return s>0&&s<0.6?Math.sin(s*42)*7*(1-s/0.6):0;}
+function ruthPage(st,o){wall();var f=st.f,D=st.at==="debit",v=D?300-150*st.go:300+150*st.go;
+  return record({x:48,y:36,w:1184,title:"Ruth: her case",tint:K.client,cols:MONEYCOLS({d:1,c:1,litD:o.litD,litC:o.litC}),lines:3,
+    rows:[{c:["2 April","Pays towards her fees","","£300","£300"]},{c:["6 May",["Court fee",o.row],[D?"£150":"",f],[D?"":"£150",f],[money(v),st.go>0?1:0,D?null:ALERT]],shake:D?0:wobble(st.since)}]});}
+
+/* ---------- Theo's three moments ---------- */
+/* The surprise questions: the story stops while Theo is halfway through writing something down. ok is the right choice. Where there are reasons, the student then says why, and each wrong reason has its own recording.
+   pic draws the screen behind him. k is how far his hand has moved, and m says which answer is being explained. */
+var MIDS=[
+ {clip:1,line:5,should:"Should it go under *money in*?",ok:"stop",right:34,why:37,note:"Business account: up £1,200",
+  done:"It has *left Nadia's money*",because:"There should be *less* on her page",
+  ask:33,askKey:"Why doesn't it go under *money in*?",reasons:[["£1,200 is the wrong amount",35,"The amount is right. *It's the column*"],["It has left Nadia's money"],["It doesn't need writing down",36,"It isn't *Nadia's* any more"]],
+  pic:function(k,m){var out=m.p("under",0.7),up=m.why?m.p("go",0.5):0,done=m.right?m.p("leaves",0.6):0,row=["First bill paid",["£1,200",m.right?lin(out,0.9,1):0],["£1,200",m.why?lin(up,0.9,1):0],[m.right?money(5000-1200*done):money(5000+1200*m.p("£6,200",0.4)),m.right?done:m.why?m.p("up",0.2):0,m.why?ALERT:null]];
+    var g=record({x:390,y:52,w:816,title:"Nadia: her case",tint:K.client,rh:70,cols:[{h:"What happened",w:262,text:true},{h:"Money out",w:188},{h:"Money in",w:174},{h:"What's left",w:192,lit:m.why?[ALERT,0.14*m.p("less",0.4)]:null}],lines:3,rows:[{c:["Pays for fees","","£5,000","£5,000"]},{c:row,shake:m.why?wobble(m.s-m.at("£6,200")):0}]});
+    var to=g.mid(1,1),fro=g.mid(2,1),x=L(L(796,fro[0],k),to[0],out),y=L(L(330,fro[1]+58,k),L(fro[1]+58,to[1],out),m.right?1:0);if(m.why)y=L(y,fro[1],up);
+    if(m.right?out<0.97:up<0.97)chit(x,y,0.74,"£1,200",null,null,m.phase?0:-0.05);}},
+ {clip:2,line:11,should:"Has Theo *got it right*?",ok:"go",right:38,why:39,
+  done:"Out of her money, *out of the bank*",because:"Out: *debit her page*, *credit the cash book*",
+  pic:function(k,m){var a=m.right?m.p("debit",0.4):m.p("page",0.4),b=m.right?m.p("credit",0.4):m.p("credit",0.4);
+    var g=two({small:true,rh:86,l:{t:"Cash book",tint:K.bank,c:[{},{lit:[K.bank,0.5*b]}],rows:[{c:["","","£150"].map(function(c,i){return i===2?[c,b]:c;})}]},r:{t:"Ruth's page",tint:K.client,c:[{lit:[K.client,0.35*a]},{}],rows:[{c:["",["£150",a],""]}]},lines:2});
+    var p=g[1].mid(0,0),q=g[0].mid(1,0);if(a<0.97)chit(L(L(p[0],p[0],k),p[0],a),L(L(350,p[1]+76,k),p[1],a),0.74,"£150","debit",null,m.phase?0:0.04);if(b<0.97)chit(q[0],L(L(350,q[1]+76,k),q[1],b),0.74,"£150","credit",null,m.phase?0:-0.04);}},
+ {clip:3,line:8,should:"Should it go on the *client side*?",ok:"stop",right:41,why:44,note:"Two days ago: her bill for £1,200",
+  done:"The bill came first: *business side*",because:"She's *paying what she owes*",
+  ask:40,askKey:"Why doesn't it go on the *client side*?",reasons:[["Grace shouldn't have a page",42,"She has a page. *It's the half that's wrong*"],["It should be split in two",43,"*All of it* pays her bill"],["She's paying a bill"]],
+  pic:function(k,m){var a=m.right?m.p("business",0.8):m.why?m.p("firm's",0.8):0;
+    [["Client side",K.client,390],["Business side",K.firm,806]].forEach(function(q,i){record({x:q[2],y:52,w:396,title:"Grace: "+q[0].toLowerCase(),tint:q[1],rh:90,cols:[{h:"Debit",w:198},{h:"Credit",w:198,lit:i&&a?[q[1],0.3*a]:null}],lines:2,rows:[{c:["",i&&a>0.96?"£1,200":""]}]});});
+    var x=L(L(796,690,k),1104,a),y=L(L(340,245,k),207,a);if(a<=0.96)chit(x,y,0.86,"£1,200","from Grace",null,m.phase?0:-0.04);}}];
+var MID=-1,MST={phase:"",at:0};
+function mid(n,t,k,it){var m=MIDS[n],on=MID===n,ph=on?MST.phase:"",s=IDLE-MST.at,no=ph&&m[ph],r="recap-"+no;
+  function at(w,i){return said(r,RECAP[no-1],w,i)-0.1;}
+  var o={phase:ph,right:ph==="right",why:ph==="why",s:s,at:at,p:function(w,d,i){if(!no||RECAP[no-1].split(/\s+/).map(bare).indexOf(bare(w))<0)return 0;var b=at(w,i);return P(s,b,b+(d||0.5));}};
+  theoAt(it,function(){m.pic(k,o);},{note:m.note,face:ph?(m.ok==="go"?null:"o"):t<CAPS[m.clip][m.line-1][1]-0.15?"talk":"think",nod:ph&&m.ok==="go"?1:0,arm:L(0.5,1.5,k)});}
+
+/* ---------- the pictures behind the questions ----------
+   Each one is drawn while the question is told (p says how far each spoken word has got), while the student decides, and while the answer is explained.
+   st.at is the place they chose, st.f is how far the amount has been written there, st.go counts the last column up or down. */
+function sumPic(k){return function(st,p){var n=st.n,shown=st.phase==="right"||st.phase==="why",bad=st.phase==="why",told=st.phase==="right"?st.p(k.sum,0.5):bad?1:0;
+  addUp(IDLE+st.t,[{who:"grace",name:"Grace",amt:money(k.one),k:p(k.cue[1],0.4),note:"What her page says",a:p("Grace's"),tag:p(k.names[0],0.3)},{who:"ben",name:"Ben",amt:shown?money(n):"£ ?",k:shown?1:p(k.cue[2],0.4),col:bad?ALERT:null,note:"What should his say?",a:p(k.cue[3]),tag:p(k.names[1],0.3)}],{amt:money(k.all),a:p(k.cue[0],0.4)},{signs:p(k.cue[2],0.4),sign:bad?"\u2260":"="});
+  if(shown&&told>0){var tot=k.one+n;tag(920,480,money(k.one)+" + "+money(n)+" = "+money(tot),{bg:"#fdfbf5",fg:bad?ALERT:INKY,size:36/BIG,padX:40,a:told});mark(1190,480,0.9,!bad,told);}};}
+function ruthPic(st,p){var g=ruthPage(st,{row:p("court",0.4),litD:st.lit("debit"),litC:st.lit("credit")});st.zone(g,{debit:[2,1],credit:[3,1]});stand(IDLE+st.t,"ruth",190,{seed:3,f:0.3,name:"Ruth"});court(1090,604,1,p("court",0.4));stand(IDLE+st.t,"leo",400,{seed:1,dir:-1,f:0.5,name:"Leo"});}
+function omarPic(st,p){wall();var D=st.at==="debit",v=D?0:900*st.go;var g=record({x:48,y:36,w:1184,title:"Omar: his case",tint:K.client,cols:MONEYCOLS({d:1,c:1,litD:st.lit("debit"),litC:st.lit("credit")}),lines:3,rows:[{c:["12 April",["Pays towards his fees",p("fees",0.4)],[D?"£900":"",st.f],[D?"":"£900",st.f],[D?"-"+money(900*st.go):money(v),st.go>0?1:0,D?ALERT:null]],shake:D?wobble(st.since):0}]});
+  st.zone(g,{debit:[2,0],credit:[3,0]});stand(IDLE+st.t,"omar",190,{seed:3,f:1.2,name:"Omar"});stand(IDLE+st.t,"leo",400,{seed:1,dir:-1,f:0.5,name:"Leo"});}
+/* Both records, with a debit and a credit to put in them. st.at is where the debit went. */
+function pairPic(o){return function(st,p){wall();var cd=st.at==="cash",pd=st.at==="page",f=st.f,bad=st.phase==="why",amt=o.amt,col=bad?ALERT:null;
+  /* while they choose, a whole record lights up; once it's right, only the two columns that were used */
+  function band(rec,i){return st.phase==="right"?((rec==="cash")===cd)===(i===0)?[rec==="cash"?K.bank:K.client,0.5*f]:null:st.lit(rec);}
+  var g=two({l:{t:"Cash book",tint:K.bank,what:"Whose payment",c:[{lit:band("cash",0)},{lit:band("cash",1)}],rows:[{c:[[o.name,p(o.cue,0.4)],[cd?amt:"",f,col],[pd?amt:"",f,col]]}]},r:{t:o.name+"'s page",tint:K.client,c:[{lit:band("page",0)},{lit:band("page",1)}],rows:[{c:[[o.what,p(o.cue,0.4)],[pd?amt:"",f,col],[cd?amt:"",f,col]]}]},lines:2,rh:90});
+  st.zones={cash:[48,104,570,240],page:[662,104,570,240]};st.cells=pd?{cash:g[0].mid(2,0),page:g[1].mid(1,0)}:{cash:g[0].mid(1,0),page:g[1].mid(2,0)};
+  stand(IDLE+st.t,o.who,170,{seed:3,f:o.f,name:o.name});if(o.court)court(1100,604,1,1);else stand(IDLE+st.t,"leo",1110,{seed:1,dir:-1,f:0.5,name:"Leo"});};}
+function benPic(rows){return function(st,p){wall();var all=[],n=0;rows.forEach(function(r,i){var now=i===rows.length-1&&!r.done,c=[r.what,"","","","","",""];if(now)c[0]=[r.what,p(r.cue,0.4)];
+    if(r.done)c[r.col]=r.amt,c[3]=r.blank?st.phase==="right"?["£600",st.go]:st.phase==="why"?[money(st.n),1,ALERT]:"£ ?":r.left;
+    else if(st.at){var i2={cd:1,cc:2,bd:4,bc:5}[st.at],ok=st.at===CUR.a;c[i2]=[r.amt,st.f,ok?null:ALERT];if(ok)c[3]=[r.left,st.go];}
+    all.push({c:c});});
+  var g=dual({title:"Ben: his case",rows:all,lines:3,lit:st.phase==="ask"&&st.over?[st.over.charAt(0)==="c"?"client":"firm",0.5]:st.phase==="right"?["client",0.6]:null});
+  if(st.place)st.zone(g,{cd:[1,all.length-1],cc:[2,all.length-1],bd:[4,all.length-1],bc:[5,all.length-1]});
+  stand(IDLE+st.t,"ben",150,{seed:4,f:0.9,name:"Ben"});var now=rows[rows.length-1];if(now.what==="Court fee")court(1090,604,1,now.done?1:p("court",0.4));else stand(IDLE+st.t,"leo",1130,{seed:1,dir:-1,f:0.5,name:"Leo"});};}
+
+/* ---------- clip 1: whose money is in there? ---------- */
+var CLIENTS=[["nadia","Nadia",3300],["omar","Omar",900],["ruth","Ruth",300]];
+function ch1(t){var it=t+IDLE,q=cues(0,t),a=q.a,p=q.p;
+  function pages(o){return addUp(it,CLIENTS.map(function(c,i){return {who:c[0],name:c[1],amt:o.amt?o.amt[i]:money(c[2]),k:o.k?o.k[i]:1,a:o.a?o.a[i]:1,note:o.note,col:o.col&&o.col[i],shake:o.shake&&o.shake[i],hot:o.hot&&o.hot[i]};}),o.total||{amt:"£4,500",a:0},{signs:o.signs||0,sign:o.sign});}
+  /* what the bank can see: one figure, and a question mark over each client */
+  function bankSees(big,ask){wall();sheetBox(390,500,"Client account",K.bank);fit("In the bank",640,140,26*BIG,400,GREY,"center",440);txt("£4,500",640,226,82,700,INKY);
+    CLIENTS.forEach(function(c,i){var x=190+i*450;stand(it,c[0],x,{seed:i+2,dir:i<2?1:-1});var k=cl(ask*3-i);if(k>0)tag(x,398,"£ ?",{bg:K.client,fg:INKY,size:30,padX:30,a:k});});}
+  scenes(t,[
+  [0,function(){office();var g=p(1,"money",0.9),w=p(1,"isn't",1.5),l=leoDesk(it,{dir:t>a(1,"isn't")?1:-1}),h=visitor(it,"nadia",L(1.5,0.35,g));pay([h.f.x+20,h.f.y-20],[470,392],g,0.85,"£",90);
+    nameTag(225,190,"Nadia",p(1,"Nadia's",0.3));label(BIG>1?545:515,476,"Client account","client",p(1,"account",0.3)*(1-p(1,"But",0.3)));
+    if(w>0){person(L(1400,985,w),{who:"omar",dir:-1,s:1.6,y:604,t:it,seed:3,walk:w<1?t*8:null});person(L(1590,1165,w),{who:"ruth",dir:-1,s:1.6,y:604,t:it,seed:5,walk:w<1?t*8+1:null});}}],
+  [a(2,0)-0.3,function(){wall();var own=p(2,"own",0.4),sh=p(2,"share",0.9),money3=[];
+    CLIENTS.forEach(function(c,i){var x=190+i*450,k=p(2,c[1],0.35),h=stand(it,c[0],x,{seed:i+2,dir:i<2?1:-1,f:L(0.3,1.5,p(2,"looking",0.4)*(1-p(2,"don't",0.4))),name:c[1],nameA:k*(1-sh)});
+      if(own>0&&sh<1){X.save();X.globalAlpha*=own*(1-sh);X.strokeStyle="#7d8cab";X.lineWidth=4;X.setLineDash([12,10]);rr(L(x-140,430,sh),110,L(280,420,sh),190,12);X.stroke();X.setLineDash([]);fit("Own account?",x,L(156,206,sh),30*BIG,600,"#5b6680","center",250);X.restore();}
+      if(k>0){var up=eio(k),mx=L(h.f.x+14,x,up),my=L(h.f.y-14,own>0?256:210,up);if(own>0)my=L(210,250,own);var to=[505+i*135,216];money3.push([L(mx,to[0],sh),L(my,to[1],sh),L(0.8,0.9,up)]);}});
+    if(sh>0){X.save();X.globalAlpha*=sh;sheetBox(390,500,"One client account",K.client,0);X.restore();}money3.forEach(function(m){cash(m[0],m[1],m[2],"£");});}],
+  [a(3,0)-0.3,function(){bankSees(1,p(3,"but",1.2));}],
+  [a(4,0)-0.3,function(){theoAt(it,function(){sheetBox(400,360,"Client account",K.bank);fit("In the bank",580,140,26*BIG,400,GREY,"center",320);txt("£4,500",580,226,72,700,INKY);
+      CLIENTS.forEach(function(c,i){var y=88+i*102;blob(800,y-34,390,84,10,"#ffffff");box(800,y-34,12,84,K.client);fit(c[1],836,y+9,34,600,INKY,"left",200);txt("£ ?",1166,y+9,40,700,"#8a5a10","right");});},{face:"talk"});}],
+  [a(5,0)-0.3,function(){var each=a(5,"Each"),mon=a(5,"track");pages({a:[0,1,2].map(function(i){return P(t,each+i*0.35,each+i*0.35+0.5);}),k:[0,1,2].map(function(i){return P(t,mon+i*0.3,mon+i*0.3+0.4);}),note:"Being looked after",hot:[p(5,"called",0.4),p(5,"called",0.4),p(5,"called",0.4)]});
+    cell(["The firm's own records",p(5,"records",0.4)*(1-p(5,"Each",0.3))],640,190,44,600,"center",900);label(1096,200,"Client ledgers","client",p(5,"ledger",0.4));}],
+  [a(6,0)-0.3,function(){place("rail",paintRail);var tk=p(6,"tickets",0.5),bk=p(6,"bank",0.4),pg=p(6,"ledgers",0.9);
+    RAILS.forEach(function(r,i){var c=cl(p(6,"coats",1.1)*2.4-i*0.6),sw=Math.sin(it*1.5+i)*0.025;X.save();X.translate(r[2],96);X.rotate(sw);X.translate(0,L(-420,24,c));coat(0,0,2.05,r[3],r[4]);X.restore();
+      if(tk>0){X.save();X.globalAlpha*=tk;nameTicket(r[2]+8+sw*-90,L(258,276,tk),r[1],pg,L(1,1.12,pg),0.05-i*0.04+sw);X.restore();}});
+    label(640,50,"The rail: client account","client",bk);label(640,560,"The tickets: client ledgers","plain",pg);}],
+  [a(7,0)-0.3,function(){var s=[p(7,"£3,300",0.35),p(7,"£900",0.35),p(7,"£300",0.35)],e=p(7,"£4,500",0.4),b=p(7,"That's",0.5);
+    pages({k:s,note:"Being looked after",total:{amt:"£4,500",a:b,hot:b},signs:p(7,"Add",0.4)});
+    if(e>0&&b<0.02)tag(1096,200,"£4,500",{bg:"#fdfbf5",fg:INKY,size:46,padX:44,a:e});mark(1096,470,1.4,true,p(7,"same",0.5));}],
+  [a(8,0)-0.3,function(){var x=p(8,"If",0.3),fx=p(8,"put",0.5),bad=x>0.5&&fx<0.5;
+    pages({amt:["£3,300",bad?"£800":"£900","£300"],col:[null,bad?ALERT:null,null],shake:[0,wobble(t-a(8,"If")),0],note:"Being looked after",total:{amt:"£4,500",hot:0},signs:1,sign:bad?"\u2260":"=",hot:[0,p(8,"why",0.4)*(1-fx),0]});
+    mark(1096,470,1.4,!bad,bad?lin(t,a(8,"If")+0.2,a(8,"If")+0.7):x<=0.5?1:p(8,"put",0.5));}],
+  [a(9,0)-0.3,function(){wall();stand(it,"nadia",190,{seed:2,f:0.6,name:"Nadia"});var h=p(9,"separate",0.5),sold=p(9,"paid",0.8),W2=560;
+    [["Her case","£3,300",48,p(9,"page",0.4)],["Buying a house",money(20000*(1-sold)),672,h]].forEach(function(r,i){if(r[3]<=0)return;X.save();X.globalAlpha*=r[3];sheetBox(r[2],W2,"Nadia: "+r[0].charAt(0).toLowerCase()+r[0].slice(1),K.client);fit("Being looked after",r[2]+W2/2,140,26*BIG,400,GREY,"center",420);txt(i&&sold>=1?"Nothing left":r[1],r[2]+W2/2,226,i&&sold>=1?54:70,700,INKY);X.restore();});
+    if(t>a(9,"seller")-0.4){var se=stand(it,"seller",1090,{seed:4,dir:-1,f:1.2,name:"The seller",a:p(9,"seller",0.4)});pay([950,300],[se.f.x-14,se.f.y-10],p(9,"paid",0.9),0.95*p(9,"paid",0.2)*(1-p(9,"nothing",0.3)),"£20,000",20);}
+    if(h>0){X.save();X.globalAlpha*=h;X.translate(700,556);poly("#b9694c",[[-54,40],[-54,-28],[54,-28],[54,40]]);poly("#4f586b",[[-70,-24],[0,-82],[70,-24]]);box(-12,0,24,40,"#24506f");box(-42,-12,20,20,"#cfe0ea");box(22,-12,20,20,"#cfe0ea");X.restore();}}],
+  [a(10,0)-0.3,function(){question(0,q,10,t);}]]);}
+
+/* ---------- clip 2: building Nadia's page ---------- */
+function ch2(t){var it=t+IDLE,q=cues(1,t),a=q.a,p=q.p;
+  /* Nadia and Leo in front of the screen, with the two bank accounts beside them */
+  function act2(o){o=o||{};if(o.has!==false)banks(o.lit,o.has);var n=stand(it,"nadia",130,{seed:2,f:o.nf==null?0.35:o.nf,name:"Nadia",nameA:o.names==null?1:o.names}),l=stand(it,"leo",380,{seed:1,dir:o.ld||-1,f:o.lf==null?0.4:o.lf,name:"Leo",nameA:o.names==null?1:o.names});return {n:n,l:l};}
+  scenes(t,[
+  [0,function(){wall();nadiaPage({right:["Today: £3,300",p(1,"£3,300",0.3)],cols:{date:0,what:0,out:0,in_:0,left:0},rows:[]});act2({has:false,names:p(1,"Nadia's",0.3)});}],
+  [a(2,0)-0.3,function(){wall();var o=p(2,"out",0.3),i=p(2,"in",0.3),la=p(2,"last",0.4);nadiaPage({cols:{date:p(2,"date",0.4),what:p(2,"words",0.4),out:p(2,"amount",0.4),in_:p(2,"amount",0.4),left:la,litD:[K.client,0.45*o*(1-la)],litC:[K.client,0.45*i*(1-la)],litL:[K.client,0.45*la]},rows:[]});act2({has:false});}],
+  [a(3,0)-0.3,function(){wall();var g=p(3,"pays",0.9),v=p(3,"now",0.8);nadiaPage({cols:{litC:[K.client,0.45*p(3,"in",0.3)*(1-v)]},rows:[line3(NADIA[0],p(3,"March",0.3),p(3,"pays",0.4),p(3,"in",0.3),[money(5000*v),v>0?1:0])]});
+    var h=act2({nf:L(1.6,0.35,g),lit:p(3,"pays",1)>0.9?"client":null});pay([h.n.f.x+10,h.n.f.y-14],[BANKAT.client[0],BANKAT.client[1]-4],g,0.95*p(3,0,0.3),"£5,000",30);}],
+  [a(4,0)-0.3,function(){wall();nadiaPage({rows:[{c:NADIA[0]},line3(NADIA[1],p(4,"March",0.3),p(4,"business",0.4),0,"")]});var b=p(4,"sends",0.9),m=p(4,"£1,200",1.2,2),h=act2({lf:L(1.4,0.4,b),nf:L(0.35,1,b),names:1-p(4,"sends",0.3),lit:m>0.95?"firm":null});
+    var q2=bez([h.l.f.x-10,h.l.f.y-20],[255,430],[h.n.f.x+30,h.n.f.y-12],b);bill(q2.x,q2.y,0.62*p(4,"Leo",0.3),"Bill","£1,200");
+    pay([BANKAT.client[0],BANKAT.client[1]-4],[BANKAT.firm[0],BANKAT.firm[1]-4],m,0.95,m>0.02?"£1,200":"£5,000",70);if(m>0.02)cash(BANKAT.client[0]-72,BANKAT.client[1]-4,0.95,"£3,800");}],
+  [a(5,0)-0.3,function(){mid(0,t,p(5,"put",1.2),it);}],
+  [a(6,0)-0.3,function(){wall();var dn=p(6,"down",0.8),up=p(6,"up",0.6),bk=P(t,a(6,"wrong"),a(6,"wrong")+0.6),bad=up*(1-bk),v=bad>0?5000+1200*bad:5000-1200*dn;
+    nadiaPage({cols:{litL:[bad>0.5?ALERT:K.client,0.16+0.2*dn*(1-bad)],litC:bad>0.5?[ALERT,0.14]:null},rows:[{c:NADIA[0]},{c:["20 March","First bill paid",["£1,200",1-bad],["£1,200",bad,ALERT],[money(bk>0?6200-2400*bk:v),dn>0?1:0,bad>0.5?ALERT:null]],shake:wobble(t-a(6,"up")-0.5)}]});
+    act2({names:0,has:{client:"£3,800",firm:"£1,200"}});var k=bad>0.5?p(6,"up",0.7):dn;
+    if(k>0){X.save();X.globalAlpha*=bk>0&&bk<1?0:1;X.translate(1186,302);X.strokeStyle=bad>0.5?ALERT:GOOD;X.lineWidth=9;X.lineCap="round";X.lineJoin="round";var d=bad>0.5?-1:1;seg(0,-20*d*k,0,20*d*k);X.beginPath();X.moveTo(-14,d*20*k-d*14);X.lineTo(0,d*20*k);X.lineTo(14,d*20*k-d*14);X.stroke();X.restore();}}],
+  [a(7,0)-0.3,function(){wall();var w=p(7,"out",0.3),v=p(7,"down",1.1),b=p(7,"sends",0.8),m=p(7,"moves",1.1);nadiaPage({cols:{litD:[K.client,0.45*w*(1-v)],litL:[K.client,0.45*p(7,"what",0.4)]},rows:[{c:NADIA[0]},{c:NADIA[1]},line3(NADIA[2],p(7,"April",0.3),p(7,"bill",0.4),w,[money(3800-500*v),v>0?1:0])]});
+    var h=act2({lf:L(1.4,0.4,b),nf:L(0.35,1,b),names:0,lit:m>0.95&&w<0.5?"firm":null,has:{firm:"£1,200"}}),q2=bez([h.l.f.x-10,h.l.f.y-20],[255,430],[h.n.f.x+30,h.n.f.y-12],b);bill(q2.x,q2.y,0.62*p(7,"Leo",0.3),"Bill","£500");
+    if(m<=0.02)cash(BANKAT.client[0],BANKAT.client[1]-4,0.95,"£3,800");else{cash(BANKAT.client[0]-72,BANKAT.client[1]-4,0.95,"£3,300");pay([BANKAT.client[0]+72,BANKAT.client[1]-4],[BANKAT.firm[0]+72,BANKAT.firm[1]-4],m,0.95,"£500",70);}}],
+  [a(8,0)-0.3,function(){wall();var g=p(8,"money",0.4),d=p(9,"debit",0.7),c=p(9,"credit",0.7),glowing=t<a(9,0)?1:0;
+    nadiaPage({cols:{short:t<a(9,"CR"),d:d,c:c,litD:[K.client,0.4*(glowing?g:p(9,"debit",0.3)*(1-p(9,"You'll",0.4)))],litC:[K.client,0.4*(glowing?g:p(9,"credit",0.3)*(1-p(9,"out",0.4)))]}});act2({names:0,has:false});
+    var w1=p(8,"debit",0.35)*(1-p(9,0,0.3)),w2=p(8,"credit",0.35)*(1-p(9,0,0.3));tag(712,432,"Debit",{bg:INKY,fg:"#fff",size:36,padX:44,a:w1});tag(932,432,"Credit",{bg:INKY,fg:"#fff",size:36,padX:44,a:w2});}],
+  [a(10,0)-0.3,function(){place("desktop2",paintBoards);var c=p(10,"credit",0.4),d=p(10,"debit",0.4),band=function(k){return [K.client,0.45*k];};
+    two({y:146,rh:96,lines:2,l:{t:"Your bank statement",tint:"#dfe5f2",what:"What happened",c:[{lit:band(d)},{lit:band(c)}],rows:[{a:p(10,"wages",0.4),c:["Wages","",["£2,000",c]]},{a:p(10,"pay",0.4),c:["Shopping",["£60",d],""]}]},
+      r:{t:"Nadia's page",tint:K.client,c:[{lit:band(d)},{lit:band(c)}],rows:[{c:["Pays for fees","","£5,000"]},{c:["Bill paid","£1,200",""]}]}});}],
+  [a(11,0)-0.3,function(){question(1,q,11,t);}]]);}
+function paintBoards(){X.fillStyle=gr(0,LOW,"#a06d45","#7d5031");X.fillRect(0,0,W,LOW);X.lineWidth=2;for(var i=0;i<46;i++){X.strokeStyle="rgba(60,32,14,"+(0.08+rnd(i)*0.14)+")";var y=i*14+rnd(i*3)*10;X.beginPath();X.moveTo(0,y);X.bezierCurveTo(400,y+rnd(i+50)*26-13,800,y+rnd(i+90)*26-13,W,y+rnd(i+7)*12);X.stroke();}glow(300,40,620,"255,232,180",0.28);}
+
+/* ---------- clip 3: written down twice ---------- */
+function ch3(t){var it=t+IDLE,q=cues(2,t),a=q.a,p=q.p;
+  /* Both records. in1 and out1 are how far the £5,000 and the £1,200 have been written: [debit, credit]. */
+  function both(o){var l=o.in1||[1,1],m=o.out1||[0,0];return two({y:o.y,rh:o.rh||80,lines:o.lines||2,l:{a:o.la,t:"Cash book",tint:K.bank,what:"Whose payment",h:o.plain?["Money in","Money out"]:null,c:o.lc,rows:[{c:[["Nadia",o.row==null?1:o.row],["£5,000",l[0]],""]},{c:[["Nadia",m[2]||0],"",["£1,200",m[1]]]}]},
+      r:{a:o.ra,t:"Nadia's page",tint:K.client,c:o.rc,rows:[{c:[["Pays for fees",o.row==null?1:o.row],"",["£5,000",l[1]]]},{c:[["Bill paid",m[2]||0],["£1,200",m[0]],""]}]}});}
+  function sign(x,s,k,y){tag(x,y||72,s,{bg:"#fdfbf5",fg:INKY,size:32,padX:44,a:k});}
+  scenes(t,[
+  [0,function(){place("desktop2",paintBoards);var w=p(1,"where",0.5),mv=p(1,"But",0.8);X.save();X.translate(-307*(1-mv),0);both({y:130,la:0,ra:1});X.restore();sign(L(640,947,mv),"Whose is it?",p(1,"whose",0.4));if(w>0){X.save();X.globalAlpha*=w;X.strokeStyle="#f3e2c4";X.lineWidth=5;X.setLineDash([16,12]);rr(48,130,570,280,12);X.stroke();X.setLineDash([]);X.restore();sign(333,"Where is it?",w);}}],
+  [a(2,0)-0.3,function(){place("desktop2",paintBoards);var c=p(2,"cash",0.6),o=p(2,"Some",0.8),k=Math.cos(PI*o);sign(947,"Whose is it?",1);sign(333,"Where is it?",1);
+    both({y:130,la:o>0.5?1:0,ra:1,plain:true,in1:[1,1]});
+    if(o<=0.5){X.save();X.translate(48,L(720,130,p(2,"second",0.8)));X.scale(Math.max(0.03,k),1);X.shadowColor="rgba(20,28,50,0.4)";X.shadowBlur=18;X.shadowOffsetY=6;blob(0,0,570,280,12,"#2b3a67");X.shadowColor="transparent";box(0,14,16,252,"#1d2848");blob(110,74,380,130,8,"#fdfbf5");fit("Cash book",300,140,58,700,INKY,"center",340);X.restore();if(c<1&&c>0)glow(333,270,260,"255,232,180",0.25*Math.sin(PI*c));}
+    sign(333,"Also called: the cash sheet",p(2,"sheet",0.4),470);}],
+  [a(3,0)-0.3,function(){place("desktop2",paintBoards);
+    sheet(330,1,"Notes and coins",function(x,y){cash(x-70,y-6,1.05,"£");[[80,34],[122,12],[96,-30]].forEach(function(c,i){X.fillStyle="rgba(30,20,10,0.25)";dot(x+c[0]+3,y+c[1]+5,28);X.fillStyle=i===1?"#c9c4ba":"#d9b25a";dot(x+c[0],y+c[1],28);X.strokeStyle=i===1?"#a39d92":"#b58d38";X.lineWidth=3;X.beginPath();X.arc(x+c[0],y+c[1],21,0,TAU);X.stroke();txt("£",x+c[0],y+c[1]+1,24,700,i===1?"#6d685e":"#7d5d1d");});},"no","Not this",p(3,"isn't",0.4));
+    sheet(900,p(3,"money",0.4),"Money in the bank",function(x,y){blob(x-190,y-86,380,190,10,"#1a1f2c");blob(x-180,y-76,360,170,5,"#f3f5fa");box(x-180,y-76,360,52,K.bank);fit("Client account",x,y-49,28*Math.min(BIG,1.2),600,INKY,"center",330);txt("£4,500",x,y+36,64,700,INKY);},"bank","This",p(3,"bank",0.3));}],
+  [a(4,0)-0.3,function(){place("desktop2",paintBoards);var s=p(4,"twice",1.1),w=p(4,"where",0.4),z=p(4,"whose",0.4),de=p(4,"called",0.4),up=p(4,0,0.5);
+    var g=both({y:196,plain:true,row:lin(s,0.9,1),in1:[lin(s,0.9,1),lin(s,0.9,1)],lc:[{lit:[K.bank,0.5*w*(1-de)]},{}],rc:[{},{lit:[K.client,0.45*z*(1-de)]}]});sign(333,"Where is it?",w,150);sign(947,"Whose is it?",z,150);
+    if(s<1){var l=g[0].mid(1,0),r=g[1].mid(2,0);[l,r].forEach(function(e,i){var c=bez([640+(s>0?(i?8:-8):0),88],[640+(i?160:-160),120],e,s);chit(c.x,c.y,L(1,0.6,s)*up,"£5,000",s>0.05?null:"from Nadia");});}
+    tag(640,530,"Double entry",{bg:INKY,fg:"#fff",size:44,padX:60,a:de});}],
+  [a(5,0)-0.3,function(){theoAt(it,function(){two({small:true,rh:86,lines:2,l:{t:"Cash book",tint:K.bank,h:["Money in","Money out"],rows:[{c:["","£5,000",""]}],c:[{lit:[K.bank,0.5*p(5,"cash",0.4)]},{}]},r:{t:"Nadia's page",tint:K.client,rows:[{c:["","","£5,000"]}],c:[{},{lit:[K.client,0.45*p(5,"credit",0.4)]}]}});},{face:"talk",note:p(5,"cash",0.4)>0.5?"A credit here too?":null,arm:L(0.6,1.4,p(5,"cash",0.5))});}],
+  [a(6,0)-0.3,function(){place("desktop2",paintBoards);var d=p(6,"way",0.8);both({y:130,plain:true,lc:[{k:d,lit:[K.bank,0.55*p(6,"debit",0.3)]},{k:d}],rc:[{},{lit:[K.client,0.45]}]});sign(333,"Where is it?",1);sign(947,"Whose is it?",1);}],
+  [a(7,0)-0.3,function(){place("cloak",paintCloak);var h=p(7,"hand",1),k=p(7,"rail",0.6),g=p(7,"give",0.8),ck=person(700,{who:"clerk",dir:-1,s:1.5,y:570,t:it,seed:5,armF:g<1?L(0.7,1.4,Math.sin(PI*g)):0.7,armB:-0.7});
+    X.save();X.translate(L(520,834,h),L(250,172,h));coat(0,0,1.05,"#c4453f","#a03530");X.restore();
+    shade(810,606,400,18,0.45);blob(440,440,740,166,4,"#6b442b");for(var n=0;n<6;n++)blob(458+n*120,476,106,114,4,"#7b5135");blob(422,420,776,26,6,"#96653f");
+    var nd=visitor(it,"nadia",g>0?L(0.3,1.45,g):L(1.5,0.3,h));if(p(7,"also",0.3)>0){var c=bez([ck.f.x,ck.f.y],[470,250],[nd.f.x+14,nd.f.y-12],g);nameTicket(c.x,c.y,"Nadia",0,0.62*p(7,"also",0.3),-0.08);}
+    label(940,96,"On the rail: 1 more","bank",p(7,"rail",0.4));label(BIG>1?290:260,196,"To give back: 1 more","client",p(7,"give",0.4));tag(810,524,"One coat, two facts",{bg:"#fdfbf5",fg:INKY,size:36,padX:50,a:p(7,"two",0.4)});}],
+  [a(8,0)-0.3,function(){place("desktop2",paintBoards);chit(620,300,1.5*p(8,"£5,000",0.4)*(1-p(8,"firm",0.3)),"£5,000","from Nadia");
+    sheet(340,p(8,"firm",0.5),"In the bank",function(x,y){cash(x,y-20,1.35,"£5,000");fit("£5,000 more",x,y+92,38,600,INKY,"center",420);},"bank","Debit",p(8,"debit",0.35));
+    sheet(900,p(8,"also",0.5),"To look after for Nadia",function(x,y){X.save();X.beginPath();X.rect(x-90,y-104,180,150);X.clip();blob(x-90,y-104,180,150,8,"#ffe3b0");person(x,{who:"nadia",dir:-1,s:0.95,y:y+128,t:it,seed:2});X.restore();fit("£5,000 more",x,y+92,38,600,INKY,"center",420);},"client","Credit",p(8,"credit",0.35));}],
+  [a(9,0)-0.3,function(){place("desktop2",paintBoards);var i1=p(9,"debit",0.4),i2=p(9,"credit",0.4),o=p(9,"goes",0.4),s=p(9,"swap",0.6);
+    both({y:150,in1:[i1,i2],out1:[lin(s,0.5,1),lin(s,0,0.5),o],lc:[{lit:[K.bank,0.55*i1*(1-o)]},{lit:[K.bank,0.55*s]}],rc:[{lit:[K.client,0.45*s]},{lit:[K.client,0.45*i2*(1-o)]}]});
+    sign(640,"Money comes in",p(9,"comes",0.3)*(1-o),84);sign(640,"Money goes out",o,84);}],
+  [a(10,0)-0.3,function(){office();box(0,0,W,LOW,"rgba(247,240,228,0.8)");shade(640,606,320,20,0.4);desk(330,620);var one=p(10,0.1,0.8),two2=p(10,"each",0.8),hd=p(10,"know",0.35)*(1-p(10,"other",0.4));scales(["debit","£5,000",one],["credit",hd>0.5?"£ ?":"£5,000",two2]);}],
+  [a(11,0)-0.3,function(){mid(1,t,p(11,"debit",1.2),it);}],
+  [a(12,0)-0.3,function(){question(2,q,12,t);}]]);}
+
+/* ---------- clip 4: the other half of the page ---------- */
+function ch4(t){var it=t+IDLE,q=cues(3,t),a=q.a,p=q.p;
+  var SO=["So far","","","£3,300","","",""];
+  function strip(o){o=o||{};if(o.has!==false)banks(o.lit,o.has);var own=o.has&&o.has.only;if(o.solo)return {n:stand(it,"nadia",430,{seed:2,f:o.nf,name:"Nadia",nameA:0})};
+    var n=stand(it,"nadia",own?200:130,{seed:2,f:o.nf==null?0.35:o.nf,name:"Nadia",nameA:o.names==null?1:o.names}),e=o.expert?stand(it,"expert",560,{seed:4,dir:1,f:o.ef==null?0.4:o.ef,name:"Expert",nameA:o.names==null?1:o.names}):stand(it,"leo",370,{seed:1,dir:-1,f:0.4,name:"Leo",nameA:o.names==null?1:o.names});return {n:n,e:e};}
+  scenes(t,[
+  [0,function(){wall();dual({title:"Nadia: her case",open:p(1,"half",1),names:0,lines:3,rows:[{c:SO}]});strip({has:false,names:p(1,"Nadia's",0.3)*(1-p(1,"So",0.3))});}],
+  [a(2,0)-0.3,function(){wall();var c=p(2,"client",0.4),b=p(2,"business",0.4);dual({title:"Nadia: her case",names:1,lit:b>0?["firm",b]:["client",c],lines:3,rows:[{c:SO}]});strip({names:0,has:{client:"£3,300",firm:"£"},lit:b>0.5?"firm":c>0.5?"client":null});}],
+  [a(3,0)-0.3,function(){wall();var k=p(3,"Whose",0.4),r=p(3,"tells",0.6);dual({title:"Nadia: her case",lines:3,lit:r>0?[Math.floor((t-a(3,"tells"))/0.9)%2?"firm":"client",r]:null,rows:[{c:SO}]});
+    stand(it,"leo",190,{seed:1,f:L(0.4,1.2,k)});stand(it,"theo",1090,{seed:6,dir:-1,f:0.4,face:"think"});if(k>0){tag(640,494,"Whose money is it?",{bg:"#fdfbf5",fg:INKY,size:42,padX:56,a:k});arrow(520,456,470,372,r,-10,K.clientDk);arrow(760,456,900,372,r,-10,K.firmDk);}}],
+  [a(4,0)-0.3,function(){wall();var g=p(4,"paid",1),r=p(4,"business",0.4),d=p(5,"debit",0.4),tb=p(6,"last",0.4),v=p(6,"waiting",0.5),bk=p(7,"pays",1),c=p(7,"credit",0.4),z=p(7,"nothing",0.7),e2=t>a(7,0)-0.1;
+    dual({title:"Nadia: her case",lines:3,lit:r>0?["firm",r*(1-d)]:null,col:[6,Math.max(tb*(1-p(7,0,0.4)),z)],rows:[{c:SO},{c:[["Expert's report",r],"","","",["£450",d],"",["£450",v]]},{c:[["Pays it back",p(7,"pays",0.4)],"","","","",["£450",c],[z>=1?"£0":money(450*(1-z)),z>0?1:0]]}]});
+    var s=strip({expert:!e2,solo:e2,has:{only:"firm",firm:"£"},names:p(4,"expert's",0.3)*(1-p(4,"paid",0.3)),ef:L(0.4,1.4,g),nf:L(0.35,1.5,p(7,0,0.4)*(1-lin(bk,0.7,1))),lit:bk>0.95||r>0.5&&t<a(5,0)?"firm":null});
+    if(g>0&&!e2)pay([BANKAT.firm[0],BANKAT.firm[1]-4],[s.e.f.x+14,s.e.f.y-10],g,0.95*p(4,"firm",0.3),"£450",40);if(e2)pay([s.n.f.x+10,s.n.f.y-14],[BANKAT.firm[0]+72,BANKAT.firm[1]-4],bk,0.95*p(7,0,0.3),"£450",60);}],
+  [a(8,0)-0.3,function(){mid(2,t,p(8,"put",1.2),it);}],
+  [a(9,0)-0.3,function(){var r=p(9,"down",0.8),e=p(10,"£4,350",0.4),b=p(10,"bank",0.4),m=p(10,"too",0.5);
+    addUp(it,CLIENTS.map(function(c,i){return {who:c[0],name:c[1],amt:i===2?money(300-150*r):money(c[2]),k:[p(9,"£3,300",0.35),p(9,"£900",0.35),p(9,"Ruth's",0.35)][i],note:"Client side",hot:i===2?p(9,"down",0.3)*(1-p(10,0,0.3)):0};}),{amt:"£4,350",a:b,hot:b},{signs:p(10,0,0.4)});
+    if(e>0&&b<0.02)tag(1096,200,"£4,350",{bg:"#fdfbf5",fg:INKY,size:46,padX:44,a:e});
+    if(t<a(10,0)-0.3){var cg=p(9,"went",0.9);court(1096,604,1,p(9,"Ruth's",0.4));if(cg>0)pay([830,470],[1096,540],cg,0.95*p(9,"went",0.2)*(1-p(9,"court",0.4)),"£150",50);}
+    mark(1170,470,1.2,true,m);if(p(10,"Leo",0.4)>0)stand(it,"leo",1000,{seed:1,dir:-1,f:1.2,a:p(10,"Leo",0.4),nod:p(10,"prove",0.3)});}],
+  [a(11,0)-0.3,function(){question(3,q,11,t);}]]);}
+
+/* ---------- captions ---------- */
+var CAPS=[
+ [[0,0,"In lesson one, Nadia's money went in the client account, because Leo was looking after it for her. But Nadia isn't his only client."],
+  [0,0,"Let's say he's looking after money for three clients: Nadia, Omar and Ruth. They don't each need their own bank account. Their money can share one client account."],
+  [0,0,"The bank says there's £4,500 in that account. That's true, but the bank can't tell Leo how much of it is Nadia's."],
+  [0,0,"So how do we know whose is whose?",1],
+  [0,0,"The firm keeps its own records. Each client has a page that keeps track of their money. That page is called a client ledger."],
+  [0,0,"Think back to the cloakroom. All the coats hang on one rail, and the tickets show whose is whose. The bank account is the rail. The ledgers are the tickets."],
+  [0,0,"Nadia's page says £3,300. Omar's says £900, and Ruth's says £300. Add them up, and you get £4,500. That's the same as the bank."],
+  [0,0,"They should match. If they don't, the firm has to find out why, and put it right."],
+  [0,0,"Each job has its own page too. When Leo helped Nadia buy a house, that had a separate page. The seller has been paid now, so there's nothing left on it."],
+  [0,0,"Your turn. A different firm has £2,000 in its client account. It's looking after money for two clients, Grace and Ben. Grace's page says £1,400. How much should Ben's page say?"]],
+ [[0,0,"So how did Nadia's page get to £3,300? Let's build it, one line at a time."],
+  [0,0,"Each line has a date, a few words about what happened, and an amount. The amount goes under money out, or money in. The last column shows what's left."],
+  [0,0,"On 3 March, Nadia pays £5,000 towards her fees. That's money in, so now there's £5,000 on her page."],
+  [0,0,"On 20 March, Leo sends her a bill for £1,200. So he moves £1,200 from the client account to the business account."],
+  [0,0,"The business account has gone up by £1,200. So on Nadia's page, I'll put it under money in.",1],
+  [0,0,"So here's a quick check. If money has left, the last column should go down. If it goes up, the amount is in the wrong place."],
+  [0,0,"On 14 April, Leo sends a second bill, for £500, and moves that too. It's money out again. So £3,800 goes down to £3,300, and that's what her page says today."],
+  [0,0,"There's one more step. Firms don't write money in and money out at the top. They use the words debit and credit."],
+  [0,0,"On a client's page, money in is a credit, and money out is a debit. You'll often see them shortened to CR and DR."],
+  [0,0,"It works like your own bank statement. When your wages go in, that's a credit. When you pay for your shopping, that's a debit."],
+  [0,0,"Your turn, with Ruth's page. Leo has to pay the court £150 for her case. She's agreed that it can come out of her £300. Is the £150 a debit or a credit on her page?"]],
+ [[0,0,"Nadia's page shows whose the money is. But the firm also needs to know where it is."],
+  [0,0,"So it keeps a second record, of everything that goes in and out of the bank account. That's called the cash book. Some people call it the cash sheet."],
+  [0,0,"It isn't about notes and coins. It's a record of the money in the bank."],
+  [0,0,"So each payment is written down twice. The cash book shows where the money is, and the client's page shows whose it is. That's called double entry."],
+  [0,0,"Nadia's £5,000 is a credit on her page. So is it a credit in the cash book as well?",1],
+  [0,0,"No, it's the other way round. In the cash book, money in is a debit."],
+  [0,0,"Here's why. When you hand over your coat, the cloakroom has one more coat on its rail. But it also has one more coat to give back. That's one coat, and two different facts."],
+  [0,0,"It's the same with Nadia's £5,000. The firm has £5,000 more in the bank. It also has £5,000 more to look after for Nadia. One is a debit, and the other is a credit."],
+  [0,0,"So when client money comes in, debit the cash book, and credit the client's page. When it goes out, swap them."],
+  [0,0,"There's always one of each, for the same amount. So if you know one, you can work out the other."],
+  [0,0,"The court has been paid Ruth's £150. So I'll debit Ruth's page, and credit the cash book.",1],
+  [0,0,"Now one for you. Omar pays £900 towards his fees, before Leo has sent a bill. That needs one debit and one credit. Where does each one go?"]],
+ [[0,0,"There's one more thing to know about Nadia's page. So far, you've only seen half of it."],
+  [0,0,"This half is the client side. It's for client money. The other half is the business side, and that's for the firm's own money."],
+  [0,0,"So before you write anything down, ask the question from lesson one. Whose money is it? The answer tells you which half to use."],
+  [0,0,"Remember the expert's report? The firm paid £450 for it, out of its own money. So that goes on the business side."],
+  [0,0,"It's still Nadia's page, because it was paid for her case. And it's money out, so it's a debit."],
+  [0,0,"On this side, the last column shows what the firm is waiting to get back from her. At the moment, that's £450."],
+  [0,0,"Then Nadia pays the £450 back. That's money in, so it's a credit. Now there's nothing left to come back."],
+  [0,0,"Grace has had her bill for £1,200, and now she's paid it. The money came from a client, so I'll put it on the client side of her page.",1],
+  [0,0,"Now let's see if it all adds up. Nadia's page says £3,300, and Omar's says £900. Ruth's went down to £150 when the court was paid."],
+  [0,0,"That makes £4,350. And the bank says £4,350 too. So Leo knows exactly whose money he has, and he can prove it."],
+  [0,0,"Last one, and this time you'll fill in the page yourself. Ben is a new client. On 1 May, he pays £800 towards the costs of his case. Leo hasn't sent him a bill yet. Where does the £800 go?"]]];
+
+/* Said around the questions: answers, explanations of a wrong choice, and how to answer. Recorded as recap-1, recap-2 and so on. */
+var RECAP=["That's right. The pages have to add up to what's in the account. £1,400 for Grace and £600 for Ben makes £2,000.",
+ "£2,000 is everybody's money together. £1,400 of it is Grace's, so Ben's page can only show the rest.",
+ "£1,400 is Grace's money. Ben's page should show what's left once hers is taken away.",
+ "That adds the two figures together. But Grace's £1,400 is already part of the £2,000, so take it away instead.",
+ "Start with the £2,000 in the account, then take away Grace's £1,400. What's left is Ben's.",
+ "Let's check that with new figures. This time, there's £3,000 in the account. Grace's page says £800. How much should Ben's page say?",
+ "That's it. £800 for Grace and £2,200 for Ben makes £3,000.",
+ "Everything in the account belongs to Grace or Ben. Take Grace's £800 away from the £3,000, and the rest is Ben's.",
+ "That's right. £150 has left Ruth's money, so it's a debit. Her page goes down from £300 to £150.",
+ "A credit would take Ruth's page up to £450. But the money has gone to the court, so there's less of hers left.",
+ "Let's check that with Omar. He pays £900 towards his fees, before Leo has sent him a bill. On Omar's page, is the £900 a debit or a credit?",
+ "That's it. It's money in, so it's a credit. Omar's page goes up to £900.",
+ "A debit would mean money had left Omar's page. But he's just paid it in, so Leo has £900 to look after for him.",
+ "That's right. The bank account has £900 more, so that's a debit in the cash book. Omar's page goes up by £900, so that's a credit.",
+ "That's the way round for money going out. Omar's money is coming in, so his page should go up. It's like wages going into your own bank account: on your statement, that's a credit.",
+ "Let's check that with Grace. A firm is looking after £400 for her. It pays £80 of that to the court. Where do the debit and the credit go?",
+ "That's it. Grace has £80 less, so her page gets the debit. The bank account has £80 less, so the cash book gets the credit.",
+ "That would be right if the £80 were coming in. This time it's going out, so Grace's page should go down. It's like paying for your shopping: on your bank statement, that's a debit.",
+ "That's right. It came before the bill, so it goes on the client side. And it's money in, so it's a credit.",
+ "Leo hasn't sent Ben a bill yet. So for now, he's looking after this money for him. That makes it client money, so it goes on the client side.",
+ "You've got the right half. But Ben has just paid this money in, so his page should go up. A debit would take it down.",
+ "A week later, Leo pays the court £200 for Ben's case, out of that money. Where does the £200 go?",
+ "That's right. It's client money going out, so it's a debit on the client side.",
+ "Leo didn't use the firm's own money here. He used the money he's looking after for Ben, so stay on the client side.",
+ "You've got the right half. But the £200 has gone to the court, so Ben's page should go down. A credit would take it up.",
+ "So how much is Leo still looking after for Ben?",
+ "That's right. £800 came in and £200 went out, so there's £600 left.",
+ "That adds the £200 on. But it went to the court, so take it away.",
+ "£800 is what Ben started with. Since then, £200 has gone to the court.",
+ "£200 is what went to the court. The question is how much is left.",
+ "Start with the £800 that came in, then take away the £200 that went out.",
+ "What do you think? Should Theo do that?",
+ "Good call. But why doesn't it go under money in?",
+ "That's it. This page is about Nadia's money. £1,200 has left it, so it goes under money out. That leaves £3,800.",
+ "The amount is right. The bill was for £1,200, and that's how much moved. It's the column that's wrong.",
+ "It does need writing down. The money is still inside the firm, but it isn't Nadia's any more. Her page has to show that.",
+ "Look at what would happen. Nadia's page would go up to £6,200. But £1,200 of her money has just been used, so there should be less on her page. Theo needs stopping.",
+ "Yes, he's got it right. The money has left Ruth's page, so that's a debit. It's left the bank as well, and in the cash book that's a credit.",
+ "He's right this time. Ruth has £150 less, so her page gets a debit. The bank account has £150 less too. In the cash book, money out is a credit.",
+ "Good call. But why doesn't it go on the client side?",
+ "That's it. The bill came first, so this is the firm's own money. It goes on the business side of Grace's page.",
+ "Grace does have a page, like every other client. It's the half that's wrong.",
+ "There's nothing to split. All £1,200 pays her bill, so all of it is the firm's own money.",
+ "The money did come from a client. But Grace has already had her bill, so she's paying what she owes. That makes it the firm's own money, and Theo needs stopping.",
+ "Drag the money to a column, or click one of the buttons below.",
+ "Drag either amount to one of the records, or click one of the buttons below.",
+ "Drag the money to the right place on Ben's page, or click one of the buttons below.",
+ "Drag it, or click a button.",
+ "Have another go.",
+ "Would you stop him, or let him? Click one of the buttons.",
+ "Choose the right reason.",
+ "Type the amount in the box.",
+ "And that's the lesson. Your flashcards are ready, so let's make it stick."];
+
+/* Each clip ends with a question. type "place" is one amount to drag to a column, "pair" is a debit and a credit to drag to two records, and "amount" is typed.
+   pic draws the picture, and when gives the spoken word that brings in each amount. a is the right answer. Each wrong answer has its own recording, and the money goes back at the word "back".
+   alt is a new example, asked only after a wrong answer, so the point is tested on new facts and not just by picking the other button. */
+var DC=[["debit","Debit"],["credit","Credit"]];
+var HALVES=[["cd","Client side, debit"],["cc","Client side, credit"],["bd","Business side, debit"],["bc","Business side, credit"]];
+function pairWords(n){return [["cash","Debit the cash book, credit "+n+"'s page"],["page","Debit "+n+"'s page, credit the cash book"]];}
+var SUM1={all:2000,one:1400,names:["Grace","Ben"],cue:["£2,000","£1,400","much","Ben's"],sum:"makes"},SUM2={all:3000,one:800,names:["Grace's","Ben's"],cue:["£3,000","£800","much","Ben's"],sum:"makes"};
+var QS=[
+ {id:"q1",topic:"What the pages should add up to",
+  cite:"SRA Accounts Rules 2019, rules 8.1(a), 8.1(b) and 8.3",
+  card:["A law firm adds up the client side of every client ledger. What should the total match?","The amount in the client account. If it doesn't, the firm has to find out why and put it right."],
+  tasks:[{type:"amount",pic:sumPic(SUM1),right:1,a:600,go:"Check",ask:"How much should Ben's page say?",facts:["In the client account: £2,000","Grace's page: £1,400","No other clients"],
+    wrong:[{n:2000,why:2,because:"£2,000 is *everybody's money*"},{n:1400,why:3,because:"£1,400 is *Grace's*"},{n:3400,why:4,because:"Take it away, *don't add it on*"},{why:5,because:"£2,000, *take away £1,400*"}],
+    start:"Type *how much is Ben's*",done:"The pages *add up to the account*",good:"£1,400 and £600 makes £2,000.",
+    alt:{type:"amount",pic:sumPic(SUM2),say:6,right:7,a:2200,go:"Check",ask:"How much should Ben's page say?",facts:["In the client account: £3,000","Grace's page: £800","No other clients"],
+     wrong:[{why:8,because:"£3,000, *take away £800*"}],tell:"New figures: *how much is Ben's?*",start:"Type *how much is Ben's*",done:"The pages *add up to the account*",good:"£800 and £2,200 makes £3,000."}}]},
+ {id:"q2",topic:"Debit or credit on a client's page",
+  cite:"SRA Accounts Rules 2019, rules 5.1(b), 5.3 and 8.1(a)",
+  card:["A law firm pays a cost out of a client's money. On the client side of the ledger, is it a debit or a credit?","Debit. Money going out brings the balance down."],
+  tasks:[{type:"place",pic:ruthPic,cards:[["£150","to the court"]],when:["£150"],home:[[640,500]],btns:DC,a:"debit",right:9,goes:"down",tip:45,ask:"Is the £150 a debit or a credit on Ruth's page?",facts:["Ruth's page: £300","£150 goes to the court, out of that money"],
+    wrong:{credit:{why:10,back:"But",goes:"up",because:"The money *has gone to the court*"}},
+    start:"*Drag the £150* to a column",done:"Money out, so it's *a debit*",good:"The money has left Ruth's page, so it's a debit.",bad:"Not quite. Here's why.",
+    alt:{type:"place",pic:omarPic,cards:[["£900","from Omar"]],when:["£900"],home:[[640,500]],btns:DC,a:"credit",say:11,right:12,goes:"up",ask:"Is the £900 a debit or a credit on Omar's page?",facts:["Omar pays £900 towards his fees","No bill yet, so it's client money"],
+     wrong:{debit:{why:13,back:"But",goes:"mean",because:"He's just *paid it in*"}},tell:"£900 from Omar: *debit or credit?*",
+     start:"*Drag the £900* to a column",done:"Money in, so it's *a credit*",good:"The money has come in, so it's a credit.",bad:"Not quite. Here's why."}}]},
+ {id:"q3",topic:"Writing each payment down twice",
+  cite:"SRA Accounts Rules 2019, rules 8.1(a) and 8.1(c)",
+  card:["A client pays a law firm money before there's a bill. Which record gets the debit, and which gets the credit?","Debit the cash book, and credit the client side of the ledger."],
+  tasks:[{type:"pair",pic:pairPic({name:"Omar",who:"omar",amt:"£900",what:"Pays for fees",cue:"pays",f:1.2}),cards:[["£900","debit"],["£900","credit"]],when:["debit","credit"],home:[[500,484],[790,484]],btns:pairWords("Omar"),a:"cash",right:14,tip:46,ask:"Where do the debit and the credit go?",facts:["Omar pays in £900","No bill yet, so it's client money"],
+    wrong:{page:{why:15,back:"Omar's",because:"The money is *coming in*"}},
+    start:"*Drag the debit or the credit* to a record",done:"In: *debit the cash book*, *credit his page*",good:"The money is coming in, so debit the cash book and credit Omar's page.",bad:"Not quite. Here's why.",
+    alt:{type:"pair",pic:pairPic({name:"Grace",who:"grace",amt:"£80",what:"Court fee",cue:"court",f:0.4,court:1}),cards:[["£80","debit"],["£80","credit"]],when:["debit","credit"],home:[[500,484],[790,484]],btns:pairWords("Grace"),a:"page",say:16,right:17,ask:"Where do the debit and the credit go?",facts:["The firm is looking after £400 for Grace","£80 of that goes to the court"],
+     wrong:{cash:{why:18,back:"This",because:"The money is *going out*"}},tell:"£80 to the court: *where does each go?*",
+     start:"*Drag the debit or the credit* to a record",done:"Out: *debit her page*, *credit the cash book*",good:"The money is going out, so debit Grace's page and credit the cash book.",bad:"Not quite. Here's why."}}]},
+ {id:"q4",topic:"Choosing the client side or the business side",
+  cite:"SRA Accounts Rules 2019, rules 2.1(d), 5.1(a), 5.3 and 8.1(a)",
+  card:["What are the two halves of a client ledger for?","The client side is for client money, and the business side is for the firm's own money."],
+  tasks:[
+   {type:"place",pic:benPic([{what:"From Ben",amt:"£800",left:"£800",cue:"£800"}]),cards:[["£800","from Ben"]],when:["£800"],home:[[640,500]],btns:HALVES,a:"cc",right:19,goes:"credit",tip:47,ask:"Where does the £800 go on Ben's page?",facts:["1 May: Ben pays £800 towards the costs of his case","No bill yet"],
+    wrong:{bd:{why:20,back:"So",because:"No bill yet: *it's client money*"},bc:{why:20,back:"So",because:"No bill yet: *it's client money*"},cd:{why:21,back:"But",because:"Right half, but *money is coming in*"}},
+    start:"*Drag the £800* to the right place",done:"Client money in: *client side, credit*",good:"There's no bill yet, and it's money in. So it's a credit on the client side.",bad:"Not quite. Here's why."},
+   {type:"place",key:"f2",pic:benPic([{what:"From Ben",amt:"£800",left:"£800",col:2,done:1},{what:"Court fee",amt:"£200",left:"£600",cue:"court"}]),cards:[["£200","to the court"]],when:["£200"],home:[[640,500]],btns:HALVES,a:"cd",say:22,right:23,goes:"debit",blank:true,ask:"Where does the £200 go on Ben's page?",facts:["8 May: Leo pays the court £200 for Ben's case","It comes out of Ben's £800"],
+    wrong:{bd:{why:24,back:"He",because:"It came *out of Ben's money*"},bc:{why:24,back:"He",because:"It came *out of Ben's money*"},cc:{why:25,back:"But",because:"Right half, but *money is going out*"}},
+    tell:"£200 to the court: *where does it go?*",start:"*Drag the £200* to the right place",done:"Client money out: *client side, debit*",good:"It's client money going out. So it's a debit on the client side.",bad:"Not quite. Here's why."},
+   {type:"amount",key:"f3",pic:benPic([{what:"From Ben",amt:"£800",left:"£800",col:2,done:1},{what:"Court fee",amt:"£200",col:1,done:1,blank:1}]),say:26,right:27,a:600,go:"Check",ask:"How much is Leo still looking after for Ben?",facts:["In: £800","Out: £200, to the court"],
+    wrong:[{n:1000,why:28,because:"*Take away* the £200"},{n:800,why:29,because:"£200 *has gone since then*"},{n:200,why:30,because:"£200 is *what went out*"},{why:31,because:"£800, *take away £200*"}],
+    tell:"*How much is left?*",start:"Type *how much is left*",done:"£800 in, £200 out: *£600 left*",good:"£800 came in and £200 went out, so there's £600 left."}]}];
+
+var CHS=[{n:"01",title:"Whose money is in there?",draw:ch1},
+         {n:"02",title:"Building Nadia's page",draw:ch2},
+         {n:"03",title:"Written down twice",draw:ch3},
+         {n:"04",title:"The other half of the page",draw:ch4}];
+
+/* Spoken length of each line in seconds. Written by tools/narrate.py from the recordings. */
+var LEN=[[8.82,10.54,8.96,2.72,7.99,10.22,14.21,5.2,9.66,13.42],[6.69,10.36,8.59,10.49,7.68,7.52,16.49,8.27,8.68,7.71,14.58],[5.11,8.82,4.64,9.57,6.48,4.78,11.24,13.84,7.01,5.76,7.52,10.68],[4.78,8.17,8.08,8.03,6.22,7.94,7.57,10.0,12.82,11.98,15.46]];
+/* When each word starts, in seconds from the start of its line. Written by tools/narrate.py. */
+var WORDS={"c1-1":[0.0,0.2,0.6,1.26,1.79,2.09,2.33,2.43,2.54,2.93,3.67,4.0,4.32,4.48,4.81,5.13,5.27,5.53,6.24,6.47,6.97,7.31,7.52,7.93],"c1-2":[0.0,0.31,0.57,0.76,1.03,1.32,1.6,1.8,2.14,2.91,3.59,4.13,4.43,5.47,5.7,5.98,6.3,6.53,6.75,6.93,7.19,7.88,8.15,8.43,8.64,8.96,9.27,9.65],"c1-3":[0.0,0.22,0.5,0.8,1.1,2.95,3.05,3.24,4.4,4.72,5.42,5.6,5.72,6.0,6.28,6.55,6.93,7.16,7.44,7.56,7.74,8.05],"c1-4":[0.0,0.56,0.76,0.88,1.04,1.36,1.76,1.92],"c1-5":[0.0,0.21,0.49,0.81,1.0,1.2,2.18,2.45,2.82,3.01,3.11,3.53,3.71,4.05,4.37,4.47,4.68,5.36,5.63,5.99,6.13,6.42,6.53,7.11],"c1-6":[0.0,0.31,0.53,0.65,0.76,1.67,1.92,2.03,2.37,2.61,2.79,3.03,3.62,3.81,3.91,4.34,4.6,4.95,5.2,6.14,6.3,6.54,6.97,7.22,7.44,8.19,8.39,8.89,9.09,9.22],"c1-7":[0.0,0.51,0.84,1.1,3.53,3.97,4.28,5.63,5.86,6.19,6.48,8.29,8.56,8.75,9.2,9.38,9.51,9.72,12.38,12.72,12.86,13.18,13.38,13.5],"c1-8":[0.0,0.23,0.46,1.29,1.47,1.67,2.11,2.26,2.53,2.74,2.86,3.11,3.3,3.76,3.98,4.2,4.37],"c1-9":[0.0,0.36,0.66,0.86,1.03,1.23,1.64,2.45,2.69,3.02,3.37,3.74,3.95,4.04,4.42,4.69,4.89,4.98,5.4,6.28,6.44,6.75,6.88,7.08,7.41,7.74,8.02,8.3,8.64,8.89,9.07],"c1-10":[0.0,0.3,1.01,1.16,1.49,1.76,1.99,3.06,3.17,3.33,3.67,4.45,4.69,4.97,5.24,5.47,5.63,5.9,6.48,6.87,7.15,8.09,8.53,8.86,9.15,11.4,11.62,11.83,12.04,12.34,12.68],"c2-1":[0.0,0.3,0.52,0.74,1.22,1.54,1.72,1.86,4.17,4.48,4.77,5.08,5.35,5.65,5.82,5.92],"c2-2":[0.0,0.36,0.63,0.81,0.93,1.56,1.71,1.92,2.24,2.5,2.69,3.34,3.59,3.69,4.71,4.87,5.19,5.45,5.71,6.06,6.57,6.83,7.22,8.03,8.22,8.52,8.89,9.24,9.58],"c2-3":[0.0,0.19,0.67,1.1,1.5,1.81,2.96,3.33,3.5,4.38,4.75,5.08,5.7,5.89,6.04,6.29,7.37,7.58,7.74],"c2-4":[0.0,0.19,0.91,1.5,1.85,2.15,2.29,2.37,2.62,2.82,5.18,5.39,5.5,5.82,7.8,8.01,8.13,8.52,9.01,9.18,9.31,9.71],"c2-5":[0.0,0.32,0.56,0.96,1.12,1.28,1.56,1.76,4.16,4.48,4.68,5.2,5.72,5.92,6.08,6.32,6.8,7.2],"c2-6":[0.0,0.34,0.58,0.67,0.93,1.66,1.9,2.19,2.46,2.79,2.95,3.24,3.56,3.82,4.03,4.57,4.79,4.91,5.2,5.46,5.63,6.03,6.17,6.27,6.38,6.68],"c2-7":[0.0,0.19,0.91,1.35,1.68,2.01,2.17,2.66,3.33,3.53,4.93,5.14,5.43,5.69,6.68,7.08,7.4,7.62,8.56,8.85,10.84,11.13,11.57,11.8,14.22,14.48,14.72,14.91,15.06,15.37,15.62],"c2-8":[0.0,0.36,0.53,0.73,1.56,1.96,2.21,2.52,2.91,3.33,3.63,3.92,4.31,4.52,4.64,5.4,5.65,5.88,5.99,6.41,6.97,7.29],"c2-9":[0.0,0.2,0.27,0.64,1.33,1.7,2.01,2.23,2.32,2.97,3.2,3.52,3.94,4.16,4.32,5.33,5.57,5.84,6.03,6.21,6.61,6.73,7.43,7.74],"c2-10":[0.0,0.21,0.52,0.72,0.91,1.08,1.39,2.23,2.45,2.66,3.13,3.34,3.68,3.99,4.11,4.98,5.21,5.38,5.58,5.71,5.9,6.53,6.9,7.06],"c2-11":[0.0,0.3,0.74,0.99,1.33,2.23,2.57,2.76,2.88,3.08,3.19,3.5,4.92,5.1,5.28,6.11,6.38,6.87,7.07,7.17,7.35,7.56,7.77,7.88,8.06,9.94,10.21,10.36,11.88,12.07,12.75,12.99,13.07,13.43,13.58,13.75],"c3-1":[0.0,0.51,0.85,1.17,1.49,1.6,1.92,2.44,2.63,2.75,3.04,3.37,3.62,3.75,3.99,4.3,4.47],"c3-2":[0.0,0.31,0.45,0.77,0.88,1.35,2.12,2.3,2.68,2.83,3.15,3.33,3.48,3.69,3.8,3.91,4.16,4.84,5.17,5.43,5.58,5.97,6.61,6.86,7.17,7.42,7.54,7.7,8.06],"c3-3":[0.0,0.21,0.48,0.87,1.25,1.46,2.32,2.58,2.73,3.13,3.24,3.38,3.66,3.76,3.89],"c3-4":[0.0,0.37,0.64,1.04,1.17,1.5,1.78,2.71,2.86,3.13,3.38,3.68,3.88,3.99,4.32,4.74,4.92,5.02,5.43,5.77,6.13,6.49,6.65,7.35,7.72,8.16,8.63],"c3-5":[0.0,0.68,1.84,2.0,2.28,2.52,2.64,3.04,3.96,4.24,4.4,4.52,4.64,5.0,5.12,5.32,5.52,5.76,5.92],"c3-6":[0.0,0.38,0.58,0.69,0.88,1.04,1.66,1.82,1.93,2.25,2.6,3.01,3.4,3.63,3.8],"c3-7":[0.0,0.33,1.1,1.31,1.45,1.67,1.88,2.07,2.51,2.67,3.19,3.47,3.76,4.0,4.35,4.59,4.84,5.6,5.79,5.91,6.24,6.46,6.63,6.84,7.11,7.22,7.44,8.24,8.64,8.95,9.45,9.73,10.02,10.4],"c3-8":[0.0,0.3,0.44,0.72,0.91,1.44,3.13,3.29,3.58,3.87,5.05,5.28,5.39,5.5,6.38,6.58,6.94,7.2,8.35,8.56,8.66,8.87,9.21,9.36,10.39,10.72,10.9,11.06,11.87,12.06,12.2,12.54,12.71,12.84],"c3-9":[0.0,0.35,0.59,0.94,1.2,1.52,1.92,2.31,2.43,2.73,3.23,3.47,3.8,3.9,4.34,5.06,5.28,5.39,5.68,5.99,6.38],"c3-10":[0.0,0.33,0.69,0.87,1.01,1.44,1.61,1.74,2.01,2.81,3.03,3.16,3.31,3.6,4.12,4.28,4.47,4.75,4.93,5.08],"c3-11":[0.0,0.24,0.56,0.72,0.88,1.2,1.68,3.76,4.32,4.56,4.88,5.4,5.96,6.24,6.6,6.72,7.04],"c3-12":[0.0,0.34,0.52,0.67,1.36,1.78,2.16,3.17,3.54,3.71,4.43,4.78,5.12,5.29,5.58,5.68,6.42,6.7,7.02,7.27,7.67,7.94,8.23,8.96,9.22,9.44,9.76,10.01],"c4-1":[0.0,0.3,0.45,0.63,0.85,0.95,1.14,1.42,1.86,2.52,2.76,3.08,3.31,3.52,3.8,4.09,4.23],"c4-2":[0.0,0.34,0.69,0.93,1.04,1.45,2.08,2.33,2.51,2.93,3.71,3.89,4.11,4.42,4.66,4.82,5.24,5.86,6.06,6.32,6.44,6.57,7.08,7.44],"c4-3":[0.0,0.34,0.7,0.82,1.09,1.5,2.06,2.38,2.5,2.91,3.15,3.61,4.26,4.62,4.97,5.19,5.56,5.75,6.07,6.41,6.58,6.87,7.17,7.34],"c4-4":[0.0,0.48,0.61,1.14,1.88,2.04,2.32,2.61,4.1,4.27,4.52,4.81,4.91,5.11,5.34,6.08,6.27,6.47,6.73,6.84,6.94,7.33],"c4-5":[0.0,0.27,0.56,0.99,1.64,1.94,2.03,2.19,2.48,2.65,2.82,3.62,3.84,4.04,4.34,4.81,5.02,5.19,5.31],"c4-6":[0.0,0.21,0.43,0.8,0.93,1.21,1.52,1.85,2.02,2.15,2.47,2.61,2.97,3.08,3.3,3.56,3.79,4.47,4.68,4.81,5.29,5.72],"c4-7":[0.0,0.27,0.65,0.95,1.07,2.33,2.91,3.25,3.63,4.06,4.27,4.43,4.53,5.42,5.71,5.99,6.29,6.5,6.61,6.85],"c4-8":[0.0,0.48,0.64,0.8,0.96,1.28,1.52,3.76,4.04,4.24,4.6,4.8,5.56,5.68,6.04,6.2,6.32,6.64,7.2,7.52,7.76,7.88,8.0,8.08,8.24,8.72,9.0,9.12,9.28],"c4-9":[0.0,0.33,0.57,0.72,0.82,0.93,1.11,1.43,2.21,2.73,3.06,3.34,5.63,5.85,6.27,6.63,8.51,8.87,9.09,9.32,9.47,11.2,11.4,11.52,11.8,11.98],"c4-10":[0.0,0.3,0.64,3.6,3.79,3.89,4.18,4.53,6.83,7.75,7.98,8.28,8.54,9.18,9.47,9.74,9.88,10.53,10.76,10.88,11.09,11.42],"c4-11":[0.0,0.42,0.76,0.97,1.18,1.59,1.86,2.04,2.14,2.25,2.58,3.85,4.21,4.41,4.56,4.84,5.85,6.01,6.58,7.19,7.34,7.65,8.73,9.1,9.24,9.61,9.72,9.89,10.95,11.31,11.61,11.84,11.97,12.06,12.32,13.25,13.51,13.69,13.83,14.85],"recap-1":[0.0,0.35,1.15,1.31,1.74,1.94,2.09,2.29,2.46,2.58,2.84,2.95,3.05,4.26,5.93,6.08,6.43,6.65,7.62,7.79,8.37,8.73,10.4],"recap-2":[0.0,1.15,1.3,1.85,2.11,3.05,4.61,4.74,4.92,5.21,6.15,6.38,6.73,7.06,7.27,7.59,7.83,7.98,8.87],"recap-3":[0.0,1.65,1.92,2.48,3.32,3.71,4.06,4.27,4.47,4.76,5.17,5.45,5.75,5.9,6.27,7.11],"recap-4":[0.0,0.31,0.59,0.71,0.96,1.28,2.15,2.37,2.84,4.54,4.71,5.17,5.45,5.55,5.67,7.06,7.3,7.61,7.72,8.2,9.24],"recap-5":[0.0,0.44,0.6,0.72,1.82,1.93,2.03,2.87,3.12,3.39,3.65,4.16,6.57,6.91,7.23,7.5,8.41],"recap-6":[0.0,0.33,0.59,0.79,0.99,1.21,2.08,2.35,2.68,3.0,4.11,4.2,4.31,5.18,5.63,5.98,6.33,7.79,7.99,8.17,8.39,8.75,9.08,9.75],"recap-7":[0.0,0.41,1.24,2.11,2.26,2.66,2.88,4.35,4.53,5.05,5.4,7.06],"recap-8":[0.0,0.56,0.65,0.76,1.17,1.61,1.79,2.26,2.57,3.35,3.66,4.14,5.16,5.46,5.64,5.77,7.25,7.43,7.57,7.94,8.26,9.2],"recap-9":[0.0,0.33,1.16,2.43,2.58,2.82,3.15,3.73,3.92,4.09,4.19,5.17,5.39,5.72,5.97,6.25,6.49,7.72,7.92,9.89],"recap-10":[0.0,0.16,0.52,0.73,1.01,1.35,1.68,1.83,1.99,4.11,4.3,4.42,4.67,4.82,5.0,5.11,5.26,5.9,6.08,6.34,6.59,6.71,7.0,7.75],"recap-11":[0.0,0.31,0.57,0.73,0.91,1.56,1.73,2.1,3.11,3.47,3.66,4.39,4.74,5.08,5.25,5.49,5.63,5.72,6.69,6.98,7.44,7.99,8.21,8.35,9.32,9.45,10.02,10.26,10.36,11.33],"recap-12":[0.0,0.37,0.88,1.16,1.5,1.9,2.1,2.25,2.33,3.11,3.53,3.84,4.06,4.2,4.4,5.94],"recap-13":[0.0,0.17,0.5,0.67,0.91,1.24,1.42,1.74,2.15,2.98,3.16,3.33,3.56,3.84,3.98,4.55,4.76,5.07,5.34,6.37,6.48,6.68,6.97,7.13,7.75],"recap-14":[0.0,0.34,0.99,1.13,1.33,1.68,1.93,2.91,3.19,3.37,3.65,3.77,4.19,4.3,4.4,4.7,5.41,5.85,6.18,6.41,6.57,6.83,8.21,8.38,8.66,8.75,9.61],"recap-15":[0.0,0.37,0.49,0.7,1.02,1.18,1.44,1.75,2.76,3.26,3.56,3.76,4.12,4.41,4.63,4.81,5.18,5.41,5.63,6.35,6.61,6.86,7.41,7.69,7.91,8.09,8.31,8.59,9.36,9.53,9.74,10.32,10.67,10.76,11.66],"recap-16":[0.0,0.35,0.63,0.82,1.01,1.86,2.02,2.29,2.39,2.68,3.06,4.17,4.35,4.96,5.14,5.53,6.29,6.4,6.61,6.73,6.86,7.96,8.24,8.37,8.51,8.94,9.07,9.18,9.57,10.22],"recap-17":[0.0,0.44,0.89,1.24,1.47,2.26,2.73,2.97,3.15,3.5,3.77,3.9,4.71,4.89,5.13,5.55,5.85,6.65,7.11,7.3,7.42,7.74,7.99,8.29,8.41,9.24],"recap-18":[0.0,0.3,0.52,0.71,1.13,1.25,1.43,2.16,2.33,2.66,3.46,3.73,3.99,4.21,4.56,5.1,5.33,5.76,6.07,6.28,6.49,7.52,7.8,8.06,8.37,8.49,8.66,9.5,9.68,9.87,10.12,10.69,11.04,11.2,12.12],"recap-19":[0.0,0.31,0.65,0.82,1.04,1.33,1.45,1.81,2.02,2.12,2.38,2.48,2.58,2.95,3.69,3.9,4.09,4.42,4.83,5.04,5.21,5.31,6.22],"recap-20":[0.0,0.46,0.81,1.08,1.3,1.39,1.68,2.38,2.61,2.79,3.39,3.65,3.96,4.25,4.48,4.78,5.05,5.67,5.92,6.24,6.38,6.8,7.37,7.58,7.71,8.0,8.12,8.22,8.62,9.33],"recap-21":[0.0,0.3,0.48,0.6,0.91,1.79,2.0,2.26,2.44,2.71,2.96,3.19,3.51,4.02,4.25,4.45,4.79,5.03,5.24,5.92,6.11,6.48,6.68,6.95,7.09,7.89],"recap-22":[0.0,0.19,0.46,1.18,1.54,1.87,1.99,2.28,3.33,3.51,3.89,4.54,4.85,4.96,5.17,5.94,6.18,6.35,6.46,7.3,8.03],"recap-23":[0.0,0.35,1.09,1.33,1.71,2.0,2.31,2.58,2.74,2.9,3.03,3.45,3.55,3.67,4.08,4.83],"recap-24":[0.0,0.37,0.65,0.92,1.03,1.38,1.56,1.86,2.51,2.69,2.91,3.02,3.29,3.5,3.8,4.06,4.24,4.93,5.17,5.46,5.57,5.68,6.09,6.83],"recap-25":[0.0,0.31,0.49,0.61,0.92,1.71,1.87,1.96,2.81,2.96,3.15,3.26,3.39,3.79,3.99,4.32,4.67,4.9,5.11,5.74,5.89,6.22,6.41,6.68,6.83,7.43],"recap-26":[0.0,0.36,0.56,0.78,0.92,1.2,1.43,1.74,2.04,2.19,2.83],"recap-27":[0.0,0.34,1.22,2.11,2.36,2.53,2.74,3.58,3.83,4.3,4.47,4.74,5.82,6.64],"recap-28":[0.0,0.33,0.6,0.74,1.68,2.24,2.44,2.54,2.76,2.87,3.01,3.42,3.69,3.99,4.11,4.88],"recap-29":[0.0,1.25,1.43,1.62,1.92,2.36,3.05,3.38,3.74,4.7,4.9,5.17,5.31,5.46,6.32],"recap-30":[0.0,1.07,1.2,1.37,1.58,1.68,1.81,2.45,2.61,3.05,3.25,3.46,3.73,3.91,4.41],"recap-31":[0.0,0.37,0.51,0.65,1.62,1.8,2.08,2.59,2.86,3.13,3.38,3.5,4.46,4.63,4.9,5.62],"recap-32":[0.0,0.23,0.36,0.53,1.01,1.29,1.66,1.85,2.42],"recap-33":[0.0,0.3,0.91,1.09,1.25,1.53,1.65,1.81,2.06,2.35,2.88],"recap-34":[0.0,0.41,1.1,1.38,1.75,1.9,2.24,2.82,3.71,5.35,5.5,5.77,6.09,6.28,6.4,6.69,6.94,7.27,8.14,8.42,8.75,11.15],"recap-35":[0.0,0.21,0.56,0.72,1.43,1.59,1.82,2.02,2.21,3.89,4.1,4.37,4.5,4.75,5.58,5.91,6.06,6.4,6.65,7.38],"recap-36":[0.0,0.22,0.51,0.73,1.18,1.97,2.14,2.43,2.57,2.81,3.23,3.37,4.06,4.27,4.39,4.68,5.19,5.39,5.93,6.18,6.5,6.7,6.82,7.06,7.8],"recap-37":[0.0,0.3,0.41,0.59,0.79,1.68,2.17,2.46,2.63,2.77,2.93,3.08,5.36,5.6,7.08,7.2,7.35,7.64,7.92,8.22,8.5,9.22,9.39,9.54,9.74,9.9,10.22,10.36,10.51,11.57,12.09,12.48,13.42],"recap-38":[0.0,0.45,0.74,0.95,1.09,1.92,2.08,2.33,2.54,2.86,3.2,3.8,3.99,4.28,4.41,5.45,5.7,5.91,6.04,6.35,6.53,7.13,7.35,7.45,7.57,7.91,8.15,8.44,8.54,9.47],"recap-39":[0.0,0.31,0.58,0.82,1.66,1.97,2.24,3.74,4.39,4.63,4.78,5.12,5.39,5.51,6.61,6.77,7.01,7.41,7.67,9.28,9.67,10.73,10.91,11.03,11.37,11.91,12.25,12.76,13.03,13.15,14.12],"recap-40":[0.0,0.28,0.91,1.09,1.28,1.58,1.7,1.86,1.96,2.08,2.55,3.25],"recap-41":[0.0,0.4,1.0,1.16,1.38,1.65,2.01,2.16,2.33,2.46,2.59,2.96,3.15,3.56,3.8,4.06,4.18,4.3,4.69,4.97,5.1,5.56,6.36],"recap-42":[0.0,0.43,0.69,0.87,0.95,1.56,1.8,2.04,2.26,2.98,3.24,3.4,3.7,3.98,4.64],"recap-43":[0.0,0.34,0.65,0.78,1.74,2.06,3.71,4.0,4.16,4.77,4.98,5.19,5.31,5.47,5.67,5.83,6.33,6.66,7.38],"recap-44":[0.0,0.21,0.52,0.8,1.07,1.26,1.36,2.42,2.62,2.93,3.08,3.44,3.63,3.8,4.37,4.56,4.81,5.14,5.32,5.5,6.49,6.73,6.98,7.08,7.2,7.57,7.75,8.13,8.39,8.75,9.02,9.94],"recap-45":[0.0,0.4,0.51,0.78,0.94,1.03,1.65,1.89,2.19,2.35,2.44,2.54,2.96,3.76],"recap-46":[0.0,0.45,0.81,1.15,1.29,1.44,1.54,1.67,2.42,2.61,2.9,3.05,3.15,3.26,3.66,4.46],"recap-47":[0.0,0.38,0.51,0.74,0.87,1.01,1.26,1.58,1.74,2.11,2.75,2.98,3.27,3.41,3.52,3.65,4.03,4.83],"recap-48":[0.0,0.42,0.6,0.79,1.04,1.11,1.76],"recap-49":[0.0,0.31,0.7,1.3],"recap-50":[0.0,0.3,0.49,0.81,1.06,1.3,1.57,2.06,2.35,2.48,2.57,2.67,3.44],"recap-51":[0.0,0.41,0.56,0.87,1.39],"recap-52":[0.0,0.38,0.49,0.82,0.92,1.02,1.72],"recap-53":[0.0,0.24,0.55,0.7,1.52,1.78,2.36,2.48,2.94,3.16,3.45,3.7,3.88,4.69]};
+/* Pauses: a short breath between lines, and a longer beat before the lines listed here ("clip-line"). */
+var BREATH=0.2,BEAT={"1-2":0.6,"1-3":0.6,"1-4":0.4,"1-5":0.5,"1-6":0.7,"1-7":0.8,"1-8":0.5,"1-9":0.8,"1-10":0.9,"2-2":0.5,"2-3":0.7,"2-4":0.8,"2-5":0.5,"2-6":0.5,"2-7":0.8,"2-8":0.9,"2-9":0.5,"2-10":0.8,"2-11":0.9,"3-2":0.5,"3-3":0.6,"3-4":0.6,"3-5":0.6,"3-6":0.4,"3-7":0.7,"3-8":0.7,"3-9":0.7,"3-10":0.7,"3-11":0.7,"3-12":0.8,"4-2":0.6,"4-3":0.6,"4-4":0.7,"4-5":0.4,"4-6":0.6,"4-7":0.7,"4-8":0.8,"4-9":0.8,"4-10":0.4,"4-11":0.9};
+CAPS=CAPS.map(function(cs,i){var t=0.35;return cs.map(function(c,k){if(k)t+=BEAT[(i+1)+"-"+(k+1)]||BREATH;var r=[t,t+LEN[i][k],c[2],c[3]];t=r[1];return r;});});
+CHS.forEach(function(c,i){c.dur=CAPS[i][CAPS[i].length-1][1]+0.3;});
+var ST=[],TOTAL=0;CHS.forEach(function(c){ST.push(TOTAL);TOTAL+=c.dur;});
+
+/* What differs from lesson to lesson: where the recordings are, the lines "What do you think?" and "That's the lesson", and the picture behind the play button. */
+var SOUNDS="audio/ledger/",THINK=32,END=53,COVER=cues(0,0).a(6,"tickets")-0.1;
+function chAt(g){for(var i=CHS.length-1;i>=0;i--){if(g>=ST[i])return i;}return 0;}
+var KEYS=[
+ ["Nadia isn't *his only client*","Three clients, *one client account*","£4,500 in total. *How much is Nadia's?*","*Whose is whose?*","A page for each client: the *client ledger*","One rail, and *a ticket for each coat*","The pages *add up to the bank's figure*","If they don't match, *find out why*","A separate page *for each job*","£2,000 in the account. *How much is Ben's?*"],
+ ["Building Nadia's page, *line by line*","Each amount: *money out*, or *money in*","£5,000 from Nadia: *money in*","A bill for £1,200, so *£1,200 moves*","Put the £1,200 under *money in*?","Money has left, so *the last column goes down*","Money out again: *£3,300 left*","Two new words: *debit* and *credit*","Money in: *credit*. Money out: *debit*.","Just like *your own bank statement*","£150 to the court. *Debit or credit?*"],
+ ["Whose is it? And *where is it?*","The second record: *the cash book*","Not notes and coins: *the money in the bank*","Written down twice: *double entry*","A credit in the *cash book* as well?","In the cash book, *money in is a debit*","One coat, *two different facts*","One payment: *one debit, one credit*","In: *debit the cash book*. Out: *swap*.","Always *one of each*, for the same amount","Debit Ruth's page, *credit the cash book?*","£900 from Omar. *Where does each one go?*"],
+ ["You've only seen *half of it*","The *client side* and the *business side*","*Whose money is it?* That tells you which half","The firm's own £450: *business side*","Money out, so it's *a debit*","The firm is *waiting to get £450 back*","Paid back: *a credit*, and nothing left to come","Put Grace's £1,200 on the *client side*?","Does it all *add up*?","£4,350 on both: *it matches*","£800 from Ben, no bill yet. *Where does it go?*"]];
+function capAt(i,lt){var cs=CAPS[i];for(var k=0;k<cs.length;k++){var c=cs[k];if(lt>=c[0]&&lt<=c[1])return {idx:k,txt:c[2],key:KEYS[i][k],a:Math.min(lin(lt,c[0],c[0]+0.25),1-lin(lt,c[1]-0.25,c[1]))};}return {idx:-1,txt:"",key:"",a:0};}
+function posterOverlay(){X.save();X.fillStyle="rgba(22,29,53,0.45)";X.fillRect(0,0,W,H);
+  X.fillStyle="#fff";X.beginPath();X.arc(W/2,H/2-20,66,0,TAU);X.fill();
+  X.fillStyle=K.night;X.beginPath();X.moveTo(W/2-20,H/2-56);X.lineTo(W/2+34,H/2-20);X.lineTo(W/2-20,H/2+16);X.closePath();X.fill();X.restore();}
+function drawFrame(g,o){o=o||{};var i=chAt(g),lt=g-ST[i];FOCUS=NEXTF;NEXTF=null;
+  X.save();X.globalAlpha=1;X.lineCap="butt";X.lineJoin="miter";X.setLineDash([]);
+  CHS[i].draw(lt);
+  if(!o.poster){var cp=capAt(i,lt),k=CUR||QS[i].tasks[0],m=MIDS[MID];
+    if(cp.idx>=0&&CAPS[i][cp.idx][3])cp.txt="Theo: "+cp.txt;
+    if(o.atQ&&m){var ak=MST.q?m.askKey:m.should;(m.reasons||[]).forEach(function(r){if(r[1]&&r[1]===V.line)ak=r[2];});
+      cp={txt:V.line?RECAP[V.line-1]:ak.replace(/\*/g,""),key:V.line===m.right?m.done:V.line===m.why?m.because:ak,a:1};}
+    else if(o.atQ){var n=CAPS[i].length-1;cp={txt:CAPS[i][n][2],key:KEYS[i][n],a:1};
+      if(V.line)cp={txt:RECAP[V.line-1],key:V.tip?k.start:V.line===k.why?k.because:V.line===k.right?k.done:V.line===END?"*That's the lesson*":V.line===k.say&&k.tell?k.tell:k.start,a:1};
+      else if(k&&ACT.phase==="ask")cp={txt:k.start.replace(/\*/g,""),key:k.start,a:1};}
+    caption(cp.txt,cp.a,cp.key);}
+  if(o.poster&&(V.look||firstUnsolved()>=0))posterOverlay();else if(o.paused)pausedBadge();X.restore();}
+function pausedBadge(){X.save();X.fillStyle="rgba(22,29,53,0.28)";X.fillRect(0,0,W,LOW);X.fillStyle="rgba(22,29,53,0.85)";rr(W/2-62,LOW/2-62,124,124,62);X.fill();X.fillStyle="#fff";X.beginPath();X.moveTo(W/2-18,LOW/2-32);X.lineTo(W/2+32,LOW/2);X.lineTo(W/2-18,LOW/2+32);X.closePath();X.fill();X.restore();}
+function fmt(x){var m=Math.floor(x/60),s=Math.floor(x%60);return m+":"+(s<10?"0":"")+s;}
+
+/* =====================================================================
+   PLAYER
+   ===================================================================== */
+var vc=$("vc"),VX=vc.getContext("2d"),scale=1;
+var V={g:0,far:0,playing:false,started:false,solved:[false,false,false,false],first:[null,null,null,null],tries:[0,0,0,0],atQ:-1,mid:[false,false,false],rt:0,next:0,part:0,tip:false,look:false,narr:true,lastCap:"",raf:0,last:0,tok:0,line:0,held:false};
+function size(){var r=vc.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);CAPFS=r.width<560?46:(r.width<760?36:28);BIG=r.width<560?1.35:r.width<760?1.15:1;var w=Math.max(1,Math.round(r.width*dpr));vc.width=w;vc.height=Math.round(w*9/16);scale=vc.width/W;paint();}
+function paint(){X=VX;X.setTransform(scale,0,0,scale,0,0);
+  drawFrame(V.started?V.g:COVER,{atQ:V.atQ>=0,poster:!V.started,paused:V.started&&!V.playing&&(V.atQ<0||V.held)});ui();}
+/* The questions are part of the lesson, so the clock and the bar count the words spoken in them. Time spent
+   thinking, and help after a wrong answer, are not counted: the clock waits. Once every question has been
+   answered they aren't asked again, so they no longer count. */
+function secs(n){var w=WORDS["recap-"+n];return w[w.length-1];}
+var STOPS=MIDS.map(function(m,n){return {g:midTime(n),say:[THINK].concat(m.reasons?[m.ask]:[],m.right)};})
+  .concat(QS.map(function(q,i){var say=[];q.tasks.forEach(function(k){k.first=say.length;if(k.say)say.push(k.say);say.push(k.right);});return {g:ST[i]+CHS[i].dur,say:i===QS.length-1?say.concat(END):say};}));
+function upTo(s,n){return s.say.slice(0,n).reduce(function(t,x){return t+secs(x);},0);}
+function asked(){return V.atQ>=0||firstUnsolved()>=0;}
+function clock(g){return g+(asked()?STOPS.reduce(function(t,s){return t+(g>=s.g?upTo(s):0);},0):0);}
+function fullTime(){return TOTAL+(asked()?STOPS.reduce(function(t,s){return t+upTo(s);},0):0);}
+/* Where the clock is now, including how far through a question we are. */
+function here(){if(V.atQ>=0){var s=MID>=0?STOPS[MID]:STOPS[MIDS.length+V.atQ],n=s.say.indexOf(V.line);
+    if(n>=0)V.part=Math.max(V.part,upTo(s,n)+Math.max(0,Math.min(secs(V.line),IDLE-V.lineAt)));}
+  return clock(V.g)+(V.atQ>=0?V.part:0);}
+/* The place in the film for a time on the clock. */
+function filmAt(x){if(asked())STOPS.slice().sort(function(a,b){return b.g-a.g;}).some(function(s){var at=clock(s.g)-upTo(s);if(x<at)return false;x=x<at+upTo(s)?s.g:x-(clock(s.g)-s.g);return true;});return x;}
+function firstUnsolved(){for(var i=0;i<CHS.length;i++){if(!V.solved[i])return i;}return -1;}
+function maxG(){var u=firstUnsolved(),g=u<0?TOTAL-0.001:ST[u]+CHS[u].dur-0.001;MIDS.forEach(function(m,n){if(m.clip===u&&!V.mid[n])g=Math.min(g,midTime(n)-0.001);});return g;}
+/* How far the student may jump: back to anything already watched, never ahead of it. */
+function reach(){return Math.min(maxG(),V.far);}
+function ui(){V.far=Math.max(V.far,V.g);
+  var at=here(),all=fullTime();$("p-fill").style.width=(at/all*100).toFixed(2)+"%";$("p-seen").style.width=(Math.max(at,clock(V.far))/all*100).toFixed(2)+"%";
+  $("p-time").textContent=fmt(at)+" / "+fmt(all);
+  $("p-play").innerHTML=(V.playing||V.line&&!V.held)?"&#10074;&#10074;":"&#9654;";
+  $("p-play").setAttribute("aria-label",(V.playing||V.line&&!V.held)?"Pause":"Play");
+  $("p-play").disabled=V.atQ>=0&&!V.line;
+  script();var over=firstUnsolved()<0;$("retake").hidden=over||!V.solved[0]||V.playing||V.atQ>=0||!$("p-kept").hidden;
+  $("p-fin").hidden=!over||V.look||V.atQ>=0;$("p-look").hidden=!over||!V.look||V.atQ>=0;
+  var cur=chAt(V.g),u=firstUnsolved(),lis=$("chapters").children;
+  for(var j=0;j<lis.length;j++){var st=lis[j].querySelector(".s"),b=lis[j].querySelector("button");
+    lis[j].className=(V.started&&j===cur)?"now":"";
+    if(V.solved[j]){st.textContent="Watched";st.className="s ok";b.disabled=false;}
+    else if(j===u){st.textContent=V.started&&j===cur?"Now playing":"Up next";st.className="s next";b.disabled=false;}
+    else{st.textContent="Locked";st.className="s";b.disabled=true;}}
+}
+/* Narration is one recorded file per caption, made by tools/narrate.py. */
+/* ---------- saving ----------
+   Everything is kept in this browser. If a save fails, the page says so. */
+function store(key,val){var ok=true;try{localStorage.setItem(key,JSON.stringify(val));}catch(e){ok=false;}$("p-unsaved").hidden=ok;return ok;}
+var PROG_KEY="flk2-ledger-progress";
+/* Read something saved earlier. If it is damaged, keep a copy, say so, and start fresh. */
+function lost(what){$("p-lost").textContent=what;$("p-lost").hidden=false;}
+function fetchSaved(key,ok,what){var raw=null,v;try{raw=localStorage.getItem(key);}catch(e){}if(raw==null)return null;
+  try{v=JSON.parse(raw);}catch(e){}if(v&&ok(v))return v;
+  try{localStorage.setItem(key+"-damaged",raw);}catch(e){}lost(what);return null;}
+function stash(){store(PROG_KEY,{g:V.g,far:V.far,started:V.started,solved:V.solved,first:V.first,tries:V.tries,mid:V.mid,task:V.atQ>=0&&MID<0?V.next:V.rt,misses:MISSES,captions:FULL,narration:V.narr});}
+function unstash(){var p=fetchSaved(PROG_KEY,function(p){return typeof p.g==="number"&&[p.solved,p.first,p.tries,p.mid].every(Array.isArray);},"We couldn't read your saved place, so the lesson starts from the beginning.");
+  if(!p)return;
+  V.solved=CHS.map(function(c,i){return p.solved[i]===true;});V.first=CHS.map(function(c,i){return typeof p.first[i]==="boolean"?p.first[i]:null;});V.tries=CHS.map(function(c,i){return +p.tries[i]||0;});V.mid=MIDS.map(function(m,i){return p.mid[i]===true;});
+  if(p.misses&&typeof p.misses==="object")MISSES=p.misses;if(p.captions)setFull(true);if(p.narration===false)narration();
+  var u0=firstUnsolved(),old=u0<0?TOTAL:Math.max(p.started?p.g:0,ST[u0]);V.far=Math.min(maxG(),typeof p.far==="number"&&p.far>=0?p.far:old);
+  if(p.started&&p.g>1){V.started=true;V.g=Math.max(0,Math.min(maxG(),p.g));var i=chAt(V.g);V.rt=V.solved[i]?0:Math.min(QS[i].tasks.length-0.5,Math.max(0,+p.task||0));$("p-kept").hidden=firstUnsolved()<0;$("p-intro").hidden=true;}}
+/* A tablet can close a page in the background, so pause and save as soon as it is hidden. */
+document.addEventListener("visibilitychange",function(){if(!document.hidden)return;if(V.playing)stop();else if(V.line&&!V.held)hold();stash();});
+window.addEventListener("pagehide",stash);
+/* Alice says how to answer each question. The student can answer straight away, which cuts her short. */
+var TIP={drag:48,again:49,stop:50,why:51,amount:52},LINE=0;
+function tip(n){var at=LINE;later(300,function(){if(at!==LINE)return;recap(n,function(){});V.tip=true;ui();});}
+function quiet(){LINE++;if(V.tip){V.tip=false;V.line=0;V.held=false;AU.onended=null;$("p-sound").hidden=true;unload();}}
+var AU=new Audio();AU.preload="auto";
+/* If the browser blocks the sound, or a recording cannot load, stop and say so. Never carry on in silence. */
+function soundOff(blocked){if(!V.narr||!AU.getAttribute("src")||!(V.playing||V.line&&!V.held))return;
+  if(V.line)hold();else{stop();unload();}
+  $("p-sound-t").textContent=blocked?"Your browser has blocked the sound.":"The narration couldn't load.";$("p-retry").textContent=blocked?"Turn the sound on":"Try again";$("p-sound").hidden=false;}
+function resume(){$("p-sound").hidden=true;if(V.line){if(V.held)hold();}else play(true);}
+$("p-sound").onclick=function(e){e.stopPropagation();};
+$("p-retry").onclick=resume;
+$("p-quiet").onclick=function(){if(V.narr)narration();resume();};
+AU.addEventListener("error",function(){if(AU.error)soundOff(false);});
+AU.addEventListener("playing",function(){$("p-sound").hidden=true;});
+/* Playback speed changes the voice and the pictures together. Remembered in this browser. */
+var RATE=1,RATE_KEY="lesson-speed";
+function setRate(r){RATE=r;AU.defaultPlaybackRate=AU.playbackRate=r;$("p-speed").value=String(r);store(RATE_KEY,r);}
+(function(){var r=1;try{r=+localStorage.getItem(RATE_KEY);}catch(e){}setRate([0.75,1,1.25,1.5,1.75,2].indexOf(r)>=0?r:1);})();
+$("p-speed").onchange=function(){setRate(+this.value);};
+/* With the narration off, a screen reader reads the words instead. */
+function aloud(t){$("live").textContent=V.narr?"":t;}
+function speaking(){return !AU.paused&&!AU.ended&&!AU.error;}
+var ASK=0;
+function sound(){var ask=++ASK;if(AU.error)AU.load();AU.playbackRate=RATE;var p=AU.play();if(p&&p.catch)p.catch(function(e){if(ask===ASK&&e&&/^NotAllowed/.test(e.name))soundOff(true);});}
+function hush(){ASK++;AU.pause();}
+function unload(){hush();AU.removeAttribute("src");V.lastCap="";}
+function narrate(){var i=chAt(V.g),lt=V.g-ST[i],c=capAt(i,lt),key=i+":"+c.idx;
+  if(c.idx<0||key===V.lastCap)return;
+  V.lastCap=key;aloud(c.txt);
+  var name="c"+(i+1)+"-"+(c.idx+1);AU.src=(window.LESSON_AUDIO||{})[name]||SOUNDS+name+".mp3";sound();}
+/* The pictures follow the recording, so a slow start or a faster speed cannot put them out of step with the voice. */
+function follow(g,ng,to,dt){var e=to-ng;return e>0.3?to:Math.max(g,ng+e*Math.min(1,dt*20));}
+/* If a line runs longer than its caption, hold the picture there until the voice has nearly finished. */
+function holdFor(i,g,ng,dt){var c=capAt(i,g-ST[i]);if(c.idx<0||!speaking())return ng;
+  var l=CAPS[i][c.idx],at=ST[i]+l[1]-0.25,left=isNaN(AU.duration)?Infinity:AU.duration-AU.currentTime;
+  ng=follow(g,ng,Math.min(ST[i]+l[0]+AU.currentTime,ST[i]+l[1]+0.05),dt);
+  return (g<=at&&ng>=at&&left>0.25)?at:ng;}
+/* tap: the student pressed something, so start the next recording at once. Safari only allows sound that starts inside the tap. */
+function play(tap){if(V.atQ>=0)return;looking();if(!V.started){V.started=true;V.g=0;}
+  if(V.g>=TOTAL-0.01&&firstUnsolved()<0)V.g=0;
+  /* After a jump, start on the first word of the line. Some browsers cannot start partway through a recording that has not loaded yet. */
+  var ci=chAt(V.g),lt=V.g-ST[ci],on=capAt(ci,lt).idx;if(on>=0&&ci+":"+on!==V.lastCap)V.g=ST[ci]+CAPS[ci][on][0]+0.001;
+  if(tap){var nx=CAPS[ci].filter(function(c){return c[0]>lt;})[0];
+    if(capAt(ci,lt).idx<0&&nx&&ST[ci]+nx[0]<maxG()&&!MIDS.some(function(m,n){return !V.mid[n]&&m.clip===ci&&V.g<midTime(n)&&ST[ci]+nx[0]>=midTime(n);}))V.g=ST[ci]+nx[0]+0.001;}
+  $("p-sound").hidden=$("p-lost").hidden=$("p-kept").hidden=true;$("p-intro").hidden=true;V.playing=true;V.last=performance.now();if(AU.getAttribute("src")&&!AU.ended)sound();narrate();ui();cancelAnimationFrame(V.raf);tick(V.last);}
+/* Once every question has been answered, playing or jumping about is looking back. */
+function looking(){if(firstUnsolved()<0)V.look=true;}
+function stop(){V.playing=false;cancelAnimationFrame(V.raf);hush();paint();stash();}
+function tick(now){if(!V.playing)return;var dr=Math.min(0.1,Math.max(0,(now-V.last)/1000)),dt=dr*RATE;V.last=now;
+  var i=chAt(V.g),end=ST[i]+CHS[i].dur,ng=holdFor(i,V.g,V.g+dt,dr);
+  for(var n=0;n<MIDS.length;n++)if(!V.mid[n]&&MIDS[n].clip===i&&V.g<midTime(n)&&ng>=midTime(n)){V.g=midTime(n)-0.001;stop();openMid(n);return;}
+  if(now-V.kept>4000||!V.kept){V.kept=now;stash();}
+  if(ng>=end-0.001){
+    if(!V.solved[i]){V.g=end-0.001;stop();openQ(i);paint();return;}
+    if(i===CHS.length-1){V.g=TOTAL-0.001;stop();paint();return;}}
+  V.g=ng;narrate();paint();V.raf=requestAnimationFrame(tick);}
+/* Speak a recap line, then carry on by itself. Pause works here too. Carries on anyway if the sound cannot play. */
+function recap(n,then){var me=++LINE,tok=V.tok,name="recap-"+n,w=WORDS[name],left=w[w.length-1]+4,done=false;
+  function fin(){if(done||tok!==V.tok||me!==LINE)return;done=true;clearInterval(timer);AU.onended=AU.onerror=null;V.line=0;V.tip=false;unload();ui();then();}
+  var timer=setInterval(function(){if(tok!==V.tok||me!==LINE){clearInterval(timer);return;}if(!V.held&&(left-=0.5*RATE)<=0)fin();},500);
+  aloud(RECAP[n-1]);V.line=n;V.tip=false;V.lineAt=IDLE;V.held=false;AU.onended=fin;AU.onerror=null;AU.src=(window.LESSON_AUDIO||{})[name]||SOUNDS+name+".mp3";sound();ui();}
+function hold(){V.held=!V.held;$("p-sound").hidden=true;if(V.held)hush();else sound();paint();}
+function later(ms,f){var tok=V.tok;setTimeout(function(){if(tok===V.tok)f();},ms);}
+function seekTo(g,go){var wasQ=V.atQ>=0,had=wasQ&&MID<0&&!V.solved[V.atQ]?V.next:0,clip=V.atQ;stop();closeQ();looking();if(!V.started)V.started=true;
+  V.g=Math.max(0,Math.min(reach(),g));if(wasQ)V.rt=had;if(wasQ&&chAt(V.g)!==clip)V.rt=0;unload();paint();if(go||wasQ)play(true);}
+
+/* ---------- checkpoint questions ---------- */
+var TASK=0,CUR=null;
+/* What the student got wrong: q1 to q4 for the clips, f2 and f3 for the rest of the last question, and m0 to m2 for the surprise questions. */
+var MISSES={};
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function btn(txt,cls,fnc){var b=el("button",cls,txt);b.onclick=fnc;return b;}
+var IDR=0;
+function idle(now){if(V.atQ<0)return;var dr=Math.min(0.1,Math.max(0,(now-V.last)/1000)),n=IDLE+dr*(V.line?RATE:1);if(!V.held)IDLE=V.line&&speaking()?follow(IDLE,n,V.lineAt+AU.currentTime,dr):n;V.last=now;paint();IDR=requestAnimationFrame(idle);}
+function wake(){cancelAnimationFrame(IDR);V.last=performance.now();IDR=requestAnimationFrame(idle);}
+/* The question on the screen. phase is "" while it is told, then "ask", "right" or "why". at is when that began, and line is the recording being played since then.
+   pick is the place chosen, and n the amount typed. */
+var ACT={phase:"",at:0,line:0,lineAt:0,pick:null,n:0};
+/* The amount being dragged: which one, where it is, what it is over, and where it was let go. */
+var CARD={i:-1,x:0,y:0,over:null,from:null,at:0},ZONES={};
+function act(phase,pick,n){ACT={phase:phase,at:IDLE,line:0,lineAt:0,pick:pick||null,n:n||0};}
+function speak(n,then){ACT.line=n;ACT.lineAt=IDLE;recap(n,then);}
+function one(){return 1;}
+/* Draw a question. In a clip, q and line are that clip's cues, and the question is still being told. */
+function question(i,q,line,t){var on=V.atQ===i&&CUR,k=on?CUR:QS[i].tasks[0],now=IDLE,ph=on?ACT.phase:"",z=now-ACT.at,n=on?ACT.line:0,words=n?RECAP[n-1]:"",s=now-ACT.lineAt;
+  function at(w,j){return said("recap-"+n,words,w,j)-0.1;}
+  function cue(w,d,j){if(!n)return 0;var b=at(w,j);return P(s,b,b+(d||0.5));}
+  var told=!on?function(w,d,j){return q.p(line,w,d,j);}:ph===""?cue:one,w=ph==="why"&&k.type!=="amount"?k.wrong[ACT.pick]:null,back=w?cue(w.back,0.7):0,land=lin(z,0.42,0.55);
+  var st={phase:ph,t:on?0:t,n:ACT.n,p:cue,at:ph==="right"||ph==="why"?ACT.pick:null,f:ph==="right"||ph==="why"?land*(1-lin(back,0,0.3)):0,go:0,since:-1,over:CARD.over,zones:{},cells:{},
+    lit:function(id){var a=ph==="ask"?(CARD.over===id?0.6:0.2+0.06*Math.sin(now*3)):ph==="right"&&ACT.pick===id?0.5:0;return a?[id==="cash"?K.bank:K.client,a]:null;},
+    zone:function(g,m){Object.keys(m).forEach(function(id){st.zones[id]=g.col(m[id][0]);st.cells[id]=g.mid(m[id][0],m[id][1]);});}};
+  st.place=k.type==="place";
+  if(ph==="right")st.go=k.type==="amount"?1:k.blank||!k.goes?0:cue(k.goes,0.8);
+  if(w&&w.goes){st.go=cue(w.goes,0.8)*(1-lin(back,0,0.3));if(cue(w.goes)>0)st.since=s-at(w.goes);}
+  k.pic(st,told);if(on)ZONES=st.zones;
+  if(k.type==="amount")return;
+  var free=ph==="ask"&&CARD.i<0&&!CARD.from;
+  if(ph==="ask"){Object.keys(st.zones).forEach(function(id){var b=st.zones[id],hot=CARD.over===id;X.save();X.strokeStyle=hot?"#2b3a67":"#6d7fae";X.lineWidth=hot?6:3;if(!hot)X.setLineDash([12,9]);rr(b[0]+4,b[1]+4,b[2]-8,b[3]-10,10);X.stroke();X.restore();});
+    if(free)k.home.forEach(function(h){nudge(h[0],h[1]-66);});}
+  k.cards.forEach(function(c,j){var h=k.home[j],x=h[0],y=h[1],size=1,col=null;
+    if(ph==="")size=told(k.when[j],0.4);
+    else if(ph==="ask"){if(CARD.i===j){x=CARD.x;y=CARD.y;size=1.06;}else if(CARD.from&&CARD.from[2]===j){var b=eio((now-CARD.at)/0.4);x=L(CARD.from[0],h[0],b);y=L(CARD.from[1],h[1],b);if(b>=1)CARD.from=null;}else if(free)y+=Math.sin(now*2.2+j)*4;}
+    else{var id=j?Object.keys(st.cells).filter(function(e){return e!==ACT.pick;})[0]:ACT.pick,to=st.cells[id],f0=ACT.start&&ACT.start[2]===j?ACT.start:h,e2=eio(z/0.45);x=L(L(f0[0],to[0],e2),h[0],back);y=L(L(f0[1],to[1],e2),h[1],back);size=L(L(1,0.62,e2),1,back);if(land>=1&&back<=0)return;}
+    chit(x,y,size,c[0],c[1],col);});}
+/* small arrows that show the amount can be dragged upwards */
+function nudge(x,y){for(var n=0;n<3;n++){var f=(IDLE*0.7+n/3)%1;X.save();X.globalAlpha*=Math.sin(f*PI)*0.85;X.strokeStyle="#2b3a67";X.lineWidth=6;X.lineCap="round";X.lineJoin="round";X.translate(x,y-f*44);X.beginPath();X.moveTo(-12,6);X.lineTo(0,-5);X.lineTo(12,6);X.stroke();X.restore();}}
+/* V.rt is the question to come back to, and V.next is the one to save: 1 means the second question of the clip, and 0.5 more means its new example. */
+function openQ(i){var r=V.rt||0,k=QS[i].tasks[Math.floor(r)];V.atQ=i;TASK=Math.floor(r);V.rt=0;V.part=upTo(STOPS[MIDS.length+i],k.first);wake();begin(i,r%1&&k.alt?k.alt:k);}
+/* Save a right answer before Alice explains it, so closing the page while she talks cannot lose it. */
+function accepted(i,k){V.next=k.missed&&k.alt?TASK+0.5:TASK+1;if(V.next===QS[i].tasks.length){V.solved[i]=true;if(V.first[i]===null)V.first[i]=!MISSES[QS[i].id];if(i===CHS.length-1)addCards();}stash();}
+/* Start a question. If it wasn't already told at the end of the clip, Alice tells it first. */
+function begin(i,k){CUR=k;k.missed=!!(k.alt&&MISSES[k.key||QS[i].id]);V.next=TASK+(QS[i].tasks[TASK]===k?0:0.5);stash();
+  if(!k.say){showTask(i);return;}
+  $("qpanel").hidden=true;act("");$("screen").scrollIntoView({block:"start",behavior:"smooth"});speak(k.say,function(){showTask(i);});}
+/* The next task, the next clip or the deck. Nobody has to press a button to carry on. */
+function onward(i){if(CUR.missed&&CUR.alt){begin(i,CUR.alt);return;}
+  if(TASK+1<QS[i].tasks.length){TASK++;begin(i,QS[i].tasks[TASK]);return;}
+  if(i<CHS.length-1){closeQ();V.g=ST[i+1];unload();play();stash();}
+  else recap(END,function(){closeQ();V.g=0;V.started=V.look=false;stash();ui();buildDeck();});}
+/* The question is on the screen and in the panel below, with the facts, until it is answered. */
+function showTask(i){var k=CUR,p=$("qpanel");p.innerHTML="";p.hidden=false;act("ask");CARD={i:-1,x:0,y:0,over:null,from:null,at:0};
+  var fs=el("ul","facts");k.facts.forEach(function(f){var m=/^([^:]+): (.+)$/.exec(f),li=el("li");if(m)li.appendChild(el("b",null,m[1]+": "));li.appendChild(document.createTextNode(m?m[2]:f));fs.appendChild(li);});p.appendChild(fs);p.appendChild(el("p","qtext",k.ask));
+  var body=el("div","task"),say=el("div","say");say.setAttribute("role","status");p.appendChild(body);p.appendChild(say);
+  /* the picture shows what the answer does, so bring it back into view on a small screen */
+  function tell(ok,txt){body.innerHTML="";say.appendChild(el("div","verdict "+(ok?"good":"bad"),txt));$("screen").scrollIntoView({block:"start",behavior:"smooth"});}
+  if(k.type==="amount")amount(i,k,body,tell);
+  else{k.drop=function(id,start){if(ACT.phase!=="ask")return;quiet();V.tries[i]++;var ok=id===k.a;act(ok?"right":"why",id);ACT.start=start;
+      if(ok){accepted(i,k);tell(true,k.good);later(500,function(){speak(k.right,function(){later(350,function(){onward(i);});});});}
+      else{var w=k.wrong[id];k.why=w.why;k.because=w.because;MISSES[k.key||QS[i].id]=k.missed=true;stash();tell(false,k.bad);later(500,function(){speak(w.why,function(){showTask(i);});});}};
+    body.appendChild(el("span","hint",k.type==="pair"?"Drag either amount to a record, or click one:":"Drag the money to a column, or click one:"));
+    k.btns.forEach(function(b){body.appendChild(btn(b[1],"chipb",function(){k.drop(b[0]);}));});
+    tip(k.missed?TIP.again:k.tip||TIP.drag);}
+  ui();$("screen").scrollIntoView({block:"start",behavior:"smooth"});}
+/* A box for the amount. Each kind of wrong answer has its own explanation, then the student tries again. */
+function amount(i,k,body,tell){var f=el("form","blank amt"),lab=el("label",null,"£"),inp=el("input"),say=el("span","hint","Type the amount.");say.setAttribute("role","status");
+  inp.setAttribute("aria-label","Amount in pounds");inp.inputMode="decimal";inp.autocomplete="off";lab.appendChild(inp);f.appendChild(lab);f.appendChild(el("button","btn",k.go));f.appendChild(say);body.appendChild(f);
+  f.onsubmit=function(e){e.preventDefault();var v=inp.value.replace(/[£,\s]/g,"");if(!v)return;if(!/^\d+(\.\d{1,2})?$/.test(v)){say.textContent="Type a number, such as 250.";return;}
+    quiet();V.tries[i]++;v=+v;
+    if(v===k.a){accepted(i,k);tell(true,k.good);act("right",null,v);speak(k.right,function(){later(350,function(){onward(i);});});return;}
+    var w=k.wrong.filter(function(x){return x.n===v||x.n==null;})[0];k.why=w.why;k.because=w.because;
+    MISSES[k.key||QS[i].id]=k.missed=true;stash();tell(false,"Not quite. Here's why.");act("why",null,v);speak(w.why,function(){showTask(i);});};
+  tip(k.missed?TIP.again:TIP.amount);inp.focus({preventScroll:true});}
+/* Drag the amount on the picture itself. With one amount to place, tapping a column works too. */
+(function(){var at=function(e){var r=vc.getBoundingClientRect();return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];},tap=null;
+  function live(){return V.atQ>=0&&CUR&&CUR.type!=="amount"&&ACT.phase==="ask"&&MID<0;}
+  function on(p){var n=-1;CUR.home.forEach(function(h,j){if(Math.abs(p[0]-h[0])<150&&Math.abs(p[1]-h[1])<80)n=j;});return n;}
+  function zone(p){return Object.keys(ZONES).filter(function(id){var b=ZONES[id];return p[0]>b[0]&&p[0]<b[0]+b[2]&&p[1]>b[1]-20&&p[1]<b[1]+b[3]+20;})[0]||null;}
+  /* the debit and the credit always go to different records, so placing one places the other */
+  function placed(id,j){return j?Object.keys(ZONES).filter(function(z){return z!==id;})[0]:id;}
+  vc.addEventListener("pointerdown",function(e){if(!live())return;var p=at(e),j=on(p);if(j<0){tap=CUR.type==="place"?zone(p):null;return;}tap=null;CARD={i:j,x:p[0],y:p[1],over:null,from:null,at:0};vc.setPointerCapture(e.pointerId);e.preventDefault();});
+  vc.addEventListener("pointermove",function(e){if(!live()){vc.style.cursor="";return;}var p=at(e);vc.style.cursor=CARD.i>=0?"grabbing":on(p)>=0?"grab":CUR.type==="place"&&zone(p)?"pointer":"default";if(CARD.i>=0){CARD.x=p[0];CARD.y=p[1];CARD.over=zone(p);}});
+  function end(e){var up=e.type==="pointerup",j=CARD.i,z=j>=0?CARD.over:tap,was=[CARD.x,CARD.y,j];tap=null;CARD.i=-1;CARD.over=null;
+    if(up&&z&&live())CUR.drop(j>0?placed(z,j):z,j>=0?was:null);else if(j>=0){CARD.from=was;CARD.at=IDLE;}}
+  vc.addEventListener("pointerup",end);vc.addEventListener("pointercancel",end);
+  vc.addEventListener("touchstart",function(e){if(live()&&CARD.i>=0)e.preventDefault();},{passive:false});})();
+function closeQ(){V.tok++;LINE++;V.part=0;V.tip=false;V.line=0;V.held=false;AU.onended=null;V.atQ=-1;TASK=0;CUR=null;act("");MID=-1;$("gap").className="gap";["qpanel","gap"].forEach(function(id){$(id).hidden=true;$(id).innerHTML="";});}
+/* ---------- the surprise questions ---------- */
+function midTime(n){var m=MIDS[n];return ST[m.clip]+CAPS[m.clip][m.line-1][1]+0.1;}
+function openMid(n){V.atQ=MIDS[n].clip;MID=n;V.part=0;MST={phase:"",at:IDLE};wake();stash();$("screen").scrollIntoView({block:"start",behavior:"smooth"});recap(THINK,function(){askMid();});}
+function askMid(again){var m=MIDS[MID],g=$("gap");g.innerHTML="";g.className="gap mid";g.hidden=false;MST.phase="";
+  [["stop","Stop him"],["go","Let him"]].forEach(function(c){g.appendChild(btn(c[1],"btn "+c[0],function(){quiet();g.hidden=true;
+    if(c[0]!==m.ok){MST={phase:"why",at:IDLE};MISSES["m"+MID]=true;stash();recap(m.why,function(){askMid(true);});}
+    else if(m.reasons){MST.q=true;recap(m.ask,askWhy);}
+    else midDone();}));});tip(again?TIP.again:TIP.stop);ui();}
+function midDone(){var m=MIDS[MID];V.mid[MID]=true;stash();MST={phase:"right",at:IDLE};recap(m.right,function(){later(350,function(){var x=midTime(MID)+0.05;closeQ();V.g=x;unload();play();stash();});});}
+/* Stopping Theo could be a lucky guess, so the student also picks the reason. */
+function askWhy(){var m=MIDS[MID],g=$("gap"),bs;g.innerHTML="";g.className="gap why";g.appendChild(el("p",null,m.askKey.replace(/\*/g,"")));
+  bs=m.reasons.map(function(r){var b=btn(r[0],"",function(){quiet();bs.forEach(function(x){x.disabled=true;});
+      if(!r[1]){b.className="yes";later(600,function(){g.hidden=true;midDone();});return;}
+      b.className="no";MISSES["m"+MID]=true;stash();recap(r[1],function(){bs.forEach(function(x){x.disabled=x.className==="no";});tip(TIP.again);});});
+    g.appendChild(b);return b;});
+  g.hidden=false;tip(TIP.why);ui();}
+/* ---------- build chapter list + checkpoints ---------- */
+(function(){var h="";CHS.forEach(function(c,i){h+='<li><button data-i="'+i+'"><span class="n">'+c.n+'</span><span class="t">'+c.title+'</span><span class="s"></span></button></li>';});
+  $("chapters").innerHTML=h;
+  Array.prototype.forEach.call($("chapters").querySelectorAll("button"),function(b){b.addEventListener("click",function(){seekTo(ST[parseInt(b.dataset.i,10)],true);});});
+  })();
+
+$("p-play").onclick=function(){if(V.line)hold();else if(V.playing)stop();else play(true);};
+$("screen").onclick=function(){if(V.atQ>=0)return;if(V.playing)stop();else play(true);};
+$("p-replay").onclick=function(){seekTo(ST[chAt(V.g)],true);};
+function narration(){V.narr=!V.narr;$("p-narr").textContent=V.narr?"Narration on":"Narration off";$("p-narr").classList.toggle("off",!V.narr);AU.muted=!V.narr;if(!V.narr)setFull(true);stash();}
+$("p-narr").onclick=function(){if($("p-sound").hidden)narration();else $("p-quiet").onclick();};
+function setFull(on){FULL=on;$("p-full").textContent=on?"Captions on":"Captions off";$("p-full").classList.toggle("off",!on);stash();paint();}
+$("p-full").onclick=function(){setFull(!FULL);};
+var NOPE=0;
+$("p-bar").onclick=function(e){var r=$("p-bar").getBoundingClientRect(),x=(e.clientX-r.left)/r.width*fullTime(),g;if(!V.started&&firstUnsolved()>=0)return;
+  if(x<=Math.max(clock(reach()),here())){$("p-nope").hidden=true;g=filmAt(x);if(g<=reach())seekTo(g,V.playing);return;}
+  $("p-nope").hidden=false;clearTimeout(NOPE);NOPE=setTimeout(function(){$("p-nope").hidden=true;},2500);};
+window.addEventListener("resize",size);
+function redo(){SETS={};size();}
+/* Every question is asked again. The flashcards stay. */
+$("retake").onclick=$("p-again").onclick=$("look-retake").onclick=$("fin-retake").onclick=function(){V.look=false;V.solved=CHS.map(function(){return false;});V.first=CHS.map(function(){return null;});V.tries=CHS.map(function(){return 0;});V.mid=MIDS.map(function(){return false;});MISSES={};SHOWN=-2;V.far=0;seekTo(0,true);};
+$("p-fin").onclick=function(e){e.stopPropagation();};$("fin-look").onclick=function(){play(true);};
+/* ---------- the words, to read or to jump back to ---------- */
+var SHOWN=-2;
+function script(){var u=firstUnsolved(),box=$("script");if(box.hidden)return;if(u!==SHOWN){SHOWN=u;fillScript(u,box);}
+  var lim=reach();Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){var no=+b.dataset.g>lim;if(b.disabled!==no)b.disabled=no;});}
+function fillScript(u,box){box.innerHTML="";
+  CHS.forEach(function(c,i){box.appendChild(el("h3",null,c.title));if(u>=0&&i>u){box.appendChild(el("p","hint","Opens when you reach this clip."));return;}
+    CAPS[i].forEach(function(l){var b=btn("","",function(){seekTo(ST[i]+l[0],true);$("screen").scrollIntoView({block:"start",behavior:"smooth"});});b.dataset.g=ST[i]+l[0];b.appendChild(el("b",null,l[3]?"Theo":"Alice"));b.appendChild(el("span",null,l[2]));box.appendChild(b);});});}
+$("p-script").onclick=function(){var b=$("script");b.hidden=!b.hidden;$("p-script").setAttribute("aria-expanded",String(!b.hidden));SHOWN=-2;script();};
+(function(){var w=$("st-watch"),b=$("p-big"),go=w.requestFullscreen||w.webkitRequestFullscreen;b.hidden=!go||!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+  function on(){return document.fullscreenElement||document.webkitFullscreenElement;}
+  b.onclick=function(){if(on())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else go.call(w);};
+  ["fullscreenchange","webkitfullscreenchange"].forEach(function(e){document.addEventListener(e,function(){b.textContent=on()?"Exit full screen":"Full screen";w.classList.toggle("full",!!on());size();});});})();
+document.addEventListener("keydown",function(e){if($("st-watch").hidden||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;
+  if(e.key===" "){e.preventDefault();$("p-play").click();}else if(e.key==="ArrowLeft"&&V.atQ<0)seekTo(V.g-5,V.playing);else if(e.key==="ArrowRight"&&V.atQ<0&&V.g+5<=reach())seekTo(V.g+5,V.playing);});
+unstash();
+/* Canvas text does not trigger font loading by itself, so ask for each weight. */
+function dress(){if(document.fonts&&document.fonts.load)Promise.all([300,400,500,600,700].map(function(w){return document.fonts.load(w+" 20px Outfit");})).then(redo,redo);}
+dress();$("font").addEventListener("load",dress);
+size();
+
+/* =====================================================================
+   DECK, REVIEW, FEEDBACK
+   ===================================================================== */
+var CORE=[
+ ["A law firm's client account holds money for lots of clients. How does the firm know how much belongs to each one?","From the client ledgers. Each client has a page that keeps track of their money."],
+ ["A law firm acts for one client on two separate jobs. How many client ledgers does it need?","Two. Each job has its own page."],
+ ["On the client side of a client ledger, money coming in is a ____.","Credit"],
+ ["What does a law firm's cash book keep a record of?","The money going in and out of the bank account."],
+ ["A law firm pays a court fee out of a client's money. Which record gets the debit, and which gets the credit?","Debit the client side of the ledger, and credit the cash book."],
+ ["What does double entry mean?","Each payment is written down twice, as one debit and one credit, for the same amount."],
+ ["A law firm sends a client a bill, then moves that amount out of the client account. On the client side of the ledger, is it a debit or a credit?","Debit. The money has left what the firm is looking after for the client."],
+ ["A law firm pays a client's expert £450 out of its own money. Where does it go on the client's ledger?","On the business side, as a debit."],
+ ["You've written down client money going out, but the balance on the client side has gone up. What's wrong?","It's in the wrong column. Money going out should bring the balance down."]];
+/* Extra practice. A card joins the deck only if the student got that point wrong. [misses it answers, front, back] */
+var EXTRA=[
+ [["q1"],"A law firm's client account has £5,000 in it, for two clients. One client's page says £3,500. What should the other one say?","£1,500. The two pages have to add up to the £5,000 in the account."],
+ [["q1"],"The client ledgers add up to £9,000, but the bank says there's £9,400 in the client account. What does the firm have to do?","Find out why they don't match, and put it right."],
+ [["q2","m0"],"A client's ledger shows £900 on the client side. The firm pays the court £200 out of it. Debit or credit, and what's left?","Debit, and £700 is left."],
+ [["q2","m0"],"On your own bank statement, your wages are a credit. Is money coming in a debit or a credit on the client side of a ledger?","Credit. It works the same way as your statement."],
+ [["m0"],"A law firm moves £1,200 to the business account to pay a client's bill. Why isn't that money in on the client side of the ledger?","It has left the client's money. The client side only shows what the firm is still looking after."],
+ [["q3","m1"],"Client money comes in. Why is it a debit in the cash book, but a credit on the client's page?","They show two different facts. The firm has more in the bank, and it has more to look after for the client."],
+ [["q3","m1"],"A law firm pays an expert £300 out of a client's money. What are the debit and the credit?","Debit the client side of the ledger, and credit the cash book."],
+ [["q4","m2"],"A client pays a bill that a law firm has already sent. Which side of the client's ledger does the payment go on?","The business side. It's the firm's own money."],
+ [["q4"],"A client pays a law firm £650 towards costs, before any bill. Which side of the ledger does it go on, and is it a debit or a credit?","The client side, as a credit."],
+ [["f2","f3"],"A client pays in £1,000 before any bill. The firm then pays the court £350 of it. What are the two entries on the client side, and what's left?","A credit of £1,000 and a debit of £350, which leaves £650."]];
+/* Shown on every card, so it can be placed in a deck that covers the whole exam. */
+var TOPIC="Solicitors' Accounts: the ledger";
+var S={queue:[],log:[],shown:false,use:null};
+function show(id){["st-watch","st-cards","st-review","st-done"].forEach(function(k){$(k).hidden=(k!==id);});}
+function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i].className=i<n?"done":(i===n?"on":"");}}
+function tile(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
+/* What the student knew and what they found harder, in plain words. */
+var POINTS=[["What the pages should add up to",["q1"]],["Debit or credit on the client side",["q2","m0"]],["Writing each payment down twice",["q3","m1"]],["Choosing the client side or the business side",["q4","m2"]],["Filling in a page yourself",["f2","f3"]]];
+function gapsHtml(){return POINTS.map(function(p){var ok=!p[1].some(function(k){return MISSES[k];});return '<li class="'+(ok?"yes":"more")+'"><b>'+(ok?"You knew this":"Needs more work")+'</b>'+p[0]+'</li>';}).join("");}
+/* The card bank is kept in this browser (localStorage), including your edits and the schedule.
+   Scheduling follows the usual Anki pattern: short learning steps, then growing intervals. */
+var DECK_KEY="flk2-ledger-deck",MIN=60000,DAY=86400000;
+function allCards(){var a=[];QS.forEach(function(q){a.push({id:q.id,front:q.card[0],back:q.card[1],from:"Checkpoint"});
+    (q.tasks||[]).forEach(function(k,n){if(k.card)a.push({id:q.id+"-"+n,front:k.card[0],back:k.card[1],from:"Checkpoint"});});});
+  return a
+  .concat(CORE.map(function(c,i){return {id:"core"+(i+1),front:c[0],back:c[1],from:"From the lesson"};}))
+  .concat(EXTRA.map(function(c,i){return {id:"extra"+(i+1),front:c[1],back:c[2],from:"Extra card",needs:c[0]};}));}
+function needed(c){return !c.needs||c.needs.some(function(k){return MISSES[k];});}
+var BANK=(function(){var bad="Some of your saved flashcards couldn't be read, so they've gone back to the original wording and start again as new.",all={};
+  var b=fetchSaved(DECK_KEY,function(b){return typeof b==="object"&&!Array.isArray(b);},"We couldn't read your saved flashcards. You'll get a new set when you finish the lesson.")||{};
+  Object.keys(b).forEach(function(id){var m=b[id];if(m&&["new","learn","review"].indexOf(m.state)>=0&&isFinite(m.due)&&typeof m.due==="number"&&(m.front==null||typeof m.front==="string")&&(m.back==null||typeof m.back==="string"))all[id]=m;else{all[id]={state:"new",due:Date.now()};lost(bad);}});return all;})();
+function keep(){return store(DECK_KEY,BANK);}
+function built(){return Object.keys(BANK).length>0;}
+function view(id){var o=allCards().filter(function(c){return c.id===id;})[0],m=BANK[id];
+  return {id:id,from:o.from,front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
+/* A card never comes back before the time on its button. soon: also count cards still being learned that are due within 20 minutes. */
+function has(id){return BANK[id];}
+function dueIds(soon){var now=Date.now();return allCards().map(function(c){return c.id;}).filter(function(id){var m=has(id);return m&&(m.due<=now||soon&&m.state==="learn"&&m.due<=now+20*MIN);})
+  .sort(function(a,b){return BANK[a].due-BANK[b].due;});}
+function sortQueue(){var now=Date.now();function rank(id){var m=BANK[id];return m.due>now?2:m.state==="learn"?0:1;}
+  S.queue=S.queue.map(function(id,i){return [id,i];}).sort(function(a,b){var x=rank(a[0]),y=rank(b[0]);return x-y||(x===1?a[1]-b[1]:BANK[a[0]].due-BANK[b[0]].due);}).map(function(q){return q[0];});}
+/* What each grade would do to a card: returns its next state. */
+function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease||2.5},wait;
+  if(m.state!=="review"){
+    if(g===3){n.state="review";n.ivl=Math.max(4,n.ivl);}
+    else if(g===2&&n.step>=1){n.state="review";n.ivl=Math.max(1,n.ivl);}
+    else{n.state="learn";n.step=g===2?1:(g===0?0:n.step);wait=g===0?MIN:(g===1?6*MIN:10*MIN);}}
+  else if(g===0){n.state="learn";n.step=1;n.ivl=1;n.ease=Math.max(1.3,n.ease-0.2);wait=10*MIN;}
+  else{var v=n.ivl;
+    if(g===1){n.ivl=Math.max(v+1,Math.round(v*1.2));n.ease=Math.max(1.3,n.ease-0.15);}
+    else if(g===2){n.ivl=Math.max(v+2,Math.round(v*n.ease));}
+    else{n.ivl=Math.max(v+3,Math.round(v*n.ease*1.3));n.ease+=0.15;}}
+  if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
+function span(ms){return ms<59.5*MIN?Math.max(1,Math.round(ms/MIN))+"m":ms<DAY?Math.max(1,Math.round(ms/MIN/60))+"h":Math.round(ms/DAY)+"d";}
+function deckStats(){var ids=Object.keys(BANK),due=dueIds().length,fresh=ids.filter(function(id){return BANK[id].state==="new";}).length;
+  return ids.length+" cards, "+due+" due now"+(fresh?", "+fresh+" new":"");}
+function showDeck(){stop();stage(1);show("st-cards");window.scrollTo({top:0,behavior:"smooth"});renderDeck();}
+/* Redraw the counts when the next card falls due, even if the page is left open. */
+var DUE=0;
+function watchDeck(){clearTimeout(DUE);var now=Date.now(),nx=Infinity;allCards().forEach(function(c){var m=has(c.id);if(m&&m.due>now)nx=Math.min(nx,m.due);});
+  if(nx<Infinity)DUE=setTimeout(function(){if(!$("st-cards").hidden)renderDeck();if(!$("st-watch").hidden)offerDeck();if(!$("st-done").hidden)nextUp();watchDeck();},Math.min(MIN,nx-now+50));}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){if(!$("st-cards").hidden)renderDeck();offerDeck();watchDeck();}});
+function nextText(){var n=dueIds().length,now=Date.now(),nx=Infinity;allCards().forEach(function(c){var m=has(c.id);if(m)nx=Math.min(nx,m.due);});
+  return n?(n===1?"1 card is":n+" cards are")+" ready to study now.":"Your next card is due in "+span(nx-now).replace(/^(\d+)(.)$/,function(x,v,u){return v+" "+{m:"minute",h:"hour",d:"day"}[u]+(v==="1"?"":"s");})+".";}
+function nextUp(){$("dn-next").textContent=nextText();}
+function renderDeck(){watchDeck();
+  var n=dueIds().length,all=firstUnsolved()<0,hard=POINTS.filter(function(p){return p[1].some(function(k){return MISSES[k];});}),extra=allCards().filter(function(c){return c.needs&&needed(c)&&BANK[c.id];}).length;
+  $("cd-head").textContent=all?"You've finished the lesson":"Your flashcards";$("cd-sum").innerHTML=all?gapsHtml():"";$("cd-more").hidden=!all;
+  $("cd-lede").textContent=(all?(hard.length?(hard.length===1?"One point needs":hard.length+" points need")+" more work, so we've added "+extra+" extra card"+(extra===1?"":"s")+". ":"You got every question right first time. "):"")+"Try to remember each answer before you look.";
+  $("cd-stats").textContent=deckStats()+(n?"":". "+nextText());$("cd-gaps").innerHTML="";
+  allCards().forEach(function(c){if(!BANK[c.id])return;var v=view(c.id),li=el("li"),ms=BANK[c.id].due-Date.now();li.appendChild(el("span",null,v.front));li.appendChild(el("em",ms<=0?"now":"",ms<=0?"Due":"In "+span(ms)));$("cd-gaps").appendChild(li);});
+  $("cd-go").disabled=!n;$("cd-go").textContent=n?"Study "+n+" card"+(n>1?"s":""):"Nothing due yet";}
+function buildDeck(){addCards();showDeck();}
+/* New cards on points the student got wrong come first. A card they are already studying keeps the time on its button. */
+function addCards(){var now=Date.now();QS.forEach(function(q,i){var m=BANK[q.id]||(BANK[q.id]={state:"new",due:now});
+    if(V.first[i]!==true){m.missed=true;if(m.state==="new")m.due=Math.min(m.due,now-1);}});
+  allCards().forEach(function(c){if(!BANK[c.id]&&needed(c))BANK[c.id]={state:"new",due:now};});
+  keep();offerDeck();}
+function startReview(){if(!dueIds().length)return;S.queue=dueIds(true);sortQueue();S.log=[];stage(2);show("st-review");renderCard();window.scrollTo({top:0,behavior:"smooth"});}
+function line(cls,text){var d=document.createElement("div");d.className=cls;d.textContent=text;$("rv-card").appendChild(d);}
+/* Everything due has been answered, but some cards come back in a few minutes. Wait for them, with the time showing. */
+var REST=0;
+function rest(){clearTimeout(REST);if($("st-review").hidden||!S.rest)return;
+  var left=Math.ceil((BANK[S.queue[0]].due-Date.now())/1000);if(left<=0){sortQueue();renderCard();return;}
+  $("rv-card").innerHTML="";line("front","Next card in "+fmt(left));line("why","You've done every card that's due. The next one will appear here by itself, or you can come back to it later.");
+  REST=setTimeout(rest,500);}
+function renderCard(){clearTimeout(REST);if(!S.queue.length)return finish();var c=view(S.queue[0]);S.shown=false;S.rest=BANK[S.queue[0]].due>Date.now();$("rv-rest").hidden=!S.rest;$("rv-foot").hidden=S.rest;
+  $("rv-count").textContent=S.queue.length+" card"+(S.queue.length>1?"s":"")+" left";
+  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",TOPIC);line("front",c.front);
+  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
+function reveal(){if(S.shown||S.rest)return;S.shown=true;var id=S.queue[0],bk=view(id).back,cutAt=bk.search(/[.?] /);line("back",cutAt>0&&cutAt<40?bk.slice(0,cutAt+1):bk);if(cutAt>0&&cutAt<40)line("why",bk.slice(cutAt+2));$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
+  Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.querySelector(".iv").textContent=span(next(BANK[id],+b.dataset.g).wait);});}
+function grade(g){var id=S.queue.shift(),m=BANK[id],n=next(m,g);
+  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;keep();S.log.push({id:id,g:g});
+  if(n.wait<=20*MIN)S.queue.push(id);dueIds().forEach(function(d){if(S.queue.indexOf(d)<0)S.queue.push(d);});sortQueue();renderCard();}
+function editCard(){var c=view(S.queue[0]);$("rv-front").value=c.front;$("rv-back").value=c.back;
+  $("rv-editor").hidden=false;$("rv-card").hidden=true;$("rv-showrow").hidden=true;$("rv-grades").hidden=true;$("rv-edit").hidden=true;}
+function saveCard(){var id=S.queue[0],o=allCards().filter(function(c){return c.id===id;})[0],f=$("rv-front").value.trim(),b=$("rv-back").value.trim();
+  if(!f||!b)return;if(f===o.front)delete BANK[id].front;else BANK[id].front=f;if(b===o.back)delete BANK[id].back;else BANK[id].back=b;keep();renderCard();}
+function restoreCard(){var m=BANK[S.queue[0]];delete m.front;delete m.back;keep();renderCard();}
+function finish(){stage(3);show("st-done");window.scrollTo({top:0,behavior:"smooth"});
+  var again=S.log.filter(function(x){return x.g===0;}).length,right=POINTS.filter(function(p){return !p[1].some(function(k){return MISSES[k];});}).length;
+  $("dn-stats").innerHTML=tile("Points you knew",right+" / "+POINTS.length)+tile("Grades given",String(S.log.length))+tile("Marked Again",String(again));
+  $("dn-gaps").innerHTML=built()&&V.first[0]!==null?gapsHtml():"";
+  offerDeck();nextUp();watchDeck();save();}
+function offerDeck(){var b=$("deck-open");b.hidden=!built();if(built())b.textContent="Open your deck ("+dueIds().length+" due)";}
+function payload(extra){var o={completedAt:new Date().toISOString(),
+  checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:V.first[i]===true,attempts:V.tries[i]};}),missed:Object.keys(MISSES),
+  grades:(S.log||[]).slice()};
+  if(extra){for(var k in extra)o[k]=extra[k];}return o;}
+/* TEMPORARY: feedback is kept in this browser's localStorage only, so nothing reaches us yet.
+   This will move to a real database later. Each save appends one run to the stored list. */
+var FB_KEY="flk2-ledger-feedback";
+function save(extra,done){var ok=false;
+  try{var list=JSON.parse(localStorage.getItem(FB_KEY)||"[]");if(!Array.isArray(list))list=[];
+    list.push(payload(extra));ok=store(FB_KEY,list);}catch(e){}
+  if(done)done(ok);}
+$("cd-go").onclick=startReview;$("rv-later").onclick=function(){S.rest=false;finish();};$("rv-show").onclick=reveal;
+$("rv-edit").onclick=editCard;$("rv-save").onclick=saveCard;$("rv-cancel").onclick=renderCard;$("rv-restore").onclick=restoreCard;
+$("deck-open").onclick=$("dn-deck").onclick=showDeck;$("cd-watch").onclick=$("dn-watch").onclick=function(){stage(0);show("st-watch");offerDeck();size();};
+document.addEventListener("keydown",function(e){if($("st-review").hidden||!$("rv-editor").hidden)return;
+  if(e.key===" "&&!S.shown){e.preventDefault();reveal();}else if(S.shown&&e.key>="1"&&e.key<="4"){grade(+e.key-1);}});
+offerDeck();watchDeck();
+Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.addEventListener("click",function(){grade(parseInt(b.dataset.g,10));});});
+Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(b){b.addEventListener("click",function(){S.use=b.dataset.v;
+  Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(x){x.classList.remove("on");});b.classList.add("on");});});
+$("fb-course").onchange=function(){var on=this.value==="None of the above";$("fb-more").hidden=!on;if(on)$("fb-other").focus();};
+$("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.textContent="Saving...";
+  save({course:$("fb-course").value||null,courseOther:$("fb-more").hidden?null:$("fb-other").value.trim()||null,wouldUse:S.use,comment:$("fb-text").value.slice(0,2000)},function(ok){
+    if(ok){st.className="saved ok";st.textContent="Saved in this browser. Thank you, that is the useful part.";$("fb-send").disabled=true;}
+    else{st.className="saved";st.textContent="Could not save in this browser.";}});};
+
+/* frame access for automated checks */
+window.__vid={rate:setRate,recaps:RECAP,playing:function(){return V.playing||V.atQ>=0;},far:function(){return V.far;},drift:function(){var i=chAt(V.g),c=capAt(i,V.g-ST[i]);return c.idx<0||!speaking()||AU.currentTime<0.15||AU.currentTime>LEN[i][c.idx]-0.3?null:V.g-ST[i]-CAPS[i][c.idx][0]-AU.currentTime;},mids:MIDS,toMid:function(n){var i=MIDS[n].clip;stop();closeQ();V.rt=0;V.mid[n]=false;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=midTime(n)-1;play();},midTime:midTime,jump:function(i,back){stop();closeQ();V.rt=0;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.mid=[true,true,true];V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
+  sheet:function(ci,n,cols){var cw=320,chh=180,rows=Math.ceil(n/cols),cv=document.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;var cx=cv.getContext("2d"),prev=X;
+    for(var k=0;k<n;k++){var lt=0.05+(CHS[ci].dur-0.1)*k/(n-1),col=k%cols,row=Math.floor(k/cols);X=cx;X.setTransform(cw/W,0,0,chh/H,col*cw,row*chh);
+      X.save();X.beginPath();X.rect(0,0,W,H);X.clip();drawFrame(ST[ci]+lt,{atQ:k===n-1});X.restore();
+      X.setTransform(1,0,0,1,0,0);X.fillStyle="#d00";X.font="bold 14px monospace";X.textAlign="left";X.textBaseline="alphabetic";X.fillText(lt.toFixed(1)+"s",col*cw+6,row*chh+16);}
+    X=prev;return cv.toDataURL("image/png");},
+  frame:function(g,q,fs){var cv=document.createElement("canvas");cv.width=W;cv.height=H;var prev=X,pf=CAPFS;CAPFS=fs||28;var pb=BIG;BIG=fs>40?1.35:1;X=cv.getContext("2d");drawFrame(g,{atQ:!!q});CAPFS=pf;BIG=pb;X=prev;return cv.toDataURL("image/png");}};
+})();
+</script>
