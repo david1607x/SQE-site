@@ -63,6 +63,21 @@ def main():
         wanted["alignment"] = data["alignment"]
         timing.write_text(json.dumps(wanted, indent=1) + "\n")
         print(name, "saved")
+    write_lengths()
+
+
+def write_lengths():
+    """Put each line's spoken length in the page, so the pictures keep time with the voice."""
+    clips = {}
+    for name, _ in captions():
+        if name.startswith("c"):
+            ends = json.loads((OUT / f"{name}.timing.json").read_text())["alignment"]["character_end_times_seconds"]
+            clips.setdefault(name.split("-")[0], []).append(round(ends[-1], 2))
+    page = PAGE.read_text()
+    new, count = re.subn(r"var LEN=.*;\n", f"var LEN={json.dumps(list(clips.values()))};\n", page)
+    if count != 1:
+        sys.exit("Could not find the LEN table in the page")
+    PAGE.write_text(new)
 
 
 if __name__ == "__main__":
