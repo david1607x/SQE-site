@@ -55,7 +55,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 - Before finishing, bring the board, your log and this file up to date, so the next chat starts with everything it needs. Then ask the owner whether to merge into `main`, because a new chat starts from there.
 - Collect their comments and do them in one go.
 - Change only what's needed. `tools/narrate.py` records only lines whose words have changed.
-- **Voice credit:** the owner's ElevenLabs plan gives 30,000 characters a month, and a lesson takes about 12,700. On 25 December 2026, 18,236 were used, which leaves about 11,760 until it resets on 25 January 2027. The lesson 3 script needs about 10,970, so it should just fit, with little left for second takes. Each script says how much it needs. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
+- **Voice credit:** the owner added more on 25 December 2026. There were 132,764 characters, none of them used, and the count resets on 25 January 2027. Each script says how much it needs, and lessons 3 and 5 to 10 come to about 76,500 altogether. So there's room for all of them, with some left for second takes. Still get the words right first. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
 - Don't start helper agents, and don't reread files you have already read.
 
 ## Building a lesson
