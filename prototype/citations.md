@@ -41,6 +41,8 @@ The rules for each question are shown after it is answered.
 | Four kinds of client money | 2.1 |
 | Before paying costs from the client account | 4.3 |
 | Unpaid disbursement before a bill | 2.1(d) |
+| Stakeholder deposit | 2.1(b) |
+| Payments before and after the bill | 2.1(d) |
 
 ## Not yet covered by this lesson
 

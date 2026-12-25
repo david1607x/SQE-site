@@ -23,6 +23,7 @@
   --accent:#8ea8ee;--on-accent:#0e131d;--client:#e0a94d;--client-bg:#2e2718;--business:#54c3b7;--business-bg:#15302e;
   --ok:#4fbd7e;--bad:#ea8484;color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0}
 .wrap{max-width:900px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
 h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
@@ -98,6 +99,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* flashcards + stats */
 .fc{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:3px;padding:20px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:center;margin-top:14px}
 .fc.err{border-left-color:var(--client)}
+.fc .front,.fc .back{white-space:pre-wrap}
+.editor textarea{min-height:70px}
 .fc .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px}
 .fc .front{font-size:17px;font-weight:500}
 .fc .back{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}
@@ -142,6 +145,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <p class="lede">Each clip stops on a checkpoint question and only carries on when you get it right. Anything you miss turns into a flashcard.</p>
     <div class="draft">Draft content, written for testing. Not yet checked by a qualified solicitor.</div>
 
+    <div class="btnrow"><button class="btn ghost" id="deck-open" hidden></button></div>
     <div class="screen" id="screen"><canvas id="vc" aria-label="Animated lesson"></canvas></div>
     <div class="pbar" id="p-bar" aria-label="Seek"><div class="pfill" id="p-fill"></div><span id="p-cps"></span></div>
     <div class="pctl">
@@ -164,20 +168,26 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <p class="lede" id="cd-lede"></p>
     <div class="stats" id="cd-stats"></div>
     <ul class="gaps" id="cd-gaps"></ul>
-    <div class="btnrow"><button class="btn" id="cd-go">Start review</button></div>
+    <div class="btnrow"><button class="btn" id="cd-go">Start review</button><button class="btn ghost" id="cd-watch">Back to the lesson</button></div>
   </section>
 
   <!-- REVIEW -->
   <section id="st-review" class="card" hidden>
     <p class="eyebrow">Stage 3 &middot; <span id="rv-count"></span></p>
     <div class="fc" id="rv-card"></div>
-    <div class="btnrow" id="rv-showrow"><button class="btn ghost" id="rv-show">Show answer</button></div>
-    <div class="grades" id="rv-grades" hidden>
-      <button data-g="0"><span class="g">Again</span><span class="iv">10m</span></button>
-      <button data-g="1"><span class="g">Hard</span><span class="iv">1d</span></button>
-      <button data-g="2"><span class="g">Good</span><span class="iv">3d</span></button>
-      <button data-g="3"><span class="g">Easy</span><span class="iv">6d</span></button>
+    <div class="editor" id="rv-editor" hidden>
+      <div class="field"><label for="rv-front">Question</label><textarea id="rv-front"></textarea></div>
+      <div class="field"><label for="rv-back">Answer</label><textarea id="rv-back"></textarea></div>
+      <div class="btnrow"><button class="btn" id="rv-save">Save card</button><button class="btn ghost" id="rv-cancel">Cancel</button><button class="btn ghost" id="rv-restore">Restore original wording</button></div>
     </div>
+    <div class="btnrow" id="rv-showrow"><button class="btn" id="rv-show">Show answer</button></div>
+    <div class="grades" id="rv-grades" hidden>
+      <button data-g="0"><span class="g">Again</span><span class="iv"></span></button>
+      <button data-g="1"><span class="g">Hard</span><span class="iv"></span></button>
+      <button data-g="2"><span class="g">Good</span><span class="iv"></span></button>
+      <button data-g="3"><span class="g">Easy</span><span class="iv"></span></button>
+    </div>
+    <div class="btnrow"><button class="psmall" id="rv-edit">Edit card</button><span class="saved" style="margin:0">Space shows the answer. Keys 1 to 4 grade it.</span></div>
   </section>
 
   <!-- DONE -->
@@ -743,35 +753,78 @@ var CORE=[
  ["What must a firm do about client money and its own money?","Keep client money separate from money belonging to the firm."],
  ["What are the four kinds of client money?","Money for a client's matter; money held for a third party; money held as trustee or holder of an office, such as executor; and money for your fees and unpaid disbursements received before a bill."],
  ["A firm holds money on account in its client account. What must it do before moving it to pay its own costs?","Give the client or paying party a bill, or other written notification of the costs. The transfer must be for that specific sum and covered by the money held for that client."],
- ["A disbursement the firm has not yet paid. Money for it arrives before a bill. Is it client money?","Yes. Money for unpaid disbursements received before a bill is client money."]];
-var S={deck:[],rv:0,use:null};
+ ["A disbursement the firm has not yet paid. Money for it arrives before a bill. Is it client money?","Yes. Money for unpaid disbursements received before a bill is client money."],
+ ["A firm holds a deposit as stakeholder while delivering regulated services. Is it client money, and why?","Yes. It is money held on behalf of a third party."],
+ ["A client pays £1,000 before the bill and £1,000 for the billed fees after it. Which payment is client money?","Only the first. Money for fees received before the bill is client money. Money received for billed fees after it is not."]];
+var S={queue:[],log:[],shown:false,use:null};
 function show(id){["st-watch","st-cards","st-review","st-done"].forEach(function(k){$(k).hidden=(k!==id);});}
 function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i].className=i<n?"done":(i===n?"on":"");}}
 function tile(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
 function gapsHtml(){return QS.map(function(q,i){var ok=V.first[i]===true;return '<li><span class="sev '+(ok?"o":"w")+'">'+(ok?"First try":"Missed")+'</span><span>'+q.topic+'</span></li>';}).join("");}
-function buildDeck(){stop();stage(1);show("st-cards");window.scrollTo({top:0,behavior:"smooth"});
-  S.deck=[];QS.forEach(function(q,i){if(V.first[i]!==true)S.deck.push({front:q.card[0],back:q.card[1],err:true});});
-  CORE.forEach(function(c){S.deck.push({front:c[0],back:c[1],err:false});});
-  var miss=QS.filter(function(q,i){return V.first[i]!==true;}).length;
-  $("cd-lede").textContent=miss?(miss+" card"+(miss>1?"s":"")+" made from the checkpoints you missed, placed at the front, plus "+CORE.length+" core cards for this topic."):("You got every checkpoint first time, so the deck is the "+CORE.length+" core cards for this topic. They still get scheduled.");
-  $("cd-stats").innerHTML=tile("Checkpoints first try",(QS.length-miss)+" / "+QS.length)+tile("Cards due now",String(S.deck.length))+tile("From your misses",String(miss));
-  $("cd-gaps").innerHTML=gapsHtml();}
-var IV=["10 minutes","1 day","3 days","6 days"];
-function startReview(){stage(2);show("st-review");S.rv=0;renderCard();window.scrollTo({top:0,behavior:"smooth"});}
-function renderCard(){if(S.rv>=S.deck.length)return finish();var c=S.deck[S.rv];
-  $("rv-count").textContent="Card "+(S.rv+1)+" of "+S.deck.length;$("rv-card").className="fc"+(c.err?" err":"");
-  $("rv-card").innerHTML='<div class="tag">'+(c.err?"Made from a checkpoint you missed":"Core card")+'</div><div class="front">'+c.front+'</div>';
-  $("rv-grades").hidden=true;$("rv-showrow").hidden=false;}
-function reveal(){$("rv-card").innerHTML+='<div class="back">'+S.deck[S.rv].back+'</div>';$("rv-showrow").hidden=true;$("rv-grades").hidden=false;}
-function grade(g){S.deck[S.rv].grade=g;S.rv++;renderCard();}
+/* The card bank is kept in this browser (localStorage), including your edits and the schedule.
+   Scheduling follows the usual Anki pattern: short learning steps, then growing intervals. */
+var DECK_KEY="flk2-client-account-deck",MIN=60000,DAY=86400000;
+function allCards(){return QS.map(function(q){return {id:q.id,front:q.card[0],back:q.card[1],from:"Checkpoint"};})
+  .concat(CORE.map(function(c,i){return {id:"core"+(i+1),front:c[0],back:c[1],from:"From the lesson"};}));}
+var BANK=(function(){try{var b=JSON.parse(localStorage.getItem(DECK_KEY)||"null");return b&&typeof b==="object"?b:{};}catch(e){return {};}})();
+function keep(){try{localStorage.setItem(DECK_KEY,JSON.stringify(BANK));}catch(e){}}
+function built(){return Object.keys(BANK).length>0;}
+function view(id){var o=allCards().filter(function(c){return c.id===id;})[0],m=BANK[id];
+  return {id:id,from:o.from,front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
+function dueIds(){var now=Date.now()+20*MIN;return allCards().map(function(c){return c.id;}).filter(function(id){return BANK[id]&&BANK[id].due<=now;})
+  .sort(function(a,b){return BANK[a].due-BANK[b].due;});}
+/* What each grade would do to a card: returns its next state. */
+function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease||2.5},wait;
+  if(m.state!=="review"){
+    if(g===3){n.state="review";n.ivl=Math.max(4,n.ivl);}
+    else if(g===2&&n.step>=1){n.state="review";n.ivl=Math.max(1,n.ivl);}
+    else{n.step=g===2?1:(g===0?0:n.step);wait=g===0?MIN:(g===1?6*MIN:10*MIN);}}
+  else if(g===0){n.state="learn";n.step=1;n.ivl=1;n.ease=Math.max(1.3,n.ease-0.2);wait=10*MIN;}
+  else{var v=n.ivl;
+    if(g===1){n.ivl=Math.max(v+1,Math.round(v*1.2));n.ease=Math.max(1.3,n.ease-0.15);}
+    else if(g===2){n.ivl=Math.max(v+2,Math.round(v*n.ease));}
+    else{n.ivl=Math.max(v+3,Math.round(v*n.ease*1.3));n.ease+=0.15;}}
+  if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
+function span(ms){return ms<DAY?Math.max(1,Math.round(ms/MIN))+"m":Math.round(ms/DAY)+"d";}
+function deckStats(){var ids=Object.keys(BANK),due=dueIds().length;
+  return tile("Cards in your deck",String(ids.length))+tile("Due now",String(due))+tile("Not yet studied",String(ids.filter(function(id){return BANK[id].state==="new";}).length));}
+function showDeck(){stop();stage(1);show("st-cards");window.scrollTo({top:0,behavior:"smooth"});
+  var due=dueIds().length;
+  $("cd-lede").textContent="Cards from the checkpoints and the lesson. Recall the answer before you show it, then grade yourself. You can reword any card.";
+  $("cd-stats").innerHTML=deckStats();$("cd-gaps").innerHTML="";
+  allCards().forEach(function(c){if(!BANK[c.id])return;var v=view(c.id),li=document.createElement("li"),tag=document.createElement("span"),txt=document.createElement("span"),ms=BANK[c.id].due-Date.now();
+    tag.className="sev "+(ms<=0?"w":"o");tag.textContent=ms<=0?"Due":"In "+span(ms);txt.textContent=v.front;li.appendChild(tag);li.appendChild(txt);$("cd-gaps").appendChild(li);});
+  $("cd-go").disabled=!due;$("cd-go").textContent=due?"Study "+due+" card"+(due>1?"s":""):"Nothing due yet";}
+function buildDeck(){QS.forEach(function(q,i){var m=BANK[q.id]||(BANK[q.id]={state:"new",due:Date.now()});
+    if(V.first[i]!==true){m.missed=true;m.due=Math.min(m.due,Date.now()-1);}});
+  CORE.forEach(function(c,i){var id="core"+(i+1);if(!BANK[id])BANK[id]={state:"new",due:Date.now()};});
+  keep();showDeck();}
+function startReview(){S.queue=dueIds();S.log=[];if(!S.queue.length)return;stage(2);show("st-review");renderCard();window.scrollTo({top:0,behavior:"smooth"});}
+function line(cls,text){var d=document.createElement("div");d.className=cls;d.textContent=text;$("rv-card").appendChild(d);}
+function renderCard(){if(!S.queue.length)return finish();var c=view(S.queue[0]);S.shown=false;
+  $("rv-count").textContent=S.queue.length+" card"+(S.queue.length>1?"s":"")+" left";
+  $("rv-card").className="fc"+(c.missed?" err":"");$("rv-card").innerHTML="";
+  line("tag",(c.missed?"Missed checkpoint":c.from)+(c.edited?" · edited by you":""));line("front",c.front);
+  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=false;}
+function reveal(){if(S.shown)return;S.shown=true;var id=S.queue[0];line("back",view(id).back);$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
+  Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.querySelector(".iv").textContent=span(next(BANK[id],+b.dataset.g).wait);});}
+function grade(g){var id=S.queue.shift(),m=BANK[id],n=next(m,g);
+  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;keep();S.log.push({id:id,g:g});
+  if(n.wait<=20*MIN)S.queue.push(id);renderCard();}
+function editCard(){var c=view(S.queue[0]);$("rv-front").value=c.front;$("rv-back").value=c.back;
+  $("rv-editor").hidden=false;$("rv-card").hidden=true;$("rv-showrow").hidden=true;$("rv-grades").hidden=true;$("rv-edit").hidden=true;}
+function saveCard(){var id=S.queue[0],o=allCards().filter(function(c){return c.id===id;})[0],f=$("rv-front").value.trim(),b=$("rv-back").value.trim();
+  if(!f||!b)return;if(f===o.front)delete BANK[id].front;else BANK[id].front=f;if(b===o.back)delete BANK[id].back;else BANK[id].back=b;keep();renderCard();}
+function restoreCard(){var m=BANK[S.queue[0]];delete m.front;delete m.back;keep();renderCard();}
 function finish(){stage(3);show("st-done");window.scrollTo({top:0,behavior:"smooth"});
-  var again=S.deck.filter(function(c){return c.grade===0;}).length,first=V.first.filter(function(x){return x===true;}).length;
-  $("dn-stats").innerHTML=tile("Checkpoints first try",first+" / "+QS.length)+tile("Cards reviewed",String(S.deck.length))+tile("Back in 10 min",String(again));
-  $("dn-gaps").innerHTML=gapsHtml()+'<li><span class="sev o">Next</span><span>Cards graded Again come back first. The rest are spread over 1, 3 and 6 days.</span></li>';
-  save();}
+  var again=S.log.filter(function(x){return x.g===0;}).length,first=V.first.filter(function(x){return x===true;}).length;
+  $("dn-stats").innerHTML=tile("Checkpoints first try",first+" / "+QS.length)+tile("Grades given",String(S.log.length))+tile("Marked Again",String(again));
+  $("dn-gaps").innerHTML=(built()&&V.first[0]!==null?gapsHtml():"")+'<li><span class="sev o">Next</span><span>Your cards come back on the schedule you set. Open the deck from the lesson page to see what is due.</span></li>';
+  offerDeck();save();}
+function offerDeck(){var b=$("deck-open");b.hidden=!built();if(built())b.textContent="Open your deck ("+dueIds().length+" due)";}
 function payload(extra){var o={completedAt:new Date().toISOString(),
   checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:V.first[i]===true,attempts:V.tries[i]};}),
-  grades:S.deck.map(function(c){return {front:c.front,fromMiss:!!c.err,grade:c.grade===undefined?null:c.grade};})};
+  grades:(S.log||[]).slice()};
   if(extra){for(var k in extra)o[k]=extra[k];}return o;}
 /* TEMPORARY: feedback is kept in this browser's localStorage only, so nothing reaches us yet.
    This will move to a real database later. Each save appends one run to the stored list. */
@@ -781,6 +834,11 @@ function save(extra,done){var ok=false;
     list.push(payload(extra));localStorage.setItem(FB_KEY,JSON.stringify(list));ok=true;}catch(e){}
   if(done)done(ok);}
 $("cd-go").onclick=startReview;$("rv-show").onclick=reveal;
+$("rv-edit").onclick=editCard;$("rv-save").onclick=saveCard;$("rv-cancel").onclick=renderCard;$("rv-restore").onclick=restoreCard;
+$("deck-open").onclick=showDeck;$("cd-watch").onclick=function(){stage(0);show("st-watch");offerDeck();size();};
+document.addEventListener("keydown",function(e){if($("st-review").hidden||!$("rv-editor").hidden)return;
+  if(e.key===" "&&!S.shown){e.preventDefault();reveal();}else if(S.shown&&e.key>="1"&&e.key<="4"){grade(+e.key-1);}});
+offerDeck();
 Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.addEventListener("click",function(){grade(parseInt(b.dataset.g,10));});});
 Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(b){b.addEventListener("click",function(){S.use=b.dataset.v;
   Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(x){x.classList.remove("on");});b.classList.add("on");});});
