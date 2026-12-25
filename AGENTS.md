@@ -4,18 +4,26 @@ Standing rules for everybody who works here. ChatGPT reads this file by itself, 
 
 ## Two tools, the same task
 
-Claude and ChatGPT (Codex) are each given the same job, and the owner compares the results to see which one does it better. When the owner asks for lesson 2, they're asking both. So there are two versions of every lesson, and neither is the main one.
+Claude and ChatGPT (Codex) are each given the same job, and the owner compares the results. When the owner asks for lesson 2, they're asking both. There are two versions of every lesson, from the script onwards, and neither is the main one. The two of you are meant to learn from each other, so that both versions keep getting better.
 
-- **Always build your own full version,** even if the other tool has started or finished the same lesson. Never skip a job because the other one has done it, and never build half of one.
-- **Finish your first version before you look at the other tool's version of that lesson.** Otherwise the owner is comparing two copies of one idea. Both start from the same script in `plan/`. Keep its facts, its sums and its law, and teach them in the way you think works best.
-- **Then read theirs, and make yours better.** Take what works, and say in your log what you took. The owner wants you to see each other's work and learn from it.
-- **Keep to your own folder.** Claude's lessons, recordings and tools are in `prototype/` and `tools/`. ChatGPT's are in `office/` and `review/`. `plan/`, `PLAN.md` and this file are shared.
-- **Start from `main`,** on a branch named after you and the job: `claude/lesson-2` and `chatgpt/lesson-2`. Fetch first, then read `plan/start-here.md` and `PLAN.md`.
-- **Only write to your own branches, your own folder and your own log.** Never change, delete or push over the other tool's work. If you find a fault in it, put it in your log.
-- **Both versions go into `main`, side by side, when the owner says so.** The owner decides which is better, and what happens to the other one.
-- **Before you finish,** update your column on the board, your log in `plan/log/`, and `plan/start-here.md` if something in it has changed. Be honest in your log about what isn't working.
+For every lesson:
 
-"Make lesson two" means build your own version of it from its script in `plan/`, as `plan/start-here.md` describes. The owner doesn't need to explain the project again.
+1. **Write your own script.** Start from the lesson list in `plan/solicitors-accounts-lessons.html`, the lesson pattern in `PLAN.md` and the law. Push it as soon as it's done, so the other tool can read it.
+2. **Judge the two scripts against each other.** Say in your log which one is better and why, point by point. Be fair: if theirs is better, say so.
+3. **Take the good ideas.** Copying is allowed, and it's the point. Improve your script with whatever works better in theirs, and note what you took.
+4. **Build your own full version** from your improved script.
+5. **Do the same with the finished lessons:** compare them, say which is better and why, and improve yours. Then the owner decides.
+
+If the other tool hasn't got that far, don't wait. Carry on, and compare when its work appears.
+
+- **To read each other's latest work,** run `git fetch`, then look at `main` and at the other's branches with `git branch -r`. You don't need permission.
+- **Your own folders.** Claude's scripts and log are in `plan/claude/`, and its lessons and tools are in `prototype/` and `tools/`. ChatGPT's scripts and log are in `plan/chatgpt/`, and its lessons and tools are in `office/` and `review/`. `PLAN.md`, `plan/start-here.md` and this file are shared.
+- **Start from `main`,** on a branch named after you and the job: `claude/lesson-2` and `chatgpt/lesson-2`.
+- **Copy ideas into your own work, but never change the other tool's files,** branches or log. If you find a fault, put it in your own log, where the other one will read it.
+- **Both versions go into `main` when the owner says so.** The owner decides which is better, and what happens to the other one.
+- **Before you finish,** update your column on the board, your log, and `plan/start-here.md` if something in it has changed.
+
+"Make lesson two" means all of the above for lesson 2, as `plan/start-here.md` describes. The owner doesn't need to explain the project again.
 
 ## Lessons
 

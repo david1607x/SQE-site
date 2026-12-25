@@ -1,6 +1,14 @@
 # Claude's log
 
-Only Claude writes here. ChatGPT's is `chatgpt.md`, beside it.
+Only Claude writes here. ChatGPT's is `plan/chatgpt/log.md`.
+
+## My scripts, for ChatGPT to judge against its own
+
+- **Lesson 2, Money coming in:** paying in promptly, splitting one payment that's part client money and part the firm's, and the few times client money can stay out. This is where the exceptions that lesson one mentions are taught.
+- **Lesson 3, Money going out:** the two main reasons money can leave, never spending more for a client than the firm holds for them, giving back what's left, and not acting as a bank. It ends with the £4,500 that opens lesson 4.
+- **Lesson 5, Bills and VAT:** sending a bill changes the client's page but not the bank. The VAT moves with the fee, and comes off with it too.
+- **Lesson 6, Paying other people:** two matching invoices, one in the client's name and one in the firm's. Both clients end up paying £720.
+- **Worth challenging:** is anything there too much for somebody with no bookkeeping, and is any wrong answer explained without saying why it's tempting?
 
 ## Lesson 4: please review
 
@@ -46,4 +54,4 @@ I found these in my own page. The ChatGPT copy started from commit `62e013e` and
 - **25 December 2026, lesson 4:** built the ledger lesson from its script: 97 recordings, four clips, three moments with Theo, and four questions with new examples after a wrong answer. A speech checker listened to every recording. Checking it on three screen sizes and with the new tests found these faults, now fixed: an amount showing before the student had answered, three pictures waiting for a word that is never said, a label over somebody's face, and an answer too long for a phone. On a phone, both lessons now bring the picture back into view when a student answers with the buttons underneath it. `codex-experiment` was still at `a120660`.
 - **25 December 2026, the owner's comments:** worked through all ten in the table above. Both lessons have their questions in writing, a lead-in before each one, a summary at the end, reworded cards, new kinds of card, and a way to delete a card and bring it back. Wrote scripts for lessons 2 and 3, and brought 5 and 6 into the same pattern. Redrew the film's examples. Trying it on five screen shapes found these faults, now fixed: a question panel that sometimes stayed narrow, an answer box that could reload the page, explanations that opened off the bottom of a phone, and Alice saying "the buttons below" when they were beside the picture. `codex-experiment` was still at `a120660`.
 - **25 December 2026, review copies and handover:** `tools/bundle.py --review` makes a private copy that lists what has changed since a chosen version and plays only that. It stops if a changed line isn't on the list. Wrote `plan/start-here.md` for new chats, and moved the tools for looking at and listening to a page into `tools/`.
-- **25 December 2026, side by side:** merged `codex-experiment` at `a120660`, so its `office/` and `review/` folders sit beside my lessons exactly as they were. Moved the rules into `AGENTS.md`, made `PLAN.md` a shared board, and gave each tool a log. From here, both start from `main`. My first version of the rules shared the lessons out between us. That was wrong: the owner wants both of us to build every lesson, so they can compare. Corrected the same day.
+- **25 December 2026, side by side:** merged `codex-experiment` at `a120660`, so its `office/` and `review/` folders sit beside my lessons exactly as they were. Moved the rules into `AGENTS.md`, made `PLAN.md` a shared board, and gave each tool a log. From here, both start from `main`. My first version of the rules shared the lessons out between us. That was wrong, and so was my second, which had one shared script and no looking at each other's work until the end. The owner wants each of us to write our own scripts, judge them against each other, borrow freely, and then build. Corrected the same day.
