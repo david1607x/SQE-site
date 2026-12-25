@@ -22,22 +22,25 @@ OUT = ROOT / "prototype" / "audio" / "lesson"
 
 
 def captions():
-    """Yield (clip number, caption number, text) from the CAPS table in the page."""
-    block = re.search(r"var CAPS=\[\n(.*?)\]\];\n", PAGE.read_text(), re.S).group(1)
+    """Yield (file name, text) for the CAPS and RECAP tables in the page."""
+    page = PAGE.read_text()
+    block = re.search(r"var CAPS=\[\n(.*?)\]\];\n", page, re.S).group(1)
     clip, line = 1, 0
     for row in block.splitlines():
         if row.startswith(" [["):
             line = 0
         line += 1
-        yield clip, line, re.search(r'"(.*)"', row).group(1)
+        yield f"c{clip}-{line}", re.search(r'"(.*)"', row).group(1)
         if row.rstrip(",").endswith("]]"):
             clip += 1
+    recaps = json.loads(re.search(r"var RECAP=(\[.*?\]);", page).group(1))
+    for number, text in enumerate(recaps, 1):
+        yield f"recap-{number}", text
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for clip, line, text in captions():
-        name = f"c{clip}-{line}"
+    for name, text in captions():
         wanted = {"status": "draft", "text": text, "voice_id": VOICE_ID,
                   "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS}
         audio, timing = OUT / f"{name}.mp3", OUT / f"{name}.timing.json"

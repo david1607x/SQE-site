@@ -8,10 +8,13 @@ If a caption changes, update its row here.
 
 | Clip and line | Caption | Rules | For the solicitor |
 |---|---|---|---|
-| 1.1 | Firms that hold client money keep it apart from their own. The client account is for client money. | 2.1, 2.2, 4.1 |  |
-| 1.2 | The business account holds the firm's own money. | 4.1, 4.2 | 4.2 is where the rules name the business account. |
-| 1.3 | Rule 4.1 puts a wall between them. Client money must be kept separate from the firm's money. | 4.1 | Exception in 2.2: rule 4.1 does not apply to money lawfully held outside a client account. |
-| 1.4 | Priya pays £5,000 on account of costs. No bill has been sent yet. Which side of the wall does it go? | 2.1(d), 2.3, 4.1 | Assumes the 2.2 exception does not apply. |
+| 1.1 | A firm can hold two kinds of money. Its own, and client money. | 2.1, 4.1 |  |
+| 1.2 | The firm's own money goes in the business account. Client money normally goes in the client account. | 2.2, 2.3, 4.1, 4.2 | "Normally" covers the exceptions in 2.2 and 2.3. 4.2 is where the rules name the business account. |
+| 1.3 | And the two are kept separate. | 4.1 | Exception in 2.2: rule 4.1 does not apply to money lawfully held outside a client account. |
+| 1.4 | Priya pays £5,000 up front, towards her legal fees. Lawyers call that money on account of costs. | 2.1(d) | "On account of costs" is the usual term, not a phrase defined in rule 2.1. |
+| 1.5 | But Sam hasn't sent her a bill yet. So, where should her money go? | 2.1(d), 2.3, 4.1 | Assumes the 2.2 exception does not apply. |
+| Recap 1 | No bill yet, so it's still client money. It goes in the client account. | 2.1(d), 2.3 | Same assumption as 1.5. |
+| Recap 2 | Before the bill, money for her fees is client money. | 2.1(d) |  |
 | 2.1 | Client account. No bill has been delivered, so this is client money. | 2.1(d), 2.3 |  |
 | 2.2 | Rule 2.1 sets out four kinds of client money. Fit any one, and it counts. | 2.1, 2.3 | Entry to the client account is also subject to the exceptions in 2.2 and 2.3. |
 | 2.3 | First, money for a client's matter. | 2.1(a) |  |
@@ -32,7 +35,8 @@ If a caption changes, update its row here.
 
 ## Checkpoint questions and flashcards
 
-Questions follow the SQE1 single best answer format of five options, as described in the SRA's SQE1 Functioning Legal Knowledge Assessment Specification (August 2019 version; check for a newer one).
+Clip 1 uses short learning tasks (sort, fill the blank, say why). Its rules are 2.1(d), 2.3 and 4.1.
+The other questions follow the SQE1 single best answer format of five options, as described in the SRA's SQE1 Functioning Legal Knowledge Assessment Specification (August 2019 version; check for a newer one).
 The rules for each question are shown after it is answered.
 
 | Flashcard | Rules |
@@ -43,6 +47,8 @@ The rules for each question are shown after it is answered.
 | Unpaid disbursement before a bill | 2.1(d) |
 | Stakeholder deposit | 2.1(b) |
 | Payments before and after the bill | 2.1(d) |
+| Fill the blank: before delivering a bill | 2.1(d) |
+| What is wrong with Sam's reasoning | 2.1(d), 2.3, 4.1 |
 
 ## Not yet covered by this lesson
 
