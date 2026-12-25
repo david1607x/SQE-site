@@ -38,7 +38,7 @@ It's a strong plan. These are the parts Claude would do differently.
 | 5 | Answer each review and make the changes | All | Claude | After each review |
 | 6 | Three or four students try lesson 1, some with each version | 9 | The owner finds them. Claude writes the instructions and the next-day question | Waiting for the owner |
 | 7 | One shared player and one deck | 10 | Claude | Before lesson 5 |
-| 8 | Build lessons 5 to 10, one at a time, with a review of each | 2 to 6, 8 | Claude, then Astra | Scripts ready |
+| 8 | Build lessons 5 to 10, one at a time, with a review of each | 2 to 6, 8 | Claude, then Astra | [Lesson 5 script reviewed](chatgpt/reviews/lesson-5-script.md). Scripts 6 to 10 ready |
 | 9 | Shorten the introduction and link the lessons to it | 7 | Claude | After the lessons that need it |
 | 10 | A solicitor checks the law | 8 | The owner finds one | Can start at any time. Each script has a table of sources for them |
 

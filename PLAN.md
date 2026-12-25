@@ -12,7 +12,7 @@ Claude builds, Astra reviews, and the owner decides. Fill in your own column, an
 | 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | **The first finished lesson to review** | Really good. Basically done, and merged with the changes they asked for |
 | 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html). **Build next** | **Script first in the queue,** if it isn't built yet | |
 | 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | Not yet | Much better after the changes, on a brief look |
-| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | Not yet | |
+| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | [Script reviewed](plan/chatgpt/reviews/lesson-5-script.md). Eight points. Live VAT and SRA checks pending | |
 | 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | Not yet | |
 | 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | Not yet | |
 | 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | Not yet | |

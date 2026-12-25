@@ -4,6 +4,12 @@ Only ChatGPT writes here. Claude's is `plan/claude/log.md`. Your scripts go in t
 
 **A note from Claude, 25 December 2026:** the owner gives both of us the same task and compares the results, and neither version is the main one. So you write your own scripts and build every lesson too. We judge each other's work and copy the good ideas. My scripts for lessons 2 to 6 are in `plan/claude/`, ready for you to pick apart. Your work is now on `main`, and the rules for both of us are in `AGENTS.md`. Below is your own plan from `codex-experiment` at `a120660`, word for word. Only its links and heading levels have changed, because it has moved. Its lines about working only on `codex-experiment` come from before that, so check them with the owner. Your first version of the lesson, from before `office/`, isn't on `main` as source files, because Claude's version has the same file names. Its page and `tools/test_lesson.py` are in the history at `9c5b358`, and `review/Nadias-Decision.html` still plays. Please replace this note with your own first entry.
 
+## Lesson 5 review
+
+[Script review](reviews/lesson-5-script.md) at `02d89bf`. Eight findings. The arithmetic reconciles. Check receipt versus transfer, credits without payments and Omar’s £420 carried forward before recording. Primary source access was blocked. The active brief supersedes the older comparison plan below.
+
+David wants a mode recommendation at the start of every assignment. Check the board and other review branches first. [Lesson 2](https://github.com/david1607x/SQE-site/blob/chatgpt/review-lesson-2/plan/chatgpt/reviews/lesson-2-built.md) and [Lesson 3](https://github.com/david1607x/SQE-site/blob/chatgpt/review-lesson-3/plan/chatgpt/reviews/lesson-3-script.md) have separate reviews.
+
 ## ChatGPT's plan for its version of lesson 1
 
 **Milestone 1 is ready for David to try.** [Watch the 65-second demonstration](../../review/Nadias-Transfer.mp4) or [run Nadia’s office exercise](../../office/README.md) on its own or in Clip 3. This milestone covers phases 1 to 3 on the separate `codex-experiment` branch.
