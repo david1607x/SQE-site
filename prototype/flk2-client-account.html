@@ -361,7 +361,7 @@ var LANES=[
 function laneY(i){return 175+i*110;}
 function routes(t,o){bg();
   X.save();X.fillStyle=C.ink;X.font=fnt(700,36,"d");X.textAlign="left";X.textBaseline="alphabetic";X.fillText("Rule 2.1",430,104);
-  var tw=X.measureText("Rule 2.1").width;X.font=fnt(500,21);X.fillStyle=C.soft;X.fillText("Four routes into the client account. Any one is enough.",430+tw+18,103);X.restore();
+  var tw=X.measureText("Rule 2.1").width;X.font=fnt(500,21);X.fillStyle=C.soft;X.fillText("Four kinds of client money. Any one is enough.",430+tw+18,103);X.restore();
   vault(200,{label:"CLIENT ACCOUNT",col:C.client,bg:C.clientBg,amt:o.amt,w:230,spin:o.spin||0,glow:o.glow||0});
   for(var i=0;i<4;i++){var yc=laneY(i),ph=P(t,o.ph+i*0.25,o.ph+i*0.25+0.4),rev=P(t,o.reveal[i],o.reveal[i]+0.5),lit=(o.lit===i);
     var ey=432+i*26;
@@ -536,22 +536,22 @@ function ch4(t){
 
 /* ---------- captions and checkpoint questions ---------- */
 var CAPS=[
- [[0.3,7.0,"Every firm keeps two kinds of bank account. The client account holds money that belongs to clients."],
+ [[0.3,7.0,"Firms that hold client money keep it apart from their own. The client account is for client money."],
   [7.2,12.3,"The business account holds the firm's own money."],
   [12.5,19.0,"Rule 4.1 puts a wall between them. Client money must be kept separate from the firm's money."],
   [19.2,27.2,"Priya pays £5,000 on account of costs. No bill has been sent yet. Which side of the wall does it go?"]],
- [[0.3,6.0,"Client account. No bill has gone out, so the money still belongs to Priya."],
-  [6.6,12.5,"Rule 2.1 gives four routes into the client account. Fit any one, and it is client money."],
-  [12.8,15.8,"Route a. Money for a client's matter."],
-  [16.0,20.0,"Route b. Money held for a third party, like a stakeholder deposit."],
-  [20.2,25.0,"Route c. Money held as a trustee, or in an office such as executor."],
-  [25.2,29.4,"Route d. Your fees and unpaid disbursements, received before a bill."],
-  [29.8,36.8,"Now Sam's firm is appointed executor and holds £80,000 of estate money. Which route brings it in?"]],
- [[0.3,5.4,"Route c. The firm holds it because it holds the office of executor."],
-  [6.6,14.0,"Route d is where marks are lost. Money for your fees that arrives before a bill is client money."],
-  [14.3,21.8,"Then Sam delivers his bill, and the switch flips. Money for those billed fees now belongs to the firm."],
+ [[0.3,6.0,"Client account. No bill has been delivered, so this is client money."],
+  [6.6,12.5,"Rule 2.1 sets out four kinds of client money. Fit any one, and it counts."],
+  [12.8,15.8,"First, money for a client's matter."],
+  [16.0,20.0,"Second, money held for a third party, like a stakeholder deposit."],
+  [20.2,25.0,"Third, money held as a trustee, or in an office such as executor."],
+  [25.2,29.4,"Fourth, your fees and unpaid disbursements, received before a bill."],
+  [29.8,36.8,"Now Sam's firm is appointed executor and holds £80,000 of estate money. Is it client money, and why?"]],
+ [[0.3,5.4,"Yes. The firm holds it because it holds the office of executor."],
+  [6.6,14.0,"The fourth kind is where marks are lost. Money for your fees that arrives before a bill is client money."],
+  [14.3,21.8,"Then Sam delivers his bill, and the switch flips. Money received for those billed fees is not client money."],
   [22.0,26.5,"Same client, same matter, same £1,000. One event decides it."],
-  [26.8,34.6,"Sam bills Priya £1,200. Two days later she pays it. Which account does it go into?"]],
+  [26.8,34.6,"Sam bills Priya £1,200 for fees. Two days later she pays it. Which account does it go into?"]],
  [[0.3,6.0,"Business account. The bill went first, so that money was never client money."],
   [7.0,15.4,"Now a trap. Sam pays a £300 court fee out of the firm's own money. The firm has paid that disbursement."],
   [15.7,22.5,"When Priya pays it back, the firm is getting its own money back. Business account."],
@@ -559,37 +559,37 @@ var CAPS=[
   [30.7,39.0,"Last one. The firm has already paid a £450 expert's fee. Priya sends £450 to cover it. No bill yet. Which account?"]]];
 
 var QS=[
- {id:"q1",topic:"No bill yet: which account",
-  q:"Priya pays £5,000 on account of costs. No bill has been delivered. Which account does it go into?",
-  opts:["The client account","The business account","Either, as long as it is reconciled within five weeks"],a:0,
-  good:"No bill has been delivered, so the money still belongs to Priya. It goes behind the wall.",
-  bad:"It goes into the client account. Money for fees received before a bill is client money under rule 2.1(d), and rule 4.1 keeps it separate. Reconciliation has nothing to do with where money is held.",
-  cite:"SRA Accounts Rules 2019, rules 2.1(d) and 4.1",
-  card:["£5,000 on account of costs, no bill delivered. Which account?","Client account. Money for fees received before a bill is client money under rule 2.1(d), and rule 4.1 keeps it separate from the firm's money."]},
- {id:"q2",topic:"Rule 2.1(c): office holder",
-  q:"The firm is appointed executor and holds £80,000 of estate money. Which route under rule 2.1 brings it into the client account?",
-  opts:["Route a: money for a client's matter","Route c: money held as trustee or holder of an office","Route d: fees and unpaid disbursements before a bill"],a:1,
-  good:"The firm holds the money because it holds the office of executor. That is route (c).",
-  bad:"It is route (c). The firm is not holding this for a separate client, and no bill question arises. It holds the money because it holds the office of executor.",
+ {id:"q1",topic:"Money on account before a bill",
+  q:"A firm keeps a client account. A client pays £5,000 on account of costs. No bill has been delivered and no other arrangement has been agreed. What should the firm do with the money?",
+  opts:["Pay it into the business account, because it is for the firm's own fees","Pay it promptly into the client account","Pay it into the business account and move any unused balance to the client account once the bill is delivered","Pay it into either account, provided the ledger shows whose money it is","Hold it uncashed until the bill is delivered"],a:1,
+  good:"Money for fees and unpaid disbursements received before a bill is client money, so it goes promptly into the client account.",
+  bad:"It goes promptly into the client account. Money for fees and unpaid disbursements received before a bill is client money, and it must be kept separate from the firm's money.",
+  cite:"SRA Accounts Rules 2019, rules 2.1(d), 2.3 and 4.1",
+  card:["A client pays £5,000 on account of costs before any bill. What should a firm with a client account do, if nothing else has been agreed?","Pay it promptly into the client account. It is client money and is kept separate from the firm's money."]},
+ {id:"q2",topic:"Money held as executor",
+  q:"A firm is appointed executor of an estate and receives £80,000 of estate money in that role. Which of the following best describes the money?",
+  opts:["It is not client money, because the person who died is no longer a client","It becomes client money only when the firm delivers a bill","It is client money, because the firm holds it as the holder of a specified office","It is the firm's money until it is paid to the beneficiaries","It is client money only if the beneficiaries ask the firm to hold it"],a:2,
+  good:"The firm holds the money because it holds the office of executor. That makes it client money.",
+  bad:"It is client money because the firm holds it as executor. No bill or request from a beneficiary is needed.",
   cite:"SRA Accounts Rules 2019, rule 2.1(c)",
-  card:["The firm is executor and holds £80,000 of estate money. Which limb of rule 2.1?","Limb (c): money held as trustee or as holder of a specified office or appointment, such as executor."]},
- {id:"q3",topic:"The bill as the switch",
-  q:"Sam delivers a bill for £1,200. Two days later Priya pays £1,200. Which account?",
-  opts:["The client account, then transfer it to business within 14 days","The business account","The client account, because every client payment starts there"],a:1,
-  good:"The bill went first, so the money belongs to the firm the moment it arrives.",
-  bad:"The business account. Once the bill is delivered, money for those billed fees is the firm's own. It never becomes client money, so there is nothing to transfer.",
+  card:["A firm receives £80,000 of estate money as executor. Is it client money, and why?","Yes. Money held as trustee, or as holder of a specified office or appointment such as executor, is client money."]},
+ {id:"q3",topic:"Payment after the bill",
+  q:"A firm delivers a bill to a client for £1,200 of its fees. Two days later the client pays £1,200. Into which account should the money be paid?",
+  opts:["The client account, followed by a transfer to the business account within 14 days","The client account, because every payment from a client is client money","The client account until the client confirms that the bill is accepted","Half into each account until the matter is finished","The business account"],a:4,
+  good:"The bill was delivered before the money arrived, so this is not client money. It is the firm's own.",
+  bad:"The business account. The bill was delivered first, so money for those fees is not client money and must not be mixed with client money.",
+  cite:"SRA Accounts Rules 2019, rules 2.1(d) and 4.1",
+  card:["A firm bills £1,200 of fees and the client then pays. Which account?","The business account. Money for fees received after the bill is delivered is not client money."]},
+ {id:"q4",topic:"Disbursement already paid",
+  q:"A firm has paid a £450 expert's fee from its own money. It has not yet delivered a bill. The client sends £450 to reimburse the firm. Into which account should the money be paid?",
+  opts:["The business account","The client account, because no bill has been delivered","The client account, followed by a transfer once the bill is delivered","The client account, because an expert's fee is a disbursement","The client account until the expert confirms receipt"],a:0,
+  good:"The firm is being repaid money it has already spent. Only unpaid disbursements received before a bill are client money.",
+  bad:"The business account. The disbursement is already paid, so the £450 repays the firm's own money, even though no bill has been delivered.",
   cite:"SRA Accounts Rules 2019, rule 2.1(d)",
-  card:["Bill delivered for £1,200. The client then pays £1,200. Which account?","Business account. After delivery of the bill, money for those billed fees is the firm's own, so it never enters the client account."]},
- {id:"q4",topic:"Paid versus unpaid disbursements",
-  q:"The firm has already paid a £450 expert's fee from its own money. No bill has been delivered. Priya sends £450 to cover it. Which account?",
-  opts:["The client account, because no bill has been delivered","The business account","The client account, then transfer it once the bill goes out"],a:1,
-  good:"The firm is being repaid money it has already spent, so it is the firm's money. Only unpaid disbursements fall within rule 2.1(d).",
-  bad:"The business account. Rule 2.1(d) only catches unpaid disbursements. This one is already paid, so Priya's £450 repays the firm's own money, bill or no bill.",
-  cite:"SRA Accounts Rules 2019, rule 2.1(d)",
-  card:["The firm already paid a £450 expert's fee. The client sends £450 before any bill. Which account?","Business account. It repays a disbursement the firm has already paid. Rule 2.1(d) only covers unpaid disbursements."]}];
+  card:["A firm has already paid a £450 expert's fee. The client reimburses it before any bill. Which account?","The business account. Only money for unpaid disbursements received before a bill is client money."]}];
 
 var CHS=[{n:"01",title:"Two accounts, one wall",dur:27.6,draw:ch1},
-         {n:"02",title:"Four routes in",dur:37.2,draw:ch2},
+         {n:"02",title:"Four kinds of client money",dur:37.2,draw:ch2},
          {n:"03",title:"The bill is the switch",dur:35.0,draw:ch3},
          {n:"04",title:"Disbursement traps",dur:39.4,draw:ch4}];
 var ST=[],TOTAL=0;CHS.forEach(function(c){ST.push(TOTAL);TOTAL+=c.dur;});
@@ -707,10 +707,10 @@ size();
    DECK, REVIEW, FEEDBACK
    ===================================================================== */
 var CORE=[
- ["Rule 4.1, in one line","Client money must be kept separate from money belonging to the firm."],
- ["The four routes into the client account (rule 2.1)","(a) money for a client's matter; (b) money held for a third party; (c) money held as trustee or holder of an office, such as executor; (d) your fees and unpaid disbursements received before a bill."],
- ["What turns money for your fees from client money into the firm's money?","Delivering the bill. Before it, rule 2.1(d) makes it client money. After it, money for those billed fees belongs to the firm."],
- ["A disbursement the firm has not yet paid. Money for it arrives before a bill. Which account?","Client account. Unpaid disbursements received before a bill fall within rule 2.1(d)."]];
+ ["What must a firm do about client money and its own money?","Keep client money separate from money belonging to the firm."],
+ ["What are the four kinds of client money?","Money for a client's matter; money held for a third party; money held as trustee or holder of an office, such as executor; and money for your fees and unpaid disbursements received before a bill."],
+ ["A firm holds money on account in its client account. What must it do before moving it to pay its own costs?","Give the client or paying party a bill, or other written notification of the costs. The transfer must be for that specific sum and covered by the money held for that client."],
+ ["A disbursement the firm has not yet paid. Money for it arrives before a bill. Is it client money?","Yes. Money for unpaid disbursements received before a bill is client money."]];
 var S={deck:[],rv:0,use:null};
 function show(id){["st-watch","st-cards","st-review","st-done"].forEach(function(k){$(k).hidden=(k!==id);});}
 function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i].className=i<n?"done":(i===n?"on":"");}}

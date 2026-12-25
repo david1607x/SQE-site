@@ -38,9 +38,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for clip, line, text in captions():
         name = f"c{clip}-{line}"
-        # A lone lower case "a" tends to be read as the article, so say the letter.
-        spoken = re.sub(r"^Route ([a-d])\.", lambda m: f"Route {m[1].upper()}.", text)
-        wanted = {"status": "draft", "text": spoken, "voice_id": VOICE_ID,
+        wanted = {"status": "draft", "text": text, "voice_id": VOICE_ID,
                   "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS}
         audio, timing = OUT / f"{name}.mp3", OUT / f"{name}.timing.json"
         if audio.exists() and timing.exists():
@@ -49,7 +47,7 @@ def main():
                 continue
         req = urllib.request.Request(
             f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps",
-            data=json.dumps({"text": spoken, "model_id": MODEL_ID,
+            data=json.dumps({"text": text, "model_id": MODEL_ID,
                              "voice_settings": VOICE_SETTINGS}).encode(),
             headers={"Content-Type": "application/json"},
         )
