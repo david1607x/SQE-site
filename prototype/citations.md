@@ -59,13 +59,13 @@ If a caption changes, update its row here.
 | Recap 2 | Exactly. Before the bill, money for her fees is client money. | 2.1(d) |  |
 | Recap 3 | That's right. The firm is looking after the £80,000 for other people. It isn't the firm's to keep, so it goes in the client account. | 2.1(c), 2.3 |  |
 | Recap 4 | You might think it's the firm's, because the firm is in charge of it. But being in charge isn't the same as owning it. The firm has to pay the aunt's debts, then pass the rest to the people in her will. It's looking after that money for them. | 2.1(c), 4.1 | Clip 2, when the business account is chosen. |
-| Recap 5 | It's easy to think that, because the money is for Leo's fees. But he hasn't sent a bill yet. For now, he's only looking after it for Nadia. So it isn't the firm's money. | 2.1(d), 4.1 | Clip 1, when the business account is chosen. |
+| Recap 5 | The money is for Leo's fees, but he hasn't sent a bill yet. For now, he's only looking after it for Nadia. So it isn't the firm's money. | 2.1(d), 4.1 | Clip 1, when the business account is chosen. |
 | Recap 6 | So, money for fees is client money, if it arrives before the firm sends the... | 2.1(d) | The student types the missing word: bill. |
 | Recap 7 | Not quite. It's the thing Leo hasn't sent yet: his bill. The bill is what tells Nadia exactly what she owes. | 2.1(d) | Clip 1, when the missing word is wrong. |
 | Recap 8 | That's right. The bill came first, so this money pays what she already owes. It's the firm's own money, and it goes in the business account. | 2.1(d), 4.1 |  |
-| Recap 9 | It's easy to think that, because the money came from a client. But look at what came first. The bill went out on Monday, and she paid on Friday. Leo isn't looking after this money for her. She's paying him. | 2.1(d), 4.1 | Clip 3, when the client account is chosen. |
+| Recap 9 | This money did come from a client. But look at what came first. The bill went out on Monday, and she paid on Friday. Leo isn't looking after this money for her. She's paying him. | 2.1(d), 4.1 | Clip 3, when the client account is chosen. |
 | Recap 10 | That's right. The firm has already paid the court, so this is its own money coming back. It goes in the business account. | 2.1(d), 4.1 |  |
-| Recap 11 | It's easy to see no bill, and think client money. But this money isn't waiting to be paid to anybody. The firm has already paid the court. So Nadia is giving the firm its own £300 back. | 2.1(d), 4.1 | Clip 4, when the client account is chosen. |
+| Recap 11 | There isn't a bill yet. But this money isn't waiting to be paid to anybody. The firm has already paid the court. So Nadia is giving the firm its own £300 back. | 2.1(d), 4.1 | Clip 4, when the client account is chosen. |
 | Recap 12 | And that's the lesson. Your flashcards are ready, so let's make it stick. | Not legal content |  |
 | Recap 13 | Let's check that with a new client. Omar pays £900 towards his fees on Monday. The firm sends its bill on Friday. When the £900 arrives, where should it go? | 2.1(d), 2.3 | Extra example, only after a wrong answer in clip 1. |
 | Recap 14 | That's it. The £900 came before the bill, so it goes in the client account. | 2.1(d), 2.3 |  |
@@ -86,7 +86,7 @@ If a caption changes, update its row here.
 | Recap 29 | That's it. That £20,000 is there to buy Nadia's house. The firm can't use it to pay its own rent, even for a day. | 4.1, 5.1(a) | Assumes no instructions or authorisation under 5.1(b) or (c). |
 | Recap 30 | It sounds harmless, because he'd put it back. But that £20,000 is there to buy Nadia's house. The firm has to pay its rent with its own money, so Theo needs stopping. | 4.1, 5.1(a) |  |
 | Recap 31 | That's it. The bill is for £500, so only £500 can move. The other £3,300 stays in the client account. | 4.3(c) |  |
-| Recap 32 | It's easy to think the bill unlocks all of it. But this bill only covers £500. The firm is still looking after the other £3,300 for Nadia, so Theo needs stopping. | 4.3(c) |  |
+| Recap 32 | This bill only covers £500. The firm is still looking after the other £3,300 for Nadia, so Theo needs stopping. | 4.3(c) |  |
 | Recap 33 | Yes, he's got it right this time. The firm had already paid the expert, so it's getting its own money back. | 2.1(d), 4.1 |  |
 | Recap 34 | He's actually right this time. The firm had already paid the expert out of its own money. So it isn't looking after this £450 for anybody. It's being paid back. | 2.1(d), 4.1 |  |
 | Recap 35 | Good call. But why can't he borrow it, if he's going to put it back? | 5.1(a) | A question. The student picks a reason. |
@@ -95,6 +95,12 @@ If a caption changes, update its row here.
 | Recap 38 | Good call. But why can't he move all of it? | 4.3(c) | A question. The student picks a reason. |
 | Recap 39 | Leo doesn't have to wait for the case to finish. He's sent a bill for £500, so £500 can move now. It's the rest that has to stay. | 4.3(a), 4.3(c) | Assumes the firm is entitled to bill before the case ends. |
 | Recap 40 | Where it came from doesn't settle it. All £3,800 came from Nadia, and £500 of it can move now. What matters is the amount on the bill. | 4.3(c) |  |
+| Recap 41 | Drag the money to the account you choose, or click one of the buttons below. | Not legal content | How to answer. Cut short as soon as the student answers. |
+| Recap 42 | Drag the money, or click a button. | Not legal content | How to answer. Cut short as soon as the student answers. |
+| Recap 43 | Have another go. | Not legal content | How to answer. Cut short as soon as the student answers. |
+| Recap 44 | Type the missing word in the box. | Not legal content | How to answer. Cut short as soon as the student answers. |
+| Recap 45 | Would you stop him, or let him? Click one of the buttons. | Not legal content | How to answer. Cut short as soon as the student answers. |
+| Recap 46 | Choose the right reason. | Not legal content | How to answer. Cut short as soon as the student answers. |
 
 ## Checkpoint questions and flashcards
 

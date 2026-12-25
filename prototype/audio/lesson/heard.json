@@ -204,8 +204,8 @@
   "heard": "You might think it's the firms, because the firm is in charge of it. But being in charge isn't the same as owning it. The firm has to pay the aunt's debts, then pass the rest to the people in her will. It's looking after that money for them."
  },
  "recap-5": {
-  "sha256": "dbf713ca7311f15aa7544896d1ac8a05340744114dad7dc49ca158c82df81a1f",
-  "heard": "It's easy to think that because the money is for Leo's fees, but he hasn't sent a bill yet. For now, he's only looking after it for Nadia, so it isn't the firm's money."
+  "sha256": "ff6e57a9a36498d946151d3c4b49ed7a7186a407fe19e4c1ce015b7ee233d1c3",
+  "heard": "The money is for Leo's fees, but he hasn't sent a bill yet. For now, he's only looking after it for Nadia, so it isn't the firm's money."
  },
  "recap-6": {
   "sha256": "8dd25446cb903ebc73cf08ebb2a600a7457519cbccbbf5c98e29f023b9eea69b",
@@ -220,16 +220,16 @@
   "heard": "That's right. The bill came first so this money pays what she already owes. It's the firm's own money and it goes in the business account."
  },
  "recap-9": {
-  "sha256": "2ba2dfe5ba20167e13cf50341192d3e63ea41a283c5a027dd93a98f91f4b1abe",
-  "heard": "It's easy to think that because the money came from a client. But look at what came first. The bill went out on Monday and she paid on Friday. Leo isn't looking after this money for her. She's paying him."
+  "sha256": "be25877740aa7744fcba41abcce26a12906903daae10014da6c9e91dfe8b4bc7",
+  "heard": "This money did come from a client. But look at what came first. The bill went out on Monday and she paid on Friday. Leo isn't looking after this money for her. She's paying him."
  },
  "recap-10": {
   "sha256": "350188c1e9df2e50346fb53058f2973ce3a3337f000cfc7baecaa4333ff69040",
   "heard": "That's right. The firm has already paid the court, so this is its own money coming back. It goes in the business account."
  },
  "recap-11": {
-  "sha256": "ec501bce16c07977eec7d3382e275375d3cf1c88bb0b570e2f13748f2a39c25c",
-  "heard": "It's easy to see no bill and think client money, but this money isn't waiting to be paid to anybody. The firm has already paid the court. So Nadiya is giving the firm its own three hundred pounds back."
+  "sha256": "1e3f23e5213b371b5e9ec19002a9c51e92169999903b787df5bf8af378e763da",
+  "heard": "There isn't a bill yet. But this money isn't waiting to be paid to anybody. The firm has already paid the court, so Nadia is giving the firm its own three hundred pounds back."
  },
  "recap-12": {
   "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
@@ -312,8 +312,8 @@
   "heard": "That's it. The bill is for five hundred pounds, so only five hundred pounds can move. The other three thousand three hundred pounds stays in the client account."
  },
  "recap-32": {
-  "sha256": "a99d6f7472c04e16c8ced72b4e48b376ce7270b87c4b7804ea24bcf08c1d20f7",
-  "heard": "It's easy to think the bill unlocks all of it, but this bill only covers five hundred pounds. The firm is still looking after the other three thousand three hundred pounds for Nadia, so Theo needs stopping."
+  "sha256": "d38314a594fb50a531ba0b1871ef5c1ea2c3cdc311a062f1615b39b2d90a9fb9",
+  "heard": "This bill only covers five hundred pounds. The firm is still looking after the other three thousand three hundred pounds for Nadia, so Theo needs stopping."
  },
  "recap-33": {
   "sha256": "73146f0d51d5971a399a3a25be39a7437efe9a7b59bc958e6ee89839e9e5e169",
@@ -346,5 +346,29 @@
  "recap-40": {
   "sha256": "5529b4234f545561e62d3944244505a93e8fdd5172203499129f8e4ede45d2d0",
   "heard": "where it came from doesn't settle it. All three thousand eight hundred pounds came from Nadia and five hundred pounds of it can move now. What matters is the amount on the bill."
+ },
+ "recap-41": {
+  "sha256": "66eb2a2d9baa9baedc9296bd25f124809970d546a1f39380105736335d6cd0a9",
+  "heard": "Drag the money to the account you choose or click one of the buttons below."
+ },
+ "recap-42": {
+  "sha256": "0ec69669b758466307da96fa1f68aa251d23691ff2ee48c5c9a26d5ff75d1a90",
+  "heard": "Drag the money or click a button."
+ },
+ "recap-43": {
+  "sha256": "e22a0943f377a645e1202da905193f9d0b1cec7299393a498e86e6cf06f5e026",
+  "heard": "Have another go!"
+ },
+ "recap-44": {
+  "sha256": "97c839e9237e063841642d43a189740c5bec37fac69250745b9c141187c9ba11",
+  "heard": "Type the missing word in the box."
+ },
+ "recap-45": {
+  "sha256": "5402451f2b0fff9c465e3ce0692ec6d242e09558f21be9271101797d2f4e1a9c",
+  "heard": "Would you stop him or let him? Click one of the buttons."
+ },
+ "recap-46": {
+  "sha256": "0d9501d1910ea9f0b321dc5fd51e807c87c5b9d02546612190c9edfc03c0ac59",
+  "heard": "Choose the right reason."
  }
 }

@@ -3,7 +3,8 @@
 
 Looks for: misspelt words, repeated words, em-dashes, rule numbers on screen or
 in the voice, recordings that do not match their caption, and captions with no
-row in citations.md. It also checks that tools/listen.py has heard every recording
+row in citations.md, and two functions with one name (the second silently replaces the
+first). It also checks that tools/listen.py has heard every recording
 and that each one says the right words, numbers and currency. tools/narrate.py and tools/bundle.py stop if this fails.
 
 Needs hunspell with British English: apt-get install hunspell hunspell-en-gb
@@ -74,6 +75,8 @@ def problems(audio=True):
             out.append(f"Em-dash: {t}")
         if re.search(r"\brules? \d|\bAccounts Rules\b", t, re.I):
             out.append(f"Rule reference shown: {t}")
+    named = re.findall(r"^(?:function |var )(\w+)", PAGE.read_text(), re.M)
+    out += [f"Two things in the page are both called {n}" for n in sorted(set(named)) if named.count(n) > 1]
     for name, text in lines:
         if f"| {text} |" not in cites:
             out.append(f"No matching row in citations.md: {name}: {text}")

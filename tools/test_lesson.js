@@ -1,6 +1,7 @@
 /* Plays the lesson in a real browser and checks that it behaves.
 
    Usage: node --test tools/test_lesson.js
+   To run some of them: ONLY="flashcard|deck" node --test tools/test_lesson.js
    Needs Node and Playwright with Chromium. The tests run side by side and take about a minute and a half.
    They cannot check Safari on an iPad: try that by hand. */
 const { test, before, after } = require("node:test");
@@ -73,10 +74,19 @@ const LINES = (page) => page.evaluate(() => window.__vid.caps.flatMap((c, i) => 
 test("the lesson", { concurrency: 4 }, async (t) => {
   const it = (name, fn) => t.test(name, { timeout: 170000 }, fn);
   const jobs = [];
-  const add = (name, fn) => jobs.push(it(name, fn));
+  const only = process.env.ONLY && new RegExp(process.env.ONLY);
+  const add = (name, fn) => { if (!only || only.test(name)) jobs.push(it(name, fn)); };
 
   add("the whole lesson plays in order, and all answers right makes a short deck", async () => {
     const page = await open({ rate: 8 });
+    await page.evaluate(() => {
+      window.clocks = [];
+      const secs = (t) => t.split(":").reduce((m, x) => m * 60 + +x, 0);
+      const look = setInterval(() => {
+        if (document.querySelector("#st-watch").hidden) { clearInterval(look); return; }
+        if (window.__vid.playing()) window.clocks.push(document.querySelector("#p-time").textContent.split(" / ").map(secs));
+      }, 20);
+    });
     await page.click("#p-play");
     await choose(page, "client");
     await page.waitForSelector(".gap input", { timeout: 45000 });
@@ -94,6 +104,9 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await choose(page, "client");
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
     inOrder(await heard(page), await LINES(page));
+    assert.equal(await page.evaluate(() => window.clocks.every((c, i, all) => !i || c[0] >= all[i - 1][0] - 0.01 && c[1] === all[0][1])), true, "the clock only moves forward, towards the same end");
+    const last = await page.evaluate(() => window.clocks[window.clocks.length - 1]);
+    assert.ok(last[1] - last[0] <= 2, `the lesson ended at ${last[0]} of ${last[1]} seconds`);
     assert.match(await page.innerText("#cd-lede"), /every question right first time/);
     assert.equal(await page.innerText("#cd-go"), "Study 12 cards");
     assert.deepEqual((await saved(page)).misses, {});
@@ -158,6 +171,73 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     }
     await waitHeard(page, q.next || "c2-1");
     assert.equal((await saved(page)).misses["q" + (i + 1)], true);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("every line of every clip has a finished picture behind it", async () => {
+    const page = await open();
+    const bare = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const out = [], cv = document.createElement("canvas"), cx = cv.getContext("2d");
+      cv.width = 64; cv.height = 36;
+      for (let i = 0; i < __vid.caps.length; i++) for (let k = 0; k < __vid.caps[i].length; k++) {
+        const c = __vid.caps[i][k], im = new Image();
+        im.src = __vid.frame(__vid.starts[i] + (c[0] + c[1]) / 2, false);
+        await im.decode();
+        cx.clearRect(0, 0, 64, 36); cx.drawImage(im, 0, 0, 64, 36);
+        const d = cx.getImageData(0, 0, 64, 30).data;
+        let holes = 0;
+        for (let p = 3; p < d.length; p += 4) if (d[p] < 250) holes++;
+        if (holes) out.push(`c${i + 1}-${k + 1}: ${holes} empty spots`);
+      }
+      return out;
+    });
+    assert.deepEqual(bare, []);
+  });
+
+  add("the voice says how to answer, and an answer cuts it short", async () => {
+    const page = await open({ rate: 2 });
+    const quietAfter = async (tip) => { const h = await heard(page); assert.notEqual(h[h.length - 1], tip); };
+    await page.evaluate(() => window.__vid.jump(0));
+    await waitHeard(page, "recap-41");
+    assert.match(await page.evaluate(() => window.__vid.recaps[40]), /^Drag the money .* click one of the buttons/);
+    await page.click('.chipb:text-is("Business account")');
+    await waitHeard(page, "recap-5");
+    await waitHeard(page, "recap-43");
+    await page.click('.chipb:text-is("Client account")');
+    await waitHeard(page, "recap-1");
+    await quietAfter("recap-43");
+    await waitHeard(page, "recap-42");
+    await page.click('.chipb:text-is("Client account")');
+    await waitHeard(page, "recap-14");
+    await waitHeard(page, "recap-44");
+    await page.fill(".gap input", "bill");
+    await page.keyboard.press("Enter");
+    await waitHeard(page, "c2-1");
+    await page.evaluate(() => window.__vid.toMid(0));
+    await waitHeard(page, "recap-45");
+    await page.click(".gap.mid .stop");
+    await waitHeard(page, "recap-46");
+    await reason(page, 1);
+    await waitHeard(page, "c2-13");
+    inOrder(await heard(page), ["recap-41", "recap-5", "recap-43", "recap-1", "recap-13", "recap-42", "recap-14", "recap-6", "recap-44", "recap-2", "c2-1", "recap-28", "recap-45", "recap-35", "recap-46", "recap-29", "c2-13"]);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("feedback has a box for anybody not on the list", async () => {
+    const page = await open({ init: () => localStorage.setItem("flk2-client-account-deck", JSON.stringify({ q1: { state: "new", due: 1 } })) });
+    await page.click("#deck-open");
+    await page.click("#cd-go");
+    await page.click("#rv-show");
+    await page.keyboard.press("4");
+    assert.equal(await page.isVisible("#fb-other"), false);
+    await page.selectOption("#fb-course", "None of the above");
+    await page.fill("#fb-other", "A tutor");
+    await page.click("#fb-send");
+    const list = await saved(page, "flk2-client-account-feedback");
+    assert.deepEqual([list[list.length - 1].course, list[list.length - 1].courseOther], ["None of the above", "A tutor"]);
+    await page.selectOption("#fb-course", "BPP");
+    assert.equal(await page.isVisible("#fb-other"), false);
     assert.deepEqual(page.errors, []);
   });
 
@@ -239,6 +319,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     assert.equal(await page.evaluate((k) => localStorage.getItem(k + "-damaged"), PROGRESS), "{broken");
     /* one bad card must not cost the student the others */
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ q1: { state: "review", due: 1, ivl: 9 }, q2: { state: "review" }, q3: 7 })), DECK);
+    await page.waitForTimeout(1000); /* Chromium saves in the background: an instant reload can miss it and run the set-up above again */
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.click("#deck-open");
     assert.equal(await page.innerText("#cd-stats"), "3 cards, 3 due now, 2 new");
@@ -257,11 +338,38 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await page.click("#deck-open");
     assert.equal(await page.innerText("#cd-go"), "Study 2 cards");
     await page.click("#cd-go");
-    for (const key of ["1", "4"]) { await page.click("#rv-show"); await page.keyboard.press(key); }
-    await page.click("#rv-show");
-    await page.keyboard.press("3");
-    await page.click("#rv-show");
-    await page.keyboard.press("3");
+    const grade = async (key, says) => {
+      await page.click("#rv-show");
+      assert.equal(await page.innerText(`#rv-grades button:nth-child(${key}) .iv`), says);
+      await page.keyboard.press(key);
+    };
+    /* a card stays away for as long as its button said, even when it is the only one left */
+    const waits = async (minutes) => {
+      assert.match(await page.innerText("#rv-card"), new RegExp(`^Next card in ${minutes}:00`));
+      await page.keyboard.press(" ");
+      await page.keyboard.press("3");
+      assert.equal(await page.isVisible("#rv-show"), false);
+      await page.clock.runFor(minutes * 60000 - 2000);
+      assert.match(await page.innerText("#rv-card"), /^Next card in 0:0[123]/);
+      await page.clock.runFor(3000);
+      assert.equal(await page.isVisible("#rv-show"), true, "the card came back by itself");
+    };
+    await grade("1", "1m");
+    await grade("4", "4d");
+    await waits(1);
+    await grade("2", "6m");
+    await waits(6);
+    await grade("3", "10m");
+    /* leaving does not bring it back early either */
+    await page.click("#rv-later");
+    assert.equal(await page.innerText("#dn-next"), "Your next card is due in 10 minutes.");
+    await page.click("#dn-deck");
+    assert.equal(await page.isDisabled("#cd-go"), true);
+    assert.match(await page.innerText("#cd-stats"), /0 due now\. Your next card is due in 10 minutes\.$/);
+    await page.clock.runFor(10 * 60000 + 1000);
+    assert.equal(await page.innerText("#cd-go"), "Study 1 card");
+    await page.click("#cd-go");
+    await grade("3", "1d");
     assert.equal(await page.isVisible("#st-done"), true);
     assert.equal(await page.innerText("#dn-next"), "Your next card is due in 2 hours.");
     await page.click("#dn-deck");
@@ -317,15 +425,22 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await page.click("#p-script");
     assert.equal(await page.locator("#script button:enabled").count() < 5, true, "later lines cannot be jumped to");
     /* back, and the voice starts with the picture */
-    await bar(0.03);
+    await bar(0.02);
     assert.equal(await now(), "0:06");
-    await page.waitForTimeout(700);
-    assert.ok(Math.abs(await page.evaluate(() => window.__vid.drift())) < 0.15);
+    const gaps = await page.evaluate(() => new Promise((done) => {
+      const seen = [], end = performance.now() + 1500; /* looked at just after each frame is drawn, as a student sees it */
+      (function look() {
+        const d = window.__vid.drift();
+        if (d != null) seen.push(Math.abs(d));
+        if (performance.now() < end) requestAnimationFrame(look); else done(seen.sort((a, b) => a - b));
+      })();
+    }));
+    assert.ok(gaps.length > 5 && gaps[gaps.length >> 1] < 0.15, `voice and picture out by ${gaps[gaps.length >> 1]}s`);
     assert.equal(await page.isVisible("#p-nope"), false);
     /* look back during a question: it is asked again, and nothing after it has opened */
     await page.evaluate(() => { window.__vid.rate(8); window.__vid.jump(1); });
     await page.waitForSelector(".chipb", { timeout: 45000 });
-    await bar(0.5);
+    await bar(0.4);
     assert.equal(await page.isVisible("#qpanel"), false);
     await bar(0.9);
     assert.equal(await page.isVisible("#p-nope"), true);
