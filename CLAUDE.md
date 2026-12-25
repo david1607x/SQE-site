@@ -4,8 +4,8 @@ Standing rules for all work in this repository.
 
 ## Lessons
 
-- Lessons are code-drawn stick-figure cartoons on a 1280x720 canvas.
-- Faceless means no presenter or real person on screen. Stick figures with simple faces are fine.
+- Lessons are code-drawn cartoons on a 1280x720 canvas. Characters are our own flat-shaded designs with big heads, moving arms and blinking eyes, not stick figures. Pick each character to suit the scene.
+- Faceless means no presenter or real person on screen. Cartoon characters with faces are fine.
 - No real brands means no logos or brand art in the cartoons. Naming real organisations in text, such as course providers in a feedback dropdown, is fine.
 
 ## Legal content
