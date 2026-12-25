@@ -1,6 +1,6 @@
 # Introduction: script and sources
 
-Draft. This page explains how the lessons and flashcards work. It has no legal content.
+Draft. This page explains how the lessons and flashcards work. Its only legal content is the example question on Theo's screen, about a price tag in a shop.
 The graphs show the general shape only. They are not measured data.
 
 ## Sources
@@ -8,6 +8,8 @@ The graphs show the general shape only. They are not measured data.
 - **Forgetting curve:** Ebbinghaus, 1880 and 1885. Repeated with similar results by Murre and Dros (2015), PLoS ONE 10(7): e0120644.
 - **Trying to remember, compared with reading again:** Roediger and Karpicke (2006), Psychological Science, doi 10.1111/j.1467-9280.2006.01693.x. After 2 days and 1 week, students who had tested themselves remembered more. After 5 minutes, those who had read it again did better.
 - **Spacing:** Cepeda and others (2006), Psychological Bulletin, doi 10.1037/0033-2909.132.3.354, a review of 317 experiments. Cepeda and others (2008), Psychological Science, doi 10.1111/j.1467-9280.2008.02209.x: the best gap gets longer the longer you need to remember something.
+- **Example question: "Is a price tag an offer?"** No. Showing goods with a price is an invitation to treat, not an offer: Fisher v Bell [1961] 1 QB 394. The customer makes the offer at the till: Pharmaceutical Society of Great Britain v Boots Cash Chemists (Southern) Ltd [1953] 1 QB 401.
+- **Words on the flashcards:** offer and acceptance (contract), easement (land), executor (wills) and burglary (criminal law). They are only named, to show that the exam covers more than one subject. The film says nothing about what they mean.
 - **Button times:** the times shown for a new card are the ones the lesson's flashcards use: 1 minute, 6 minutes, 10 minutes and 4 days.
 
 ## Script

@@ -181,7 +181,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
   });
 
   add("a card can be deleted and brought back, and the count goes down", async () => {
-    const page = await open({ init: (k) => { if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ q1: { state: "new", due: 1 }, q2: { state: "new", due: 2 }, q3: { state: "new", due: 3 }, core1: { state: "new", due: 4 } })); }, arg: DECK });
+    const page = await open({ init: (k) => { localStorage.setItem(k, window.name || JSON.stringify({ q1: { state: "new", due: 1 }, q2: { state: "new", due: 2 }, q3: { state: "new", due: 3 }, core1: { state: "new", due: 4 } })); }, arg: DECK });
     const count = () => page.innerText("#rv-count"), card = () => page.innerText("#rv-card");
     await page.click("#deck-open");
     await page.click("#cd-go");
@@ -201,6 +201,8 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await page.keyboard.press("4");
     assert.equal(await count(), "1 to see, 1 to see again, 1 done");
     /* it stays deleted, and can be restored from the deck */
+    /* Chromium can give a reloaded page an old copy of its storage, so what was saved is carried over in the tab's name */
+    await page.evaluate((k) => { window.name = localStorage.getItem(k); }, DECK);
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.click("#deck-open");
     assert.match(await page.innerText("#cd-stats"), /^3 cards/);

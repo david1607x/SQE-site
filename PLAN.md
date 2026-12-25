@@ -1,7 +1,7 @@
 # The Client Account: Claude's working plan
 
 **Now:** lesson one, "The Client Account", and lesson 4, "The Ledger", are both built and playable. The working assumption is that a solicitor will check every lesson before anybody relies on it, so each stays labelled draft.
-**Next:** the owner watches lesson 4 fresh, without having read the script, to see whether it teaches them. Lesson 5 (`plan/lesson-5-bills-and-vat-script.html`) and lesson 6 (`plan/lesson-6-paying-other-people-script.html`) stay as scripts until the owner says build.
+**Next:** the owner tries both lessons again, now that their comments below have been worked through. Lessons 2, 3, 5 and 6 stay as scripts (`plan/lesson-2-money-coming-in-script.html` and so on) until the owner says build. I'd build 2 and 3 first.
 
 **For Codex:** this file is on the branch `claude/festive-albattani-dyb0bf`. To read the latest copy without changing your files:
 
@@ -18,16 +18,29 @@ Added whenever the owner questions something or suggests something new. Codex sh
 
 | Date | What the owner said | What it means for every lesson | Status |
 |---|---|---|---|
-| 25 December 2026 | Lesson 4 only refers to lesson one because the others don't exist. It should feel like part of a full website | Write each lesson knowing what the ones before it teach. Lessons 2 and 3 need scripts, so that lesson 4 sits on all three. It doesn't have to draw on them | In progress |
-| 25 December 2026 | The cloakroom is fine if it comes up naturally, not because it was the only example to hand | Keep it as an idea that runs through the whole course, and use it only where it explains something | In progress |
-| 25 December 2026 | The introduction film only uses examples from Solicitors' Accounts | It introduces the whole site, so its examples should come from across the SQE | In progress |
-| 25 December 2026 | "I zoned out", so the question underneath didn't say enough to answer it | Every question, in writing, sets out the whole situation and says exactly what to do. Nobody should need to have heard the voice | In progress |
-| 25 December 2026 | The questions are abrupt and caught them off guard | A question should be led into, on the screen and in the voice | In progress |
-| 25 December 2026 | Every video should end with a summary | A short recap at the end of each lesson, before the deck | In progress |
-| 25 December 2026 | There should be a way to delete a card, especially if the wording is wrong or awkward | Delete with an undo, in every deck | In progress |
-| 25 December 2026 | "Which record gets the debit?" How was I supposed to know it meant the cash book? | Every card must make sense alone, in a deck that mixes topics. Name the records, and show the topic | In progress |
-| 25 December 2026 | It kept showing 14 cards left as they went through them | Show progress that moves with every card | In progress |
-| 25 December 2026 | Use fill in the blank and image occlusion cards, only where they suit the point | A blank for a fixed term or pair. A hidden part of a picture for a layout, such as a ledger. Plain questions for everything else | In progress |
+| 25 December 2026 | Lesson 4 only refers to lesson one because the others don't exist. It should feel like part of a full website | Write each lesson knowing what the ones before it teach. Lessons 2 and 3 need scripts, so that lesson 4 sits on all three. It doesn't have to draw on them | Done. Lessons 2 and 3 are scripted, and lesson 4's opening and clip 4 were reworded to sit on them |
+| 25 December 2026 | The cloakroom is fine if it comes up naturally, not because it was the only example to hand | Keep it as an idea that runs through the whole course, and use it only where it explains something | Done. Lessons 1 to 4 use it where it explains something, and 5 and 6 don't use it |
+| 25 December 2026 | The introduction film only uses examples from Solicitors' Accounts | It introduces the whole site, so its examples should come from across the SQE | Done. The film now uses a contract case, and cards from contract, land, wills and crime |
+| 25 December 2026 | "I zoned out", so the question underneath didn't say enough to answer it | Every question, in writing, sets out the whole situation and says exactly what to do. Nobody should need to have heard the voice | Done in both lessons and all the scripts |
+| 25 December 2026 | The questions are abrupt and caught them off guard | A question should be led into, on the screen and in the voice | Done in both lessons and all the scripts |
+| 25 December 2026 | Every video should end with a summary | A short recap at the end of each lesson, before the deck | Done in both lessons and all the scripts. It can be read again from the deck page |
+| 25 December 2026 | There should be a way to delete a card, especially if the wording is wrong or awkward | Delete with an undo, in every deck | Done in both lessons, with a list of deleted cards to bring back |
+| 25 December 2026 | "Which record gets the debit?" How was I supposed to know it meant the cash book? | Every card must make sense alone, in a deck that mixes topics. Name the records, and show the topic | Done. Both decks and all the script decks are reworded |
+| 25 December 2026 | It kept showing 14 cards left as they went through them | Show progress that moves with every card | Done. It counts what's left to see, what's coming back, and what's finished, and a bar fills |
+| 25 December 2026 | Use fill in the blank and image occlusion cards, only where they suit the point | A blank for a fixed term or pair. A hidden part of a picture for a layout, such as a ledger. Plain questions for everything else | Done. Each deck has a few blanks. The ledger has three pictures with one part covered |
+
+## The lesson pattern
+
+What every lesson needs, built or scripted. It comes from the comments above.
+
+1. **It belongs to the course.** It uses what the lessons before it taught, the people and their money carry on, and it never says "lesson 4" out loud. An idea such as the cloakroom comes back only where it explains something.
+2. **The story stops before a question.** Alice says "Let's stop there", tells the student what's happening and what somebody is about to do, then asks. The panel appears as she starts.
+3. **The question works with the sound off.** The whole situation, the exact question and what to do ("Click Yes or No") are in writing beside the picture. Nothing covers the picture.
+4. **Every wrong answer has its own explanation,** then another go, then a new example with new facts.
+5. **It ends with a summary** of three or four sentences, each over a picture from the lesson.
+6. **Every flashcard makes sense alone,** in a deck that mixes subjects. It names the record, the account or the person it's asking about, and shows its subject and lesson above the question.
+7. **The kind of card fits the point.** A plain question by default. A blank for a fixed term or a fixed amount. A covered picture only where the layout is the thing to learn.
+8. **The student controls the deck:** edit, delete, undo, bring back, and a count that moves with every card.
 
 ## Lesson 4, for a review by Codex
 
@@ -79,16 +92,17 @@ I found these in my own page. The Codex copy started from commit `62e013e` and s
 - In clip 2 Nadia stood half hidden behind the will. I haven't checked this in the Codex copy.
 - Chromium sometimes gives a reloaded page an old copy of its storage, so the damaged-data test could fail with nothing wrong. It now sets up each load itself.
 
-## The next three lessons, for anybody reviewing the scripts
+## The scripts, for anybody reviewing them
 
-- **The ledger (built):** the bank account shows where the money is, and the client's page shows whose it is. Columns start as "money out" and "money in", then become debit and credit. The student fills in a whole page at the end.
-- **Bills and VAT:** sending a bill changes the client's page but not the bank. The VAT moves with the fee, and comes off with it too.
-- **Paying other people:** two matching invoices, one in the client's name and one in the firm's. Both clients end up paying £720.
+- **Lesson 2, Money coming in:** paying in promptly, splitting one payment that's part client money and part the firm's, and the few times client money can stay out. This is where the exceptions that lesson one mentions are taught.
+- **Lesson 3, Money going out:** the two main reasons money can leave, never spending more for a client than the firm holds for them, giving back what's left, and not acting as a bank. It ends with the £4,500 that opens lesson 4.
+- **Lesson 5, Bills and VAT:** sending a bill changes the client's page but not the bank. The VAT moves with the fee, and comes off with it too.
+- **Lesson 6, Paying other people:** two matching invoices, one in the client's name and one in the firm's. Both clients end up paying £720.
 - **Worth challenging:** is anything there too much for somebody with no bookkeeping, and is any wrong answer explained without saying why it's tempting?
 
 ## Later, not needed for lesson one
 
-- Improve the introduction film (`prototype/intro.html`). The owner likes parts of it and wants to come back to it.
+- Come back to the introduction film (`prototype/intro.html`). The owner likes parts of it. Its examples are now from across the SQE, but the lesson pages still don't link to it.
 - Get feedback answers to the owner. They are only saved in the student's own browser.
 - Move the player into one shared file. For now each lesson carries its own copy, and the page check keeps the copies the same.
 - One deck for all the lessons. Each lesson has its own for now.
@@ -101,3 +115,4 @@ I found these in my own page. The Codex copy started from commit `62e013e` and s
 - **25 December 2026, lesson scripts:** wrote drafts for the ledger lesson and the bills and VAT lesson. Rule numbers were checked against the SRA's website.
 - **25 December 2026, sources:** checked the debit and credit entries against a published accounting textbook (Cambridge) and the Law Society of Hong Kong's accounting manual, used for bookkeeping only, and the VAT points against HMRC and the VAT Act. The entries for a law firm's bill, a reduction, and the VAT split in lesson 6 rest on study sites, so a solicitor should check those. Each script lists its sources at the end. Then wrote the lesson 6 draft. `codex-experiment` was still at `a120660`.
 - **25 December 2026, lesson 4:** built the ledger lesson from its script: 97 recordings, four clips, three moments with Theo, and four questions with new examples after a wrong answer. A speech checker listened to every recording. Checking it on three screen sizes and with the new tests found these faults, now fixed: an amount showing before the student had answered, three pictures waiting for a word that is never said, a label over somebody's face, and an answer too long for a phone. On a phone, both lessons now bring the picture back into view when a student answers with the buttons underneath it. `codex-experiment` was still at `a120660`.
+- **25 December 2026, the owner's comments:** worked through all ten in the table above. Both lessons have their questions in writing, a lead-in before each one, a summary at the end, reworded cards, new kinds of card, and a way to delete a card and bring it back. Wrote scripts for lessons 2 and 3, and brought 5 and 6 into the same pattern. Redrew the film's examples. Trying it on five screen shapes found these faults, now fixed: a question panel that sometimes stayed narrow, an answer box that could reload the page, explanations that opened off the bottom of a phone, and Alice saying "the buttons below" when they were beside the picture. `codex-experiment` was still at `a120660`.
