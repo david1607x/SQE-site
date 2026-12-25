@@ -40,6 +40,39 @@ Reviewed [Claude’s script at 02d89bf](https://github.com/david1607x/SQE-site/b
 
 **Keep Theo right** and use “Theo recommends declining the request. What should the firm do?” Offer “Decline the request” and “Pay the bills”. Include “The bills are unrelated to any work the firm is doing” in the written facts. Vary the position of the correct reason. Test the buttons with sound off. Check [rule 3.3][rules] and the [warning notice][bank].
 
+## Teaching and revision
+
+### 6. Let the student check the bill
+
+**Design recommendation.** In 4.9 the student clicks Yes, No, then a multiple choice answer. Alice does the actual transfer between steps. This misses the bill check in [phase 3](../../ten-phases.md).
+
+Keep the case, but show the £120 document as “Draft” with the facts from point 1. Then change it to “Given to Grace” and show approval. Ask “How much should we move to pay this bill in full?” Leave £300 visible. For £300 say “That’s everything held. What does the bill cover?” For £180 say “That’s the amount that would stay. What goes to the firm?” For £120 stamp the bill “Paid” and visibly subtract it. Leave £180 on screen for the gym request. Use text alongside the animation and add [rule 4.3(b) and (c)][rules] to the source row.
+
+### 7. Show the £700 as a shortfall
+
+**Certain arithmetic, design recommendation.** In 2.3 and 2.4 only the total shortage is known. The animation appears to take a specific amount from each of Omar and Ruth. Omar alone has £900, so the figures cannot establish whose individual money went out.
+
+Freeze the proposed payment. “If Theo paid £4,000, the bank would have £500 left. The firm would still owe Omar and Ruth £1,200 between them. It would be £700 short.” Keep both client labels unchanged. Show a £700 gap between the two totals. Rewind the illustration before the quote goes in the bin. Ask the student which figure Helen should check first. See [rule 5.3][rules].
+
+### 8. Write the retry that Alice promises
+
+**Certain script gap.** “If somebody gets stuck” promises a worked answer followed by a fresh example. Only 1.7, 2.10 and 3.7 supply alternate facts. None of the four Theo stops or 4.9 does. At 2.3, stripping “Good call” leaves a question about why Theo is wrong, with no explanation.
+
+For each stop, pair the decision with the correct reason in the worked answer. Give each missed skill a short new test. For 2.3 try “Same report. Nadia’s extra £700 has now cleared. Omar and Ruth still have £1,200 between them. Is there enough of Nadia’s money now?” Answer “Yes. £3,300 plus £700 covers her £4,000 report.” For 4.9 change just the missed step. For instance, a £90 bill has already been given and approved, £200 is available for these fees and the client has authorised payment. Ask how much settles it. Use £90 as feedback only. Check [rules 4.3 and 5.1 to 5.3][rules].
+
+### 9. Test what the student would do first a week later
+
+**Certain gap in the answer key.** Delayed case 2 asks whether moving £350 to the business account was right. A student can say “No” and still think they can wait before restoring the money. The answer omits the timing that [the later script teaches in 2.1](../../claude/lesson-8-when-it-goes-wrong-script.html).
+
+Ask “The firm discovers the transfer today. What must it do first?” Suggested answer for verification under [rule 6.1][rules] “Immediately replace the £350 in the client account. Deal with the residual balance separately.” Keep any subsequent charity decision conditional on the checks in point 4. In delayed case 1 add “The firm holds nothing else for this client.” Ask for the shortfall if the whole court fee must come from client funds. £2,000 less £800 leaves £1,200, so the gap is £200. This preserves the alternative of the firm paying from its own funds in 2.7. See [rules 2.1(d), 4.2 and 5.3][rules].
+
+## What works and should stay
+
+- Keep the Friday change in 1.7. One fact changes and the student has to reverse the answer. Use that format for the missing retries.
+- Keep the £4,500 split and the cloakroom callback. Nadia’s £5,000 less £1,200 and £500 leaves £3,300. Add Omar’s £900 and Ruth’s £700 less £400 and the opening ledger reconciles exactly.
+- Keep Theo right about Omar. The comparison with Nadia’s much larger, legitimate payment gives the student a reason to look past the size of the sum.
+- Keep the £180 gym decision. It makes the student combine the purpose of the payment with the duty to return the balance. See [rules 2.5 and 3.3][rules].
+
 ## What remains unchecked
 
 The workspace blocked access to www.sra.org.uk. I used the script’s source table and the linked course notes. No independent live legal verification or solicitor sign-off. This review covers a script, so there is no recorded voice, playable animation or iPad interaction to evaluate yet.

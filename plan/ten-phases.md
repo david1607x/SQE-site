@@ -32,7 +32,7 @@ It's a strong plan. These are the parts Claude would do differently.
 | | Job | Phases | Who | Status |
 |---|---|---|---|---|
 | 1 | Finish lesson 2 and put it on `main` | 1, 4, 6 | Claude | Done |
-| 2 | Review the script for lesson 3 before it's recorded, if Astra is back in time | 4, 5, 8 | Astra | Waiting for Astra. Don't hold up lesson 3 for it |
+| 2 | Review the script for lesson 3 before it's recorded, if Astra is back in time | 4, 5, 8 | Astra | [Script reviewed](chatgpt/reviews/lesson-3-script.md). Live SRA check pending |
 | 3 | Build lesson 3, with bill checking, a new case a week later, and hints that fade | 3, 4, 6 | Claude | Next |
 | 4 | Review lesson 2 as a finished lesson, then 3 | 2 to 6, 8 | Astra | Waiting for Astra |
 | 5 | Answer each review and make the changes | All | Claude | After each review |
