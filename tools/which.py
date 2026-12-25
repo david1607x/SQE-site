@@ -9,17 +9,20 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = os.environ.get("PAGE", "lesson")
 FILES = {"lesson": ("flk2-client-account.html", "citations.md"), "intro": ("intro.html", "intro-sources.md"),
          "ledger": ("flk2-ledger.html", "ledger-citations.md"),
-         "money-in": ("flk2-money-coming-in.html", "money-in-citations.md")}
+         "money-in": ("flk2-money-coming-in.html", "money-in-citations.md"),
+         "money-out": ("flk2-money-going-out.html", "money-out-citations.md")}
 PAGE, NOTES = (ROOT / "prototype" / f for f in FILES[NAME])
 AUDIO = ROOT / "prototype" / "audio" / NAME
 # The lessons share one player, so tools/check.py keeps the code they share the same.
-LESSONS = [ROOT / "prototype" / FILES[n][0] for n in ("lesson", "money-in", "ledger")]
+LESSONS = [ROOT / "prototype" / FILES[n][0] for n in ("lesson", "money-in", "money-out", "ledger")]
 # What each shared copy says about itself, so its owner can find it again. tools/bundle.py adds it to the page.
 SEARCH = {
     "lesson": "Draft animated lesson on when money counts as client money, for solicitor exam revision. Watch narrated cartoon clips, "
               "decide whether a trainee is about to make a mistake, then review the points as spaced repetition flashcards.",
     "money-in": "Draft animated lesson on paying client money in promptly, splitting mixed payments, and when it can stay out of the client account, for "
                 "solicitor exam revision. Watch narrated cartoon clips, answer questions, then review the points as spaced repetition flashcards.",
+    "money-out": "Draft animated lesson on when a law firm can pay client money out, what it does with money that's left over, and why it can't act as a "
+                 "bank, for solicitor exam revision. Watch narrated cartoon clips, answer questions, then review the points as spaced repetition flashcards.",
     "ledger": "Draft animated lesson on how a law firm keeps track of each client's money, for solicitor exam revision. Watch narrated "
               "cartoon clips, drag payments into the columns of a client ledger, then review the points as spaced repetition flashcards.",
     "intro": "A short narrated cartoon that introduces a revision site: how a lesson works, why we forget, and why flashcards come back at "

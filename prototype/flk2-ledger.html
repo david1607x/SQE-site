@@ -502,7 +502,7 @@ function paintCloak(){X.fillStyle=gr(0,470,"#4f3b52","#392a40");X.fillRect(0,0,W
 /* ---------- the summary at the end ---------- */
 /* Leo beside a list of the main points. rows are [words, how far in, how far ticked], and cards is how far the flashcards have come up. */
 function board(it,title,rows,cards,o){o=o||{};place("meeting",paintMeeting);person(200,{who:"leo",dir:1,s:1.65,y:604,t:it,seed:1,armF:o.arm==null?0.6:o.arm});nameTag(200,206,"Leo",1);
-  txt(title,796,84,40,600,"#1d2642");rows.forEach(function(r,i){var y=152+i*(rows.length>3?58:72),k=eio(r[1]),d=cl(r[2]);if(k<=0)return;X.save();X.globalAlpha*=k;blob(420,y-25,752,50,12,"#ffffff");X.fillStyle=d>0?"#2f8a5b":"#c3cce0";dot(452,y,17);
+  txt(title,796,84,40,600,"#1d2642");rows.forEach(function(r,i){var n=rows.length,y=(n>4?142:152)+i*(n>4?48:n>3?58:72),k=eio(r[1]),d=cl(r[2]);if(k<=0)return;X.save();X.globalAlpha*=k;blob(420,y-(n>4?21:25),752,n>4?42:50,12,"#ffffff");X.fillStyle=d>0?"#2f8a5b":"#c3cce0";dot(452,y,17);
     if(d>0){X.strokeStyle="#fff";X.lineWidth=5;X.lineCap="round";X.lineJoin="round";X.beginPath();X.moveTo(444,y+1);X.lineTo(444+6*Math.min(1,d*2),y+1+6*Math.min(1,d*2));if(d>0.5)X.lineTo(450+12*(d*2-1),y+7-14*(d*2-1));X.stroke();}
     else txt(String(i+1),452,y+1,20,700,"#1d2642");fit(r[0],486,y+1,30*Math.min(BIG,1.15),500,"#1d2642","left",672);X.restore();});
   if(cards>0)[-1,1,0].forEach(function(d,i){X.save();X.translate(796+d*92*cards,L(700,506,eio(cards)));X.rotate(d*0.1*cards);X.shadowColor="rgba(20,28,50,0.4)";X.shadowBlur=16;X.shadowOffsetY=6;blob(-88,-62,176,124,14,"#ffffff");X.shadowColor="transparent";if(i===2){txt("?",0,4,64,700,"#2b3a67");}else rules(-56,-24,112,3,24);X.restore();});}
@@ -1172,11 +1172,11 @@ function play(tap){if(V.atQ>=0)return;looking();if(!V.started){V.started=true;V.
 function looking(){if(firstUnsolved()<0)V.look=true;}
 function stop(){V.playing=false;cancelAnimationFrame(V.raf);hush();paint();stash();}
 function tick(now){if(!V.playing)return;var dr=Math.min(0.1,Math.max(0,(now-V.last)/1000)),dt=dr*RATE;V.last=now;
-  var i=chAt(V.g),end=ST[i]+CHS[i].dur,ng=holdFor(i,V.g,V.g+dt,dr);
+  var i=chAt(V.g),end=endOf(i),ng=holdFor(i,V.g,V.g+dt,dr);
   for(var n=0;n<MIDS.length;n++)if(!V.mid[n]&&MIDS[n].clip===i&&V.g<midTime(n)&&ng>=midTime(n)){V.g=midTime(n)-0.001;stop();openMid(n);return;}
   if(now-V.kept>4000||!V.kept){V.kept=now;stash();}
   if(ng>=end-0.001){
-    if(toAsk(i)){V.g=end-0.001;stop();openQ(i);paint();return;}
+    if(toAsk(i)){V.g=end-0.001;stop();if(newOnes(i).length)openNew(i);else openQ(i);paint();return;}
     if(i===CHS.length-1){V.g=TOTAL-0.001;stop();if(!V.solved[i])complete();else paint();return;}}
   V.g=ng;narrate();paint();V.raf=requestAnimationFrame(tick);}
 /* The summary has played, so the lesson is finished. On to the flashcards. */
@@ -1319,7 +1319,7 @@ function amount(i,k,p,ready){var f=el("form","blank amt"),lab=el("label",null,"�
     if(up&&z&&live())CUR.drop(j>0?placed(z,j):z,j>=0?was:null);else if(j>=0){CARD.from=was;CARD.at=IDLE;}}
   vc.addEventListener("pointerup",end);vc.addEventListener("pointercancel",end);
   vc.addEventListener("touchstart",function(e){if(live()&&CARD.i>=0)e.preventDefault();},{passive:false});})();
-function closeQ(){V.tok++;LINE++;V.part=0;V.tip=false;V.line=0;V.held=false;AU.onended=null;V.atQ=-1;TASK=0;CUR=null;act("");MID=-1;shut();}
+function closeQ(){V.tok++;NEWQ=null;LINE++;V.part=0;V.tip=false;V.line=0;V.held=false;AU.onended=null;V.atQ=-1;TASK=0;CUR=null;act("");MID=-1;shut();}
 /* ---------- the question in writing ---------- */
 /* What has happened, what is being asked, and how to answer. It opens as Alice starts to tell the question, so nobody has to remember what she said. It gives back the places for the answers and for the explanation. */
 var WAIT="You can answer as soon as the question has been read out.",WRIT=-1;
@@ -1337,23 +1337,24 @@ function reply(p,ok,n){p.say.innerHTML="";p.say.appendChild(el("div","verdict "+
 function whichOne(i,k){var n=QS[i].tasks.indexOf(k),all=QS[i].tasks.length,s=i===QS.length-1?"Last question":"Your turn";return n<0?"A new example":all>1?s+", part "+(n+1)+" of "+all:s;}
 function dueTask(i){var r=V.rt||0,k=QS[i].tasks[Math.floor(r)];return r%1&&k.alt?k.alt:k;}
 /* While Alice tells the question at the end of a clip, it is already there in writing. */
-function preview(){if(V.atQ>=0)return;var i=chAt(V.g),cs=CAPS[i],on=toAsk(i)&&V.started&&V.g-ST[i]>=cs[cs.length-1][0]-0.4?i:-1;
+function preview(){if(V.atQ>=0)return;var i=chAt(V.g),cs=CAPS[i],on=toAsk(i)&&!newOnes(i).length&&V.started&&V.g-ST[i]>=cs[cs.length-1][0]-0.4?i:-1;
   if(on===WRIT)return;if(on<0)shut();else{lay(i,dueTask(i),false);WRIT=i;}}
 /* ---------- the surprise questions ---------- */
 function midTime(n){var m=MIDS[n];return ST[m.clip]+CAPS[m.clip][m.line-1][1]+0.1;}
-function openMid(n){V.atQ=MIDS[n].clip;MID=n;V.part=0;MST={phase:"",at:IDLE};wake();stash();choice(false);view();recap(MIDS[n].lead,function(){askMid();});}
+function openMid(n){V.atQ=MIDS[n].clip;MID=n;V.part=0;MST={phase:"",at:IDLE};wake();stash();if(REDO&&MIDS[n].again){written([["m"+n,MIDS[n].again]],midOver);return;}choice(false);view();recap(MIDS[n].lead,function(){askMid();});}
 /* Set out Theo's moment in writing. ready is false while Alice is still telling it. */
 function choice(ready,pick){var m=MIDS[MID],p=panel("Stop and think",m.facts,m.q,ready?"Click one of the buttons.":WAIT);
-  p.bs=[["stop","No, stop him"],["go","Yes, let him"]].map(function(c){var b=btn(c[1],"chipb "+c[0],function(){pick(p,c[0]);});var no=had("m"+MID,c[0]);b.disabled=!ready||no;if(no)b.classList.add("no");p.body.appendChild(b);return b;});return p;}
+  p.bs=(m.btns||[["stop","No, stop him"],["go","Yes, let him"]]).map(function(c){var b=btn(c[1],"chipb "+c[0],function(){pick(p,c[0]);});var no=had("m"+MID,c[0]);b.disabled=!ready||no;if(no)b.classList.add("no");p.body.appendChild(b);return b;});return p;}
 function missMid(what){var t=WRONG["m"+MID]||(WRONG["m"+MID]=[]);t.push(what);slipped("m"+MID,t.length>1);}
 function askMid(again){var m=MIDS[MID];MST.phase="";
   choice(true,function(p,c){quiet();
     if(c!==m.ok){MST={phase:"why",at:IDLE};missMid(c);explain(p,false,m.why);recap(m.why,function(){askMid(true);});}
     else if(m.reasons){MST.q=true;reasons(false);view();recap(m.ask,askWhy);}
-    else midDone(p);});tip(again?TIP.again:TIP.stop);ui();}
-function midDone(p){var m=MIDS[MID];V.mid[MID]=true;stash();MST={phase:"right",at:IDLE};explain(p,true,m.right);recap(m.right,function(){later(350,function(){comeBack("m"+MID,function(){
-    if(REDO&&!REDO.ask&&REDO.keys.every(function(k){return V.mid[+k.slice(1)];})){doneRedo();return;}
-    var x=midTime(MID)+0.05;closeQ();V.g=x;unload();play();stash();});});});}
+    else midDone(p);});tip(again?TIP.again:m.btns?TIP.choose:TIP.stop);ui();}
+function midDone(p){var m=MIDS[MID];V.mid[MID]=true;stash();MST={phase:"right",at:IDLE};explain(p,true,m.right);recap(m.right,function(){later(350,function(){comeBack("m"+MID,midOver);});});}
+/* Carry on from there, or go back to the deck page if that was all they came for. */
+function midOver(){V.mid[MID]=true;if(REDO&&!REDO.ask&&REDO.keys.every(function(k){return V.mid[+k.slice(1)];})){doneRedo();return;}
+  var x=midTime(MID)+0.05;closeQ();V.g=x;unload();play();stash();}
 /* Stopping Theo could be a lucky guess, so the student also picks the reason. */
 function reasons(ready,pick){var m=MIDS[MID],p=panel("Stop and think",m.facts,m.askKey.replace(/\*/g,""),ready?"Click the right reason.":WAIT);p.body.className="task long why";
   p.bs=m.reasons.map(function(r){var b=btn(r[0],"chipb",function(){pick(p,b,r[1]);});var no=had("m"+MID,r[0]);b.disabled=!ready||no;if(no)b.classList.add("no");p.body.appendChild(b);return b;});return p;}
@@ -1361,6 +1362,22 @@ function askWhy(){reasons(true,function(p,b,why){quiet();p.bs.forEach(function(x
     if(!why){b.classList.add("yes");p.say.innerHTML="";later(600,function(){midDone(p);});return;}
     b.classList.add("no");missMid(b.textContent);reply(p,false,why);recap(why,function(){p.bs.forEach(function(x){x.disabled=x.classList.contains("no");});tip(TIP.again);});});
   tip(TIP.why);ui();}
+/* ---------- a new example, in writing ----------
+   When somebody comes back to a point from the deck page, a question can have a new example ready, so that nobody passes by repeating what Alice said.
+   It's called again, and it isn't read out: {facts, ask, btns, a, good, wrong}. Without btns, they type an amount. NEWQ is the one on the screen. */
+var NEWQ=null;
+function newOnes(i){return REDO&&QS[i]?QS[i].tasks.filter(function(k){return k.again&&REDO.keys.indexOf(point(i,k))>=0;}).map(function(k){return [point(i,k),k.again];}):[];}
+/* A clip normally ends when its question has been told. If new examples are coming instead, it ends just before that. */
+function endOf(i){var c=CAPS[i];return ST[i]+(newOnes(i).length?c[c.length-1][0]-0.3:CHS[i].dur);}
+function openNew(i){V.atQ=i;V.part=0;wake();written(newOnes(i),doneRedo);}
+function written(list,done){var key=list[0][0],x=NEWQ=list[0][1],n=0,p=panel("A new example",x.facts,x.ask,x.how,x.btns&&x.btns.map(function(b){return b[1];}));act("ask");view();
+  function say(ok,s){p.say.innerHTML="";p.say.appendChild(el("div","verdict "+(ok?"good":ok===null?"":"bad"),s));view(p.say);}
+  /* Long enough to read it, then carry on. */
+  function over(ok){act("right");p.body.innerHTML="";p.how.hidden=true;say(ok,x.good);later(2000+x.good.split(" ").length*330,function(){if(list.length>1)written(list.slice(1),done);else done();});}
+  function bad(s){n++;slipped(key,false);act("why");say(false,s);}
+  if(x.btns){x.btns.forEach(function(b){var c=btn(b[1],"chipb",function(){if(b[0]===x.a){over(true);return;}c.disabled=true;c.classList.add("no");bad(x.wrong);});p.body.appendChild(c);});return;}
+  var f=el("form","blank amt"),lab=el("label",null,"£"),inp=el("input");inp.setAttribute("aria-label","Amount in pounds");inp.inputMode="decimal";inp.autocomplete="off";lab.appendChild(inp);f.appendChild(lab);f.appendChild(el("button","btn","Check"));p.body.appendChild(f);
+  f.onsubmit=function(e){e.preventDefault();var v=pounds(inp.value);if(!inp.value.trim())return;if(v===x.a)over(true);else if(v!==null&&n>1){slipped(key,false);over(null);}else if(v===null)say(null,"Type a number, such as 250. Use a full stop for pence, such as 12.50.");else bad(x.wrong);};}
 /* ---------- build chapter list + checkpoints ---------- */
 (function(){var h="";CHS.forEach(function(c,i){h+='<li><button data-i="'+i+'"><span class="n">'+c.n+'</span><span class="t">'+c.title+'</span><span class="s"></span></button></li>';});
   $("chapters").innerHTML=h;
@@ -1435,6 +1452,8 @@ var EXTRA=[
  [["q4","m2"],"A client pays a bill that a law firm has already sent. Which side of the client's ledger does the payment go on?","The business side. It's the firm's own money."],
  [["q4"],"A client pays a law firm £650 towards the costs of a case, before any bill. Which side of the client's ledger does it go on, and is it a debit or a credit?","The client side, as a credit. It's client money coming in."],
  [["f2","f3"],"A client pays a law firm £1,000 before any bill. The firm then pays the court £350 of it. What is the covered balance on the client side?","£650. That's a credit of £1,000, less a debit of £350.",PICS.balance]];
+/* New cases for the deck to bring back about a week after the lesson. [front, back, the clip it comes from] */
+var CASES=[];
 /* Shown on every card, so it can be placed in a deck that covers the whole exam. */
 var TOPIC="Solicitors' Accounts, lesson 4: the ledger";
 var S={queue:[],log:[],tired:[],shown:false,open:0,got:[],use:null};
@@ -1453,7 +1472,10 @@ function allCards(){var a=[];QS.forEach(function(q,i){a.push({id:q.id,front:q.ca
     (q.tasks||[]).forEach(function(k,n){if(k.card)a.push({id:q.id+"-"+n,front:k.card[0],back:k.card[1],from:"Checkpoint",clip:i});});if(q.card[2])a.forEach(function(c){if(c.id===q.id)c.pic=q.card[2];});});
   return a
   .concat(CORE.map(function(c,i){return {id:"core"+(i+1),front:c[0],back:c[1],pic:c[2],from:"From the lesson",clip:c[3]||0,list:c[4]};}))
-  .concat(EXTRA.map(function(c,i){return {id:"extra"+(i+1),front:c[1],back:c[2],pic:c[3],from:"Extra card",needs:c[0],clip:clipFor(c[0][0]),list:c[4]};}));}
+  .concat(EXTRA.map(function(c,i){return {id:"extra"+(i+1),front:c[1],back:c[2],pic:c[3],from:"Extra card",needs:c[0],clip:clipFor(c[0][0]),list:c[4]};}))
+  .concat(CASES.map(function(c,i){return {id:"case"+(i+1),front:c[0],back:c[1],from:"A new case",clip:c[2],wait:7*DAY};}));}
+/* A new case joins the deck about a week after the lesson, so it isn't listed or counted before then. */
+function waiting(c){var m=has(c.id);return !!c.wait&&!!m&&m.state==="new"&&m.due>Date.now();}
 function needed(c){return !c.needs||c.needs.some(function(k){return MISSES[k];});}
 var BANK=(function(){var bad="Some of your saved flashcards couldn't be read, so they've gone back to the original wording and start again as new.",all={};
   var b=fetchSaved(DECK_KEY,function(b){return typeof b==="object"&&!Array.isArray(b);},"We couldn't read your saved flashcards. You'll get a new set when you finish the lesson.")||{};
@@ -1483,7 +1505,7 @@ function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease|
   if(n.again>3){n.state="learn";n.step=n.again=0;n.rests=true;wait=DAY;}
   if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
 function span(ms){return ms<59.5*MIN?Math.max(1,Math.round(ms/MIN))+"m":ms<DAY?Math.max(1,Math.round(ms/MIN/60))+"h":Math.round(ms/DAY)+"d";}
-function deckStats(){var ids=allCards().map(function(c){return c.id;}).filter(has),due=dueIds().length,fresh=ids.filter(function(id){return BANK[id].state==="new";}).length;
+function deckStats(){var ids=allCards().filter(function(c){return !waiting(c);}).map(function(c){return c.id;}).filter(has),due=dueIds().length,fresh=ids.filter(function(id){return BANK[id].state==="new";}).length;
   return ids.length+(ids.length===1?" card, ":" cards, ")+due+" due now"+(fresh?", "+fresh+" new":"");}
 function showDeck(){stop();stage(1);show("st-cards");window.scrollTo({top:0,behavior:"smooth"});renderDeck();}
 /* Redraw the counts when the next card falls due, even if the page is left open. */
@@ -1499,9 +1521,9 @@ function renderDeck(){watchDeck();
   var n=dueIds().length,all=QS.every(function(q,i){return V.solved[i];}),hard=POINTS.filter(function(p){return p[1].some(function(k){return MISSES[k];});}),extra=allCards().filter(function(c){return c.needs&&needed(c)&&has(c.id);}).length;
   $("cd-head").textContent=firstUnsolved()<0?"You've finished the lesson":"Your flashcards";$("cd-notes").hidden=!all;$("cd-sum").innerHTML=all?gapsHtml():"";$("cd-more").hidden=!all;
   $("cd-lede").textContent=(all?(hard.length?(hard.length===1?"One point needs":hard.length+" points need")+" more work, so we've added "+extra+" extra card"+(extra===1?"":"s")+". ":"You got every question right first time. "):"")+"Try to remember each answer before you look. New cards usually come up twice, a few minutes apart.";
-  $("cd-stats").textContent=deckStats()+(n?"":". "+nextText());$("cd-gaps").innerHTML="";
+  var late=allCards().filter(waiting).length;$("cd-stats").textContent=deckStats()+(n?"":". "+nextText())+(late?(n?". ":" ")+(late===1?"A new case turns":late+" new cases turn")+" up here about a week after the lesson.":"");$("cd-gaps").innerHTML="";
   bin();
-  allCards().forEach(function(c){if(!has(c.id))return;var v=card(c.id),li=el("li"),ms=BANK[c.id].due-Date.now();li.appendChild(el("span",null,v.front.replace(BLANK,"[...]")));li.appendChild(el("em",ms<=0?"now":"",ms<=0?"Due":"In "+span(ms)));$("cd-gaps").appendChild(li);});
+  allCards().forEach(function(c){if(!has(c.id)||waiting(c))return;var v=card(c.id),li=el("li"),ms=BANK[c.id].due-Date.now();li.appendChild(el("span",null,v.front.replace(BLANK,"[...]")));li.appendChild(el("em",ms<=0?"now":"",ms<=0?"Due":"In "+span(ms)));$("cd-gaps").appendChild(li);});
   $("cd-go").disabled=!n;$("cd-go").textContent=n?"Study "+n+" card"+(n>1?"s":""):"Nothing due yet";}
 /* Cards the student has deleted, with a way back. */
 function bin(){var old=allCards().filter(function(c){return BANK[c.id]&&BANK[c.id].gone;}),ul=$("cd-old");ul.innerHTML="";$("cd-bin").hidden=!old.length;$("cd-binned").textContent="Deleted cards ("+old.length+")";
@@ -1511,7 +1533,7 @@ function buildDeck(){addCards();showDeck();}
 /* New cards on points the student got wrong come first. A card they are already studying keeps the time on its button. */
 function addCards(){var now=Date.now();QS.forEach(function(q,i){var m=BANK[q.id]||(BANK[q.id]={state:"new",due:now});
     if(V.first[i]!==true){m.missed=true;if(m.state==="new")m.due=Math.min(m.due,now-1);}});
-  allCards().forEach(function(c){if(!BANK[c.id]&&needed(c))BANK[c.id]={state:"new",due:now};});
+  allCards().forEach(function(c){if(!BANK[c.id]&&needed(c))BANK[c.id]={state:"new",due:now+(c.wait||0)};});
   keep();offerDeck();}
 function startReview(){if(!dueIds().length)return;S.queue=dueIds(true);sortQueue();S.log=[];S.tired=[];$("rv-gone").hidden=$("rv-stuck").hidden=true;stage(2);show("st-review");renderCard();window.scrollTo({top:0,behavior:"smooth"});}
 function line(cls,text){$("rv-card").appendChild(el("div",cls,text));}
@@ -1609,7 +1631,7 @@ $("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.te
     else{st.className="saved";st.textContent="Could not save in this browser.";}});};
 
 /* frame access for automated checks */
-window.__vid={rate:setRate,recaps:RECAP,playing:function(){return V.playing||V.atQ>=0;},far:function(){return V.far;},drift:function(){var i=chAt(V.g),c=capAt(i,V.g-ST[i]);return c.idx<0||!speaking()||AU.currentTime<0.15||AU.currentTime>LEN[i][c.idx]-0.3?null:V.g-ST[i]-CAPS[i][c.idx][0]-AU.currentTime;},mids:MIDS,toMid:function(n){var i=MIDS[n].clip;stop();closeQ();V.rt=0;V.mid[n]=false;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=midTime(n)-1;play();},midTime:midTime,jump:function(i,back){stop();closeQ();V.rt=0;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.mid=[true,true,true];V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
+window.__vid={rate:setRate,recaps:RECAP,playing:function(){return V.playing||V.atQ>=0;},far:function(){return V.far;},drift:function(){var i=chAt(V.g),c=capAt(i,V.g-ST[i]);return c.idx<0||!speaking()||AU.currentTime<0.15||AU.currentTime>LEN[i][c.idx]-0.3?null:V.g-ST[i]-CAPS[i][c.idx][0]-AU.currentTime;},mids:MIDS,toMid:function(n){var i=MIDS[n].clip;stop();closeQ();V.rt=0;V.mid[n]=false;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=midTime(n)-1;play();},midTime:midTime,jump:function(i,back){stop();closeQ();V.rt=0;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.mid=MIDS.map(function(){return true;});V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
   sheet:function(ci,n,cols){var cw=320,chh=180,rows=Math.ceil(n/cols),cv=document.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;var cx=cv.getContext("2d"),prev=X;
     for(var k=0;k<n;k++){var lt=0.05+(CHS[ci].dur-0.1)*k/(n-1),col=k%cols,row=Math.floor(k/cols);X=cx;X.setTransform(cw/W,0,0,chh/H,col*cw,row*chh);
       X.save();X.beginPath();X.rect(0,0,W,H);X.clip();drawFrame(ST[ci]+lt,{atQ:k===n-1});X.restore();

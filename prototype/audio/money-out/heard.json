@@ -1,0 +1,502 @@
+{
+ "c1-1": {
+  "sha256": "43beb623ec9f147ebaab6598e82f4bbeedf7303f4f8d9d1d5ac71d6854a495b6",
+  "heard": "So far, we've been putting client money safely away. You've seen it come out once to pay the firm's bill. When else can a firm take it out?"
+ },
+ "c1-2": {
+  "sha256": "e179230eec2e5c265945b4d633597088548ed261f05c9934c51f4bdafade4f0c",
+  "heard": "There are two main reasons. One is that the money's being used for what it was paid in for. The other is that the client has told the firm to pay it out."
+ },
+ "c1-3": {
+  "sha256": "3e38bae220d692bed5abe8d204374ad5f5fec2fc32dfd44f5302e3c950aacd7d",
+  "heard": "Here's the first. Remember the twenty thousand pounds that Nadia sent for her house? On the day the sale went through, Leo paid it to the seller. That's exactly what it was for."
+ },
+ "c1-4": {
+  "sha256": "2ba936d8f932ee70de59bf07c498b270bd676efffc0524ae4c3073a960648e81",
+  "heard": "Here's the second. Leo is helping a client settle an argument with her builder. They agree on four hundred pounds, and she tells Leo to pay it out of the money he's holding for her."
+ },
+ "c1-5": {
+  "sha256": "aaeaa456642f78d8a2ab17bc494a6ccc0943c2d1127ae7b445cba93e3e95959c",
+  "heard": "there's a third reason, for unusual cases, the SRA can allow it. That's the organisation that sets the rules for solicitors."
+ },
+ "c1-6": {
+  "sha256": "de341b13e96cb870932903e762867e6185b74bd2b401362de2a68b5abbd7fb5a",
+  "heard": "The courier needs sixty pounds for the firm's parcels. Omar's got nine hundred pounds in the client account, so I'll take it out of that."
+ },
+ "c1-7": {
+  "sha256": "ab82ecc28438732097124384ad85beebd1db8b64074441a027bc493e17aa1257",
+  "heard": "Your turn. Leo is holding a fifteen thousand pounds deposit for a buyer and a seller. The house sale should go through on Friday, it's Wednesday, and the seller tells Leo to pay it to them today. Can he?"
+ },
+ "c2-1": {
+  "sha256": "6aecdce56e224f05cba6ac0d491f06b6daf639da6773c64fba755561096ba0ce",
+  "heard": "Today there's four thousand five hundred pounds in Leo's client account. Three thousand three hundred pounds of that is Nadia's, nine hundred pounds is Omar's and three hundred pounds is Ruth's."
+ },
+ "c2-2": {
+  "sha256": "ea1a1853cfb7e5fea11aed2edb12a79e81a4f5acf633087a8eea180d6b0e5594",
+  "heard": "Nadia's case might need a specialist report. It costs four thousand pounds and she's told Leo that he can pay for it out of her money."
+ },
+ "c2-3": {
+  "sha256": "5f99d0859ce1e98a80368d2a4636333cfe9255de26d3838b7a02dcf74c85d292",
+  "heard": "The report's four thousand pounds, and there's four thousand five hundred pounds in the account. That's plenty. I'll pay it now."
+ },
+ "c2-4": {
+  "sha256": "ffa53a9d5964db4ca8cc70caf3bd375241329bbf5f4702e99c1c1d65a1c853e5",
+  "heard": "If Theo had paid it, there'd be five hundred pounds left in the bank. But Omar and Ruth should have one thousand two hundred pounds there between them. So the account would be seven hundred pounds short."
+ },
+ "c2-5": {
+  "sha256": "b30205a1d14d878f58848f9067f0ac37a03f9fcb24112fefeefb4bf8fbe0ff4d",
+  "heard": "It's like the cloakroom handing you somebody else's coat, because yours isn't there. A full rail doesn't mean they're all yours."
+ },
+ "c2-6": {
+  "sha256": "58f4d3209c66c1f2ad84fc323f7b1d29c72f5450ad734dca0791761122ec5eaa",
+  "heard": "So what do we do about the report?"
+ },
+ "c2-7": {
+  "sha256": "9002167c1447f38448ebd0d087e8fc7c31f568de94397789725055f76defe8dc",
+  "heard": "Leo can ask Nadia to send another seven hundred pounds first, or the firm can pay for it with its own money and she can pay the firm back. You've seen that before, with the four hundred and fifty pounds for her expert."
+ },
+ "c2-8": {
+  "sha256": "20e65abcc5f7b9b4aef89683ffa4d584173e30bb959f17c6fa4c55bf536236fa",
+  "heard": "In the end, Nadia decides that she doesn't need the report, so her three thousand three hundred pounds stays where it is."
+ },
+ "c2-9": {
+  "sha256": "38bdfe9cb7f40c64bfccb68e101af96ea2af5f13fb88f9f56761c5eba67d84f8",
+  "heard": "This is Helen. She's one of the partners, so she helps to run the firm. The right person has to approve every payment out of the client account, and somebody has to keep an eye on them all. Here, that's Helen."
+ },
+ "c2-10": {
+  "sha256": "7d58836904527e8582f977e53425b0366b353f791155a86e21ab6f50e248c71d",
+  "heard": "Your turn. A different firm has nine thousand pounds in its client account. Two thousand five hundred pounds of it belongs to Ben and the rest belongs to other clients. Ben's expert costs three thousand pounds. What's the most the firm can take out of the client account for the expert today?"
+ },
+ "c3-1": {
+  "sha256": "f6739bfc347fd39321597cab0f65514f1e30c1a1ac1b954be6d8d3e272029347",
+  "heard": "When a job is finished, there's often some money left over. The firm can't just hang on to it."
+ },
+ "c3-2": {
+  "sha256": "8d96f4a2edab039e0c7c0afbd9bce663fdb8e52d5203de4ea827831a0ba7f3c6",
+  "heard": "go back to the day that Nadia's house went through. The seller was paid and so was everybody else. But Nadia had also sent two hundred and fifty pounds for a search and in the end she didn't need it."
+ },
+ "c3-3": {
+  "sha256": "93a58629f6bae4073465e692e83f565276b6800cf76ed053724b0dd9085c8067",
+  "heard": "It's only two hundred and fifty pounds, and she might buy another house one day. I'll leave it there, ready for next time."
+ },
+ "c3-4": {
+  "sha256": "7f99a77ddcad9ff6804775a05d2ff642cbe5a5a5de1ebc8df4616489b5987505",
+  "heard": "What if we can't find the client?"
+ },
+ "c3-5": {
+  "sha256": "a067714e4d6a21b5dc8a830a0305cdd81ca74fbbc994bc9c37d5201daf5c1b5e",
+  "heard": "First, the firm has to take reasonable steps to find them. If it still can't, this is one of those unusual cases where the SRA's own rules allow it. When five hundred pounds or less is left from one client's case, the firm can give all of it to a charity and keep a record of what it did."
+ },
+ "c3-6": {
+  "sha256": "9909a1850bca09de4faf8a951c9302c5a20c2e431802d5df0359f82f0b4a820b",
+  "heard": "For more than five hundred pounds, the firm has to ask the SRA first and wait for the answer."
+ },
+ "c3-7": {
+  "sha256": "5a236839d5491e917c661d8c265992c518c5177eb458f21eed6ceeb0753f955f",
+  "heard": "Your turn. A firm finished a client's case in March. One hundred and eighty pounds of her money was left over. It's now October. The firm has her address, but nobody has been in touch. What should the firm do?"
+ },
+ "c4-1": {
+  "sha256": "d124556933037b70af9b4b96b8768980716ab2a2de36c794c297471eedc4872b",
+  "heard": "The client account is kept at a real bank or building society, in England or Wales. Its name has to include the firm's name and the word client. That way, everybody can see what it's for."
+ },
+ "c4-2": {
+  "sha256": "6660846fbba5979c78aa7eac0b5b974f06006b1196cf3e65da63f153ee534656",
+  "heard": "but the firm isn't a bank, so it can't let people use its client account like a bank account."
+ },
+ "c4-3": {
+  "sha256": "53ed51dc9a3d579a353c6ed82e3ee0e9991d632831704aba11abdb5f1fb82792",
+  "heard": "One reason is crime. Money that has been through a solicitor's account can look respectable, so a criminal might want to pay some in and have it sent on to hide where it came from."
+ },
+ "c4-4": {
+  "sha256": "6f6ee13bbd737d93bc825b7d7de62d7d5b148868414e421a3116e6531c866619",
+  "heard": "But the rule covers honest money too. Every payment in or out has to go with some legal work that the firm is doing."
+ },
+ "c4-5": {
+  "sha256": "a6e50a5d9a7ef13d838f184eb07a2bb2f243a882015dc5212744cba208feb1f4",
+  "heard": "Omar's going away for six months. He wants to send us six thousand pounds so that we can pay his rent and his phone bill. It's his own money, but I think we should turn him down."
+ },
+ "c4-6": {
+  "sha256": "e2ccc1a18650cb6363aecacf72cb87c43bd681a4e28a21666650a40e873f69c8",
+  "heard": "Compare that with Nadia's house. She sent twenty thousand pounds through the same account. But Leo was doing the legal work on the sale, so the payment went with it."
+ },
+ "c4-7": {
+  "sha256": "7f463426d3d9ebb0f55c0affd67c06ede7ad5d5128b5a58702a5c3287d24a399",
+  "heard": "So I should ask, which job the money goes with?"
+ },
+ "c4-8": {
+  "sha256": "02cf265a524237f88dba36d02a634d4686eb06aaabbd1d8987a1ccd94be5a960",
+  "heard": "That's the question. If it doesn't go with any legal work, the firm shouldn't take the money in and it shouldn't pay it out. Not even if the client asks."
+ },
+ "c4-9": {
+  "sha256": "5d0342692b9adf4e2eefcd0ea19994077f1085c6e3e4261c278fbb435518630f",
+  "heard": "Last one and there are four steps. A different firm has thirty thousand pounds in its client account. Two thousand pounds of that is Grace's. She sent it for her court case to pay the court and the firm's fees. The court charges one thousand seven hundred pounds. Can the firm pay that from the client account?"
+ },
+ "c5-1": {
+  "sha256": "e415dce4bd98b6f5906ce7d1e1405113847383ef4984825bbb56874d023faf77",
+  "heard": "That was the last question. Before the flashcards, here's a quick summary."
+ },
+ "c5-2": {
+  "sha256": "ddead3b41f7ba1b4b41bd4a9afdfcfbc1d07e328e2cc119d8fcf7791dde75936",
+  "heard": "Before any client money goes out, there are some things to check. First, is there a good reason? It's usually what the money was paid in for, or what the client has told the firm to do."
+ },
+ "c5-3": {
+  "sha256": "836838d638bac18353a13ffe3e4ad716062d8004927a9142bb98938520b18948",
+  "heard": "Is the firm holding enough for that client? The rest of the money in the account belongs to other people."
+ },
+ "c5-4": {
+  "sha256": "54b3736f3ca35721df6ab175c382a7a4f32b88692cdc80e9a5e2ce032aa3c466",
+  "heard": "Has the right person approved it? And does it go with some legal work? A law firm isn't a bank, even if the client asks."
+ },
+ "c5-5": {
+  "sha256": "584d8a0f299066e2b8c3950213086aee171861f51dab6c30088dabb49f0ecc4b",
+  "heard": "If the firm is paying itself, there's one more. The client has to have had a bill or been told in writing what the work came to."
+ },
+ "c5-6": {
+  "sha256": "f1cdf76b2ebf3492d6ee90644da99e1b8694933780981ba7c4f3c10054cdb30d",
+  "heard": "And when there's no reason to hold the money anymore, it goes back to the client promptly."
+ },
+ "c5-7": {
+  "sha256": "30747aa41cf89106307889741b3337601bcfa85f7872233b2743abb5fd71742a",
+  "heard": "And that's the lesson. Next time, we'll see how Leo keeps track of whose money is whose. But first, your flashcards are ready, so let's make it stick."
+ },
+ "recap-1": {
+  "sha256": "49a799b7d4492de76e39b8aefefce386133e1b2ce5cfae3139f2e4d0192c1ac3",
+  "heard": "That's right. He's holding it for both of them until the sale goes through. One of them asking for it isn't enough."
+ },
+ "recap-2": {
+  "sha256": "ba1a80c7b7d4fc0dd66dd20b08045013a4889f9e8c03dedbf1b5f8734fa46520",
+  "heard": "A client can tell the firm to pay out their own money, but this isn't only the sellers. Leo is holding it for the buyer too, and if the sale fell apart before Friday, the buyer could lose out."
+ },
+ "recap-3": {
+  "sha256": "d586909ef506484e5a753238e6654a58a83c1e6eb54f5452cc0ae1ba57f88792",
+  "heard": "Now it's Friday and the sale has gone through. Can Leo pay the fifteen thousand pounds to the seller?"
+ },
+ "recap-4": {
+  "sha256": "3744d97858790e3f5eecb462b8c7eb6b4b3b17ec5176f1002bb885bdf3167196",
+  "heard": "That's it. The sale has gone through, so this is exactly what the money was being held for."
+ },
+ "recap-5": {
+  "sha256": "e78085ad249311d1b60078f1502e0d0792460c9fd1da9997b3b4e366591e5bc8",
+  "heard": "it had to wait for the sale to go through. Now it has, so there's nothing left to wait for. Paying the seller is what the money was for."
+ },
+ "recap-6": {
+  "sha256": "d97669b853aaf28db283b7b484541367d28183c69b3b879d991cf1a6e22b2489",
+  "heard": "Let's check that with a small change. Go back to Wednesday. This time the buyer rings and wants the fifteen thousand pounds back today. The sale is still going ahead. Can Leo pay it back?"
+ },
+ "recap-7": {
+  "sha256": "09370a9c7157942f02981402c35068353f57c526459259df5f0e90d26b41d7fb",
+  "heard": "That's it. He's holding it for the seller as well and the sale is still going ahead, so it stays where it is."
+ },
+ "recap-8": {
+  "sha256": "85195408040f7b57c7e8e00db4a2ec092af8bd641a543ca22408ecffdbfd65ee",
+  "heard": "the buyer did send it. But Leo is holding it for the seller too now, so the buyer can't take it back on their own."
+ },
+ "recap-9": {
+  "sha256": "5ac8e803e18accca76bb9b64c618318fe072d6a6d9fabb7dcfb781e0ffb4386c",
+  "heard": "That's right. Only two thousand five hundred pounds of the nine thousand pounds is Ben's, and the rest belongs to other clients. Ben can send the other five hundred pounds, or the firm can pay it with its own money."
+ },
+ "recap-10": {
+  "sha256": "a46f4a59a4ec989558f6455c7954ce405e6e07a3338757303df71f218b51922a",
+  "heard": "There's nine thousand pounds in there, so it looks like plenty. But only two thousand five hundred pounds of it is Ben's. The other five hundred pounds would be other clients' money."
+ },
+ "recap-11": {
+  "sha256": "3c2c71d616816661c82c8228d14b233526e1c35d0558570348026fdae7ef9fda",
+  "heard": "That's how much Ben is short. The question is how much the firm can take out for him now."
+ },
+ "recap-12": {
+  "sha256": "58cc7ef04e5bd45811ae4839b4a7dc7a0992cda6c9c3cd50adfd701faac973bd",
+  "heard": "That's everybody's money together. Only two thousand five hundred pounds of it is Ben's."
+ },
+ "recap-13": {
+  "sha256": "da0f90f273bdbb14081a28adfebc277e2f18c84a895a90c97efcb576206d7000",
+  "heard": "Find the part of the nine thousand pounds that belongs to Ben. The firm can't take out more than that for him."
+ },
+ "recap-14": {
+  "sha256": "823f3b4ba017109d08c8d89b5e2695e22848485f12fe24f3a256e7ce40864145",
+  "heard": "Let's check that with new figures. The account has twelve thousand pounds in it and one thousand six hundred pounds of that is Grace's. The court charges one thousand one hundred pounds for her case. How much can the firm take out to pay the court?"
+ },
+ "recap-15": {
+  "sha256": "0071ae662a5e552c46b2e31011ece594a1af7ed45889382d6174383127404829",
+  "heard": "That's it. Grace has enough, so the firm takes out what the court charges. And no more."
+ },
+ "recap-16": {
+  "sha256": "3bb046b46089143edd50135ab6f414cfc9c31587dfd1e5ee8dc6107223d5e5cb",
+  "heard": "That's all of Grace's money. The court only charges one thousand one hundred pounds, so the other five hundred pounds stays where it is."
+ },
+ "recap-17": {
+  "sha256": "f1f277e50993a26af4fdcf2706e6d9628315d4a62ee6f4422dd214fabc887e07",
+  "heard": "The court charges one thousand one hundred pounds and one thousand six hundred pounds of the money is graces. So, there's enough to pay all of it."
+ },
+ "recap-18": {
+  "sha256": "6a5b85576ca3a9dfca4629721acc1336dba88a23233a304fb55cb7a54d318d05",
+  "heard": "That's right. There's been no reason to hold it since March. The firm knows where she is, so the money goes back to her."
+ },
+ "recap-19": {
+  "sha256": "bd83dea2c99973e4c96a28aba2e6b77f05d9a77ac68561ae18f12fcd0e49545e",
+  "heard": "That's only for when the firm has tried to return the money and can't. Nobody has tried yet, and they know where she lives."
+ },
+ "recap-20": {
+  "sha256": "5af10e5d1f7b389ddc4667106c612cedd20d19de17f63f4f4bc47e3636a9f5b1",
+  "heard": "She may not even know it's there. The firm has to give it back without waiting to be asked."
+ },
+ "recap-21": {
+  "sha256": "72bed04ff575420e475d5c790ef03e5e45daefe5b3ac6c6b1f145c340745215a",
+  "heard": "Here's a different case. This time, six hundred and twenty pounds is left over. The firm has written, rung and searched, but it can't find the client. What should it do?"
+ },
+ "recap-22": {
+  "sha256": "6c2cec3aed1dc73ad50858c493a041ca734c4c6f71ee4261efd789f089490089",
+  "heard": "That's it. It's more than five hundred pounds, so the firm needs the SRA's permission before it can give the money to a charity."
+ },
+ "recap-23": {
+  "sha256": "22d4a063bdd2ee5e6d33c4373104334d0a57f48972423448d7ee10b4dc1d94c2",
+  "heard": "A firm can do that without asking if it's five hundred pounds or less. This is six hundred and twenty pounds, so it has to ask the SRA first."
+ },
+ "recap-24": {
+  "sha256": "2ea0bfde331ca738f33785410785cc9a7b1791d1c7a85504100e6f7fe2003a15",
+  "heard": "It still isn't the firm's money. Not being able to find the client doesn't change that."
+ },
+ "recap-25": {
+  "sha256": "5208cb1effc9307ec0a6350cd9981b22afe7d12a671fd358566a24c4f919d09f",
+  "heard": "Let's check that with a new example. Ninety pounds is left from an old case, and the firm's one letter has come back. The file has a phone number and an email address, but nobody has tried them. What should the firm do?"
+ },
+ "recap-26": {
+  "sha256": "c74e41607176235edddc84a756485fb5d4ee4273c4f2052ef82157faea3cf209",
+  "heard": "That's it. The firm has to take reasonable steps to find the client before it gives their money away."
+ },
+ "recap-27": {
+  "sha256": "65aa8dc1ba49dbbc4de05970139f543cdb14dda6ab574b82eab6fce8c5ae9faa",
+  "heard": "Ninety pounds is under the limit, but the limit only matters once the firm has tried properly to find the client."
+ },
+ "recap-28": {
+  "sha256": "65f1cb1522c4fd23b364891ea51ca57e4cccf1c4dfc4bd36f26a1a74c3374d76",
+  "heard": "It isn't the firm's money however small it is."
+ },
+ "recap-29": {
+  "sha256": "e477caeece4ae400782a90dc0673bce2fbcfc47a1398416689a2e8158d14830d",
+  "heard": "That's right, it's what the money is for, and the firm is holding enough of Grace's own money to cover it."
+ },
+ "recap-30": {
+  "sha256": "1133b925a1868bc7d69dab7d0f3c8fe2b4ed21324c25c829af127e2abddd7044",
+  "heard": "It passes every check. The money is for her court case, two thousand pounds of it is hers, and the right person has approved it. So, the firm can pay."
+ },
+ "recap-31": {
+  "sha256": "9ba5ed3161a9a2e94ecc432eb8a99e6462eee59bc9980fed422cfd4eeaf0d546",
+  "heard": "The court has been paid, so there's three hundred pounds left for Grace. The firm has also done some work for her, and it comes to one hundred and twenty pounds. It's written the bill, but it hasn't sent it. Can it take the one hundred and twenty pounds today?"
+ },
+ "recap-32": {
+  "sha256": "acb28e000f8ddb37b5e26b4374bf1bbb6951e7b79cc2424abb81f0e3cd84449d",
+  "heard": "That's right. Grace has to be told in writing what the work came to, and that's usually done with a bill. Until then, all three hundred pounds stays where it is."
+ },
+ "recap-33": {
+  "sha256": "1c483a8707c54b6332176b6915e9653cc485b81ebf8b36c82d249f2762b37f94",
+  "heard": "the firm has done the work. But Grace hasn't been told in writing what it came to and that has to happen first."
+ },
+ "recap-34": {
+  "sha256": "e992eb7b7322583a8ef589886216ec65bbbef9a5502b7d2d1b1dc60dd0f499c7",
+  "heard": "Now Grace has had the bill. Have a look at it. How much can the firm move to pay it?"
+ },
+ "recap-35": {
+  "sha256": "8ca8be812c37f5cb66264f56a65be8fade56215b6643c01cbef32642da6ae739",
+  "heard": "That's right. The firm moves the amount on the bill and no more. The other one hundred and eighty pounds is still graces."
+ },
+ "recap-36": {
+  "sha256": "26453f3591ed688f45f97f572c5913ec1bf1cd959e73d571f8ad17f7f5a4f909",
+  "heard": "That's everything the firm is holding for Grace. Her bill is only for one hundred and twenty pounds."
+ },
+ "recap-37": {
+  "sha256": "62916e46eebe2d819649c22bdd79f2a72b9b89cc1e0e635ef43dff664907a800",
+  "heard": "That's what will be left afterwards. The question is how much pays the bill?"
+ },
+ "recap-38": {
+  "sha256": "a3f5ff4e84f6b73150ff07515817f317a685e2cc63160393505447442beeb0e5",
+  "heard": "Look at the amount on Grace's bill. That's all the firm can move."
+ },
+ "recap-39": {
+  "sha256": "8224326e08d66087ecf2a46f6b2d753ceca52e04e8594885550075342de73b8a",
+  "heard": "the bill is paid and Grace's case is over. She asks the firm to keep what's left and pay her gym with it every month. What should the firm do?"
+ },
+ "recap-40": {
+  "sha256": "e8af651e7c3f9be3f7c59ed108cd33448c3b265a7c36d3d0a67ba205b4a39b9f",
+  "heard": "That's right. The case is over, so there's no reason to hold it. And paying for a gym doesn't go with any legal work."
+ },
+ "recap-41": {
+  "sha256": "1f5f9a02b08012dd903048726af475fdb38a22314144c88ffd149ae832453454",
+  "heard": "It's her money and she's asked for it, but the payments wouldn't go with any legal work so the firm would be acting as her bank."
+ },
+ "recap-42": {
+  "sha256": "77e3f18436ad9299c54d4dddca30b33ca7cfd151bbd2290e35c1bb5f957401c2",
+  "heard": "That would use up the money, but the gym has nothing to do with her case. It goes back to Grace and she can pay the gym herself."
+ },
+ "recap-43": {
+  "sha256": "091947f635560a35f744dba057ea9193cd523e8fdc8f4a8a2929fc7e285ed7c3",
+  "heard": "Let's stop there. The firm owes a courier sixty pounds for its own parcels. Theo wants to pay that out of the nine hundred pounds that Omar sent towards his fees. Should he?"
+ },
+ "recap-44": {
+  "sha256": "4ef9f46a0fda25def09cef31031494885718ceb4ecf7cf64d19c04a372ca95bd",
+  "heard": "Good call, but why can't he use Omar's money?"
+ },
+ "recap-45": {
+  "sha256": "ea7db12ac6bfb0d71fa59509851747b798c0d40e62f5e56bccc12bff37a283af",
+  "heard": "That's it! Omar sent it towards his own legal fees. The parcels are the firms, so the firm pays for them with its own money."
+ },
+ "recap-46": {
+  "sha256": "a92e47a9ee4663dce1a654a7a20bac498606d53da1804bf0e41b796a63cf8262",
+  "heard": "A bill is for the work that the firm does for Omar. These parcels are nothing to do with him, so there's nothing to bill him for."
+ },
+ "recap-47": {
+  "sha256": "3f8b79befbf236e944784080a24c64f5ff0269221f6a2bae804b2b30c4414de2",
+  "heard": "waiting wouldn't change anything, the parcels would still be the firms to pay for."
+ },
+ "recap-48": {
+  "sha256": "398feb0d70895ea20d2d1412d2c0e8424cfb9c7004bdf6d70efdb531cdf8be61",
+  "heard": "It's only sixty pounds but it's Omar's sixty pounds. He sent it towards his fees and nobody has asked him about parcels. So Theo needs stopping."
+ },
+ "recap-49": {
+  "sha256": "b2cf44b30e4795d104b077ffef4061ea19c593968696506354af45f64bd8f436",
+  "heard": "Let's stop there. The client account has four thousand five hundred pounds in it and three thousand three hundred pounds of that is Nadia's. Theo wants to pay four thousand pounds for her report. Should he?"
+ },
+ "recap-50": {
+  "sha256": "c16d6919025765e64802883924cf0913825236801e5e53d960fcfe2095dd1a21",
+  "heard": "Good call, but there's four thousand five hundred pounds in the account, so why can't he pay four thousand pounds?"
+ },
+ "recap-51": {
+  "sha256": "02b254ff1b526cd480da98a521b251330b3ed7c2b2adece1c91bb28b2e3f0b4e",
+  "heard": "That's it. The firm can only take four thousand pounds out of the client account for Nadia if it's holding at least four thousand pounds for her. The rest belongs to other people."
+ },
+ "recap-52": {
+  "sha256": "118a6b56e498d7122f9d86a5d0e70538aaed1b7d83a4cc46a4ddf862856a6576",
+  "heard": "It can if that's what it's for or if the client says so. The problem is how much of it is hers."
+ },
+ "recap-53": {
+  "sha256": "8e44d1f53b9038885936dc5447d2027b4e3091934d90d68b31c18828ecf50a6e",
+  "heard": "there's no rule about keeping some spare. What matters is how much of the money is nadias."
+ },
+ "recap-54": {
+  "sha256": "c21ad86dc80b7ef8589734bd168d41f1e1a673d412bd062ac5510afdcf15998f",
+  "heard": "The account does have enough in it, but only three thousand three hundred pounds is nadias, so the other seven hundred pounds would be Omar's and Ruth's money. Theo needs stopping."
+ },
+ "recap-55": {
+  "sha256": "e56fec71ff45cac19dde1cd8ae37826085daa357250814f1dc6b6df3969e147e",
+  "heard": "Let's stop there. Nadia's house sale is finished and two hundred and fifty pounds of her money is left over. Theo wants to keep it in case she buys another house. Should he?"
+ },
+ "recap-56": {
+  "sha256": "98ef631efaefed8cd4b43d9b684a6518c423d706eae207374a6f9e3e9b67f233",
+  "heard": "Good call. But why can't the two hundred and fifty pounds stay there?"
+ },
+ "recap-57": {
+  "sha256": "56b1cf832eedd38318717380388ee5218932fedfa7e7990877d2128c55df2823",
+  "heard": "That's it. Once there isn't a proper reason to hold a client's money, the firm has to give it back promptly."
+ },
+ "recap-58": {
+  "sha256": "3907680a3d7a1b8131a689a54104ed1a555aad9714acd98ae610565ed11fc51c",
+  "heard": "The firm's fees have already been paid. This two hundred and fifty pounds is still nadias."
+ },
+ "recap-59": {
+  "sha256": "e5ba482067ddb616c32e1b7998bbd02535608bf36fcbb091e5714efcbd646012",
+  "heard": "Nadia sent it for the house, and nobody has asked her about using it for anything else, so it goes back to her."
+ },
+ "recap-60": {
+  "sha256": "c79dbb9badba2a386be1480f7dbc6baa86dd11976290141466ab8f08c1e77d7c",
+  "heard": "She might buy another house, but that isn't a reason to hold her money now. This job is finished, so the two hundred and fifty pounds has to go back to her. Theo needs stopping."
+ },
+ "recap-61": {
+  "sha256": "040df3fa3ae87a301f7e7ef3832723b6af2ed5649cf0c3cbbf57707c045dea8d",
+  "heard": "Let's stop there. Omar wants the firm to look after six thousand pounds and pay his rent and phone bill while he's away. Theo thinks the firm should turn him down. What should the firm do?"
+ },
+ "recap-62": {
+  "sha256": "d6b1317e8750fe573ccec78649c61b508533e5f7e3710a708c3fbbf1c2553991",
+  "heard": "Yes, Theo's right, but it's Omar's own money, so why can't the firm help?"
+ },
+ "recap-63": {
+  "sha256": "105c99ecdbbfb34b500384b016f7f0cec9df1efd444a6752a3bae2b28c11884d",
+  "heard": "That's it. Paying somebody's rent and phone bill is what a bank does. It has nothing to do with Omar's case, so the firm has to say no."
+ },
+ "recap-64": {
+  "sha256": "192c4034cb877b6ddff85c66c14082078b73054f0987778a00fc002470d8e254",
+  "heard": "writing it down wouldn't help, it still wouldn't be part of any legal work."
+ },
+ "recap-65": {
+  "sha256": "4c34e83b86e59edd11ce9fc49614b2cc21e3890a63e7c3a292c3842f9ce004c2",
+  "heard": "Nothing suggests that. Even if the firm knew that every penny was honest, paying his rent still wouldn't be legal work."
+ },
+ "recap-66": {
+  "sha256": "582fb8ca03ea00673c47bf2a401d1e853774ea599bc5486226958f05575febcd",
+  "heard": "It sounds helpful, and Omar isn't doing anything wrong, but paying his rent isn't legal work. He'd be using the firm as a bank, so Theo is right to turn him down."
+ },
+ "recap-67": {
+  "sha256": "8445e8d967abf6df27d41ff31af060e6d667bba1ae72246fb5892ce8ea0ee6b6",
+  "heard": "Click the answer you choose."
+ },
+ "recap-68": {
+  "sha256": "e22a0943f377a645e1202da905193f9d0b1cec7299393a498e86e6cf06f5e026",
+  "heard": "Have another go!"
+ },
+ "recap-69": {
+  "sha256": "5402451f2b0fff9c465e3ce0692ec6d242e09558f21be9271101797d2f4e1a9c",
+  "heard": "Would you stop him or let him? Click one of the buttons."
+ },
+ "recap-70": {
+  "sha256": "0d9501d1910ea9f0b321dc5fd51e807c87c5b9d02546612190c9edfc03c0ac59",
+  "heard": "Choose the right reason."
+ },
+ "recap-71": {
+  "sha256": "ac211ebbd8570046008199e39c3fc9d9a75217d7e31795c657c74be30db1d7b4",
+  "heard": "Type the amount in the box."
+ },
+ "recap-72": {
+  "sha256": "bd4e0719d406acd19016be0f51eedbe0ac225a3128493ebbeebbe3179bf18f10",
+  "heard": "Let's work through this one together."
+ },
+ "recap-73": {
+  "sha256": "d84b57de7b3b079b2d3728dcfa48491379528b5e287cf73871978daab7846f17",
+  "heard": "We'll come back to this one at the end."
+ },
+ "recap-74": {
+  "sha256": "fdde4ba6ee6aec2ea4cdd00c362e1b85c361970d846bfd5ded1130b82af3119f",
+  "heard": "He's holding it for both of them until the sale goes through. One of them asking for it isn't enough."
+ },
+ "recap-75": {
+  "sha256": "5ee72df7d6d0914432fd092888c108bde188cf0a6de7f87c35c54c4fa0f19dea",
+  "heard": "The sale has gone through, so this is exactly what the money was being held for."
+ },
+ "recap-76": {
+  "sha256": "9e745f20e5001dce9d6be2e38c9d12853ca9b7b10da63278127e7e333e718a87",
+  "heard": "He's holding it for the seller as well, and the sale is still going ahead, so it stays where it is."
+ },
+ "recap-77": {
+  "sha256": "ce8be0e116b49458c2292ce72ffbeca6d132070acf42a2b90139cf17203e04cb",
+  "heard": "Only two thousand five hundred pounds of the nine thousand pounds is Ben's and the rest belongs to other clients. Ben can send the other five hundred pounds or the firm can pay it with its own money."
+ },
+ "recap-78": {
+  "sha256": "0f9e4a69b7c33a9ca7db91ed42c920e629243aac7d2547eb3e717eccbd2328a4",
+  "heard": "Grace has enough, so the firm takes out what the court charges and no more."
+ },
+ "recap-79": {
+  "sha256": "4d77875c5f1965514378c662bac27b92a1aed96ff3cd7cc924098cf6d46c9031",
+  "heard": "There's been no reason to hold it since March. The firm knows where she is so the money goes back to her."
+ },
+ "recap-80": {
+  "sha256": "bb99571385b72781c76d91c3115515d06dc57d8b53d135f428196f0b38046138",
+  "heard": "It's more than five hundred pounds, so the firm needs the SRA's permission before it can give the money to a charity."
+ },
+ "recap-81": {
+  "sha256": "8fcd099f75f5ed5aec230bb894e103c388e08937fef5052371042c5ebc03bedd",
+  "heard": "The firm has to take reasonable steps to find the client before it gives their money away."
+ },
+ "recap-82": {
+  "sha256": "8197a6753f2aa676424d81c6a899fe599b650a4e28455fd69087c9a820fb468c",
+  "heard": "It's what the money is for, and the firm is holding enough of Grace's own money to cover it."
+ },
+ "recap-83": {
+  "sha256": "374f51b80c24f59b976cffeb623276b726754e3b4e92e4187fe43f7867f8cc1d",
+  "heard": "Grace has to be told in writing what the work came to, and that's usually done with a bill. Until then, all three hundred pounds stays where it is."
+ },
+ "recap-84": {
+  "sha256": "f94e123867ddf188e9092ebbd7de80826a6492713da3aa6ba314a07c72244522",
+  "heard": "The firm moves the amount on the bill and no more. The other one hundred and eighty pounds is still graces."
+ },
+ "recap-85": {
+  "sha256": "612590293233bb2d2ac670c6f57b373d278764656e03fc6d376d05bffdc24d91",
+  "heard": "The case is over so there's no reason to hold it, and paying for a gym doesn't go with any legal work."
+ }
+}

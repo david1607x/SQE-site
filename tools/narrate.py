@@ -162,6 +162,7 @@ def main():
         audio.write_bytes(base64.b64decode(data["audio_base64"]))
         wanted["alignment"] = data["alignment"]
         timing.write_text(json.dumps(wanted, indent=1) + "\n")
+        have[key(wanted)] = (audio.read_bytes(), wanted)  # so a later line can be cut out of this one
         print(name, "saved")
     write_lengths()
     in_use = {name for name, _ in captions()}

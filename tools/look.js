@@ -28,7 +28,7 @@ const D = { desk: { viewport: { width: 1366, height: 768 } }, ipadl: named("iPad
     await page.waitForTimeout(700); await shot("-answer");
   };
   for (let i = 0; i < 4; i++) jobs.push(run("q" + (i + 1), async (p, s) => { await p.evaluate((k) => window.__vid.jump(k), i); await play(p, s); }));
-  for (let i = 0; i < 3; i++) jobs.push(run("m" + (i + 1), async (p, s) => { await p.evaluate((k) => window.__vid.toMid(k), i); await play(p, s); }));
+  for (let i = 0; i < 4; i++) jobs.push(run("m" + (i + 1), async (p, s) => { if (await p.evaluate((k) => k >= window.__vid.mids.length, i)) return; await p.evaluate((k) => window.__vid.toMid(k), i); await play(p, s); }));
   await Promise.all(jobs);
   await browser.close();
 })();
