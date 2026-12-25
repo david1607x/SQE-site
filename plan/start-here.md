@@ -1,5 +1,7 @@
 # Start here
 
+Read [the next steps](../PLAN.md#next-steps-for-claude) on the board first, and look at the latest Claude branch before repeating work that hasn't reached `main` yet.
+
 For a new chat with no memory of this project. The owner might open with only "make lesson five". This says what that means, how they like to work, and how to do it without wasting their usage limit.
 
 **If you're Astra (ChatGPT),** read `plan/astra-brief.md` instead. The rest of this page is for whoever is building.
@@ -10,7 +12,7 @@ Claude builds, Astra is consulted twice, and the owner decides. `AGENTS.md` has 
 
 1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-5`.
 2. **Look for reviews.** Astra's are in `plan/chatgpt/reviews/`, on `main` or on a branch that starts with `chatgpt/`. Answer any that haven't been answered in `plan/claude/answers/`, and make the changes you agree with. If there aren't any, carry on.
-3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. Lessons 1 to 4 are built. For lessons 5 to 10, first make the changes from Astra's report, `plan/chatgpt/reviews/scripts-5-to-10.md` on the branch `chatgpt/consultation-1`. It's finished, and hasn't been answered yet. The shared player and deck, job 7 in `plan/ten-phases.md`, also come before lesson 5.
+3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. Lessons 1 to 4 are built. For lessons 5 to 10, first make the changes from Astra's report, `plan/chatgpt/reviews/scripts-5-to-10.md`. It's finished, and hasn't been answered yet. The shared player and deck, job 7 in `plan/ten-phases.md`, also come before lesson 5.
 4. **The phases.** Look in `plan/ten-phases.md` for anything that belongs in this lesson.
 5. **Build it,** all the way to a page the owner can open on their iPad.
 

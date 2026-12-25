@@ -34,11 +34,11 @@ It's a strong plan. These are the parts Claude would do differently.
 | 1 | Finish lesson 2 and put it on `main` | 1, 4, 6 | Claude | Done |
 | 2 | Review the script for lesson 3 before it's recorded | 4, 5, 8 | Astra | Done. [The review](chatgpt/reviews/lesson-3-script.md) and [Claude's answers](claude/answers/lesson-3-script.md) |
 | 3 | Build lesson 3, with bill checking, a new case a week later, and hints that fade | 3, 4, 6 | Claude | Done, and waiting for the owner to watch it |
-| 4 | Consultation 1: read the scripts for lessons 5 to 10 together | 3, 4, 8 | Astra | Done. The report is on the branch `chatgpt/consultation-1` |
+| 4 | Consultation 1: read the scripts for lessons 5 to 10 together | 3, 4, 8 | Astra | Done. [The report](chatgpt/reviews/scripts-5-to-10.md) |
 | 5 | Make those changes in one pass, and answer each point | 3, 4, 8 | Claude | Next. It has to be done before lesson 5 is recorded |
 | 6 | Three or four students try lesson 1, some with each version | 9 | The owner finds them. Claude writes the instructions and the next-day question | Waiting for the owner |
 | 7 | One shared player and one deck | 10 | Claude | Before lesson 5 |
-| 8 | Build lessons 5 to 10, one at a time. Claude's two checkers read each script first | 2 to 6, 8 | Claude | Scripts ready |
+| 8 | Build lessons 5 to 10, one at a time. Claude's two checkers read each script first | 2 to 6, 8 | Claude | Waiting for jobs 5 and 7 |
 | 9 | Shorten the introduction, or make it a few short films, and link the lessons to it. Read `plan/research/` first | 7 | Claude | After the lessons that need it |
 | 10 | Chapter finish: two full cases, a house purchase and an estate, with five-option questions like the exam's | 4, 8 | Claude writes and builds it. The two checkers read it first | After lesson 10 |
 | 11 | Consultation 2: go through the finished course as a student, with the chapter finish | 2, 8 | Astra, then Claude makes the changes | When everything above is built |
