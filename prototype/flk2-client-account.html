@@ -59,7 +59,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .screen{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;margin-top:18px;border-radius:14px;overflow:hidden;background:#44525f;cursor:pointer}
 .screen canvas{display:block;width:100%;height:100%}
 .pbar{position:relative;height:8px;background:var(--rule);border-radius:4px;cursor:pointer;margin-top:14px}
-.pfill{height:100%;background:var(--accent);border-radius:4px;width:0%}
+.pbar::before{content:"";position:absolute;inset:-12px 0}
+.pfill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px;width:0%}.pfill.seen{background:#aab6d3}
+.nope{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:99px;background:#fff;color:#1d2642;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px rgba(20,28,55,0.35);pointer-events:none}
 .pctl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .pplay{width:42px;height:42px;flex:none;border-radius:50%;background:var(--accent);color:var(--on-accent);border:0;cursor:pointer;display:grid;place-items:center;font-size:14px}
 .pplay[disabled]{opacity:.4;cursor:not-allowed}
@@ -174,7 +176,7 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
 .gap.why button{flex:1;min-height:0;border:2px solid #c3cce0;border-radius:clamp(6px,1.2vw,12px);background:#f3f5fb;color:#1d2642;font-size:clamp(14px,2.4vw,25px);font-weight:500;text-align:left;padding:0 4%;cursor:pointer}.gap.why button:hover:enabled{border-color:#2b3a67}.gap.why button:disabled{color:#5b6680;cursor:default}.gap.why .no:disabled{border-color:#b8352f;background:#fbe9e7;color:#8c2620}.gap.why .yes:disabled{border-color:#1f7a68;background:#e0f3ee;color:#125446;font-weight:600}
 .gap.snd p{margin:0;font-size:clamp(16px,2.5vw,24px);font-weight:600}.gap.snd .btnrow{margin-top:14px}.gap.snd .btn.ghost{color:#1d2642;border-color:#c3cce0;background:#fff}.gap.snd .btn:not(.ghost){background:#2b3a67;color:#fff}@media (max-width:640px){.gap.snd .btn{padding:8px 14px;font-size:14px}}
 .script{background:var(--surface);border-radius:20px;padding:8px 24px 20px;margin-top:16px;max-height:420px;overflow:auto}.script h3{font-size:16px;margin:18px 0 6px}
-.script button{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 8px;cursor:pointer}.script button:hover{background:var(--surface-2)}.script b{flex:none;width:3.2em;font-weight:600;color:var(--accent)}
+.script button{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 8px;cursor:pointer}.script button:disabled{cursor:default;color:var(--ink-soft)}.script button:hover:enabled{background:var(--surface-2)}.script b{flex:none;width:3.2em;font-weight:600;color:var(--accent)}
 #st-watch.full{max-width:none;margin:0;padding:12px;border-radius:0;background:var(--paper);overflow:auto}#st-watch.full .top,#st-watch.full .chapters,#st-watch.full .draft{display:none}#st-watch.full .screen{width:min(100%,calc((100vh - 110px)*1.7778));margin:0 auto}#st-watch.full .qpanel{max-width:900px;margin-left:auto;margin-right:auto}
 </style>
 
@@ -194,7 +196,7 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
     <div class="screen" id="screen"><canvas id="vc" role="img" aria-label="Animated lesson. The words are in the transcript below."></canvas><div class="gap" id="gap" hidden></div>
       <div class="gap snd" id="p-sound" role="alert" hidden><p id="p-sound-t"></p><div class="btnrow"><button class="btn" id="p-retry"></button><button class="btn ghost" id="p-quiet">Carry on with captions</button></div></div></div>
     <div class="qpanel" id="qpanel" hidden></div>
-    <div class="pbar" id="p-bar" aria-label="Seek"><div class="pfill" id="p-fill"></div></div>
+    <div class="pbar" id="p-bar"><div class="pfill seen" id="p-seen"></div><div class="pfill" id="p-fill"></div><p class="nope" id="p-nope" role="status" hidden>You can go back, but not skip ahead.</p></div>
     <div class="pctl">
       <button class="pplay" id="p-play" aria-label="Play">&#9654;</button>
       <span class="ptime" id="p-time">0:00 / 0:00</span>
@@ -965,14 +967,16 @@ function fmt(x){var m=Math.floor(x/60),s=Math.floor(x%60);return m+":"+(s<10?"0"
    PLAYER
    ===================================================================== */
 var vc=$("vc"),VX=vc.getContext("2d"),scale=1;
-var V={g:0,playing:false,started:false,solved:[false,false,false,false],first:[null,null,null,null],tries:[0,0,0,0],atQ:-1,mid:[false,false,false],rt:0,scene:null,sceneAt:0,narr:true,lastCap:"",raf:0,last:0,tok:0,line:0,held:false};
+var V={g:0,far:0,playing:false,started:false,solved:[false,false,false,false],first:[null,null,null,null],tries:[0,0,0,0],atQ:-1,mid:[false,false,false],rt:0,scene:null,sceneAt:0,narr:true,lastCap:"",raf:0,last:0,tok:0,line:0,held:false};
 function size(){var r=vc.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);CAPFS=r.width<560?46:(r.width<760?36:28);BIG=r.width<560?1.35:r.width<760?1.15:1;var w=Math.max(1,Math.round(r.width*dpr));vc.width=w;vc.height=Math.round(w*9/16);scale=vc.width/W;paint();}
 function paint(){X=VX;X.setTransform(scale,0,0,scale,0,0);
   drawFrame(V.started?V.g:cues(0,0).a(4,"before"),{atQ:V.atQ>=0,poster:!V.started,paused:V.started&&!V.playing&&(V.atQ<0||V.held)});ui();}
 function firstUnsolved(){for(var i=0;i<CHS.length;i++){if(!V.solved[i])return i;}return -1;}
 function maxG(){var u=firstUnsolved(),g=u<0?TOTAL-0.001:ST[u]+CHS[u].dur-0.001;MIDS.forEach(function(m,n){if(m.clip===u&&!V.mid[n])g=Math.min(g,midTime(n)-0.001);});return g;}
-function ui(){
-  $("p-fill").style.width=(V.g/TOTAL*100).toFixed(2)+"%";
+/* How far the student may jump: back to anything already watched, never ahead of it. */
+function reach(){return Math.min(maxG(),V.far);}
+function ui(){V.far=Math.max(V.far,V.g);
+  $("p-fill").style.width=(V.g/TOTAL*100).toFixed(2)+"%";$("p-seen").style.width=(V.far/TOTAL*100).toFixed(2)+"%";
   $("p-time").textContent=fmt(V.g)+" / "+fmt(TOTAL);
   $("p-play").innerHTML=(V.playing||V.line&&!V.held)?"&#10074;&#10074;":"&#9654;";
   $("p-play").setAttribute("aria-label",(V.playing||V.line&&!V.held)?"Pause":"Play");
@@ -995,11 +999,12 @@ function lost(what){$("p-lost").textContent=what;$("p-lost").hidden=false;}
 function fetchSaved(key,ok,what){var raw=null,v;try{raw=localStorage.getItem(key);}catch(e){}if(raw==null)return null;
   try{v=JSON.parse(raw);}catch(e){}if(v&&ok(v))return v;
   try{localStorage.setItem(key+"-damaged",raw);}catch(e){}lost(what);return null;}
-function stash(){store(PROG_KEY,{g:V.g,started:V.started,solved:V.solved,first:V.first,tries:V.tries,mid:V.mid,task:V.atQ>=0&&MID<0?TASK:0,misses:MISSES,captions:FULL,narration:V.narr});}
+function stash(){store(PROG_KEY,{g:V.g,far:V.far,started:V.started,solved:V.solved,first:V.first,tries:V.tries,mid:V.mid,task:V.atQ>=0&&MID<0?TASK:0,misses:MISSES,captions:FULL,narration:V.narr});}
 function unstash(){var p=fetchSaved(PROG_KEY,function(p){return typeof p.g==="number"&&[p.solved,p.first,p.tries,p.mid].every(Array.isArray);},"We couldn't read your saved place, so the lesson starts from the beginning.");
   if(!p)return;
   V.solved=CHS.map(function(c,i){return p.solved[i]===true;});V.first=CHS.map(function(c,i){return typeof p.first[i]==="boolean"?p.first[i]:null;});V.tries=CHS.map(function(c,i){return +p.tries[i]||0;});V.mid=MIDS.map(function(m,i){return p.mid[i]===true;});
   if(p.misses&&typeof p.misses==="object")MISSES=p.misses;if(p.captions)setFull(true);if(p.narration===false)narration();
+  var u0=firstUnsolved(),old=u0<0?TOTAL:Math.max(p.started?p.g:0,ST[u0]);V.far=Math.min(maxG(),typeof p.far==="number"&&p.far>=0?p.far:old);
   if(p.started&&p.g>1){V.started=true;V.g=Math.max(0,Math.min(maxG(),p.g));var i=chAt(V.g);V.rt=V.solved[i]?0:Math.min(QS[i].tasks.length-1,Math.max(0,p.task|0));$("p-kept").hidden=false;$("p-intro").hidden=true;}}
 /* A tablet can close a page in the background, so pause and save as soon as it is hidden. */
 document.addEventListener("visibilitychange",function(){if(!document.hidden)return;if(V.playing)stop();else if(V.line&&!V.held)hold();stash();});
@@ -1029,8 +1034,8 @@ function hush(){ASK++;AU.pause();}
 function unload(){hush();AU.removeAttribute("src");V.lastCap="";}
 function narrate(){var i=chAt(V.g),lt=V.g-ST[i],c=capAt(i,lt),key=i+":"+c.idx;
   if(c.idx<0||key===V.lastCap)return;
-  V.lastCap=key;aloud(c.txt);var into=lt-CAPS[i][c.idx][0];
-  var name="c"+(i+1)+"-"+(c.idx+1);AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";if(into>0.3)AU.currentTime=into;sound();}
+  V.lastCap=key;aloud(c.txt);
+  var name="c"+(i+1)+"-"+(c.idx+1);AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";sound();}
 /* The pictures follow the recording, so a slow start or a faster speed cannot put them out of step with the voice. */
 function follow(g,ng,to,dt){var e=to-ng;return e>0.3?to:Math.max(g,ng+e*Math.min(1,dt*20));}
 /* If a line runs longer than its caption, hold the picture there until the voice has nearly finished. */
@@ -1041,7 +1046,9 @@ function holdFor(i,g,ng,dt){var c=capAt(i,g-ST[i]);if(c.idx<0||!speaking())retur
 /* tap: the student pressed something, so start the next recording at once. Safari only allows sound that starts inside the tap. */
 function play(tap){if(V.atQ>=0)return;if(!V.started){V.started=true;V.g=0;}
   if(V.g>=TOTAL-0.01)V.g=0;
-  if(tap){var ci=chAt(V.g),lt=V.g-ST[ci],nx=CAPS[ci].filter(function(c){return c[0]>lt;})[0];
+  /* After a jump, start on the first word of the line. Some browsers cannot start partway through a recording that has not loaded yet. */
+  var ci=chAt(V.g),lt=V.g-ST[ci],on=capAt(ci,lt).idx;if(on>=0&&ci+":"+on!==V.lastCap)V.g=ST[ci]+CAPS[ci][on][0]+0.001;
+  if(tap){var nx=CAPS[ci].filter(function(c){return c[0]>lt;})[0];
     if(capAt(ci,lt).idx<0&&nx&&ST[ci]+nx[0]<maxG()&&!MIDS.some(function(m,n){return m.clip===ci&&V.g<midTime(n)&&ST[ci]+nx[0]>=midTime(n);}))V.g=ST[ci]+nx[0]+0.001;}
   $("p-sound").hidden=$("p-lost").hidden=$("p-kept").hidden=true;$("p-intro").hidden=true;V.playing=true;V.last=performance.now();if(AU.getAttribute("src")&&!AU.ended)sound();narrate();ui();cancelAnimationFrame(V.raf);tick(V.last);}
 function stop(){V.playing=false;cancelAnimationFrame(V.raf);hush();paint();stash();}
@@ -1060,8 +1067,8 @@ function recap(n,then){var tok=V.tok,name="recap-"+n,w=WORDS[name],left=w[w.leng
   aloud(RECAP[n-1]);V.line=n;V.lineAt=IDLE;V.held=false;AU.onended=fin;AU.onerror=null;AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";sound();ui();}
 function hold(){V.held=!V.held;$("p-sound").hidden=true;if(V.held)hush();else sound();paint();}
 function later(ms,f){var tok=V.tok;setTimeout(function(){if(tok===V.tok)f();},ms);}
-function seekTo(g,go){var wasQ=V.atQ>=0;stop();closeQ();if(!V.started)V.started=true;
-  V.g=Math.max(0,Math.min(maxG(),g));unload();paint();if(go||wasQ)play(true);}
+function seekTo(g,go){var wasQ=V.atQ>=0,had=wasQ&&MID<0?TASK:0,clip=V.atQ;stop();closeQ();if(!V.started)V.started=true;
+  V.g=Math.max(0,Math.min(reach(),g));if(wasQ)V.rt=had;if(wasQ&&chAt(V.g)!==clip)V.rt=0;unload();paint();if(go||wasQ)play(true);}
 
 /* ---------- checkpoint questions ---------- */
 /* Short tasks used while learning. */
@@ -1153,23 +1160,28 @@ function narration(){V.narr=!V.narr;$("p-narr").textContent=V.narr?"Narration on
 $("p-narr").onclick=function(){if($("p-sound").hidden)narration();else $("p-quiet").onclick();};
 function setFull(on){FULL=on;$("p-full").textContent=on?"Captions on":"Captions off";$("p-full").classList.toggle("off",!on);stash();paint();}
 $("p-full").onclick=function(){setFull(!FULL);};
-$("p-bar").onclick=function(e){var r=$("p-bar").getBoundingClientRect();seekTo((e.clientX-r.left)/r.width*TOTAL,V.playing);};
+var NOPE=0;
+$("p-bar").onclick=function(e){var r=$("p-bar").getBoundingClientRect(),g=(e.clientX-r.left)/r.width*TOTAL;if(!V.started)return;
+  if(g<=reach()){$("p-nope").hidden=true;seekTo(g,V.playing);return;}
+  $("p-nope").hidden=false;clearTimeout(NOPE);NOPE=setTimeout(function(){$("p-nope").hidden=true;},2500);};
 window.addEventListener("resize",size);
 function redo(){SETS={};size();}
 /* Every question is asked again. The flashcards stay. */
-$("retake").onclick=$("p-again").onclick=function(){V.solved=CHS.map(function(){return false;});V.first=CHS.map(function(){return null;});V.tries=CHS.map(function(){return 0;});V.mid=MIDS.map(function(){return false;});MISSES={};SHOWN=-2;seekTo(0,true);};
+$("retake").onclick=$("p-again").onclick=function(){V.solved=CHS.map(function(){return false;});V.first=CHS.map(function(){return null;});V.tries=CHS.map(function(){return 0;});V.mid=MIDS.map(function(){return false;});MISSES={};SHOWN=-2;V.far=0;seekTo(0,true);};
 /* ---------- the words, to read or to jump back to ---------- */
 var SHOWN=-2;
-function script(){var u=firstUnsolved(),box=$("script");if(box.hidden||u===SHOWN)return;SHOWN=u;box.innerHTML="";
+function script(){var u=firstUnsolved(),box=$("script");if(box.hidden)return;if(u!==SHOWN){SHOWN=u;fillScript(u,box);}
+  var lim=reach();Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){var no=+b.dataset.g>lim;if(b.disabled!==no)b.disabled=no;});}
+function fillScript(u,box){box.innerHTML="";
   CHS.forEach(function(c,i){box.appendChild(el("h3",null,c.title));if(u>=0&&i>u){box.appendChild(el("p","hint","Opens when you reach this clip."));return;}
-    CAPS[i].forEach(function(l){var b=btn("","",function(){seekTo(ST[i]+l[0],true);$("screen").scrollIntoView({block:"start",behavior:"smooth"});});b.appendChild(el("b",null,l[3]?"Theo":"Alice"));b.appendChild(el("span",null,l[2]));box.appendChild(b);});});}
+    CAPS[i].forEach(function(l){var b=btn("","",function(){seekTo(ST[i]+l[0],true);$("screen").scrollIntoView({block:"start",behavior:"smooth"});});b.dataset.g=ST[i]+l[0];b.appendChild(el("b",null,l[3]?"Theo":"Alice"));b.appendChild(el("span",null,l[2]));box.appendChild(b);});});}
 $("p-script").onclick=function(){var b=$("script");b.hidden=!b.hidden;$("p-script").setAttribute("aria-expanded",String(!b.hidden));SHOWN=-2;script();};
 (function(){var w=$("st-watch"),b=$("p-big"),go=w.requestFullscreen||w.webkitRequestFullscreen;b.hidden=!go||!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
   function on(){return document.fullscreenElement||document.webkitFullscreenElement;}
   b.onclick=function(){if(on())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else go.call(w);};
   ["fullscreenchange","webkitfullscreenchange"].forEach(function(e){document.addEventListener(e,function(){b.textContent=on()?"Exit full screen":"Full screen";w.classList.toggle("full",!!on());size();});});})();
 document.addEventListener("keydown",function(e){if($("st-watch").hidden||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;
-  if(e.key===" "){e.preventDefault();$("p-play").click();}else if(e.key==="ArrowLeft"&&V.atQ<0)seekTo(V.g-5,V.playing);else if(e.key==="ArrowRight"&&V.atQ<0)seekTo(V.g+5,V.playing);});
+  if(e.key===" "){e.preventDefault();$("p-play").click();}else if(e.key==="ArrowLeft"&&V.atQ<0)seekTo(V.g-5,V.playing);else if(e.key==="ArrowRight"&&V.atQ<0&&V.g+5<=reach())seekTo(V.g+5,V.playing);});
 unstash();
 /* Canvas text does not trigger font loading by itself, so ask for each weight. */
 function dress(){if(document.fonts&&document.fonts.load)Promise.all([300,400,500,600,700].map(function(w){return document.fonts.load(w+" 20px Outfit");})).then(redo,redo);}
@@ -1312,7 +1324,7 @@ $("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.te
     else{st.className="saved";st.textContent="Could not save in this browser. Please message your answers to David.";}});};
 
 /* frame access for automated checks */
-window.__vid={rate:setRate,drift:function(){var i=chAt(V.g),c=capAt(i,V.g-ST[i]);return c.idx<0||!speaking()||AU.currentTime<0.15||AU.currentTime>LEN[i][c.idx]-0.3?null:V.g-ST[i]-CAPS[i][c.idx][0]-AU.currentTime;},mids:MIDS,toMid:function(n){var i=MIDS[n].clip;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=midTime(n)-1;play();},midTime:midTime,jump:function(i,back){for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.mid=[true,true,true];V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
+window.__vid={rate:setRate,far:function(){return V.far;},drift:function(){var i=chAt(V.g),c=capAt(i,V.g-ST[i]);return c.idx<0||!speaking()||AU.currentTime<0.15||AU.currentTime>LEN[i][c.idx]-0.3?null:V.g-ST[i]-CAPS[i][c.idx][0]-AU.currentTime;},mids:MIDS,toMid:function(n){var i=MIDS[n].clip;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=midTime(n)-1;play();},midTime:midTime,jump:function(i,back){for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.mid=[true,true,true];V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
   sheet:function(ci,n,cols){var cw=320,chh=180,rows=Math.ceil(n/cols),cv=document.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;var cx=cv.getContext("2d"),prev=X;
     for(var k=0;k<n;k++){var lt=0.05+(CHS[ci].dur-0.1)*k/(n-1),col=k%cols,row=Math.floor(k/cols);X=cx;X.setTransform(cw/W,0,0,chh/H,col*cw,row*chh);
       X.save();X.beginPath();X.rect(0,0,W,H);X.clip();drawFrame(ST[ci]+lt,{atQ:k===n-1});X.restore();

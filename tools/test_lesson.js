@@ -298,6 +298,77 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     assert.deepEqual(page.errors, []);
   });
 
+  add("nobody can skip ahead, and looking back always works", async () => {
+    const page = await open({ rate: 2, device: { ...devices["iPad (gen 7) landscape"], defaultBrowserType: undefined }, init: () => {
+      /* Some browsers ignore a jump inside a recording that has not loaded. The lesson must not rely on it. */
+      const real = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "currentTime");
+      Object.defineProperty(HTMLMediaElement.prototype, "currentTime", { get() { return real.get.call(this); }, set() {} });
+    } });
+    const bar = async (part) => { const b = await page.locator("#p-bar").boundingBox(); await page.mouse.click(b.x + b.width * part, b.y + 3); };
+    const now = () => page.evaluate(() => document.querySelector("#p-time").textContent.split(" ")[0]);
+    await page.click("#p-play");
+    await waitHeard(page, "c1-3");
+    const far = await page.evaluate(() => window.__vid.far());
+    for (const part of [0.15, 0.5, 0.99]) await bar(part);
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.isVisible("#p-nope"), true);
+    assert.ok((await page.evaluate(() => window.__vid.far())) < far + 3, "a tap must not move the lesson on");
+    assert.equal(await page.isVisible("#qpanel"), false);
+    await page.click("#p-script");
+    assert.equal(await page.locator("#script button:enabled").count() < 5, true, "later lines cannot be jumped to");
+    /* back, and the voice starts with the picture */
+    await bar(0.03);
+    assert.equal(await now(), "0:06");
+    await page.waitForTimeout(700);
+    assert.ok(Math.abs(await page.evaluate(() => window.__vid.drift())) < 0.15);
+    assert.equal(await page.isVisible("#p-nope"), false);
+    /* look back during a question: it is asked again, and nothing after it has opened */
+    await page.evaluate(() => { window.__vid.rate(8); window.__vid.jump(1); });
+    await page.waitForSelector(".chipb", { timeout: 45000 });
+    await bar(0.5);
+    assert.equal(await page.isVisible("#qpanel"), false);
+    await bar(0.9);
+    assert.equal(await page.isVisible("#p-nope"), true);
+    await page.waitForSelector(".chipb", { timeout: 60000 });
+    assert.deepEqual((await saved(page)).solved, [true, false, false, false]);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("tapping everything at random never breaks the lesson", async () => {
+    const page = await open({ rate: 2 });
+    await page.click("#p-play");
+    const bad = await page.evaluate(async () => {
+      const $ = (q) => document.querySelector(q), wait = (ms) => new Promise((r) => setTimeout(r, ms)), bad = [];
+      let seed = 7;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const seen = (e) => e && !e.disabled && e.offsetParent !== null;
+      $("#p-script").click();
+      const bar = () => { const r = $("#p-bar").getBoundingClientRect(); $("#p-bar").dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: r.left + rnd() * r.width })); };
+      const any = (q) => { const l = [...document.querySelectorAll(q)].filter(seen); if (l.length) l[Math.floor(rnd() * l.length)].click(); };
+      const moves = [bar, bar, () => any("#p-play"), () => $("#screen").click(), () => any("#p-replay"), () => any("#chapters button"), () => any("#script button"),
+        () => any(".chipb"), () => any(".gap button"), () => any(".gap button"),
+        () => document.dispatchEvent(new KeyboardEvent("keydown", { key: rnd() > 0.5 ? "ArrowLeft" : "ArrowRight", bubbles: true }))];
+      let before = window.__vid.far();
+      for (let n = 0; n < 260; n++) {
+        moves[Math.floor(rnd() * moves.length)]();
+        await wait(40 + rnd() * 160);
+        const far = window.__vid.far(), st = JSON.parse(localStorage.getItem("flk2-client-account-progress"));
+        const u = st.solved.indexOf(false), end = u < 0 ? window.__vid.total : window.__vid.starts[u] + window.__vid.durs[u];
+        if (far > end + 0.01) bad.push(`move ${n}: past an unanswered question`);
+        if (far < before - 0.01) bad.push(`move ${n}: forgot how far it got`);
+        if (far > before + 45) bad.push(`move ${n}: jumped ahead`);
+        if (!$("#qpanel").hidden && !$("#gap").hidden) bad.push(`move ${n}: two questions at once`);
+        before = far;
+      }
+      return bad;
+    });
+    assert.deepEqual(bad, []);
+    assert.deepEqual(page.errors, []);
+    /* and it still plays */
+    await page.evaluate(() => { window.heard = []; window.__vid.jump(0, 20); });
+    await page.waitForSelector(".chipb", { timeout: 60000 });
+  });
+
   add("the lesson opens and plays even if its font never arrives", async () => {
     const page = await open({ stuck: true });
     await page.click("#p-play");
