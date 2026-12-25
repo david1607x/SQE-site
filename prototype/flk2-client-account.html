@@ -231,9 +231,6 @@ function wrap(txt,maxW){var words=txt.split(" "),lines=[],cur="";for(var i=0;i<w
 /* ---------- scenery ---------- */
 function bg(){
   X.fillStyle=C.wall;X.fillRect(0,0,W,H);
-  X.strokeStyle=C.wall2;X.lineWidth=2;
-  for(var y=70;y<FLOOR;y+=46){seg(0,y,W,y);}
-  X.strokeStyle=C.margin;X.lineWidth=2;seg(96,0,96,FLOOR);seg(102,0,102,FLOOR);
   X.fillStyle=C.floor;X.fillRect(0,FLOOR,W,H-FLOOR);
   X.strokeStyle=C.floorLine;X.lineWidth=3;seg(0,FLOOR,W,FLOOR);
 }
@@ -242,10 +239,6 @@ function tag(x,y,txt,o){o=o||{};var size=o.size||15;X.save();X.globalAlpha*=(o.a
   X.fillStyle=o.bg||C.white;rr(x-w/2,y-h/2,w,h,h/2);X.fill();
   if(o.bd){X.strokeStyle=o.bd;X.lineWidth=2;X.stroke();}
   X.fillStyle=o.fg||C.ink;X.textAlign="center";X.textBaseline="middle";X.fillText(txt,x,y+1);X.restore();}
-function qbubble(x,y,a,t){if(a<=0)return;X.save();X.globalAlpha*=a;X.translate(x,y);var s=0.92+0.08*pulse(t,6);X.scale(s,s);
-  X.fillStyle=C.white;X.strokeStyle=C.ink;X.lineWidth=4;X.beginPath();X.arc(0,0,30,0,TAU);X.fill();X.stroke();
-  X.fillStyle=C.blue;X.font=fnt(700,38,"d");X.textAlign="center";X.textBaseline="middle";X.fillText("?",0,2);X.restore();}
-
 function vault(x,o){var w=o.w||240,h=o.h||280,s=o.s==null?1:o.s;if(s<=0.001)return;
   X.save();X.translate(x,FLOOR);X.scale(s,s);var top=-h;
   if(o.glow>0){X.save();X.globalAlpha*=o.glow;X.strokeStyle=o.col;X.lineWidth=16;rr(-w/2-9,top-9,w+18,h+8,24);X.stroke();X.restore();}
@@ -263,7 +256,6 @@ function vault(x,o){var w=o.w||240,h=o.h||280,s=o.s==null?1:o.s;if(s<=0.001)retu
   var dw=w-60,yy=dy+r+10;X.fillStyle=C.ink;rr(-dw/2,yy,dw,32,6);X.fill();
   X.fillStyle="#f4f7fb";X.font=fnt(600,19,"m");X.textAlign="center";X.textBaseline="middle";X.fillText(o.amt||"£0",0,yy+17);
   X.restore();
-  if(o.q>0)qbubble(x+(o.qdx||0),FLOOR-h*s-(o.qy||50),o.q,o.t||0);
 }
 
 function bwall(x,prog,plq){if(prog<=0)return;var rows=14,rh=24,bw=36,w=72,shown=prog*rows;
@@ -308,11 +300,10 @@ function stick(x,o){
   if(o.face==="o"){X.beginPath();X.arc(dir*9,headY+11,4,0,TAU);X.stroke();}
   else if(o.face==="flat"){seg(dir*4,headY+11,dir*14,headY+11);}
   else{X.beginPath();X.arc(dir*9,headY+5,8,0.15*PI,0.85*PI);X.stroke();}
-  if(o.hat){X.fillStyle=C.ink;X.fillRect(-17,headY-hr-36,34,36);X.fillRect(-28,headY-hr-5,56,7);X.fillStyle=C.red;X.fillRect(-17,headY-hr-14,34,7);}
   X.lineWidth=6.5;limb(0,shY,aF,dir);
   X.restore();
   var ta=(o.tagA==null?1:o.tagA)*(o.a==null?1:o.a);
-  if(o.name&&ta>0){tag(x,y+s*(headY-hr-(o.hat?40:0)-20),o.name,{bg:o.tagBg||C.ink,fg:"#fff",size:14,a:ta});}
+  if(o.name&&ta>0){tag(x,y+s*(headY-hr-20),o.name,{bg:o.tagBg||C.ink,fg:"#fff",size:14,a:ta});}
   var by=y+bob*s,hf=handAt(aF,dir),hb=handAt(aB,dir);
   return {f:{x:x+s*hf.x,y:by+s*(shY+hf.y)},b:{x:x+s*hb.x,y:by+s*(shY+hb.y)}};
 }
@@ -354,15 +345,11 @@ function caption(txt,a){if(!txt||a<=0)return;X.save();X.globalAlpha*=a;X.font=fn
   var by=H-14-bh;X.fillStyle="rgba(15,21,34,0.86)";rr(W/2-bw/2,by,bw,bh,10);X.fill();
   X.fillStyle="#fff";X.textAlign="center";X.textBaseline="middle";
   lines.forEach(function(l,i){X.fillText(l,W/2,by+12+lh/2+i*lh+1);});X.restore();}
-function chip(n,title){X.save();X.font=fnt(600,16,"m");var txt=n+"  "+title.toUpperCase();var w=X.measureText(txt).width+28;
-  X.fillStyle="rgba(255,255,255,0.92)";rr(24,22,w,38,6);X.fill();X.strokeStyle=C.ink;X.lineWidth=2;X.stroke();
-  X.fillStyle=C.ink;X.textAlign="left";X.textBaseline="middle";X.fillText(txt,38,42);X.restore();}
-
 /* ---------- scene: two vaults and the wall ---------- */
 var CV=230,BV=1050,WX=640;
 function stageBase(t,o){bg();
-  vault(CV,{label:"CLIENT ACCOUNT",col:C.client,bg:C.clientBg,amt:o.cAmt,s:o.cs,glow:o.cGlow||0,spin:o.cSpin||0,q:o.cq||0,t:t});
-  vault(BV,{label:"BUSINESS ACCOUNT",col:C.biz,bg:C.bizBg,amt:o.bAmt,s:o.bs,glow:o.bGlow||0,spin:o.bSpin||0,q:o.bq||0,t:t});
+  vault(CV,{label:"CLIENT ACCOUNT",col:C.client,bg:C.clientBg,amt:o.cAmt,s:o.cs,glow:o.cGlow||0,spin:o.cSpin||0});
+  vault(BV,{label:"BUSINESS ACCOUNT",col:C.biz,bg:C.bizBg,amt:o.bAmt,s:o.bs,glow:o.bGlow||0,spin:o.bSpin||0});
   bwall(WX,o.wall==null?1:o.wall,o.plaque==null?1:o.plaque);}
 
 /* ---------- scene: the four routes ---------- */
@@ -391,7 +378,6 @@ function routes(t,o){bg();
       X.fillStyle="#fff";X.font=fnt(700,26,"d");X.textAlign="center";X.textBaseline="middle";X.fillText(LANES[i].k,0,-1);X.restore();
       X.fillStyle=C.ink;X.font=fnt(600,23);X.textAlign="left";X.textBaseline="alphabetic";X.fillText(LANES[i].t,526,yc-4);
       X.fillStyle=C.soft;X.font=fnt(400,18);X.fillText(LANES[i].s,526,yc+24);
-      if(lit){var k=(t*0.55)%1,cx=L(1010,440,k);X.fillStyle=C.gold;X.strokeStyle=C.ink;X.lineWidth=3;X.beginPath();X.arc(cx,yc+34,9,0,TAU);X.fill();X.stroke();}
       X.restore();}
   }}
 
@@ -407,8 +393,8 @@ function pipes(o){X.save();X.lineCap="round";X.lineJoin="round";
   if(o.pill)tag(640,102,o.pill,{bg:o.pillBg||C.ink,fg:"#fff",size:18,fam:"m",padX:30});
   X.restore();}
 function switchBase(t,o){bg();pipes(o);
-  vault(SCV,{label:"CLIENT ACCOUNT",col:C.client,bg:C.clientBg,amt:o.cAmt,w:220,spin:o.cSpin||0,glow:o.cGlow||0,q:o.cq||0,qdx:66,qy:38,t:t});
-  vault(SBV,{label:"BUSINESS ACCOUNT",col:C.biz,bg:C.bizBg,amt:o.bAmt,w:220,spin:o.bSpin||0,glow:o.bGlow||0,q:o.bq||0,qdx:-66,qy:38,t:t});}
+  vault(SCV,{label:"CLIENT ACCOUNT",col:C.client,bg:C.clientBg,amt:o.cAmt,w:220,spin:o.cSpin||0,glow:o.cGlow||0});
+  vault(SBV,{label:"BUSINESS ACCOUNT",col:C.biz,bg:C.bizBg,amt:o.bAmt,w:220,spin:o.bSpin||0,glow:o.bGlow||0});}
 function flight(t,at,side,fromX,amt){
   if(t<at||t>at+2.8)return;var vx=side==="L"?SCV:SBV;
   if(t<at+0.8){var k=P(t,at,at+0.8),p=bez([fromX,361],[(fromX+640)/2,20],[640,150],k);bag(p.x,p.y,{s:L(0.9,0.62,k),amt:amt});return;}
@@ -432,19 +418,18 @@ function priya(t,x,eps,o){o=o||{};var ep=null;eps.forEach(function(e){if(t>=e.ho
    ===================================================================== */
 function ch1(t){
   var g1=(t>1.2&&t<7)?0.25+0.4*pulse(t,5):0,g2=(t>7.9&&t<12.3)?0.25+0.4*pulse(t,5):0;
-  var q=P(t,25.2,25.7);
-  stageBase(t,{cAmt:"£0",bAmt:"£0",cs:popS(t,0.6,0.6),bs:popS(t,7.3,0.6),wall:P(t,12.6,16.2),plaque:popS(t,16.4,0.5),cGlow:g1,bGlow:g2,cq:q,bq:q});
+  stageBase(t,{cAmt:"£0",bAmt:"£0",cs:popS(t,0.6,0.6),bs:popS(t,7.3,0.6),wall:P(t,12.6,16.2),plaque:popS(t,16.4,0.5),cGlow:g1,bGlow:g2});
   var sk=P(t,0.4,2.8),sx=L(1380,840,sk),walking=t>0.4&&t<2.8,wave=t>3.0&&t<4.4;
   stick(sx,{dir:-1,walk:walking?t*9:null,tie:true,name:"Sam · solicitor",tagBg:C.blue,armF:wave?2.5+0.35*Math.sin(t*12):null,t:t,seed:1});
   if(t>22.7){var k=popS(t,22.7,0.5);envelope(sx,298,{s:k,cross:true,label:"No bill sent",labelFg:C.red,labelBd:C.red});}
   if(t>19.1){var pk=P(t,19.2,21.6),px=L(-120,430,pk);
     priya(t,px,[{hold:0,lift:21.9,amt:"£5,000"}],{walk:t<21.6?t*9:null});}
-  chip("01","Two accounts, one wall");}
+}
 
 function ch2(t){var aB=P(t,6.3,7.1);
   if(aB<1){X.save();X.globalAlpha*=1-aB;ch2A(t);X.restore();}
   if(aB>0){X.save();X.globalAlpha*=aB;ch2B(t);X.restore();}
-  chip("02","Four routes in");}
+}
 function ch2A(t){
   stageBase(t,{cAmt:t<2.4?"£0":"£5,000",bAmt:"£0",cSpin:spinAt(t,[2.1]),cGlow:glowAt(t,[2.1])});
   stick(840,{dir:-1,tie:true,name:"Sam · solicitor",tagBg:C.blue,t:t,seed:1,face:t>2.2?"smile":"o"});
@@ -460,18 +445,18 @@ function ch2B(t){
   var lit=-1;if(t>12.8&&t<15.8)lit=0;else if(t>16.0&&t<20.0)lit=1;else if(t>20.2&&t<25.0)lit=2;else if(t>25.2&&t<29.4)lit=3;
   routes(t,{ph:9.0,reveal:[12.9,16.1,20.3,25.3],lit:lit,q:t>33.2,amt:"£5,000"});
   if(t>29.8){var k=P(t,29.9,31.9),sx=L(1400,1170,k),walking=t<31.9;
-    var h=stick(sx,{dir:-1,walk:walking?t*9:null,armF:0.9,armB:0.7,tie:true,hat:true,name:"Sam · executor",tagBg:C.blue,t:t,seed:1});
+    var h=stick(sx,{dir:-1,walk:walking?t*9:null,armF:0.9,armB:0.7,tie:true,name:"Sam · executor",tagBg:C.blue,t:t,seed:1});
     var bp=heldPos(h,0);chest(bp.x,bp.y+4,{amt:"£80,000"});}
 }
 
 function ch3(t){var aC=P(t,5.6,6.4);
   if(aC<1){X.save();X.globalAlpha*=1-aC;ch3A(t);X.restore();}
   if(aC>0){X.save();X.globalAlpha*=aC;ch3B(t);X.restore();}
-  chip("03","The bill is the switch");}
+}
 function ch3A(t){
   routes(t,{ph:-10,reveal:[-10,-10,-10,-10],lit:t<5.6?2:-1,q:false,amt:t<3.0?"£5,000":"£85,000",spin:spinAt(t,[2.9]),glow:glowAt(t,[2.9])});
   var low=P(t,0.4,0.9);
-  var h=stick(1170,{dir:-1,armF:L(0.9,0.2,low),armB:L(0.7,-0.15,low),tie:true,hat:true,name:"Sam · executor",tagBg:C.blue,t:t,seed:1});
+  var h=stick(1170,{dir:-1,armF:L(0.9,0.2,low),armB:L(0.7,-0.15,low),tie:true,name:"Sam · executor",tagBg:C.blue,t:t,seed:1});
   if(t<0.4){var bp=heldPos(h,0);chest(bp.x,bp.y+4,{amt:"£80,000"});}
   else if(t<3.1){var k=P(t,0.4,3.0),p=pathAt([[1124,525],[1046,laneY(2)],[440,laneY(2)],[318,484]],k);chest(p.x,p.y,{amt:"£80,000",s:k>0.86?L(0.85,0.2,(k-0.86)/0.14):0.85});}
 }
@@ -488,11 +473,10 @@ function ch3B(t){
   var col=qm?C.ink:(t>=16.6?C.biz:C.client);
   var pill=qm?"BILL FOR £1,200 DELIVERED":(billed?"BILL DELIVERED":"NO BILL YET");
   var pillBg=qm?C.ink:(t>=16.6?C.biz:C.client);
-  var q=P(t,31.2,31.7);
   var dI=t>22.0&&t<26.6?P(t,22.0,22.5)*(1-P(t,26.1,26.6)):0;
   switchBase(t,{col:col,ang:ang,q:qm,pill:pill,pillBg:pillBg,
     cAmt:amtAt(t,[[0,"£0"],[12.3,"£1,000"]]),bAmt:amtAt(t,[[0,"£0"],[20.7,"£1,000"]]),
-    cSpin:spinAt(t,[12.2]),bSpin:spinAt(t,[20.6]),cGlow:Math.max(glowAt(t,[12.2]),dI*0.5),bGlow:Math.max(glowAt(t,[20.6]),dI*0.5),cq:q,bq:q});
+    cSpin:spinAt(t,[12.2]),bSpin:spinAt(t,[20.6]),cGlow:Math.max(glowAt(t,[12.2]),dI*0.5),bGlow:Math.max(glowAt(t,[20.6]),dI*0.5)});
   if(dI>0){tag(SCV,292,"before the bill",{bg:C.client,fg:"#fff",size:16,a:dI});tag(SBV,292,"after the bill",{bg:C.biz,fg:"#fff",size:16,a:dI});}
   stick(SAMX,{dir:-1,tie:true,name:"Sam · solicitor",tagBg:C.blue,armF:samThrow(t,[14.6,27.0]),t:t,seed:1});
   envFlight(t,14.6,"BILL £1,000",26.6);
@@ -534,10 +518,9 @@ function ch4(t){
   else if(ph==="C"){pill="PAYING BACK A FEE THE FIRM PAID";}
   else if(ph==="D"){ang=L(0,PI,P(t,23.8,24.4));col=t>24.1?C.client:C.biz;pill="UNPAID FEE, NO BILL YET";pillBg=C.client;}
   else{qm=true;col=C.ink;pill="FIRM ALREADY PAID £450";pillBg=C.ink;ang=PI;}
-  var q=P(t,35.2,35.7);
   switchBase(t,{col:col,ang:ang,q:qm,pill:pill,pillBg:pillBg,
     cAmt:amtAt(t,[[0,"£1,000"],[28.7,"£1,600"]]),bAmt:amtAt(t,[[0,"£1,000"],[3.9,"£2,200"],[8.8,"£1,900"],[20.7,"£2,200"]]),
-    cSpin:spinAt(t,[28.6]),bSpin:spinAt(t,[3.8,8.6,20.6]),cGlow:glowAt(t,[28.6]),bGlow:glowAt(t,[3.8,20.6]),cq:q,bq:q});
+    cSpin:spinAt(t,[28.6]),bSpin:spinAt(t,[3.8,8.6,20.6]),cGlow:glowAt(t,[28.6]),bGlow:glowAt(t,[3.8,20.6])});
   var bA=P(t,6.6,7.2)*(1-P(t,22.8,23.6));booth(t,bA,popS(t,11.0,0.45));
   var eA=P(t,22.8,23.6);expert(t,eA);
   invoice(t,eA*(1-P(t,30.8,31.2)),{title:"EXPERT'S INVOICE",amt:"£600",stamp:"UNPAID",stampCol:C.red,k:popS(t,24.0,0.45)});
@@ -549,7 +532,7 @@ function ch4(t){
   envelope(430,324,{s:0.9,label:"BILL £1,200",a:1-P(t,4.5,5.4)});
   priya(t,520,[{hold:-1,toss:1.2,lifted:true,amt:"£1,200"},{hold:16.2,toss:18.0,amt:"£300"},{hold:24.6,toss:26.0,amt:"£600"},{hold:32.4,lift:33.0,amt:"£450"}]);
   flight(t,1.2,"R",520,"£1,200");flight(t,18.0,"R",520,"£300");flight(t,26.0,"L",520,"£600");
-  chip("04","Disbursement traps");}
+}
 
 /* ---------- captions and checkpoint questions ---------- */
 var CAPS=[
@@ -619,8 +602,7 @@ function cpOverlay(){X.save();X.fillStyle="rgba(15,21,34,0.2)";X.fillRect(0,0,W,
   tag(x,y+76,"CHECKPOINT",{bg:C.ink,fg:"#fff",size:14,fam:"m"});X.restore();}
 function posterOverlay(){X.save();X.fillStyle="rgba(15,21,34,0.38)";X.fillRect(0,0,W,H);
   X.fillStyle="#fff";X.beginPath();X.arc(W/2,H/2-20,66,0,TAU);X.fill();
-  X.fillStyle=C.blue;X.beginPath();X.moveTo(W/2-20,H/2-56);X.lineTo(W/2+34,H/2-20);X.lineTo(W/2-20,H/2+16);X.closePath();X.fill();
-  tag(W/2,H/2+84,"PLAY  ·  4 CLIPS  ·  "+fmt(TOTAL),{bg:C.ink,fg:"#fff",size:18,fam:"m",padX:34});X.restore();}
+  X.fillStyle=C.blue;X.beginPath();X.moveTo(W/2-20,H/2-56);X.lineTo(W/2+34,H/2-20);X.lineTo(W/2-20,H/2+16);X.closePath();X.fill();X.restore();}
 function drawFrame(g,o){o=o||{};var i=chAt(g),lt=g-ST[i];
   X.save();X.globalAlpha=1;X.lineCap="butt";X.lineJoin="miter";X.setLineDash([]);
   CHS[i].draw(lt);
