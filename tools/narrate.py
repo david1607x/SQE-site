@@ -12,7 +12,6 @@ No API key appears here: the session's network proxy adds the xi-api-key header.
 """
 import base64
 import json
-import pathlib
 import re
 import sys
 import urllib.error
@@ -20,10 +19,8 @@ import urllib.request
 
 sys.dont_write_bytecode = True
 from tts import MODEL_ID, VOICE_ID, VOICE_SETTINGS
+from which import AUDIO as OUT, PAGE
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGE = ROOT / "prototype" / "flk2-client-account.html"
-OUT = ROOT / "prototype" / "audio" / "lesson"
 THEO = "fNYuJl2dBlX9V7NxmjnV"  # Ned, a relaxed young southern English voice, chosen by ear. Needs a paid plan.
 THEO_MODEL = "eleven_v4"  # livelier than the older model Alice uses
 THEO_SETTINGS = {"stability": 0.5, "similarity_boost": 0.75}

@@ -12,15 +12,13 @@ Names and legal terms that are correct go in tools/allowed-words.txt.
 """
 import html
 import json
-import pathlib
 import re
 import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGE = ROOT / "prototype" / "flk2-client-account.html"
-CITES = ROOT / "prototype" / "citations.md"
-AUDIO = ROOT / "prototype" / "audio" / "lesson"
+sys.dont_write_bytecode = True
+from which import AUDIO, NOTES as CITES, PAGE, ROOT
+
 ALLOWED = ROOT / "tools" / "allowed-words.txt"
 # The British dictionary also accepts "organize", so American spellings are looked for by name.
 AMERICAN = re.compile(r"\b((?!size|prize|seize|capsize)\w+(?:iz|yz)(?:e|es|ed|er|ing|ation|ations)|(?:col|fav|hon|lab|neighb|behavi)or\w*|"
@@ -79,7 +77,7 @@ def problems(audio=True):
     out += [f"Two things in the page are both called {n}" for n in sorted(set(named)) if named.count(n) > 1]
     for name, text in lines:
         if f"| {text} |" not in cites:
-            out.append(f"No matching row in citations.md: {name}: {text}")
+            out.append(f"No matching row in {CITES.name}: {name}: {text}")
         if audio:
             timing = AUDIO / f"{name}.timing.json"
             if not timing.exists() or not (AUDIO / f"{name}.mp3").exists():
