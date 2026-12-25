@@ -21,6 +21,10 @@ PAGE = ROOT / "prototype" / "flk2-client-account.html"
 CITES = ROOT / "prototype" / "citations.md"
 AUDIO = ROOT / "prototype" / "audio" / "lesson"
 ALLOWED = ROOT / "tools" / "allowed-words.txt"
+# The British dictionary also accepts "organize", so American spellings are looked for by name.
+AMERICAN = re.compile(r"\b((?!size|prize|seize|capsize)\w+(?:iz|yz)(?:e|es|ed|er|ing|ation|ations)|(?:col|fav|hon|lab|neighb|behavi)or\w*|"
+                      r"cent(?:er|ers|ered)|theaters?|defense|offense|license[sd]?|catalog|program|gray|judgment|fulfill|enroll|"
+                      r"toward|gotten|attorneys?|canceled|traveled|labeled|modeled|learned)\b", re.I)
 CODE = re.compile(r"rgba?\(|[{}=;]|^[#.\[]|^[a-z0-9-]+( [a-z0-9-]+)?$|https?:|\.mp3|^\w+:|\w\.\w+\(|^\d+px|^M?\d|Segoe|^sev |png|^Dk$|^Arrow|^\\s*ok$")
 
 
@@ -64,6 +68,8 @@ def problems(audio=True):
             out.append(f"Repeated word: {t}")
         if re.search(r"[$\u20ac]\d|\bdollars?\b|\beuros?\b", t, re.I):
             out.append(f"Wrong currency: {t}")
+        for w in AMERICAN.findall(t):
+            out.append(f"American spelling: {w}: {t}")
         if "\u2014" in t:
             out.append(f"Em-dash: {t}")
         if re.search(r"\brules? \d|\bAccounts Rules\b", t, re.I):

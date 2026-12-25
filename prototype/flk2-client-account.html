@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="en-GB">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Client Account</title>
@@ -155,6 +156,15 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
 .gap .blank{font-size:clamp(16px,2.6vw,27px);line-height:1.6;margin:0}.gap .blank input{color:#1d2642;background:#eef1f9;border-color:#2b3a67;opacity:1;-webkit-text-fill-color:#1d2642}.gap .blank input.ok{border-color:#2f8a5b;background:#e0f3e8}.gap .blank input.no{border-color:#c98a1e;background:#fdf0d8}.gap .hint{color:#4a5674;margin:6px 0 0}
 @media (max-width:640px){.gap{width:92%}.gap .blank{line-height:1.45}.gap .blank .btn{display:inline-block;padding:5px 14px;font-size:15px;margin-left:8px}.gap .hint{font-size:13px;margin-top:2px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.big{font-size:26px;font-weight:600}
+.points{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 26px}.points li{font-size:15px;line-height:1.4}.points b{display:block;font-size:12.5px;font-weight:500;color:var(--ok)}.points .more b{color:var(--client)}
+.count{color:var(--ink-soft);font-size:14px;margin-top:16px}
+.all{margin-top:10px}.all summary{cursor:pointer;color:var(--accent);font-size:15px;padding:6px 0}.all ul{list-style:none;margin:6px 0 0;padding:0}.all li{display:flex;gap:16px;padding:8px 0;font-size:14.5px;border-top:1px solid var(--rule)}.all li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.all em{font-style:normal;color:var(--ink-soft);flex:none}.all .now{color:var(--client)}
+#st-review{max-width:640px;margin-left:auto;margin-right:auto}
+#st-review .fc{border:0;padding:8px 0 4px;min-height:190px;text-align:center;align-items:center;margin-top:0}
+.fc .tag{text-transform:none;letter-spacing:0;font-size:13px;margin-bottom:12px}.fc .front{font-size:20px;line-height:1.4;max-width:27em;text-wrap:balance}
+.fc .back{width:100%;font-size:21px;font-weight:600;border-top:1px solid var(--rule);margin-top:18px;padding-top:16px}.fc .why{font-size:16px;color:var(--ink-soft);margin-top:4px;max-width:30em;text-wrap:balance}
+#rv-showrow{justify-content:center}.grades{grid-template-columns:repeat(4,1fr)!important;gap:8px}.grades button{padding:8px 2px}.foot{justify-content:space-between}.keys{margin:0}@media (hover:none){.keys{display:none}}
 .top+.lede{margin-top:4px}.kept{margin-top:8px;color:var(--ink-soft)}.kept button{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
 .kept.warn{color:var(--ink);background:color-mix(in srgb,var(--client) 18%,var(--surface));border-radius:14px;padding:12px 16px}
 .gap.mid{inset:auto 5% 18.5% 30%;margin:0;width:auto;background:none;box-shadow:none;padding:0;display:flex;gap:16px;justify-content:center}
@@ -201,18 +211,17 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
 
   <!-- DECK -->
   <section id="st-cards" class="card" hidden>
-    <p class="eyebrow">Stage 2 &middot; Deck built</p>
-    <h2 style="font-size:22px;margin-top:6px" id="cd-head">Your deck</h2>
-    <ul class="gaps" id="cd-sum"></ul>
+    <h2 class="big" id="cd-head">Your flashcards</h2>
     <p class="lede" id="cd-lede"></p>
-    <div class="stats" id="cd-stats"></div>
-    <ul class="gaps" id="cd-gaps"></ul>
+    <ul class="points" id="cd-sum"></ul>
     <div class="btnrow"><button class="btn" id="cd-go">Start review</button><button class="btn ghost" id="cd-watch">Back to the lesson</button></div>
+    <p class="count" id="cd-stats"></p>
+    <details class="all"><summary id="cd-all">See all cards</summary><ul id="cd-gaps"></ul></details>
   </section>
 
   <!-- REVIEW -->
   <section id="st-review" class="card" hidden>
-    <p class="eyebrow">Stage 3 &middot; <span id="rv-count"></span></p>
+    <p class="eyebrow" id="rv-count"></p>
     <div class="fc" id="rv-card"></div>
     <div class="editor" id="rv-editor" hidden>
       <div class="field"><label for="rv-front">Question</label><textarea id="rv-front"></textarea></div>
@@ -226,7 +235,7 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
       <button data-g="2"><span class="g">Good</span><span class="iv"></span></button>
       <button data-g="3"><span class="g">Easy</span><span class="iv"></span></button>
     </div>
-    <div class="btnrow"><button class="psmall" id="rv-edit">Edit card</button><span class="saved" style="margin:0">Space shows the answer. Keys 1 to 4 grade it.</span></div>
+    <div class="btnrow foot"><button class="psmall" id="rv-edit">Edit card</button><span class="saved keys">Space shows the answer. Keys 1 to 4 grade it.</span></div>
   </section>
 
   <!-- DONE -->
@@ -234,7 +243,8 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
     <p class="eyebrow">Session complete</p>
     <h2 style="font-size:22px;margin-top:6px">Where you stand on this topic</h2>
     <div class="stats" id="dn-stats"></div>
-    <ul class="gaps" id="dn-gaps"></ul>
+    <ul class="points" id="dn-gaps"></ul>
+    <p class="count">Your cards will come back when they are due. Open them from the lesson page.</p>
     <h3 style="font-size:17px;margin-top:26px">Three quick questions</h3>
     <div class="field"><label for="fb-course">How are you preparing at the moment</label>
       <select id="fb-course"><option value="">Choose one</option><option>ULaw</option><option>BPP</option><option>BARBRI</option><option>Self-study</option><option>Not sitting the SQE</option></select></div>
@@ -474,14 +484,31 @@ function paintRoom(){
 }
 function paintDesktop(){X.fillStyle=gr(0,LOW,"#a06d45","#7d5031");X.fillRect(0,0,W,LOW);X.lineWidth=2;for(var i=0;i<46;i++){X.strokeStyle="rgba(60,32,14,"+(0.08+rnd(i)*0.14)+")";var y=i*14+rnd(i*3)*10;X.beginPath();X.moveTo(0,y);X.bezierCurveTo(400,y+rnd(i+50)*26-13,800,y+rnd(i+90)*26-13,W,y+rnd(i+7)*12);X.stroke();}
   glow(300,40,620,"255,232,180",0.28);
-  X.save();X.translate(1196,96);shade(6,14,84,70,0.35);X.fillStyle="#f3eee4";dot(0,0,56);X.fillStyle="#5b3521";dot(0,0,45);X.strokeStyle="#f3eee4";X.lineWidth=12;X.beginPath();X.arc(-60,20,20,0.6,4.4);X.stroke();X.restore();}
+  X.save();X.translate(1190,100);shade(8,14,108,96,0.4);
+  X.fillStyle="#e6dece";dot(0,0,82);X.fillStyle="#f6f1e6";dot(0,0,78);X.strokeStyle="#ded4c2";X.lineWidth=3;X.beginPath();X.arc(0,0,56,0,TAU);X.stroke();
+  shade(5,8,64,60,0.35);X.save();X.rotate(2.45);X.save();X.translate(3,-5);shade(60,0,26,12,0.5);X.restore();blob(36,-9,42,18,8,"#b9ad98");blob(36,-7.5,40.5,15,7,"#fffdf8");X.restore();
+  X.fillStyle="#fffdf8";dot(0,0,48);X.fillStyle="#d8cdba";dot(0,0,43);var g=X.createRadialGradient(-8,-8,6,0,0,42);g.addColorStop(0,"#7a4a30");g.addColorStop(1,"#4a2817");X.fillStyle=g;dot(0,0,40);X.restore();}
+/* x is the middle of the rim. The rim and the base are curved by the same eye level, and the handle has thickness. */
+function mug(x,y){var g,w=52,b=43,h=106;
+  X.save();X.translate(x,y);X.scale(0.86,0.86);
+  shade(6,h+6,78,15,0.5);shade(0,h+4,54,9,0.45);
+  /* handle, behind the body */
+  X.lineCap="round";X.lineJoin="round";function ear(){X.beginPath();X.moveTo(-w+8,24);X.bezierCurveTo(-w-36,14,-w-34,82,-b+4,78);}
+  X.strokeStyle="#c9bfad";X.lineWidth=17;ear();X.stroke();X.strokeStyle="#efe8da";X.lineWidth=12;ear();X.stroke();X.strokeStyle="rgba(255,255,255,0.55)";X.lineWidth=3;X.beginPath();X.moveTo(-w-6,22);X.bezierCurveTo(-w-27,24,-w-27,56,-w-14,68);X.stroke();
+  /* body */
+  function side(){X.beginPath();X.moveTo(-w,0);X.bezierCurveTo(-w,46,-b-3,h-22,-b,h-8);X.ellipse(0,h-8,b,12,0,PI,0,true);X.bezierCurveTo(b+3,h-22,w,46,w,0);X.closePath();}
+  g=X.createLinearGradient(-w,0,w,0);g.addColorStop(0,"#e9e1d2");g.addColorStop(0.28,"#fdfaf3");g.addColorStop(0.62,"#efe8da");g.addColorStop(1,"#c3b8a5");X.fillStyle=g;side();X.fill();
+  /* rim, inside wall, coffee */
+  X.fillStyle="#fffdf8";X.beginPath();X.ellipse(0,0,w,13,0,0,TAU);X.fill();
+  X.save();X.beginPath();X.ellipse(0,0,w-5,10.5,0,0,TAU);X.clip();X.fillStyle="#d8cdba";X.fillRect(-w,-14,w*2,28);
+  g=X.createLinearGradient(-w,0,w,0);g.addColorStop(0,"#4a2817");g.addColorStop(0.5,"#6d412a");g.addColorStop(1,"#4a2817");X.fillStyle=g;X.beginPath();X.ellipse(0,6,w-7,9.5,0,0,TAU);X.fill();X.restore();
+  X.restore();}
 function paintScreen(){
   X.fillStyle=gr(0,540,"#cbbda5","#a9977c");X.fillRect(0,0,W,540);glow(120,160,220,"255,244,214",0.55);glow(1190,120,190,"120,90,60",0.35);
   X.fillStyle=gr(536,612,"#98663f","#7a4f30");X.fillRect(0,536,W,76);box(0,536,W,4,"rgba(255,255,255,0.18)");
   shade(640,572,260,20,0.45);poly("#2b3040",[[590,514],[690,514],[706,566],[574,566]]);blob(520,560,240,14,7,"#363c4f");
   blob(150,18,980,506,20,"#1a1f2c");blob(170,36,940,468,6,"#f3f5fa");box(170,36,940,54,"#2b3a67");txt("Leo's law firm: bank accounts",200,64,25,500,"#ffffff","left");
-  shade(1208,602,78,12,0.45);X.strokeStyle="#e2dacb";X.lineWidth=13;X.beginPath();X.arc(1240,536,25,-1.35,1.35);X.stroke();blob(1150,474,94,130,16,"#f3eee4");X.save();rr(1150,474,94,130,16);X.clip();box(1222,474,22,130,"#e2dacb");X.restore();
-  X.fillStyle="#fffaf0";X.beginPath();X.ellipse(1197,478,47,11,0,0,TAU);X.fill();X.fillStyle="#5b3521";X.beginPath();X.ellipse(1197,480,39,7.5,0,0,TAU);X.fill();
+  mug(1212,486);
 }
 function table(){shade(560,604,300,18,0.45);poly(gr(446,600,"#efe4cf","#cdbb9c"),[[322,446],[798,446],[812,598],[308,598]]);X.strokeStyle="rgba(120,95,65,0.22)";X.lineWidth=4;for(var i=0;i<9;i++)seg(360+i*50,470,356+i*51,594);blob(312,436,496,22,8,"#f8f0e0");}
 function office(){place("office",paintOffice);}
@@ -813,7 +840,7 @@ var HOW="Drag the money to an account, or click one:";
 var QS=[
  {id:"q1",topic:"Money paid towards fees before the bill",
   cite:"SRA Accounts Rules 2019, rules 2.1(d), 2.3 and 4.1",
-  card:["A law firm asks a new client to pay £5,000 towards its fees before it starts work. It has not sent her a bill yet. Should the firm put the £5,000 in its client account or its business account, and why?","The client account. Money for the firm's fees that arrives before the firm sends its bill is client money. It must be kept apart from the firm's own money."],
+  card:["A client pays a law firm £5,000 towards its fees. The firm hasn't sent a bill yet. Which account does it go in, and why?","Client account. Money for fees that arrives before the bill is client money."],
   tasks:[
    {type:"sort",ask:"Where should Nadia's £5,000 go?",amt:"£5,000",from:"from Nadia, for fees",a:"client",right:1,why:5,back:"For",
     chips:[[313,["No bill yet"],"hasn't"],[967,["Looked after","for Nadia"],"looking"]],
@@ -824,10 +851,10 @@ var QS=[
      start:"*Drag the £900* to an account",done:"The money came first: *client money*",because:"When it arrived, *there was no bill*",good:"The £900 came before the bill, so it's client money.",bad:"Not quite. Here's why."}},
    {type:"blank",say:6,right:2,why:7,before:"Money for fees is client money, if it arrives before the firm sends the",a:["bill","bills","bill of costs"],near:["invoice","invoices"],show:"bill",
     start:"Type the *missing word*",done:"Before *the bill*: client money",because:"What Leo hasn't sent yet: *his bill*",
-    card:["Fill in the missing word. When a client pays a law firm towards its fees, that payment is client money if it arrives before the firm sends the client a ____.","Bill"]}]},
+    card:["Money paid towards a law firm's fees is client money if it arrives before the firm sends the ____.","Bill"]}]},
  {id:"q2",topic:"Money held for other people",
   cite:"SRA Accounts Rules 2019, rules 2.1(c), 2.3 and 4.1",
-  card:["Somebody dies, and their will names a law firm as executor. Their bank sends the firm £80,000 from their account. Is that £80,000 client money, and why?","Yes, it's client money. The firm is looking after it for other people. As executor, it pays what the person owed, then passes the rest to the people named in the will."],
+  card:["Somebody dies, and a law firm is the executor of their will. Their bank sends the firm £80,000. Which account does it go in, and why?","Client account. The firm is looking after it for other people. It pays what the person owed and passes on the rest."],
   tasks:[
    {type:"sort",ask:"Where should the £80,000 go?",amt:"£80,000",from:"from her aunt's bank",a:"client",right:3,why:4,back:"But",
     chips:[[313,["The aunt's","debts"],"debts"],[967,["People in","her will"],"will"]],
@@ -838,7 +865,7 @@ var QS=[
      start:"*Drag the £15,000* to an account",done:"Held for both sides: *client money*",because:"Holding it *isn't owning it*",good:"The firm is holding it for both sides, so it's client money.",bad:"Not quite. Here's why."}}]},
  {id:"q3",topic:"Money that pays a bill already sent",
   cite:"SRA Accounts Rules 2019, rules 2.1(d) and 4.1",
-  card:["A law firm finishes a client's legal work and sends her a bill for its £800 fee. She then pays the £800. Should the firm put it in its client account or its business account, and why?","The business account. The firm sent its bill before the money arrived, so she is paying for finished work. The £800 is the firm's own money, not client money."],
+  card:["A law firm sends a client a bill for its £800 fee. She then pays the £800. Which account does it go in, and why?","Business account. The bill came first, so this is the firm's own money."],
   tasks:[
    {type:"sort",ask:"Where should the £800 go?",amt:"£800",from:"paid on Friday",a:"firm",right:8,why:9,back:"But",
     chips:[[313,["Monday:","bill sent"],"Monday"],[967,["Friday:","she pays"],"Friday"]],
@@ -849,7 +876,7 @@ var QS=[
      start:"*Drag the £600* to an account",done:"The money came first: *client money*",because:"This time *the money came first*",good:"This time the money came first, so it's client money.",bad:"Not quite. Here's why."}}]},
  {id:"q4",topic:"Costs the firm has already paid for a client",
   cite:"SRA Accounts Rules 2019, rules 2.1(d) and 4.1",
-  card:["A law firm uses its own money to pay a £300 court fee for a client's case. The client then sends the firm £300 to cover it. The firm has not sent her a bill yet. Should the £300 go in its client account or its business account, and why?","The business account. The firm has already paid the court, so it is getting its own money back. The £300 is not client money."],
+  card:["A law firm pays a client's £300 court fee with its own money. The client then pays the £300 back. Which account does it go in, and why?","Business account. The firm is getting its own money back."],
   tasks:[
    {type:"sort",ask:"Where should the £300 go?",amt:"£300",from:"to cover the court fee",a:"firm",right:10,why:11,back:"But",
     chips:[[313,["Court fee:","already paid"],"already"],[967,["The firm's own","money back"],"giving"]],
@@ -1087,25 +1114,25 @@ size();
    DECK, REVIEW, FEEDBACK
    ===================================================================== */
 var CORE=[
- ["A law firm holds its own money, and also money it is looking after for other people. How must it keep the two?","Separately. Client money normally goes in the firm's client account. The firm's own money goes in its business account."],
- ["Some money arrives at a law firm. What one question helps you decide whether it is client money?","Is the firm looking after this money for somebody else? If it is, it's usually client money."],
- ["A client paid a law firm £5,000 towards its fees, and the money is in the firm's client account. What must the firm do before it can move any of it to its business account?","Send the client a bill, or another written notice of the costs. It can then move that exact amount, as long as it holds enough of that client's money."],
- ["In a law firm's accounts, what is a disbursement? Give an example.","A cost the firm pays to somebody else for a client's case. Examples are a court fee, or a fee for an expert's report."],
- ["A client sends her law firm £450 to pay for an expert's report. The firm has not paid the expert yet, and has not sent the client a bill. Is the £450 client money, and why?","Yes, it's client money. The firm is looking after it until the expert is paid."],
- ["In a house sale, a law firm holds the buyer's deposit as a stakeholder. What does stakeholder mean here, and is the deposit client money?","It means the firm is in the middle, holding the deposit for both the buyer and the seller until the sale goes through. It's client money, because it isn't the firm's."],
- ["A client pays money towards a law firm's own fees. What should you check first to decide whether it is client money?","Which came first, the payment or the firm's bill. If the payment came first, it's client money. If the bill came first, it's the firm's own money."]];
+ ["How must a law firm keep client money and its own money?","Separately. Client money normally goes in the client account. The firm's own money goes in the business account."],
+ ["What one question helps you spot client money at a law firm?","Is the firm looking after this money for somebody else? If it is, it's usually client money."],
+ ["A law firm holds a client's £5,000 for fees in the client account. What must it do before moving any to the business account?","Send a bill, or another written notice of the costs. It can then move that exact amount, if it holds enough for that client."],
+ ["What is a disbursement? Give an example.","A cost the law firm pays to somebody else for a client's case, such as a court fee or an expert's fee."],
+ ["A client sends a law firm £450 for an expert's report. There's no bill yet, and the expert hasn't been paid. Is it client money?","Yes. The firm is looking after it until the expert is paid."],
+ ["A law firm holds a house deposit as a stakeholder. What does that mean, and is it client money?","It holds the deposit for both the buyer and the seller, until the sale goes through. So yes, it's client money."],
+ ["A client pays money towards a law firm's fees. What should you check first?","Which came first, the money or the bill. Money first means client money. Bill first means the firm's own money."]];
 /* Extra practice. A card joins the deck only if the student got that point wrong. [misses it answers, front, back] */
 var EXTRA=[
- [["q1","final"],"Omar pays a law firm £900 towards its fees on Monday. The firm sends him its bill on Friday. When the £900 arrives on Monday, should it go in the client account or the business account, and why?","The client account. It arrived before the bill, so the firm is looking after it for Omar."],
- [["q1","final"],"A client pays a law firm money towards its fees, before the firm sends a bill. The money is for the firm's fees, so why isn't it the firm's own money straight away?","Because the firm hasn't billed for any of it yet. Until it sends a bill, or another written notice of the costs, it is only looking after the money for the client."],
- [["q2"],"A law firm is the executor of somebody's will, so it is in charge of their money. Why doesn't that make it the firm's own money?","Because the firm has to use it for other people. It pays what the person owed, then passes the rest to the people named in the will. So it's client money."],
- [["q2"],"A buyer pays a law firm a £15,000 deposit. The firm holds it for the buyer and the seller until the house sale goes through. Should it go in the client account or the business account, and why?","The client account. The firm is in the middle, holding the money for both sides. It isn't the firm's own money."],
- [["q3"],"Does client money mean any money that a law firm receives from a client?","No. It means money the firm is looking after for somebody else. If a client is paying a bill that the firm has already sent, that is the firm's own money."],
- [["q3"],"Two clients each pay a law firm £600 for its fees. Grace pays before the firm sends her bill. Omar pays after the firm sends his bill. Which account should each payment go in?","Grace's £600 goes in the client account, because it came before the bill. Omar's £600 goes in the business account, because it pays a bill the firm had already sent."],
- [["q4","m2"],"A client sends a law firm £250 for an expert's report. The firm has not sent her a bill yet. What one fact decides whether the £250 is client money?","Whether the firm has already paid the expert with its own money. If it hasn't, the £250 is client money. If it has, the firm is being paid back, so it is the firm's own money."],
- [["q4","m2"],"Two clients each send a law firm £300 for a court fee. Neither has had a bill yet. The firm has already paid Ben's court fee with its own money. It has not paid Ruth's. Which account should each payment go in?","Ben's £300 goes in the business account, because the firm is getting its own money back. Ruth's £300 goes in the client account, because the court still has to be paid."],
- [["m0"],"A law firm's office rent is due. Its client account holds £20,000 for a client's house purchase. Can the firm borrow the rent from there, if it puts the money back tomorrow?","No, not even for a day. That money is there to buy the client's house. The firm has to pay its rent with its own money."],
- [["m1"],"A law firm holds £3,800 that a client paid towards its fees. It sends her a bill for £500. How much can it move to its business account, and what happens to the rest?","Only £500, because that is the amount on the bill. The other £3,300 stays in the client account, because the firm is still looking after it for her."]];
+ [["q1","final"],"Omar pays a law firm £900 towards its fees on Monday. It sends the bill on Friday. Which account does the £900 go in on Monday, and why?","Client account. It arrived before the bill."],
+ [["q1","final"],"A client pays towards a law firm's fees before there's a bill. Why isn't it the firm's own money yet?","The firm hasn't billed for it. Until it does, it's only looking after the money for the client."],
+ [["q2"],"A law firm is the executor of a will, so it's in charge of the money. Why isn't it the firm's own money?","It has to use the money for other people. It pays what the person owed and passes on the rest."],
+ [["q2"],"A law firm holds a £15,000 deposit for a buyer and a seller. Which account does it go in, and why?","Client account. The firm is in the middle, holding it for both sides."],
+ [["q3"],"Does all the money a law firm gets from clients count as client money?","No. If a client is paying a bill the firm has already sent, it's the firm's own money."],
+ [["q3"],"Grace pays a law firm £600 for fees before she gets a bill. Omar pays £600 after he gets a bill. Which account does each go in?","Grace's goes in the client account. Omar's goes in the business account."],
+ [["q4","m2"],"A client sends a law firm £250 for an expert's report, before any bill. What one fact decides whether it's client money?","Whether the firm has already paid the expert with its own money. If it hasn't, it's client money."],
+ [["q4","m2"],"Ben and Ruth each send a law firm £300 for a court fee, before any bill. The firm has already paid Ben's fee itself, but not Ruth's. Which account does each go in?","Ben's goes in the business account, because the firm is being paid back. Ruth's goes in the client account."],
+ [["m0"],"Can a law firm borrow client money to pay its rent, if it puts it back tomorrow?","No, not even for a day. The firm pays its own costs with its own money."],
+ [["m1"],"A law firm holds £3,800 of a client's money for fees. It sends her a bill for £500. How much can it move to the business account?","£500 only. The other £3,300 stays in the client account."]];
 /* Shown on every card, so it can be placed in a deck that covers the whole exam. */
 var TOPIC="Solicitors' Accounts: client money";
 var S={queue:[],log:[],shown:false,use:null};
@@ -1114,7 +1141,7 @@ function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i]
 function tile(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
 /* What the student knew and what they found harder, in plain words. */
 var POINTS=[["Money paid towards fees before the bill",["q1","final"]],["Money held for other people",["q2"]],["Money that pays a bill already sent",["q3"]],["Costs the firm has already paid for a client",["q4","m2"]],["Never using client money for the firm's own costs",["m0"]],["Moving only the amount on the bill",["m1"]]];
-function gapsHtml(){return POINTS.map(function(p){var ok=!p[1].some(function(k){return MISSES[k];});return '<li><span class="sev '+(ok?"o":"w")+'">'+(ok?"Got it":"Practise")+'</span><span>'+p[0]+'</span></li>';}).join("");}
+function gapsHtml(){return POINTS.map(function(p){var ok=!p[1].some(function(k){return MISSES[k];});return '<li class="'+(ok?"yes":"more")+'"><b>'+(ok?"You knew this":"Needs more work")+'</b>'+p[0]+'</li>';}).join("");}
 /* The card bank is kept in this browser (localStorage), including your edits and the schedule.
    Scheduling follows the usual Anki pattern: short learning steps, then growing intervals. */
 var DECK_KEY="flk2-client-account-deck",MIN=60000,DAY=86400000;
@@ -1122,7 +1149,7 @@ function allCards(){var a=[];QS.forEach(function(q){a.push({id:q.id,front:q.card
     (q.tasks||[]).forEach(function(k,n){if(k.card)a.push({id:q.id+"-"+n,front:k.card[0],back:k.card[1],from:"Checkpoint"});});});
   return a
   .concat(CORE.map(function(c,i){return {id:"core"+(i+1),front:c[0],back:c[1],from:"From the lesson"};}))
-  .concat(EXTRA.map(function(c,i){return {id:"extra"+(i+1),front:c[1],back:c[2],from:"Extra practice",needs:c[0]};}));}
+  .concat(EXTRA.map(function(c,i){return {id:"extra"+(i+1),front:c[1],back:c[2],from:"Extra card",needs:c[0]};}));}
 function needed(c){return !c.needs||c.needs.some(function(k){return MISSES[k];});}
 var BANK=(function(){try{var b=JSON.parse(localStorage.getItem(DECK_KEY)||"null");return b&&typeof b==="object"?b:{};}catch(e){return {};}})();
 function keep(){return store(DECK_KEY,BANK);}
@@ -1148,15 +1175,14 @@ function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease|
     else{n.ivl=Math.max(v+3,Math.round(v*n.ease*1.3));n.ease+=0.15;}}
   if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
 function span(ms){return ms<DAY?Math.max(1,Math.round(ms/MIN))+"m":Math.round(ms/DAY)+"d";}
-function deckStats(){var ids=Object.keys(BANK),due=dueIds().length;
-  return tile("Cards in your deck",String(ids.length))+tile("Due now",String(due))+tile("Not yet studied",String(ids.filter(function(id){return BANK[id].state==="new";}).length));}
+function deckStats(){var ids=Object.keys(BANK),due=dueIds().length,fresh=ids.filter(function(id){return BANK[id].state==="new";}).length;
+  return ids.length+" cards, "+due+" due now"+(fresh?", "+fresh+" new":"");}
 function showDeck(){stop();stage(1);show("st-cards");window.scrollTo({top:0,behavior:"smooth"});
   var due=dueIds().length,soon=dueIds(true).length,all=firstUnsolved()<0,hard=POINTS.filter(function(p){return p[1].some(function(k){return MISSES[k];});}),extra=allCards().filter(function(c){return c.needs&&BANK[c.id];}).length;
-  $("cd-head").textContent=all?"You've finished the lesson":"Your deck";$("cd-sum").innerHTML=all?gapsHtml():"";
-  $("cd-lede").textContent=(all?(hard.length?"You found "+(hard.length===1?"one point":hard.length+" points")+" harder, so we've added "+extra+" extra cards on "+(hard.length===1?"it":"them")+". ":"You got every question right first time. "):"")+"Recall each answer before you show it, then grade yourself. You can reword any card.";
-  $("cd-stats").innerHTML=deckStats();$("cd-gaps").innerHTML="";
-  allCards().forEach(function(c){if(!BANK[c.id])return;var v=view(c.id),li=document.createElement("li"),tag=document.createElement("span"),txt=document.createElement("span"),ms=BANK[c.id].due-Date.now();
-    tag.className="sev "+(ms<=0?"w":"o");tag.textContent=ms<=0?"Due":"In "+span(ms);txt.textContent=v.front;li.appendChild(tag);li.appendChild(txt);$("cd-gaps").appendChild(li);});
+  $("cd-head").textContent=all?"You've finished the lesson":"Your flashcards";$("cd-sum").innerHTML=all?gapsHtml():"";
+  $("cd-lede").textContent=(all?(hard.length?(hard.length===1?"One point needs":hard.length+" points need")+" more work, so we've added "+extra+" extra card"+(extra===1?"":"s")+". ":"You got every question right first time. "):"")+"Try to remember each answer before you look.";
+  $("cd-stats").textContent=deckStats();$("cd-gaps").innerHTML="";
+  allCards().forEach(function(c){if(!BANK[c.id])return;var v=view(c.id),li=el("li"),ms=BANK[c.id].due-Date.now();li.appendChild(el("span",null,v.front));li.appendChild(el("em",ms<=0?"now":"",ms<=0?"Due":"In "+span(ms)));$("cd-gaps").appendChild(li);});
   var n=due||soon;$("cd-go").disabled=!n;$("cd-go").textContent=n?"Study "+n+" card"+(n>1?"s":"")+(due?"":" early"):"Nothing due yet";}
 function buildDeck(){var now=Date.now();QS.forEach(function(q,i){var m=BANK[q.id]||(BANK[q.id]={state:"new",due:now});
     if(V.first[i]!==true){m.missed=true;m.due=Math.min(m.due,now-1);}});
@@ -1166,10 +1192,9 @@ function startReview(){S.queue=dueIds();if(!S.queue.length)S.queue=dueIds(true);
 function line(cls,text){var d=document.createElement("div");d.className=cls;d.textContent=text;$("rv-card").appendChild(d);}
 function renderCard(){if(!S.queue.length)return finish();var c=view(S.queue[0]);S.shown=false;
   $("rv-count").textContent=S.queue.length+" card"+(S.queue.length>1?"s":"")+" left";
-  $("rv-card").className="fc"+(c.missed?" err":"");$("rv-card").innerHTML="";
-  line("tag",TOPIC+" · "+(c.missed?"Missed checkpoint":c.from)+(c.edited?" · edited by you":""));line("front",c.front);
+  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",TOPIC);line("front",c.front);
   $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=false;}
-function reveal(){if(S.shown)return;S.shown=true;var id=S.queue[0];line("back",view(id).back);$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
+function reveal(){if(S.shown)return;S.shown=true;var id=S.queue[0],bk=view(id).back,cutAt=bk.search(/[.?] /);line("back",cutAt>0&&cutAt<40?bk.slice(0,cutAt+1):bk);if(cutAt>0&&cutAt<40)line("why",bk.slice(cutAt+2));$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
   Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.querySelector(".iv").textContent=span(next(BANK[id],+b.dataset.g).wait);});}
 function grade(g){var id=S.queue.shift(),m=BANK[id],n=next(m,g);
   m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;keep();S.log.push({id:id,g:g});
@@ -1182,7 +1207,7 @@ function restoreCard(){var m=BANK[S.queue[0]];delete m.front;delete m.back;keep(
 function finish(){stage(3);show("st-done");window.scrollTo({top:0,behavior:"smooth"});
   var again=S.log.filter(function(x){return x.g===0;}).length,right=POINTS.filter(function(p){return !p[1].some(function(k){return MISSES[k];});}).length;
   $("dn-stats").innerHTML=tile("Points you knew",right+" / "+POINTS.length)+tile("Grades given",String(S.log.length))+tile("Marked Again",String(again));
-  $("dn-gaps").innerHTML=(built()&&V.first[0]!==null?gapsHtml():"")+'<li><span class="sev o">Next</span><span>Your cards come back on the schedule you set. Open the deck from the lesson page to see what is due.</span></li>';
+  $("dn-gaps").innerHTML=built()&&V.first[0]!==null?gapsHtml():"";
   offerDeck();save();}
 function offerDeck(){var b=$("deck-open");b.hidden=!built();if(built())b.textContent="Open your deck ("+dueIds().length+" due)";}
 function payload(extra){var o={completedAt:new Date().toISOString(),
