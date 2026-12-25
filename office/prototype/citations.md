@@ -138,3 +138,15 @@ Rule numbers are not shown to students. They are recorded here for the solicitor
 ## Not yet covered by this lesson
 
 The exceptions for holding client money outside a client account (2.2 and 2.3) are not taught yet.
+
+## Office experiment | draft additions
+
+These references are to the SRA Accounts Rules 2019. Independent solicitor review is outstanding. The ordinary client account arrangement applies in these examples. No contrary authority, third party interest, dispute or other exception is assumed.
+
+| Screen or action | Authority and limits |
+| --- | --- |
+| Client, business and alternate payment facts shown with the questions | Same scenarios as lines 1.10, 2.16, 3.11, 4.10 and recaps 13, 16, 19, 22 and 25 above. Rules 2.1(b) to (d), 2.3 and 4.1. |
+| Theo's three proposals and written explanations | See 2.12, 3.10, 4.8 and recaps 28 to 40. Rules 2.1(d), 4.1, 4.3 and 5.1. |
+| Grace's invoice and phone, followed by a return to Nadia | Lines 3.2 to 3.5. Rule 2.1(d) and rule 4.1. Grace is a different client from Nadia. Two different invoices happen to share the amount £1,200. |
+| Nadia's advance, first bill and second bill | Lines 3.8 to 3.10 and recap 31. Rules 2.1(d), 4.1, 4.3(a) to (c) and 5.1 to 5.3. Assume the delivered bills cover work done, the funds are available for these costs, the transfer is properly authorised and the instructions permit it. Rule 4.3 also allows other written notification of costs. |
+| Entering an amount, specific hints, account balances and practice receipt | Rule 4.3(c) limits any payment to the specific sum covered by funds held for this client. The exercise asks for full settlement of the second bill. A smaller amount would leave a balance unpaid. £5,000 less £1,200 leaves £3,800. Paying £500 leaves £3,300 for Nadia. The business balance in this illustration starts at £12,000. No real funds move. |

@@ -98,6 +98,60 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     assert.deepEqual(page.errors, []);
   });
 
+  add("a practice transfer leaves the lesson and deck alone", async () => {
+    const page = await open({rate: 5, device: { ...devices["iPhone 13"], defaultBrowserType: undefined }});
+    await page.evaluate(() => localStorage.setItem("flk2-client-account-deck","old cards"));
+    await page.click("#p-play");
+    await waitHeard(page,"c1-1");
+    await page.click("#p-play");
+    const before = await saved(page);
+    await page.click("#case-enter");
+    await page.click(".mid .stop", {timeout:45000});
+    for (const [amount,expected] of [
+      ["1e3","whole pounds"], ["50,0","whole pounds"], ["-500","whole pounds"],
+      ["500.01","whole pounds"], ["3800","everything"], ["1,200","already"],
+      ["£3,300","left for Nadia"], ["250","unpaid"], ["600","more than"], ["5000","exceeds"]
+    ]) {
+      await page.fill("#amount",amount);
+      await page.press("#amount","Enter");
+      assert.ok((await page.innerText("#amount-hint")).includes(expected),amount);
+      assert.equal(await page.isVisible(".receipt"),false);
+    }
+    await page.fill("#amount","£500.00");
+    await page.press("#amount","Enter");
+    await reason(page,2);
+    await page.waitForSelector(".receipt");
+    assert.match(await page.innerText(".receipt"), /£3,300[\s\S]*£13,700/);
+    assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),true);
+    assert.deepEqual(await saved(page),before);
+    assert.equal(await saved(page,DECK),null);
+    assert.equal(await page.evaluate(()=>localStorage.getItem("flk2-client-account-deck")),"old cards");
+    await page.click("#case-exit");
+    assert.equal(await page.isVisible("#case-head"),false);
+    assert.deepEqual(page.errors,[]);
+  });
+
+  add("the amount and reason survive interruptions in the full lesson", async () => {
+    const page=await open({rate:4});
+    await page.evaluate(()=>__vid.toMid(1));
+    await page.click(".mid .stop");
+    await page.fill("#amount","3800");
+    await page.click(".amount button");
+    assert.equal((await saved(page)).misses.m1,true);
+    await page.reload();
+    await page.click("#p-play");
+    await page.fill("#amount","500");
+    await page.click(".amount button");
+    await page.reload();
+    await page.click("#p-play");
+    await reason(page,2);
+    await waitHeard(page,"recap-31");
+    await page.reload();
+    await page.click("#p-play");
+    await waitHeard(page,"c3-11");
+    assert.deepEqual(page.errors,[]);
+  });
+
   add("the whole lesson plays in order, and all answers right makes a short deck", async () => {
     const page = await open({ rate: 8 });
     await page.evaluate(() => {
@@ -117,6 +171,8 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await reason(page, 1);
     await choose(page, "client");
     await page.click(".gap.mid .stop", { timeout: 45000 });
+    await page.fill("#amount", "500");
+    await page.click(".amount button");
     await reason(page, 2);
     await choose(page, "firm");
     await page.click(".gap.mid .go", { timeout: 45000 });
@@ -143,6 +199,10 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await page.evaluate((k) => window.__vid.toMid(k), n);
     await page.click(`.gap.mid ${plan.wrong}`, { timeout: 45000 });
     await page.click(`.gap.mid ${plan.ok}`, { timeout: 45000 });
+    if (n === 1) {
+      await page.fill("#amount", "500");
+      await page.click(".amount button");
+    }
     for (const [b] of plan.bad || []) {
       await reason(page, b);
       assert.equal(await page.locator(".gap.why button.no:disabled").count() > 0, true);

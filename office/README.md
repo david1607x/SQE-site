@@ -19,3 +19,9 @@ python3 -B tools/bundle.py /path/to/new-output.html
 ```
 
 Omit CHROMIUM_PATH to use the browser installed by Playwright. Bundling packages the recorded audio with the lesson. The checks use the existing transcription report. Generating paid recordings requires prior approval. No credentials are needed for playback, bundling or tests.
+
+## Try the exercise
+
+Tap **Try Nadia’s transfer** on the full lesson, or open [the case directly](http://127.0.0.1:19432/flk2-client-account.html#case) and press Play. Try the whole balance, the previous invoice and the sum left over. Choose a reason after entering the correct amount. The short practice run has its own temporary state and leaves the full lesson and its deck untouched. The same exercise in clip 3 counts towards the revision deck.
+
+The example includes two distinct bills for £1,200, one for Grace and one for Nadia, because the existing voices already use those figures. The file tabs identify whose bill is on screen. [Draft source notes](prototype/citations.md) give the assumptions and authorities.
