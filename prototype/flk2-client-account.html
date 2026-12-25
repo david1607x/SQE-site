@@ -118,6 +118,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pills button.on{border-color:var(--accent);color:var(--accent);font-weight:500}
 .saved{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);margin-top:14px}
 .saved.ok{color:var(--ok)}
+#storage-warning{position:sticky;top:0;z-index:21;padding:10px 14px;border:1px solid var(--bad);border-radius:12px;background:var(--surface);color:var(--bad);font-size:14px}
+.gaps li span:last-child,.fc{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:460px){.grades{grid-template-columns:repeat(2,1fr)}.stages li{font-size:9.5px}.card{padding:18px 14px}}
 
@@ -153,6 +155,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .screen{position:relative}.gap{position:absolute;inset:0 0 14% 0;margin:auto;width:min(76%,720px);height:max-content;background:#fff;color:#1d2642;border-radius:20px;padding:clamp(10px,3%,28px) clamp(12px,4%,34px);box-shadow:0 14px 50px rgba(15,21,34,.45);cursor:default}
 .gap .blank{font-size:clamp(16px,2.6vw,27px);line-height:1.6;margin:0}.gap .blank input{color:#1d2642;background:#eef1f9;border-color:#2b3a67;opacity:1;-webkit-text-fill-color:#1d2642}.gap .blank input.ok{border-color:#2f8a5b;background:#e0f3e8}.gap .blank input.no{border-color:#c98a1e;background:#fdf0d8}.gap .hint{color:#4a5674;margin:6px 0 0}
 @media (max-width:640px){.gap{width:92%}.gap .blank{line-height:1.45}.gap .blank .btn{display:inline-block;padding:5px 14px;font-size:15px;margin-left:8px}.gap .hint{font-size:13px;margin-top:2px}}
+@media (max-width:360px){
+  .gap{inset:0;max-height:100%;overflow:auto;padding:5px 10px;border-radius:12px}
+  .gap .blank{line-height:1.3}
+}
 </style>
 
 <div class="wrap">
@@ -160,6 +166,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div class="brand"><b>The Client Account</b><span>FLK2 &middot; Solicitors' Accounts</span></div>
     <ul class="stages" id="stages"><li class="on">1 Watch</li><li>2 Deck</li><li>3 Review</li><li>4 Feedback</li></ul>
   </div>
+
+  <p id="storage-warning" role="alert" hidden>This browser cannot save all your changes. Progress and card edits may be lost if you leave this page.</p>
 
   <!-- WATCH -->
   <section id="st-watch" class="card">
@@ -179,6 +187,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <p class="saved" id="p-sound" role="status" hidden>The narration could not load, so captions are on. Keep the audio folder next to this page, and unzip the download before opening it.</p>
 
     <ul class="chapters" id="chapters"></ul>
+    <div class="btnrow" id="retake" hidden>
+      <button class="psmall" id="restart">Retake lesson</button>
+      <span class="hint">Try the questions again. Your cards and review dates stay the same.</span>
+    </div>
     <p class="draft">Draft. Not yet checked by a qualified solicitor.</p>
   </section>
 
@@ -217,6 +229,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <h2 style="font-size:22px;margin-top:6px">Where you stand on this topic</h2>
     <div class="stats" id="dn-stats"></div>
     <ul class="gaps" id="dn-gaps"></ul>
+    <div class="btnrow"><button class="btn" id="dn-deck">Open your deck</button><button class="btn ghost" id="dn-watch">Back to the lesson</button></div>
     <h3 style="font-size:17px;margin-top:26px">Three quick questions</h3>
     <div class="field"><label for="fb-course">How are you preparing at the moment</label>
       <select id="fb-course"><option value="">Choose one</option><option>ULaw</option><option>BPP</option><option>BARBRI</option><option>Self-study</option><option>Not sitting the SQE</option></select></div>
@@ -233,6 +246,31 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
+
+/* Keep the lesson usable in memory if browser storage is unavailable. Never
+   overwrite a record we could not read or recognise. */
+var unreadable=new Set();
+function readRecord(key,valid,fallback){
+  try{
+    var raw=localStorage.getItem(key);
+    if(raw===null)return fallback;
+    var value=JSON.parse(raw);
+    if(valid(value))return value;
+  }catch(e){}
+  unreadable.add(key);
+  $("storage-warning").hidden=false;
+  return fallback;
+}
+function writeRecord(key,value){
+  if(unreadable.has(key))return false;
+  try{
+    localStorage.setItem(key,JSON.stringify(value));
+    return true;
+  }catch(e){
+    $("storage-warning").hidden=false;
+    return false;
+  }
+}
 
 /* =====================================================================
    CARTOON ENGINE  (1280 x 720 logical, 16:9)
@@ -765,11 +803,70 @@ function fmt(x){var m=Math.floor(x/60),s=Math.floor(x%60);return m+":"+(s<10?"0"
    PLAYER
    ===================================================================== */
 var vc=$("vc"),VX=vc.getContext("2d"),scale=1;
-var V={g:0,playing:false,started:false,solved:[false,false,false,false],first:[null,null,null,null],tries:[0,0,0,0],atQ:-1,narr:true,lastCap:"",raf:0,last:0,tok:0,line:0,held:false};
+var V={g:0,playing:false,started:false,passed:QS.map(()=>0),tries:QS.map(()=>0),atQ:-1,narr:true,lastCap:"",raf:0,last:0,tok:0,line:0,held:false};
+function solved(i){return V.passed[i]===QS[i].tasks.length;}
+function firstTry(i){return solved(i)&&V.tries[i]===V.passed[i];}
+
+/* Store completed tasks, not animation or audio state. If a recap is interrupted,
+   the next visit starts at the first unanswered task or at the next clip. */
+var PROGRESS_KEY="flk2-client-account-progress-v1",lastSave=0;
+function saveProgress(){
+  lastSave=V.g;
+  var i=V.atQ,complete=i>=0&&solved(i);
+  writeRecord(PROGRESS_KEY,{
+    started:V.started,
+    time:complete?(ST[i+1]||TOTAL-0.001):V.g,
+    question:i>=0&&!complete,
+    deck:(complete&&i===QS.length-1)||!$("st-cards").hidden||!$("st-review").hidden,
+    passed:V.passed,tries:V.tries,narr:V.narr,full:FULL
+  });
+}
+function validProgress(p){
+  if(!p||!Number.isFinite(p.time)||p.time<0||p.time>=TOTAL)return false;
+  if(![p.started,p.question,p.deck,p.narr,p.full].every(v=>typeof v==="boolean"))return false;
+  if(![p.passed,p.tries].every(a=>Array.isArray(a)&&a.length===QS.length))return false;
+  var unlocked=true;
+  return QS.every(function(q,i){
+    var count=p.passed[i],attempts=p.tries[i];
+    if(!Number.isSafeInteger(count)||count<0||count>q.tasks.length||
+       !Number.isSafeInteger(attempts)||attempts<count||(!unlocked&&attempts))return false;
+    if(count<q.tasks.length)unlocked=false;
+    return true;
+  });
+}
+function restoreProgress(){
+  var p=readRecord(PROGRESS_KEY,validProgress,null);
+  if(!p)return;
+  V.passed=p.passed;
+  V.tries=p.tries;
+  V.started=p.started;
+  V.g=lastSave=Math.min(p.time,maxG());
+  setNarration(p.narr);
+  setFull(p.full);
+  if(p.question&&firstUnsolved()>=0){
+    V.g=maxG();
+    openQ(firstUnsolved(),true);
+    paint();
+  }else if(p.deck&&built()){
+    showDeck();
+  }
+}
+function recordAnswer(i,correct){
+  V.tries[i]++;
+  if(correct){
+    V.passed[i]++;
+    if(firstUnsolved()<0)buildDeck();
+  }
+  saveProgress();
+}
+function suspendLesson(){
+  if(V.playing)stop();
+  if(V.line&&!V.held)hold();
+}
 function size(){var r=vc.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);CAPFS=r.width<560?46:(r.width<760?36:28);var w=Math.max(1,Math.round(r.width*dpr));vc.width=w;vc.height=Math.round(w*9/16);scale=vc.width/W;paint();}
 function paint(){X=VX;X.setTransform(scale,0,0,scale,0,0);
   drawFrame(V.started?V.g:cues(0,0).a(4,"before"),{atQ:V.atQ>=0,poster:!V.started});ui();}
-function firstUnsolved(){for(var i=0;i<CHS.length;i++){if(!V.solved[i])return i;}return -1;}
+function firstUnsolved(){for(var i=0;i<CHS.length;i++){if(!solved(i))return i;}return -1;}
 function maxG(){var u=firstUnsolved();return u<0?TOTAL-0.001:ST[u]+CHS[u].dur-0.001;}
 function ui(){
   $("p-fill").style.width=(V.g/TOTAL*100).toFixed(2)+"%";
@@ -778,10 +875,12 @@ function ui(){
   $("p-play").setAttribute("aria-label",(V.playing||V.line&&!V.held)?"Pause":"Play");
   $("p-play").disabled=V.atQ>=0&&!V.line;
   var cur=chAt(V.g),u=firstUnsolved(),lis=$("chapters").children;
+  $("retake").hidden=u>=0||V.atQ>=0;
+  $("deck-open").disabled=V.atQ>=0;
   for(var j=0;j<lis.length;j++){var st=lis[j].querySelector(".s"),b=lis[j].querySelector("button");
     lis[j].className=(V.started&&j===cur)?"now":"";
-    if(V.solved[j]){st.textContent="Watched";st.className="s ok";b.disabled=false;}
-    else if(j===u){st.textContent=V.started&&j===cur?"Now playing":"Up next";st.className="s next";b.disabled=false;}
+    if(solved(j)){st.textContent="Watched";st.className="s ok";b.disabled=false;}
+    else if(j===u){st.textContent=V.atQ===j?"Question":V.started&&j===cur?(V.playing?"Now playing":"Paused"):"Up next";st.className="s next";b.disabled=false;}
     else{st.textContent="Locked";st.className="s";b.disabled=true;}}
 }
 /* Narration is one recorded file per caption, made by tools/narrate.py. */
@@ -801,28 +900,29 @@ function holdFor(i,g,ng){var c=capAt(i,g-ST[i]);if(c.idx<0||!speaking())return n
   var at=ST[i]+CAPS[i][c.idx][1]-0.25,left=isNaN(AU.duration)?Infinity:AU.duration-AU.currentTime;
   return (g<=at&&ng>=at&&left>0.25)?at:ng;}
 function play(){if(V.atQ>=0)return;if(!V.started){V.started=true;V.g=0;}
-  if(V.g>=TOTAL-0.01)V.g=0;
+  if(V.g>=TOTAL-0.001&&firstUnsolved()<0){V.g=0;unload();saveProgress();}
   V.playing=true;V.last=performance.now();if(AU.getAttribute("src")&&!AU.ended)sound();narrate();ui();cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(tick);}
-function stop(){V.playing=false;cancelAnimationFrame(V.raf);hush();ui();}
+function stop(){V.playing=false;cancelAnimationFrame(V.raf);hush();ui();saveProgress();}
 function tick(now){if(!V.playing)return;var dt=Math.min(0.1,(now-V.last)/1000);V.last=now;
   var i=chAt(V.g),end=ST[i]+CHS[i].dur,ng=holdFor(i,V.g,V.g+dt);
   if(ng>=end-0.001){
-    if(!V.solved[i]){V.g=end-0.001;stop();openQ(i);paint();return;}
+    if(!solved(i)){V.g=end-0.001;stop();openQ(i);paint();saveProgress();return;}
     if(i===CHS.length-1){V.g=TOTAL-0.001;stop();paint();return;}}
-  V.g=ng;narrate();paint();V.raf=requestAnimationFrame(tick);}
+  V.g=ng;if(V.g-lastSave>=1)saveProgress();
+  narrate();paint();V.raf=requestAnimationFrame(tick);}
 /* Speak a recap line, then carry on by itself. Pause works here too. Carries on anyway if the sound cannot play. */
 function recap(n,then){var tok=V.tok,name="recap-"+n,w=WORDS[name],left=w[w.length-1]+4,done=false;
   function fin(){if(done||tok!==V.tok)return;done=true;clearInterval(timer);AU.onended=AU.onerror=null;V.line=0;unload();ui();then();}
   var timer=setInterval(function(){if(tok!==V.tok){clearInterval(timer);return;}if(!V.held&&(left-=0.5)<=0)fin();},500);
-  V.line=n;V.held=false;AU.onended=fin;AU.onerror=null;AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";sound();ui();}
+  V.line=n;V.held=document.hidden;AU.onended=fin;AU.onerror=null;AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";if(!V.held)sound();ui();}
 function hold(){V.held=!V.held;if(V.held)hush();else sound();ui();}
 function later(ms,f){var tok=V.tok;setTimeout(function(){if(tok===V.tok)f();},ms);}
 function seekTo(g,go){var wasQ=V.atQ>=0;stop();closeQ();if(!V.started)V.started=true;
-  V.g=Math.max(0,Math.min(maxG(),g));unload();paint();if(go||wasQ)play();}
+  V.g=Math.max(0,Math.min(maxG(),g));unload();paint();saveProgress();if(go||wasQ)play();}
 
 /* ---------- checkpoint questions ---------- */
 /* Short tasks used while learning. */
-var TASK=0,TRY=0,MISS=false;
+var TASK=0;
 function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function btn(txt,cls,fnc){var b=el("button",cls,txt);b.onclick=fnc;return b;}
 var IDR=0;
@@ -831,20 +931,31 @@ function wake(){cancelAnimationFrame(IDR);V.last=performance.now();IDR=requestAn
 /* how big the waiting money is, and where each account is */
 var SPOT={rx:180,ry:80,client:[200,625],firm:[655,1080],top:275};
 function float(){SORT.on=true;SORT.place=SORT.from=SORT.over=SORT.shake=null;SORT.why=SORT.drag=false;SORT.x=HOME[0];SORT.y=HOME[1];}
-function openQ(i){V.atQ=i;TASK=0;TRY=0;MISS=false;float();wake();showTask(i);}
+function openQ(i,restoring){
+  V.atQ=i;
+  TASK=V.passed[i];
+  float();
+  wake();
+  var k=QS[i].tasks[TASK];
+  if(k.type==="blank"){
+    SORT.place=QS[i].tasks[0].a;
+    SORT.at=IDLE-1;
+    if(restoring){gap(i,k);return;}
+  }
+  showTask(i);
+}
 /* The next task, the next clip or the deck. Nobody has to press a button to carry on. */
-function onward(i){if(TASK+1<QS[i].tasks.length){TASK++;TRY=0;showTask(i);return;}
-  V.solved[i]=true;if(V.first[i]===null)V.first[i]=!MISS;
-  if(i<CHS.length-1){closeQ();V.g=ST[i+1];unload();play();}
-  else recap(12,function(){closeQ();ui();buildDeck();});}
+function onward(i){if(!solved(i)){TASK=V.passed[i];showTask(i);return;}
+  if(i<CHS.length-1){closeQ();V.g=ST[i+1];unload();saveProgress();play();}
+  else recap(12,function(){closeQ();ui();showDeck();});}
 function showTask(i){var k=QS[i].tasks[TASK],p=$("qpanel"),g=$("gap");p.innerHTML=g.innerHTML="";g.hidden=true;
   if(k.type==="blank"){p.hidden=true;recap(k.say,function(){gap(i,k);});return;}
   p.hidden=false;p.appendChild(el("p","qtext",k.ask));
   var body=el("div","task"),say=el("div","say");say.setAttribute("role","status");p.appendChild(body);p.appendChild(say);
   function tell(ok,txt){body.innerHTML="";say.appendChild(el("div","verdict "+(ok?"good":"bad"),txt));}
-  k.drop=function(j){if(SORT.place||SORT.shake||SORT.why)return;V.tries[i]++;SORT.at=IDLE;
+  k.drop=function(j){if(SORT.place||SORT.shake||SORT.why)return;recordAnswer(i,j===k.a);SORT.at=IDLE;
     if(j===k.a){SORT.place=j;tell(true,k.good);later(500,function(){recap(k.right,function(){later(350,function(){onward(i);});});});}
-    else{MISS=true;SORT.shake=j;SORT.shakeAt=IDLE;tell(false,k.bad);later(450,function(){SORT.shake=null;SORT.why=true;SORT.at=IDLE;recap(k.why,function(){float();showTask(i);});});}};
+    else{SORT.shake=j;SORT.shakeAt=IDLE;tell(false,k.bad);later(450,function(){SORT.shake=null;SORT.why=true;SORT.at=IDLE;recap(k.why,function(){float();showTask(i);});});}};
   body.appendChild(el("span","hint",HOW));
   body.appendChild(btn("Client account","chipb",function(){k.drop("client");}));body.appendChild(btn("Business account","chipb",function(){k.drop("firm");}));
   ui();$("screen").scrollIntoView({block:"start",behavior:"smooth"});}
@@ -852,10 +963,10 @@ function showTask(i){var k=QS[i].tasks[TASK],p=$("qpanel"),g=$("gap");p.innerHTM
 function gap(i,k){var g=$("gap"),f=el("form","blank"),inp=el("input"),go=el("button","btn","Check"),say=el("p","hint","Type the missing word.");g.innerHTML="";say.setAttribute("role","status");
   inp.setAttribute("aria-label","Missing word");inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;
   f.appendChild(el("span",null,k.before+" "));f.appendChild(inp);f.appendChild(el("span",null,"."));g.appendChild(f);g.appendChild(say);f.appendChild(go);g.hidden=false;
-  f.onsubmit=function(e){e.preventDefault();var v=inp.value.toLowerCase().replace(/[^a-z ]/g,"").replace(/^(a|the) /,"").trim();if(!v||inp.disabled)return;V.tries[i]++;
-    var ok=k.a.indexOf(v)>=0||k.near.indexOf(v)>=0;inp.disabled=true;go.style.visibility="hidden";
+  f.onsubmit=function(e){e.preventDefault();var v=inp.value.toLowerCase().replace(/[^a-z ]/g,"").replace(/^(a|the) /,"").trim();if(!v||inp.disabled)return;
+    var ok=k.a.indexOf(v)>=0||k.near.indexOf(v)>=0;recordAnswer(i,ok);inp.disabled=true;go.style.visibility="hidden";
     if(ok){inp.value=k.show;inp.className="ok";say.textContent="That's right.";recap(k.right,function(){later(350,function(){g.hidden=true;onward(i);});});}
-    else{MISS=true;inp.className="no";say.textContent="Not quite.";recap(k.why,function(){gap(i,k);});}};
+    else{inp.className="no";say.textContent="Not quite.";recap(k.why,function(){gap(i,k);});}};
   ui();$("screen").scrollIntoView({block:"nearest",behavior:"smooth"});inp.focus({preventScroll:true});}
 /* drag the money on the video itself */
 (function(){var at=function(e){var r=vc.getBoundingClientRect();return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];};
@@ -880,9 +991,15 @@ function closeQ(){V.tok++;V.line=0;V.held=false;AU.onended=null;V.atQ=-1;SORT.on
 $("p-play").onclick=function(){if(V.line)hold();else if(V.playing)stop();else play();};
 $("screen").onclick=function(){if(V.atQ>=0)return;if(V.playing)stop();else play();};
 $("p-replay").onclick=function(){seekTo(ST[chAt(V.g)],true);};
-$("p-narr").onclick=function(){V.narr=!V.narr;$("p-narr").textContent=V.narr?"Narration on":"Narration off";$("p-narr").classList.toggle("off",!V.narr);AU.muted=!V.narr;if(!V.narr)setFull(true);};
+$("restart").onclick=function(){
+  V.passed.fill(0);
+  V.tries.fill(0);
+  seekTo(0,true);
+};
+$("p-narr").onclick=function(){setNarration(!V.narr);saveProgress();};
+function setNarration(on){V.narr=on;$("p-narr").textContent=V.narr?"Narration on":"Narration off";$("p-narr").classList.toggle("off",!V.narr);AU.muted=!V.narr;if(!V.narr)setFull(true);}
 function setFull(on){FULL=on;$("p-full").textContent=on?"Captions on":"Captions off";$("p-full").classList.toggle("off",!on);paint();}
-$("p-full").onclick=function(){setFull(!FULL);};
+$("p-full").onclick=function(){setFull(!FULL);saveProgress();};
 $("p-bar").onclick=function(e){var r=$("p-bar").getBoundingClientRect();seekTo((e.clientX-r.left)/r.width*TOTAL,V.playing);};
 window.addEventListener("resize",size);
 function redo(){SETS={};size();}
@@ -905,7 +1022,7 @@ var S={queue:[],log:[],shown:false,use:null};
 function show(id){["st-watch","st-cards","st-review","st-done"].forEach(function(k){$(k).hidden=(k!==id);});}
 function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i].className=i<n?"done":(i===n?"on":"");}}
 function tile(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
-function gapsHtml(){return QS.map(function(q,i){var ok=V.first[i]===true;return '<li><span class="sev '+(ok?"o":"w")+'">'+(ok?"First try":"Missed")+'</span><span>'+q.topic+'</span></li>';}).join("");}
+function gapsHtml(){return QS.map(function(q,i){var ok=firstTry(i);return '<li><span class="sev '+(ok?"o":"w")+'">'+(ok?"First try":"Missed")+'</span><span>'+q.topic+'</span></li>';}).join("");}
 /* The card bank is kept in this browser (localStorage), including your edits and the schedule.
    Scheduling follows the usual Anki pattern: short learning steps, then growing intervals. */
 var DECK_KEY="flk2-client-account-deck",MIN=60000,DAY=86400000;
@@ -913,40 +1030,109 @@ function allCards(){var a=[];QS.forEach(function(q){a.push({id:q.id,front:q.card
     (q.tasks||[]).forEach(function(k,n){if(k.card)a.push({id:q.id+"-"+n,front:k.card[0],back:k.card[1],from:"Checkpoint"});});});
   return a
   .concat(CORE.map(function(c,i){return {id:"core"+(i+1),front:c[0],back:c[1],from:"From the lesson"};}));}
-var BANK=(function(){try{var b=JSON.parse(localStorage.getItem(DECK_KEY)||"null");return b&&typeof b==="object"?b:{};}catch(e){return {};}})();
-function keep(){try{localStorage.setItem(DECK_KEY,JSON.stringify(BANK));}catch(e){}}
-function built(){return Object.keys(BANK).length>0;}
+function validBank(bank){
+  if(!bank||typeof bank!=="object"||Array.isArray(bank))return false;
+  return Object.values(bank).every(function(m){
+    return m&&["new","learn","review"].includes(m.state)&&Number.isFinite(m.due)
+      &&(m.state!=="review"||Number.isFinite(m.ivl))
+      &&(m.front==null||typeof m.front==="string")&&(m.back==null||typeof m.back==="string");
+  });
+}
+var BANK=readRecord(DECK_KEY,validBank,{});
+function keep(){writeRecord(DECK_KEY,BANK);}
+function built(){return allCards().some(c=>BANK[c.id]);}
 function view(id){var o=allCards().filter(function(c){return c.id===id;})[0],m=BANK[id];
   return {id:id,from:o.from,front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
-function dueIds(){var now=Date.now()+20*MIN;return allCards().map(function(c){return c.id;}).filter(function(id){return BANK[id]&&BANK[id].due<=now;})
-  .sort(function(a,b){return BANK[a].due-BANK[b].due;});}
+function dueIds(now){
+  return allCards().map(function(c){return c.id;})
+    .filter(function(id){return BANK[id]&&BANK[id].due<=now;})
+    .sort(function(a,b){return BANK[a].due-BANK[b].due;});
+}
 /* What each grade would do to a card: returns its next state. */
 function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease||2.5},wait;
   if(m.state!=="review"){
     if(g===3){n.state="review";n.ivl=Math.max(4,n.ivl);}
     else if(g===2&&n.step>=1){n.state="review";n.ivl=Math.max(1,n.ivl);}
-    else{n.step=g===2?1:(g===0?0:n.step);wait=g===0?MIN:(g===1?6*MIN:10*MIN);}}
+    else{n.state="learn";n.step=g===2?1:(g===0?0:n.step);wait=g===0?MIN:(g===1?6*MIN:10*MIN);}}
   else if(g===0){n.state="learn";n.step=1;n.ivl=1;n.ease=Math.max(1.3,n.ease-0.2);wait=10*MIN;}
   else{var v=n.ivl;
     if(g===1){n.ivl=Math.max(v+1,Math.round(v*1.2));n.ease=Math.max(1.3,n.ease-0.15);}
     else if(g===2){n.ivl=Math.max(v+2,Math.round(v*n.ease));}
     else{n.ivl=Math.max(v+3,Math.round(v*n.ease*1.3));n.ease+=0.15;}}
   if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
-function span(ms){return ms<DAY?Math.max(1,Math.round(ms/MIN))+"m":Math.round(ms/DAY)+"d";}
-function deckStats(){var ids=Object.keys(BANK),due=dueIds().length;
-  return tile("Cards in your deck",String(ids.length))+tile("Due now",String(due))+tile("Not yet studied",String(ids.filter(function(id){return BANK[id].state==="new";}).length));}
-function showDeck(){stop();stage(1);show("st-cards");window.scrollTo({top:0,behavior:"smooth"});
-  var due=dueIds().length;
-  $("cd-lede").textContent="Cards from the checkpoints and the lesson. Recall the answer before you show it, then grade yourself. You can reword any card.";
-  $("cd-stats").innerHTML=deckStats();$("cd-gaps").innerHTML="";
-  allCards().forEach(function(c){if(!BANK[c.id])return;var v=view(c.id),li=document.createElement("li"),tag=document.createElement("span"),txt=document.createElement("span"),ms=BANK[c.id].due-Date.now();
-    tag.className="sev "+(ms<=0?"w":"o");tag.textContent=ms<=0?"Due":"In "+span(ms);txt.textContent=v.front;li.appendChild(tag);li.appendChild(txt);$("cd-gaps").appendChild(li);});
-  $("cd-go").disabled=!due;$("cd-go").textContent=due?"Study "+due+" card"+(due>1?"s":""):"Nothing due yet";}
-function buildDeck(){QS.forEach(function(q,i){var m=BANK[q.id]||(BANK[q.id]={state:"new",due:Date.now()});
-    if(V.first[i]!==true){m.missed=true;m.due=Math.min(m.due,Date.now()-1);}});
-  allCards().forEach(function(c){if(!BANK[c.id])BANK[c.id]={state:"new",due:Date.now()};});
-  keep();showDeck();}
-function startReview(){S.queue=dueIds();S.log=[];if(!S.queue.length)return;stage(2);show("st-review");renderCard();window.scrollTo({top:0,behavior:"smooth"});}
+function span(ms){
+  if(ms<60*MIN)return Math.max(1,Math.ceil(ms/MIN))+"m";
+  if(ms<DAY)return Math.ceil(ms/(60*MIN))+"h";
+  return Math.ceil(ms/DAY)+"d";
+}
+function showDeck(){
+  stop();
+  stage(1);
+  show("st-cards");
+  saveProgress();
+  refreshSchedule();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderDeck(now,due){
+  var cards=allCards().filter(function(c){return BANK[c.id];});
+  var fresh=cards.filter(function(c){return BANK[c.id].state==="new"&&!BANK[c.id].step;});
+  $("cd-lede").textContent="Recall the answer before you show it, then grade yourself. You can reword any card.";
+  $("cd-stats").innerHTML=tile("Cards in your deck",cards.length)+tile("Due now",due)+tile("Not yet studied",fresh.length);
+  $("cd-gaps").innerHTML="";
+  cards.forEach(function(c){
+    var li=el("li"),ms=BANK[c.id].due-now;
+    li.appendChild(el("span","sev "+(ms<=0?"w":"o"),ms<=0?"Due":"In "+span(ms)));
+    li.appendChild(el("span",null,view(c.id).front));
+    $("cd-gaps").appendChild(li);
+  });
+  $("cd-go").disabled=!due;
+  $("cd-go").textContent=due?"Study "+due+" card"+(due>1?"s":""):"Nothing due yet";
+}
+/* Use the same clock for labels, counts and admission to review. Wake at the
+   next deadline even when the student leaves the deck open. */
+var dueTimer;
+function refreshSchedule(){
+  clearTimeout(dueTimer);
+  $("deck-open").hidden=!built();
+  if(!built())return;
+  var now=Date.now(),due=dueIds(now).length;
+  var nextDue=Infinity;
+  allCards().forEach(function(c){
+    var m=BANK[c.id];
+    if(m&&m.due>now)nextDue=Math.min(nextDue,m.due);
+  });
+  var label="Open your deck ("+due+" due)";
+  $("deck-open").textContent=$("dn-deck").textContent=label;
+  if(!$("st-cards").hidden)renderDeck(now,due);
+  if(!$("st-done").hidden){
+    $("dn-next").textContent=due?"You have cards ready to study.":"Your next review is in "+span(nextDue-now)+".";
+  }
+  if(nextDue<Infinity)dueTimer=setTimeout(refreshSchedule,Math.min(MIN,nextDue-now));
+}
+function buildDeck(){
+  var now=Date.now();
+  allCards().forEach(function(c){
+    if(!BANK[c.id])BANK[c.id]={state:"new",due:now};
+  });
+  QS.forEach(function(q,i){
+    if(!firstTry(i)){
+      var m=BANK[q.id];
+      m.missed=true;
+      if(m.state==="new"&&m.due<=now)m.due=now-1;
+    }
+  });
+  keep();
+  refreshSchedule();
+}
+function startReview(){
+  S.queue=dueIds(Date.now());
+  S.log=[];
+  if(!S.queue.length){refreshSchedule();return;}
+  stage(2);
+  show("st-review");
+  renderCard();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 function line(cls,text){var d=document.createElement("div");d.className=cls;d.textContent=text;$("rv-card").appendChild(d);}
 function renderCard(){if(!S.queue.length)return finish();var c=view(S.queue[0]);S.shown=false;
   $("rv-count").textContent=S.queue.length+" card"+(S.queue.length>1?"s":"")+" left";
@@ -955,37 +1141,57 @@ function renderCard(){if(!S.queue.length)return finish();var c=view(S.queue[0]);
   $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=false;}
 function reveal(){if(S.shown)return;S.shown=true;var id=S.queue[0];line("back",view(id).back);$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
   Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.querySelector(".iv").textContent=span(next(BANK[id],+b.dataset.g).wait);});}
-function grade(g){var id=S.queue.shift(),m=BANK[id],n=next(m,g);
-  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;keep();S.log.push({id:id,g:g});
-  if(n.wait<=20*MIN)S.queue.push(id);renderCard();}
+function grade(g){
+  if(!S.shown||!S.queue.length)return;
+  var id=S.queue.shift(),m=BANK[id],n=next(m,g);
+  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;
+  keep();
+  S.log.push({id:id,g:g});
+  // A short learning step can expire while other cards are being studied.
+  if(!S.queue.length)S.queue=dueIds(Date.now());
+  renderCard();
+}
 function editCard(){var c=view(S.queue[0]);$("rv-front").value=c.front;$("rv-back").value=c.back;
   $("rv-editor").hidden=false;$("rv-card").hidden=true;$("rv-showrow").hidden=true;$("rv-grades").hidden=true;$("rv-edit").hidden=true;}
 function saveCard(){var id=S.queue[0],o=allCards().filter(function(c){return c.id===id;})[0],f=$("rv-front").value.trim(),b=$("rv-back").value.trim();
   if(!f||!b)return;if(f===o.front)delete BANK[id].front;else BANK[id].front=f;if(b===o.back)delete BANK[id].back;else BANK[id].back=b;keep();renderCard();}
 function restoreCard(){var m=BANK[S.queue[0]];delete m.front;delete m.back;keep();renderCard();}
 function finish(){stage(3);show("st-done");window.scrollTo({top:0,behavior:"smooth"});
-  var again=S.log.filter(function(x){return x.g===0;}).length,first=V.first.filter(function(x){return x===true;}).length;
-  $("dn-stats").innerHTML=tile("Checkpoints first try",first+" / "+QS.length)+tile("Grades given",String(S.log.length))+tile("Marked Again",String(again));
-  $("dn-gaps").innerHTML=(built()&&V.first[0]!==null?gapsHtml():"")+'<li><span class="sev o">Next</span><span>Your cards come back on the schedule you set. Open the deck from the lesson page to see what is due.</span></li>';
-  offerDeck();save();}
-function offerDeck(){var b=$("deck-open");b.hidden=!built();if(built())b.textContent="Open your deck ("+dueIds().length+" due)";}
+  var again=S.log.filter(function(x){return x.g===0;}).length,first=QS.filter(function(q,i){return firstTry(i);}).length;
+  $("dn-stats").innerHTML=(firstUnsolved()<0?tile("Checkpoints first try",first+" / "+QS.length):"")+tile("Grades given",String(S.log.length))+tile("Marked Again",String(again));
+  $("dn-gaps").innerHTML=(firstUnsolved()<0?gapsHtml():"")+'<li><span class="sev o">Next</span><span id="dn-next" role="status"></span></li>';
+  refreshSchedule();
+  save();
+}
 function payload(extra){var o={completedAt:new Date().toISOString(),
-  checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:V.first[i]===true,attempts:V.tries[i]};}),
+  checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:firstTry(i),attempts:V.tries[i]};}),
   grades:(S.log||[]).slice()};
   if(extra){for(var k in extra)o[k]=extra[k];}return o;}
 /* TEMPORARY: feedback is kept in this browser's localStorage only, so nothing reaches us yet.
    This will move to a real database later. Each save appends one run to the stored list. */
 var FB_KEY="flk2-client-account-feedback";
-function save(extra,done){var ok=false;
-  try{var list=JSON.parse(localStorage.getItem(FB_KEY)||"[]");if(!Array.isArray(list))list=[];
-    list.push(payload(extra));localStorage.setItem(FB_KEY,JSON.stringify(list));ok=true;}catch(e){}
-  if(done)done(ok);}
+function save(extra,done){
+  var list=readRecord(FB_KEY,Array.isArray,[]);
+  list.push(payload(extra));
+  var ok=writeRecord(FB_KEY,list);
+  if(done)done(ok);
+}
 $("cd-go").onclick=startReview;$("rv-show").onclick=reveal;
 $("rv-edit").onclick=editCard;$("rv-save").onclick=saveCard;$("rv-cancel").onclick=renderCard;$("rv-restore").onclick=restoreCard;
-$("deck-open").onclick=showDeck;$("cd-watch").onclick=function(){stage(0);show("st-watch");offerDeck();size();};
+$("deck-open").onclick=$("dn-deck").onclick=showDeck;
+$("cd-watch").onclick=$("dn-watch").onclick=function(){
+  stage(0);show("st-watch");saveProgress();refreshSchedule();size();window.scrollTo({top:0});
+};
 document.addEventListener("keydown",function(e){if($("st-review").hidden||!$("rv-editor").hidden)return;
   if(e.key===" "&&!S.shown){e.preventDefault();reveal();}else if(S.shown&&e.key>="1"&&e.key<="4"){grade(+e.key-1);}});
-offerDeck();
+restoreProgress();
+refreshSchedule();
+window.addEventListener("pagehide",suspendLesson);
+window.addEventListener("pageshow",refreshSchedule);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)suspendLesson();
+  else refreshSchedule();
+});
 Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.addEventListener("click",function(){grade(parseInt(b.dataset.g,10));});});
 Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(b){b.addEventListener("click",function(){S.use=b.dataset.v;
   Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(x){x.classList.remove("on");});b.classList.add("on");});});
@@ -995,7 +1201,7 @@ $("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.te
     else{st.className="saved";st.textContent="Could not save in this browser. Please message your answers to David.";}});};
 
 /* frame access for automated checks */
-window.__vid={jump:function(i,back){for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
+window.__vid={jump:function(i,back){for(var j=0;j<i;j++)V.passed[j]=V.tries[j]=QS[j].tasks.length;V.started=true;V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
   sheet:function(ci,n,cols){var cw=320,chh=180,rows=Math.ceil(n/cols),cv=document.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;var cx=cv.getContext("2d"),prev=X;
     for(var k=0;k<n;k++){var lt=0.05+(CHS[ci].dur-0.1)*k/(n-1),col=k%cols,row=Math.floor(k/cols);X=cx;X.setTransform(cw/W,0,0,chh/H,col*cw,row*chh);
       X.save();X.beginPath();X.rect(0,0,W,H);X.clip();drawFrame(ST[ci]+lt,{atQ:k===n-1});X.restore();
