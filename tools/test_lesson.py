@@ -123,10 +123,13 @@ class Lesson(unittest.TestCase):
         expect(self.find("#st-done")).to_be_visible()
         expect(self.find("#storage-warning")).to_be_visible()
 
-    def seek_to_checkpoint(self):
+    def seek_to_checkpoint(self, reason=False):
         bar = self.find("#p-bar")
         bar.tap(position={"x": bar.bounding_box()["width"] - 1, "y": 3})
-        expect(self.find(".chipb")).to_have_count(2)
+        if reason:
+            expect(self.find(".reasons button")).to_have_count(3)
+        else:
+            expect(self.find(".chipb")).to_have_count(2)
 
     def test_touch_playback_resume(self):
         for width, height in [(390, 844), (820, 1180), (1180, 820)]:
@@ -179,6 +182,39 @@ class Lesson(unittest.TestCase):
         self.assertEqual(state["passed"], [2, 0, 0, 0])
         self.assertAlmostEqual(state["time"], self.page.evaluate("__vid.starts[1]"))
 
+    def test_bill_feedback_and_revision(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.open()
+        self.page.evaluate("__vid.jump(2, __vid.durs[2] - 10)")
+        self.seek_to_checkpoint(reason=True)
+        self.tap(".reasons button:first-child")
+        expect(self.find(".verdict")).to_contain_text("Nadia")
+        self.page.reload()
+        self.tap(".reasons button:last-child")
+        expect(self.find(".verdict")).to_contain_text("£50")
+        self.tap(".reasons button:nth-child(2)")
+        expect(self.find(".verdict.good")).to_be_visible()
+        self.page.reload()
+        expect(self.find(".reasons")).to_have_count(0)
+        expect(self.find("#chapters button").last).to_be_disabled()
+        self.tap("#p-play")
+        self.seek_to_checkpoint()
+        self.tap(".chipb:text-is('Business account')")
+        expect(self.find("#chapters .s").last).to_have_text("Now playing", timeout=18000)
+        self.seek_to_checkpoint()
+        self.tap(".chipb:text-is('Business account')")
+        self.page.reload()
+        expect(self.find("#cd-go")).to_have_text("Study 13 cards")
+        self.tap("#cd-go")
+        expect(self.find("#rv-card")).to_contain_text("£1,200")
+        self.assertEqual(self.record(PROGRESS)["tries"][2], 4)
+
+    def test_every_scene_renders(self):
+        self.open()
+        # A missing cue word in the script makes its scene throw when drawn.
+        for clip in range(4):
+            self.page.evaluate("i => { __vid.sheet(i, 60, 6); }", clip)
+
     def test_full_journey(self):
         # Seek over the teaching sections. Play the real recorded explanations to
         # completion and rely on the player to move to the next clip itself.
@@ -195,6 +231,10 @@ class Lesson(unittest.TestCase):
         self.tap("#gap button")
         for i, answer in enumerate(["Client account", "Business account", "Business account"], 1):
             expect(self.find("#chapters .s").nth(i)).to_have_text("Now playing", timeout=25000)
+            if i == 2:
+                self.seek_to_checkpoint(reason=True)
+                self.tap(".reasons button:nth-child(2)")
+                expect(self.find(".reasons")).to_be_hidden()
             self.seek_to_checkpoint()
             self.tap(f".chipb:text-is('{answer}')")
         expect(self.find("#st-cards")).to_be_visible(timeout=35000)

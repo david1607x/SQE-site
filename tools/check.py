@@ -8,6 +8,7 @@ row in citations.md. tools/narrate.py and tools/bundle.py stop if this fails.
 Needs hunspell with British English: apt-get install hunspell hunspell-en-gb
 Names and legal terms that are correct go in tools/allowed-words.txt.
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -51,7 +52,8 @@ def spelling(texts):
 
 
 def problems(audio=True):
-    from narrate import captions
+    from narrate import captions, spoken
+    sterling = json.loads((AUDIO / "sterling.json").read_text()) if audio else {}
     texts, lines = student_text(), list(captions())
     texts += [text for _, text in lines]
     out = [f"Unknown word: {w}" for w in spelling(texts)]
@@ -72,6 +74,21 @@ def problems(audio=True):
                 out.append(f"Not recorded: {name}")
             elif json.loads(timing.read_text())["text"] != text:
                 out.append(f"Recording does not match its caption: {name}")
+            elif "£" in text:
+                # The transcription must belong to this exact recording.
+                record = sterling.get(name, {})
+                digest = hashlib.sha256((AUDIO / f"{name}.mp3").read_bytes()).hexdigest()
+                heard = record.get("heard", "").lower()
+                expected = spoken(text)
+                actual = json.loads(timing.read_text())
+                if digest != record.get("sha256") or actual.get("spoken") != expected:
+                    out.append(f"Check the spoken amounts again: {name}")
+                amounts = re.findall(r"£[0-9,]*[0-9]", text)
+                prices = [spoken(amount) for amount in amounts]
+                if re.search(r"\b(dollars?|euros?)\b", heard) or any(
+                    heard.count(price) != prices.count(price) for price in prices
+                ):
+                    out.append(f"Wrong amount or currency in transcript: {name}")
     return out
 
 

@@ -1,0 +1,54 @@
+{
+  "c1-4": {
+    "sha256": "4ee8a23226d3539b7f423b02e3c2b953146ed74e98178dd67b9dca4092e1496f",
+    "heard": "Here's how that works. Nadia needs a solicitor, so she goes to see Leo. Before he starts any legal work, he asks her to pay five thousand pounds towards his fees. That's what he charges for his work."
+  },
+  "c1-9": {
+    "sha256": "a8c3ed1c3b099731b0238b6302eaead2caf6258ddea9c185aab9eeeeee928cf5",
+    "heard": "So, Nadia's five thousand pounds has arrived and Leo hasn't sent her a bill yet. Where should it go?"
+  },
+  "c2-3": {
+    "sha256": "64d7c7ed42bcb9886e8a7a0c04a87182d0a08b43b1611c87cc6a3244dd9b8bee",
+    "heard": "Here's an example. Nadia is buying a house. She sends Leo twenty thousand pounds to pass on to the seller."
+  },
+  "c2-15": {
+    "sha256": "82069e81a9abe405e4f7f65d179ff1c193adeb900729e68b85e0d6a882a1dae0",
+    "heard": "Now Nadia's aunt has died, the aunt's will names Leo's firm as executor, and her bank sends the firm eighty thousand pounds. Where should it go?"
+  },
+  "c3-3": {
+    "sha256": "04e6b62a0b34e20e8c8fbb880703609e4845ed2c8b4fc48c6285b043208ad183",
+    "heard": "When the work is finished, he sends her a bill for his fees. It comes to one thousand two hundred pounds. Two days later, she pays it."
+  },
+  "c3-8": {
+    "sha256": "8d9ad4cf46298d2c9fba2bcab0b8278dd09cd2040c3630b24cd56275d0f252b3",
+    "heard": "So what about Nadia's five thousand pounds, still sitting in the client account?"
+  },
+  "c3-10": {
+    "sha256": "980acb2bf0cf3d2d7bbbb463b90a24ded6dc399241be1a6f4460371a46280010",
+    "heard": "Your turn. On Monday, Leo sends a client a bill for eight hundred pounds for work he's already done. On Friday, she pays the eight hundred pounds. Where should it go?"
+  },
+  "c4-3": {
+    "sha256": "0a525f40f747db87aeb556734454147fec8b5b445488180ee34d26dde0788949",
+    "heard": "Say Nadia's case needs a report from an expert, which costs four hundred and fifty pounds. She sends Leo the money. He hasn't sent her a bill yet, and he hasn't paid the expert."
+  },
+  "c4-4": {
+    "sha256": "c501a804809f78665970a5250e05b18c24db783f2066dd55362fab0d5d6bb6e5",
+    "heard": "So Leo is looking after that four hundred and fifty pounds until the expert is paid. That makes it client money."
+  },
+  "c4-6": {
+    "sha256": "d956903d0d3c1433759625533331eb7513d5ac2ff60cdfca8fd20b79cb80281a",
+    "heard": "Then the answer changes. The firm pays the four hundred and fifty pounds first, out of its own money. Later, Nadia pays the firm back."
+  },
+  "c4-9": {
+    "sha256": "57a56ec8c635218c940daad7dd0047b44ba050021b2030b9e0fad2bfccfaf3e3",
+    "heard": "Last question. The firm has already paid a court fee of three hundred pounds with its own money. Leo hasn't sent Nadia a bill yet. She sends three hundred pounds to cover the court fee. Where should it go?"
+  },
+  "recap-3": {
+    "sha256": "3a8641846dfabaa4c66977bc40121cff4c2d8162ace2d4a4fd3d494fc0c76f46",
+    "heard": "That's right. The firm is looking after the eighty thousand pounds for other people. It isn't the firm's to keep, so it goes in the client account."
+  },
+  "recap-11": {
+    "sha256": "ec501bce16c07977eec7d3382e275375d3cf1c88bb0b570e2f13748f2a39c25c",
+    "heard": "It's easy to see no bill and think client money, but this money isn't waiting to be paid to anybody. The firm has already paid the court. So Nadiya is giving the firm its own three hundred pounds back."
+  }
+}

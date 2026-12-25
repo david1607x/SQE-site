@@ -66,3 +66,24 @@ suspension behaviour. Verify those on an iPad before release.
 To produce a standalone copy with recorded audio, run
 `python3 -B tools/bundle.py /path/to/lesson.html` with a new output path
 outside the checkout. Edit the source HTML and audio in this directory.
+
+## Sterling recordings and the bill decision
+
+Clip 3 pauses after the client pays £1,200. The student must identify the
+decisive fact before the account is revealed. Missing this question adds a
+targeted revision card. The later £800 exercise still tests the same idea
+with different facts.
+
+The corrected money recordings and their timing files come from project
+commit `9b04c42`. The matching entries from that revision's speech recognition
+report are in `audio/lesson/sterling.json`. The checker compares the audio
+fingerprint, spoken script and transcribed prices. It does not transcribe
+new audio or establish that the law is correct. If a money recording changes,
+listen to it and obtain a new independent transcription before updating the
+report. Never substitute the intended script for a transcript.
+
+Keep prices as figures in the captions. The narration tool expands each price
+for speech and maps the expanded words back to one on-screen cue. Use
+`python3 -B -c "import sys; sys.path.insert(0, 'tools'); import narrate; narrate.write_lengths()"`
+to refresh timings locally from the existing files. Running the full narrator
+can incur charges and requires separate approval.

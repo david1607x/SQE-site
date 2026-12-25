@@ -48,6 +48,29 @@ def lines():
         yield f"recap-{number}", text, False
 
 
+# Expand currency before speech synthesis, keeping one animation cue per
+# printed word even where a price spans several spoken words.
+POUNDS = {
+    "300": "three hundred",
+    "450": "four hundred and fifty",
+    "800": "eight hundred",
+    "1,200": "one thousand two hundred",
+    "5,000": "five thousand",
+    "20,000": "twenty thousand",
+    "80,000": "eighty thousand",
+}
+
+
+def spoken(text):
+    def amount(match):
+        number = match[1]
+        if number not in POUNDS:
+            raise ValueError(f"Add a spoken form for £{number} before recording")
+        return POUNDS[number] + " pounds"
+
+    return re.sub(r"£([0-9,]*[0-9])", amount, text)
+
+
 def main():
     from check import require
     require(audio=False)
@@ -56,6 +79,8 @@ def main():
         voice, settings = (GEORGE, GEORGE_SETTINGS) if second else (VOICE_ID, VOICE_SETTINGS)
         wanted = {"status": "draft", "text": text, "voice_id": voice,
                   "model_id": MODEL_ID, "voice_settings": settings}
+        if "£" in text:
+            wanted["spoken"] = spoken(text)
         audio, timing = OUT / f"{name}.mp3", OUT / f"{name}.timing.json"
         if audio.exists() and timing.exists():
             old = json.loads(timing.read_text())
@@ -63,7 +88,7 @@ def main():
                 continue
         req = urllib.request.Request(
             f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
-            data=json.dumps({"text": text, "model_id": MODEL_ID,
+            data=json.dumps({"text": spoken(text), "model_id": MODEL_ID,
                              "voice_settings": settings}).encode(),
             headers={"Content-Type": "application/json"},
         )
@@ -77,19 +102,27 @@ def main():
         timing.write_text(json.dumps(wanted, indent=1) + "\n")
         print(name, "saved")
     write_lengths()
-    spoken = {name for name, _ in captions()}
+    used = {name for name, _ in captions()}
     for old in OUT.iterdir():
-        if old.name.split(".")[0] not in spoken:
+        if old.name.split(".")[0] not in used:
             print("No line uses", old.name)
 
 
 def word_starts(name):
     """When each word of a line starts, and when the line ends, in seconds."""
-    align = json.loads((OUT / f"{name}.timing.json").read_text())["alignment"]
+    meta = json.loads((OUT / f"{name}.timing.json").read_text())
+    align = meta["alignment"]
     chars, starts = align["characters"], align["character_start_times_seconds"]
     words = [round(starts[i], 2) for i, c in enumerate(chars)
              if not c.isspace() and (i == 0 or chars[i - 1].isspace())]
-    return words, round(align["character_end_times_seconds"][-1], 2)
+    offsets = []
+    index = 0
+    for token in meta["text"].split():
+        offsets.append(words[index])
+        index += len(spoken(token).split())
+    if index != len(words):
+        raise ValueError(f"Recording and caption timings disagree for {name}")
+    return offsets, round(align["character_end_times_seconds"][-1], 2)
 
 
 def write_lengths():
