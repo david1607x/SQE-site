@@ -132,6 +132,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .screen{border-radius:20px;margin-top:14px;background:#1d2642;touch-action:pan-y}
 .eyebrow{text-transform:none;letter-spacing:0;font-size:13px}
 .psmall{border:0;background:var(--surface);border-radius:999px;padding:9px 14px;font-size:13px;letter-spacing:0}
+select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
 .btn{border-radius:999px;padding:12px 22px}
 .pbar{height:6px}
 .qpanel{border:0;border-radius:20px;padding:22px 24px;background:var(--surface);box-shadow:0 10px 34px rgba(29,38,66,.10)}
@@ -172,6 +173,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <span class="ptime" id="p-time">0:00 / 0:00</span>
       <span class="spacer"></span>
       <button class="psmall" id="p-replay">Replay clip</button>
+      <select class="psmall" id="p-speed" aria-label="Playback speed"><option value="0.75">Speed 0.75x</option><option value="1" selected>Speed 1x</option><option value="1.25">Speed 1.25x</option><option value="1.5">Speed 1.5x</option><option value="1.75">Speed 1.75x</option><option value="2">Speed 2x</option></select>
       <button class="psmall" id="p-narr">Narration on</button>
       <button class="psmall off" id="p-full">Captions off</button>
     </div>
@@ -446,7 +448,8 @@ function paintScreen(){
   X.fillStyle=gr(536,612,"#98663f","#7a4f30");X.fillRect(0,536,W,76);box(0,536,W,4,"rgba(255,255,255,0.18)");
   shade(640,572,260,20,0.45);poly("#2b3040",[[590,514],[690,514],[706,566],[574,566]]);blob(520,560,240,14,7,"#363c4f");
   blob(150,18,980,506,20,"#1a1f2c");blob(170,36,940,468,6,"#f3f5fa");box(170,36,940,54,"#2b3a67");txt("Leo's law firm: bank accounts",200,64,25,500,"#ffffff","left");
-  X.fillStyle="#f3eee4";blob(1172,548,56,64,8,"#f3eee4");X.strokeStyle="#f3eee4";X.lineWidth=8;X.beginPath();X.arc(1230,578,15,-1.3,1.3);X.stroke();
+  shade(1208,602,78,12,0.45);X.strokeStyle="#e2dacb";X.lineWidth=13;X.beginPath();X.arc(1240,536,25,-1.35,1.35);X.stroke();blob(1150,474,94,130,16,"#f3eee4");X.save();rr(1150,474,94,130,16);X.clip();box(1222,474,22,130,"#e2dacb");X.restore();
+  X.fillStyle="#fffaf0";X.beginPath();X.ellipse(1197,478,47,11,0,0,TAU);X.fill();X.fillStyle="#5b3521";X.beginPath();X.ellipse(1197,480,39,7.5,0,0,TAU);X.fill();
 }
 function table(){shade(560,604,300,18,0.45);poly(gr(446,600,"#efe4cf","#cdbb9c"),[[322,446],[798,446],[812,598],[308,598]]);X.strokeStyle="rgba(120,95,65,0.22)";X.lineWidth=4;for(var i=0;i<9;i++)seg(360+i*50,470,356+i*51,594);blob(312,436,496,22,8,"#f8f0e0");}
 function office(){place("office",paintOffice);}
@@ -532,11 +535,11 @@ function ch1(t){var it=t+IDLE,q=cues(0,t),a=q.a,p=q.p;
     layer(L(0.25,1,c),function(){account("client",120,money(20000*h+300*e),[["For a client's new house","£20,000",h],["For a court fee","£300",e]],p(3,"called"));});
     account("firm",120,money(12000-3000*r-4000*w),[["The firm's own money","",1],["Rent","-£3,000",r,"#b8352f"],["Wages","-£4,000",w,"#b8352f"]],p(2,"business")*(1-p(3,0)));}],
   [a(4,0)-0.3,function(){office();leoDesk(it);var g=p(4,"£5,000",1),h=visitor(it,"nadia",L(1.5,0.35,p(4,"towards")));pay([h.f.x+20,h.f.y-20],[470,392],g,0.8*p(4,"asks"),"£5,000");
-    nameTag(225,190,"Nadia, client",p(4,"Nadia",0.3)*(1-p(5,0)));nameTag(640,186,"Leo, solicitor",p(4,"Leo",0.3)*(1-p(5,0)));label(470,326,"Leo's money?","no",p(5,"isn't",0.3));}],
-  [a(6,0)-0.3,function(){place("cloak",paintCloak);person(700,{who:"clerk",dir:-1,s:1.5,y:570,t:it,seed:5,armF:0.7,armB:-0.7});var h=p(6,"have",0.8);
+    nameTag(225,190,"Nadia, client",p(4,"Nadia",0.3)*(1-p(5,0)));nameTag(640,186,"Leo, solicitor",p(4,"Leo",0.3)*(1-p(5,0)));label(470,326,"Leo's money?","no",p(5,"makes",0.3));}],
+  [a(6,0)-0.3,function(){place("cloak",paintCloak);person(700,{who:"clerk",dir:-1,s:1.5,y:570,t:it,seed:5,armF:0.7,armB:-0.7});var h=p(6,"look",0.8);
     X.save();X.translate(L(520,834,h),L(250,172,h));coat(0,0,1.05,"#c4453f","#a03530");X.restore();
     shade(810,606,400,18,0.45);blob(440,440,740,166,4,"#6b442b");for(var n=0;n<6;n++)blob(458+n*120,476,106,114,4,"#7b5135");blob(422,420,776,26,6,"#96653f");
-    visitor(it,"nadia",L(1.5,0.3,h));label(834,398,"Nadia's coat","client",p(6,"but",0.3));}],
+    visitor(it,"nadia",L(1.5,0.3,h));label(834,398,"Nadia's coat","client",p(6,"still",0.3));}],
   [a(7,0)-0.3,function(){place("desktop",paintDesktop);bill(900,290,L(0.6,1.85,p(7,0.2)),"Bill","£ ?");stamped(900,312,2,"NOT SENT YET",lin(t,a(7,"yet"),a(7,"yet")+0.25));cash(360,300,2*p(7,0.2),"£5,000");arrow(520,300,730,300,p(7,"before"),0);
     label(360,430,"Client money","client",p(7,"client",0.3)*(1-p(8,0)));label(360,172,"Money on account of costs","plain",p(8,"money",0.3));label(360,430,"Paid up front","client",p(8,"up",0.3));label(900,530,"Comes later","plain",p(8,"before",0.3));}],
   [a(9,0)-0.3,function(){question(0,p(9,0.1));}]]);}
@@ -554,11 +557,11 @@ function ch2(t){
     cam(L(1.05,2.55,P(t,a(2,-0.2),a(2,2.4))),1020,205,function(){office();});}],
   [a(3,-0.3),function(){ /* the house Nadia is buying */
     place("house",paintHouse);cloud(120+it*3,90,0.9);cloud(440+it*2,56,0.6);
-    var s1=person(1040,{who:"seller",dir:-1,s:1.3,y:592,t:it,seed:4,armF:1.2}),lo=person(480,{who:"leo",dir:t>a(4,0.2)?1:-1,s:1.3,y:592,t:it,seed:1,armF:1.1,armB:t>a(4,2)?-0.7:null}),na=person(210,{who:"nadia",dir:1,s:1.3,y:592,t:it,seed:2,armF:L(1.3,0.3,p(3,4.6,0.5))});
+    var s1=person(1040,{who:"seller",dir:-1,s:1.3,y:592,t:it,seed:4,armF:1.2}),lo=person(480,{who:"leo",dir:t>a(4,0.2)?1:-1,s:1.3,y:592,t:it,seed:1,armF:1.1,armB:t>a(4,2)?-0.7:null}),na=person(210,{who:"nadia",dir:1,s:1.3,y:592,t:it,seed:2,armF:L(1.3,0.3,p(3,"pass",0.5))});
     X.save();X.translate(s1.f.x-6,s1.f.y+4);X.strokeStyle="#d9a93b";X.lineWidth=5;X.beginPath();X.arc(0,0,9,0,TAU);X.stroke();seg(0,9,0,34);seg(0,32,8,32);seg(0,24,7,24);X.restore();
-    var sh=p(3,3.1,0.4),mv=p(3,3.7,1),hand=t>a(4,0.2)?[lo.f.x+8,lo.f.y-22]:[lo.f.x-8,lo.f.y-22],q=bez([na.f.x+10,na.f.y-22],[340,330],hand,mv);
+    var sh=p(3,"sends",0.4),mv=p(3,"£20,000",1),hand=t>a(4,0.2)?[lo.f.x+8,lo.f.y-22]:[lo.f.x-8,lo.f.y-22],q=bez([na.f.x+10,na.f.y-22],[340,330],hand,mv);
     arrow(560,320,950,320,p(4,0.7,0.8),150,"#f59a1b");cash(q.x,q.y,0.8*sh,"£20,000");
-    nameTag(210,262,"Nadia, the buyer",p(3,1.4,0.3));nameTag(1040,262,"The seller",p(3,5.8,0.3));}],
+    nameTag(210,262,"Nadia, the buyer",p(3,"Nadia",0.3));nameTag(1040,262,"The seller",p(3,"seller",0.3));}],
   [a(4,3.2),function(){place("screen",paintScreen);var k=p(4,3.6,0.5);account("client",120,money(L(5000,25000,k)),[["Nadia, fees","£5,000",1],["Nadia, house","£20,000",k]],p(4,4,0.4));account("firm",120,"£12,000",[["The firm's own money","",1]],0);}],
   [a(5,-0.3),function(){ /* holding a deposit for both sides */
     office();var s1=person(1040,{who:"seller",dir:-1,s:1.6,y:604,t:it,seed:4}),h=leoDesk(it,{dir:1,f:L(0.7,0.9,p(5,5.2)),b:L(-0.7,-0.9,p(5,5.2))}),na=person(225,{who:"nadia",dir:1,s:1.6,y:604,t:it,seed:2,armF:L(1.5,0.35,p(5,4.7))});
@@ -593,8 +596,8 @@ function ch2(t){
   [a(15,-0.35),function(){ /* the aunt's home, after she has died */
     place("room",paintRoom);box(0,0,W,LOW,"rgba(20,26,48,0.34)");shade(560,606,330,18,0.4);table();
     person(870,{who:"nadia",dir:-1,s:1.5,y:604,t:it,seed:2,face:"flat"});blob(498,318,104,122,4,"#5b3d28");box(508,328,84,102,"#efe6d3");X.save();X.beginPath();X.rect(508,328,84,102);X.clip();person(550,{who:"aunt",dir:-1,s:0.8,y:510,t:0.5,seed:3});X.restore();
-    if(t>a(15,2.2))will(p(15,2.2,0.5),p(15,3.7,0.4));}],
-  [a(15,4.8),function(){question(1,p(15,6,0.5));}]]);}
+    if(t>a(15,"will"))will(p(15,"will",0.5),p(15,"executor",0.4));}],
+  [a(15,"bank")-0.2,function(){question(1,p(15,"£80,000",0.5));}]]);}
 
 /* ---------- clip 3: which came first, the money or the bill? ---------- */
 function ch3(t){var it=t+IDLE,q=cues(2,t),a=q.a,p=q.p;
@@ -623,7 +626,7 @@ function ch4(t){var it=t+IDLE,q=cues(3,t),a=q.a,p=q.p;
   [0,function(){place("court",paintCourt);var l=person(800,{who:"leo",dir:t>a(1,"expert")||t>a(2,"client's")?1:-1,s:1.4,y:596,t:it,seed:1,armF:0.9});if(t>a(1,"or"))person(1110,{who:"expert",dir:-1,s:1.4,y:596,t:it,seed:4,a:p(1,"or",0.4)});
     nameTag(1110,240,"Expert",p(1,"expert",0.3));var d=p(2,"disbursements",0.4);if(d>0)tag(920,110,"Disbursement",{bg:K.client,fg:"#1d2642",size:38,padX:44,a:d});
     var u=p(2,"pays",0.9),v=p(2,"somebody",0.9);if(u>0)pay([760,430],[350,400],u,0.75*(1-lin(u,0.9,1)),"£",70);if(v>0)pay([850,430],[1050,430],v,0.75,"£",70);}],
-  [a(3,0)-0.3,function(){var s=meeting(L(1.5,0.35,p(3,"money")));pay([s.n.f.x+20,s.n.f.y-20],[470,392],p(3,"sends",1),0.85*p(3,"£450",0.4),"£450");nameTag(1040,190,"Expert",p(3,"expert's",0.3)*(1-p(3,"hasn't")));label(1040,190,"Not paid yet","no",p(3,"hasn't",0.3));}],
+  [a(3,0)-0.3,function(){var s=meeting(L(1.5,0.35,p(3,"money")));pay([s.n.f.x+20,s.n.f.y-20],[470,392],p(3,"sends",1),0.85*p(3,"£450",0.4),"£450");nameTag(1040,190,"Expert",p(3,"expert",0.3)*(1-p(3,"hasn't",0.5,2)));label(1040,190,"Not paid yet","no",p(3,"hasn't",0.3,2));}],
   [a(4,"until")-0.3,function(){place("screen",paintScreen);account("client",120,"£450",[["Nadia, for the expert","£450",1],["Expert","Not paid yet",p(4,"expert"),"#b8352f"]],p(4,"client"));account("firm",120,"£12,000",[["The firm's own money","",1]],0);}],
   [a(5,0)-0.3,function(){var s=meeting(L(0.3,1.5,p(6,"Later"))),g=p(6,"pays",0.9),b=p(6,"Nadia",0.9);
     label(1040,190,"Already paid?","plain",p(5,"already",0.3)*(1-p(6,0)));label(1040,190,"Paid","firm",p(6,"own",0.3));label(640,186,"The firm's money","firm",p(6,"firm",0.3)*(1-p(6,"Later")));
@@ -633,8 +636,8 @@ function ch4(t){var it=t+IDLE,q=cues(3,t),a=q.a,p=q.p;
     if(b>0)pay([f.f.x-20,f.f.y+44],[n.f.x+22,n.f.y-14],b,0.75,"£10",10);}],
   [a(8,0)-0.3,function(){place("desktop",paintDesktop);function pair(x,y,k){cash(x-110,y,0.85,"£450");bill(x+110,y,0.82,"Expert","£450");if(k)stamped(x+110,y+2,1.5,"PAID",1);}
     sheet(320,p(8,0.4,0.4),"The firm hasn't paid yet",function(x,y){pair(x,y,false);},"client","Client money",p(8,"client",0.3));sheet(860,p(8,"already",0.4),"The firm has already paid",function(x,y){pair(x,y,true);},"firm","The firm's money",p(8,"own",0.3));}],
-  [a(9,0)-0.3,function(){place("court",paintCourt);var g=p(9,"paid",0.9),l=person(800,{who:"leo",dir:t<a(9,"There's")?-1:1,s:1.4,y:596,t:it,seed:1,armF:1}),n=person(1110,{who:"nadia",dir:-1,s:1.4,y:596,t:it,seed:2,armF:1.2}),b=p(9,"sends",0.9);
-    pay([740,420],[350,410],g,0.8*p(9,"firm")*(1-lin(g,0.92,1)),"£300",60);label(350,350,"Paid","firm",p(9,"court",0.3));pay([n.f.x-16,n.f.y-16],[880,430],b,0.8*p(9,"Nadia"),"£300",50);}],
+  [a(9,0)-0.3,function(){place("court",paintCourt);var g=p(9,"paid",0.9),l=person(800,{who:"leo",dir:t<a(9,"Leo")?-1:1,s:1.4,y:596,t:it,seed:1,armF:1}),n=person(1110,{who:"nadia",dir:-1,s:1.4,y:596,t:it,seed:2,armF:1.2}),b=p(9,"sends",0.9);
+    pay([740,420],[350,410],g,0.8*p(9,"firm")*(1-lin(g,0.92,1)),"£300",60);label(350,350,"Paid","firm",p(9,"court",0.3));pay([n.f.x-16,n.f.y-16],[880,430],b,0.8*p(9,"She"),"£300",50);}],
   [a(9,"Where")-0.5,function(){question(3,p(9,"Where",0.4));}]]);}
 
 /* ---------- captions and checkpoint questions ---------- */
@@ -642,49 +645,49 @@ var CAPS=[
  [[0,0,"When somebody sends money to a law firm, the firm has to ask one question. Whose money is it?"],
   [0,0,"Some of it is the firm's own money. That's what pays the rent and the wages. It goes in the business account."],
   [0,0,"The rest is client money. That's money the firm is looking after for somebody else. It normally goes in a separate account, called the client account."],
-  [0,0,"Here's how that works. Nadia needs a solicitor, so she goes to see Leo. Before he starts, he asks her for £5,000 towards his fees."],
-  [0,0,"Hang on. If it's for Leo's fees, isn't it Leo's money?",1],
-  [0,0,"That's the trap. Think of a cloakroom. They have your coat, but it isn't their coat."],
-  [0,0,"Leo hasn't sent Nadia a bill yet. The bill is what tells her exactly what she owes. If money for fees arrives before the bill, it's client money."],
-  [0,0,"Lawyers call it money on account of costs. That just means money paid up front, before the bill."],
-  [0,0,"So, Nadia's £5,000 has arrived, and there's no bill yet. Where should it go?"]],
+  [0,0,"Here's how that works. Nadia needs a solicitor, so she goes to see Leo. Before he starts any legal work, he asks her to pay £5,000 towards his fees. That's what he charges for his work."],
+  [0,0,"You might think that makes it Leo's money. After all, it's for his fees."],
+  [0,0,"But think of a cloakroom at a theatre. The staff look after your coat, but it's still your coat."],
+  [0,0,"Leo hasn't sent Nadia a bill yet. The bill is the document that says exactly what she owes him for his work. If money for fees arrives before the bill, it's client money."],
+  [0,0,"Lawyers call this money on account of costs. That's nothing to do with a bank account. It means money paid towards the firm's charges up front, before the bill."],
+  [0,0,"So, Nadia's £5,000 has arrived, and Leo hasn't sent her a bill yet. Where should it go?"]],
  [[0,0,"Last time, Nadia paid money towards her fees. It was client money, because Leo hadn't sent a bill yet."],
   [0,0,"But law firms look after other money too. Money that isn't for their fees at all."],
   [0,0,"Here's an example. Nadia is buying a house. She sends Leo £20,000 to pass on to the seller."],
   [0,0,"Leo is only passing it on. It was never his to keep. So it's client money."],
   [0,0,"It doesn't have to belong to a client, either. Say a buyer pays a deposit, and Leo holds it for both sides until the sale goes through."],
   [0,0,"That makes Leo a stakeholder."],
-  [0,0,"A stakeholder? I thought that was somebody with an interest in a business.",1],
-  [0,0,"It can be. But here it means something different. It means somebody in the middle, who holds money for both sides."],
+  [0,0,"You might have heard that word used for somebody with an interest in a business."],
+  [0,0,"But here it means something different. It means somebody in the middle, who holds money for both sides."],
   [0,0,"Leo can't just hand it to the buyer or the seller. He keeps it safe until the sale goes through. It isn't his, so it's client money."],
-  [0,0,"But why be so strict about it?",1],
+  [0,0,"So why be so strict about it?"],
   [0,0,"Because if a firm mixed this money with its own, it could be spent by mistake, or lost if the firm went bust."],
   [0,0,"There's one more. Some people name a law firm in their will, to sort everything out after they die. That job is called being an executor."],
   [0,0,"The executor collects the person's money, pays what they owed, and passes on the rest."],
   [0,0,"So always ask: is the firm looking after this money for somebody else? If it is, it's usually client money."],
-  [0,0,"Now, Nadia's aunt has died. Her will names Leo's firm as executor, and her bank sends the firm £80,000. Where should it go?"]],
+  [0,0,"Now, Nadia's aunt has died. The aunt's will names Leo's firm as executor, and her bank sends the firm £80,000. Where should it go?"]],
  [[0,0,"Nadia paid before there was a bill, so her money was client money. But what if the bill comes first?"],
-  [0,0,"Here's another client. Leo doesn't ask her for anything up front. He does the work first."],
-  [0,0,"When it's finished, he sends her a bill for £1,200. Two days later, she pays it."],
-  [0,0,"So does that go in the client account too? It came from a client.",1],
-  [0,0,"Not this time. The work is done, the bill has been sent, and this money pays it. So it's the firm's own money."],
+  [0,0,"Here's another client. Leo doesn't ask her for anything up front. He does the legal work first."],
+  [0,0,"When the work is finished, he sends her a bill for his fees. It comes to £1,200. Two days later, she pays it."],
+  [0,0,"You might think this goes in the client account, because it came from a client."],
+  [0,0,"But it doesn't. The work is done, the bill has been sent, and this money pays it. So it's the firm's own money."],
   [0,0,"Don't be fooled by the name. Client money doesn't mean any money that comes from a client. It means money the firm is looking after for somebody else."],
   [0,0,"So when money is for fees, check what came first. If the money came before the bill, it's client money. If the bill came before the money, it's the firm's."],
-  [0,0,"What about Nadia's £5,000, then? Does Leo ever get it?",1],
-  [0,0,"He does. Once he sends her a bill, he can move the amount on that bill into the business account. The rest stays where it is."],
-  [0,0,"Your turn. On Monday, Leo sends a client a bill for £800. On Friday, she pays the £800. Where should it go?"]],
+  [0,0,"So what about Nadia's £5,000, still sitting in the client account?"],
+  [0,0,"Once Leo sends her a bill, he can move the amount on that bill into the business account. The rest stays where it is."],
+  [0,0,"Your turn. On Monday, Leo sends a client a bill for £800, for work he's already done. On Friday, she pays the £800. Where should it go?"]],
  [[0,0,"One last thing catches people out. Sometimes other people have to be paid too, like the court, or an expert."],
   [0,0,"Lawyers call these costs disbursements. It just means money the firm pays to somebody else, for the client's case."],
-  [0,0,"Say Nadia's case needs an expert's report, for £450. She sends Leo the money. There's no bill yet, and he hasn't paid the expert."],
+  [0,0,"Say Nadia's case needs a report from an expert, which costs £450. She sends Leo the money. He hasn't sent her a bill yet, and he hasn't paid the expert."],
   [0,0,"So Leo is looking after that £450 until the expert is paid. That makes it client money."],
-  [0,0,"What if Leo had already paid the expert?",1],
+  [0,0,"But what if the firm had already paid the expert?"],
   [0,0,"Then the answer changes. The firm pays the £450 first, out of its own money. Later, Nadia pays the firm back."],
   [0,0,"It's like buying a friend's cinema ticket. When they pay you back, you're not looking after their money. It's yours."],
-  [0,0,"So before the bill, ask: has the firm already paid? If it hasn't, it's client money. If it has, the firm is getting its own money back."],
-  [0,0,"Last question. The firm has already paid a £300 court fee with its own money. There's no bill yet. Nadia sends £300 to cover it. Where should it go?"]]];
+  [0,0,"So when there's no bill yet, ask: has the firm already paid this cost? If it hasn't, the money is client money. If it has, the firm is getting its own money back."],
+  [0,0,"Last question. The firm has already paid a court fee of £300, with its own money. Leo hasn't sent Nadia a bill yet. She sends £300 to cover the court fee. Where should it go?"]]];
 
 /* Said around the questions: answers, explanations of a wrong choice, and the sentence with a missing word. Recorded as recap-1, recap-2 and so on. */
-var RECAP=["That's right. No bill yet, so it's client money. It goes in the client account.", "Exactly. Before the bill, money for her fees is client money.", "That's right. The firm is looking after the £80,000 for other people. It isn't the firm's to keep, so it goes in the client account.", "You might think it's the firm's, because the firm is in charge of it. But being in charge isn't the same as owning it. The firm has to pay her debts, then pass the rest to the people in her will. It's looking after that money for them.", "It's easy to think that, because the money is for Leo's fees. But he hasn't sent a bill yet. For now, he's only looking after it for Nadia. So it isn't the firm's money.", "So, money for fees is client money, if it arrives before the firm sends the...", "Not quite. It's the thing Leo hasn't sent yet: his bill. The bill is what tells Nadia exactly what she owes.", "That's right. The bill came first, so this money pays what she already owes. It's the firm's own money, and it goes in the business account.", "It's easy to think that, because the money came from a client. But look at what came first. The bill went out on Monday, and she paid on Friday. Leo isn't looking after this money for her. She's paying him.", "That's right. The firm has already paid the court, so this is its own money coming back. It goes in the business account.", "It's easy to see no bill, and think client money. But this money isn't waiting to be paid to anybody. The firm has already paid the court. So Nadia is giving the firm its own £300 back.", "And that's the lesson. Your flashcards are ready, so let's make it stick."];
+var RECAP=["That's right. No bill yet, so it's client money. It goes in the client account.", "Exactly. Before the bill, money for her fees is client money.", "That's right. The firm is looking after the £80,000 for other people. It isn't the firm's to keep, so it goes in the client account.", "You might think it's the firm's, because the firm is in charge of it. But being in charge isn't the same as owning it. The firm has to pay the aunt's debts, then pass the rest to the people in her will. It's looking after that money for them.", "It's easy to think that, because the money is for Leo's fees. But he hasn't sent a bill yet. For now, he's only looking after it for Nadia. So it isn't the firm's money.", "So, money for fees is client money, if it arrives before the firm sends the...", "Not quite. It's the thing Leo hasn't sent yet: his bill. The bill is what tells Nadia exactly what she owes.", "That's right. The bill came first, so this money pays what she already owes. It's the firm's own money, and it goes in the business account.", "It's easy to think that, because the money came from a client. But look at what came first. The bill went out on Monday, and she paid on Friday. Leo isn't looking after this money for her. She's paying him.", "That's right. The firm has already paid the court, so this is its own money coming back. It goes in the business account.", "It's easy to see no bill, and think client money. But this money isn't waiting to be paid to anybody. The firm has already paid the court. So Nadia is giving the firm its own £300 back.", "And that's the lesson. Your flashcards are ready, so let's make it stick."];
 
 /* Each clip ends with one drag task. amt and from describe the payment. If the wrong account is chosen,
    recap line "why" explains that mistake: the money goes back at the word "back", and each chip appears at its word. */
@@ -692,7 +695,7 @@ var HOW="Drag the money to an account, or click one:";
 var QS=[
  {id:"q1",topic:"Money on account before a bill",
   cite:"SRA Accounts Rules 2019, rules 2.1(d), 2.3 and 4.1",
-  card:["A client pays £5,000 towards fees before there is any bill. Where does it go, and why?","The client account. Money for fees that arrives before the bill is client money, so it is kept apart from the firm's own money."],
+  card:["A law firm asks a new client to pay £5,000 towards its fees before it starts work. It has not sent her a bill yet. Should the firm put the £5,000 in its client account or its business account, and why?","The client account. Money for the firm's fees that arrives before the firm sends its bill is client money. It must be kept apart from the firm's own money."],
   tasks:[
    {type:"sort",ask:"Where should Nadia's £5,000 go?",amt:"£5,000",from:"from Nadia, for fees",a:"client",right:1,why:5,back:"For",
     chips:[[313,["No bill yet"],"hasn't"],[967,["Looked after","for Nadia"],"looking"]],
@@ -700,18 +703,18 @@ var QS=[
     good:"There's no bill yet, so it's client money.",bad:"Not quite. Here's why."},
    {type:"blank",say:6,right:2,why:7,before:"Money for fees is client money, if it arrives before the firm sends the",a:["bill","bills","bill of costs"],near:["invoice","invoices"],show:"bill",
     start:"Type the *missing word*",done:"Before *the bill*: client money",because:"What Leo hasn't sent yet: *his bill*",
-    card:["Money for fees is client money, if it arrives before the firm sends the ____.","Bill"]}]},
+    card:["Fill in the missing word. When a client pays a law firm towards its fees, that payment is client money if it arrives before the firm sends the client a ____.","Bill"]}]},
  {id:"q2",topic:"Money held for somebody else",
   cite:"SRA Accounts Rules 2019, rules 2.1(c), 2.3 and 4.1",
-  card:["A law firm is named as executor in a will. The bank sends it £80,000. Is that client money, and why?","Yes. The firm is looking after it for other people. It pays what the person owed and passes on the rest."],
+  card:["Somebody dies, and their will names a law firm as executor. Their bank sends the firm £80,000 from their account. Is that £80,000 client money, and why?","Yes, it's client money. The firm is looking after it for other people. As executor, it pays what the person owed, then passes the rest to the people named in the will."],
   tasks:[
    {type:"sort",ask:"Where should the £80,000 go?",amt:"£80,000",from:"from her aunt's bank",a:"client",right:3,why:4,back:"But",
-    chips:[[313,["Her debts"],"debts"],[967,["People in","her will"],"will"]],
+    chips:[[313,["The aunt's","debts"],"debts"],[967,["People in","her will"],"will"]],
     start:"*Drag the £80,000* to an account",done:"Looked after for others: *client money*",because:"In charge *isn't the same as owning*",
     good:"The firm is looking after it for other people, so it's client money.",bad:"Not quite. Here's why."}]},
  {id:"q3",topic:"Payment after the bill",
   cite:"SRA Accounts Rules 2019, rules 2.1(d) and 4.1",
-  card:["A firm sends a client a bill for £800, and then she pays it. Which account, and why?","The business account. The bill came first, so this money pays what she owes. It is the firm's own money."],
+  card:["A law firm finishes a client's legal work and sends her a bill for its £800 fee. She then pays the £800. Should the firm put it in its client account or its business account, and why?","The business account. The firm sent its bill before the money arrived, so she is paying for finished work. The £800 is the firm's own money, not client money."],
   tasks:[
    {type:"sort",ask:"Where should the £800 go?",amt:"£800",from:"paid on Friday",a:"firm",right:8,why:9,back:"But",
     chips:[[313,["Monday:","bill sent"],"Monday"],[967,["Friday:","she pays"],"Friday"]],
@@ -719,7 +722,7 @@ var QS=[
     good:"The bill came first, so this is the firm's own money.",bad:"Not quite. Here's why."}]},
  {id:"q4",topic:"Disbursement already paid",
   cite:"SRA Accounts Rules 2019, rules 2.1(d) and 4.1",
-  card:["A firm has already paid a £300 court fee with its own money. The client then sends £300 to cover it, before any bill. Which account, and why?","The business account. The firm is getting its own money back."],
+  card:["A law firm uses its own money to pay a £300 court fee for a client's case. The client then sends the firm £300 to cover it. The firm has not sent her a bill yet. Should the £300 go in its client account or its business account, and why?","The business account. The firm has already paid the court, so it is getting its own money back. The £300 is not client money."],
   tasks:[
    {type:"sort",ask:"Where should the £300 go?",amt:"£300",from:"to cover the court fee",a:"firm",right:10,why:11,back:"But",
     chips:[[313,["Court fee:","already paid"],"already"],[967,["The firm's own","money back"],"giving"]],
@@ -731,9 +734,9 @@ var CHS=[{n:"01",title:"Whose money is it?",dur:28.2,draw:ch1},
          {n:"03",title:"The bill is the switch",dur:35.0,draw:ch3},
          {n:"04",title:"Disbursement traps",dur:39.4,draw:ch4}];
 /* Spoken length of each line in seconds. Written by tools/narrate.py from the recordings. */
-var LEN=[[6.08,6.69,9.15,9.38,3.06,4.92,10.17,6.18,5.43],[6.73,5.29,6.83,5.2,8.92,1.9,4.09,6.69,8.92,1.81,6.59,8.59,5.39,6.83,9.24],[6.69,5.76,6.04,3.99,7.43,9.1,9.66,3.99,8.17,8.64],[7.66,6.97,9.47,6.46,2.46,8.31,5.99,9.1,10.12]];
+var LEN=[[6.08,6.69,9.15,14.07,4.88,6.13,11.24,9.38,6.36],[6.73,5.29,7.29,5.2,8.92,1.9,3.95,5.99,8.92,1.95,6.59,8.59,5.39,6.83,10.22],[6.69,5.39,8.78,4.46,7.85,9.1,9.66,4.55,6.92,10.73],[7.66,6.97,11.61,7.48,2.93,9.8,5.99,10.82,13.51]];
 /* When each word starts, in seconds from the start of its line. Written by tools/narrate.py. */
-var WORDS={"c1-1":[0.0,0.29,0.71,1.02,1.29,1.45,1.54,1.79,2.37,2.52,2.79,2.97,3.11,3.41,3.71,4.45,4.85,5.22,5.48],"c1-2":[0.0,0.28,0.42,0.59,0.79,0.91,1.29,1.5,2.17,2.5,2.69,3.01,3.15,3.42,3.54,3.65,4.55,4.78,5.07,5.18,5.32,5.75],"c1-3":[0.0,0.22,0.52,0.69,1.15,1.89,2.25,2.53,2.66,2.95,3.06,3.38,3.66,3.81,4.23,5.2,5.45,5.88,6.17,6.28,6.4,6.84,7.43,7.78,7.89,8.32],"c1-4":[0.0,0.33,0.48,0.7,1.54,1.97,2.22,2.3,2.98,3.18,3.34,3.62,3.76,3.98,4.83,5.18,5.29,5.83,6.0,6.36,6.5,6.65,7.91,8.31,8.51],"c1-5":[0.0,0.27,0.43,0.57,0.71,0.85,1.2,1.71,1.99,2.09,2.45],"c1-6":[0.0,0.4,0.52,1.13,1.39,1.5,1.58,2.39,2.61,2.79,2.97,3.3,3.47,3.61,3.92,4.16],"c1-7":[0.0,0.45,0.78,1.02,1.44,1.58,1.88,2.71,2.87,3.08,3.22,3.4,3.71,3.88,4.54,4.76,4.98,5.96,6.25,6.57,6.76,7.06,7.51,7.84,7.98,8.65,8.94,9.48],"c1-8":[0.0,0.46,0.72,0.88,1.29,1.43,1.81,2.01,2.95,3.19,3.42,3.74,4.04,4.33,4.52,4.98,5.34,5.46],"c1-9":[0.0,0.37,0.82,1.93,2.08,2.75,2.91,3.13,3.31,3.56,4.2,4.45,4.66,4.78],"c2-1":[0.0,0.34,0.61,1.0,1.29,1.59,2.01,2.18,3.11,3.29,3.48,3.98,4.35,4.69,5.03,5.34,5.61,5.71,6.01],"c2-2":[0.0,0.27,0.5,0.81,1.02,1.36,1.62,1.92,2.62,2.93,3.13,3.51,3.63,3.85,4.25,4.57],"c2-3":[0.0,0.31,0.43,1.38,1.89,2.09,2.46,2.57,3.18,3.38,3.69,4.14,5.26,5.4,5.71,5.88,6.0,6.13],"c2-4":[0.0,0.43,0.58,0.84,1.26,1.42,1.99,2.14,2.32,2.62,2.87,3.01,3.6,3.82,4.0,4.49],"c2-5":[0.0,0.22,0.58,0.8,0.91,1.2,1.32,1.41,1.9,2.88,3.23,3.34,3.7,3.99,4.08,5.13,5.36,5.7,6.01,6.13,6.3,6.58,7.05,7.37,7.51,7.86,8.12],"c2-6":[0.0,0.27,0.53,0.81,0.88],"c2-7":[0.0,0.15,1.33,1.47,1.71,1.9,2.06,2.42,2.59,2.69,3.11,3.22,3.3],"c2-8":[0.0,0.21,0.52,1.13,1.35,1.58,1.71,1.94,2.33,3.11,3.29,3.53,3.96,4.05,4.17,4.77,4.99,5.31,5.61,5.82,6.14],"c2-9":[0.0,0.49,0.86,1.15,1.39,1.5,1.59,1.72,2.12,2.37,2.5,3.18,3.38,3.69,3.87,4.26,4.54,4.66,4.99,5.27,6.17,6.38,6.72,7.27,7.49,7.69,8.17],"c2-10":[0.0,0.21,0.43,0.57,0.77,1.09,1.39],"c2-11":[0.0,0.37,0.51,0.6,0.91,1.2,1.43,1.67,1.86,2.06,2.59,2.74,2.91,3.03,3.32,3.5,4.33,4.57,4.92,5.05,5.18,5.46,5.71],"c2-12":[0.0,0.36,0.57,1.42,1.67,2.0,2.24,2.35,2.59,2.84,2.94,3.13,3.68,3.84,4.1,4.49,4.71,5.0,5.22,6.06,6.32,6.56,6.7,7.02,7.27,7.38],"c2-13":[0.0,0.22,0.84,1.23,1.35,1.82,2.32,2.63,2.81,3.01,3.68,3.92,4.34,4.52,4.66],"c2-14":[0.0,0.35,0.76,1.17,1.41,1.53,1.79,2.1,2.38,2.61,2.88,3.03,3.45,4.3,4.5,4.66,4.98,5.27,5.67,6.15],"c2-15":[0.0,0.44,0.97,1.3,1.51,2.26,2.5,2.73,3.08,3.5,3.82,3.97,4.85,5.06,5.2,5.47,5.76,5.88,6.2,8.03,8.27,8.47,8.59],"c3-1":[0.0,0.5,0.85,1.11,1.25,1.39,1.5,2.18,2.42,2.57,2.84,3.05,3.54,4.39,4.59,4.83,4.97,5.1,5.4,5.75],"c3-2":[0.0,0.33,0.64,1.54,1.87,2.21,2.52,2.66,2.83,3.25,3.42,4.02,4.19,4.42,4.54,4.87],"c3-3":[0.0,0.3,0.52,1.07,1.25,1.58,1.73,1.81,2.14,2.3,3.85,4.12,4.39,4.83,5.07,5.47],"c3-4":[0.0,0.21,0.36,0.58,0.79,0.89,1.0,1.35,1.71,2.6,2.77,3.0,3.16,3.22],"c3-5":[0.0,0.27,0.51,1.2,1.37,1.64,1.79,2.36,2.51,2.75,2.93,3.15,3.7,3.91,4.17,4.49,4.92,5.29,5.53,5.71,5.88,6.42,6.75],"c3-6":[0.0,0.34,0.52,0.87,1.04,1.21,2.04,2.43,2.71,3.02,3.26,3.58,3.9,4.1,4.41,4.6,4.68,5.56,5.75,6.04,6.33,6.47,6.77,6.91,7.27,7.74,7.89,8.37],"c3-7":[0.0,0.21,0.4,0.64,0.78,0.94,1.65,1.94,2.16,2.45,3.37,3.55,3.66,3.91,4.16,4.43,4.56,5.0,5.31,5.75,6.56,6.75,6.86,7.12,7.37,7.73,7.85,8.21,8.53,8.68],"c3-8":[0.0,0.26,0.55,1.01,2.03,2.61,2.83,3.13,3.32,3.55],"c3-9":[0.0,0.26,1.25,1.57,1.68,1.97,2.14,2.22,2.77,2.91,3.11,3.35,3.47,3.85,3.99,4.2,4.53,4.77,4.9,5.29,6.21,6.42,6.7,7.06,7.29,7.46],"c3-10":[0.0,0.29,0.94,1.14,1.64,1.97,2.23,2.3,2.65,2.72,3.0,3.17,4.78,5.04,5.61,5.83,6.11,6.21,7.4,7.64,7.86,7.99],"c4-1":[0.0,0.23,0.49,0.76,1.25,1.64,2.6,3.25,3.53,3.84,4.0,4.11,4.25,4.57,5.19,5.46,5.6,6.14,6.38,6.54],"c4-2":[0.0,0.44,0.64,0.88,1.26,2.59,2.76,2.96,3.25,3.54,3.67,3.95,4.25,4.38,4.81,5.45,5.61,5.71,6.17],"c4-3":[0.0,0.34,0.78,1.1,1.33,1.47,2.07,2.47,2.63,4.69,4.9,5.24,5.55,5.67,6.33,6.61,6.79,7.07,7.48,7.67,7.77,8.07,8.35,8.49],"c4-4":[0.0,0.34,0.71,0.85,1.15,1.39,1.59,3.02,3.38,3.52,4.02,4.17,4.74,4.96,5.25,5.36,5.75],"c4-5":[0.0,0.27,0.42,0.73,0.86,1.18,1.49,1.64],"c4-6":[0.0,0.26,0.37,0.74,1.47,1.64,1.92,2.23,2.35,3.66,4.12,4.41,4.52,4.72,5.03,5.84,6.34,6.79,7.09,7.22,7.54],"c4-7":[0.0,0.27,0.51,0.84,0.92,1.23,1.61,2.45,2.65,2.83,3.02,3.17,3.51,3.73,3.87,4.16,4.42,4.63,5.07,5.42],"c4-8":[0.0,0.3,0.72,0.84,1.18,1.8,2.04,2.17,2.47,2.94,3.81,4.02,4.14,4.66,4.92,5.33,6.07,6.28,6.43,6.84,7.0,7.3,7.45,7.78,7.98,8.17,8.44],"c4-9":[0.0,0.34,0.92,1.08,1.32,1.45,1.75,2.0,2.08,3.06,3.35,3.56,3.75,3.96,4.27,4.95,5.22,5.39,5.62,6.3,6.72,7.01,7.99,8.13,8.47,8.87,9.1,9.31,9.44],"recap-1":[0.0,0.38,1.07,1.3,1.54,1.97,2.18,2.36,2.77,3.19,3.42,3.7,3.81,3.91,4.3,5.11],"recap-2":[0.0,1.01,1.32,1.44,1.85,2.11,2.28,2.46,2.74,2.9,3.33,3.99],"recap-3":[0.0,0.41,1.28,1.46,1.76,1.9,2.22,2.48,2.61,4.03,4.2,4.42,5.28,5.48,5.74,5.86,6.28,6.44,7.21,7.42,7.54,7.8,7.89,8.0,8.38,9.2],"recap-4":[0.0,0.22,0.44,0.69,0.87,1.0,1.65,1.95,2.08,2.36,2.5,2.62,2.95,3.08,3.77,3.98,4.25,4.37,4.75,4.99,5.12,5.39,5.56,5.97,6.68,6.84,7.12,7.3,7.42,7.64,7.84,8.44,8.68,8.97,9.12,9.39,9.5,9.61,9.96,10.1,10.28,11.12,11.41,11.73,12.02,12.25,12.5,12.64,13.33],"recap-5":[0.0,0.3,0.57,0.67,0.94,1.25,1.56,1.68,2.02,2.22,2.39,2.84,3.83,4.02,4.12,4.41,4.66,4.75,5.04,5.83,6.03,6.38,6.62,6.84,7.15,7.48,7.61,7.75,8.67,9.02,9.22,9.47,9.62,10.14,10.87],"recap-6":[0.0,0.44,0.7,0.87,1.3,1.56,1.99,2.63,2.82,2.93,3.33,3.65,3.8,4.18,4.55,5.11],"recap-7":[0.0,0.28,1.09,1.33,1.45,1.67,1.97,2.3,2.6,3.17,3.44,4.31,4.47,4.67,4.78,4.99,5.33,5.76,6.48,6.68,6.87,7.66],"recap-8":[0.0,0.36,1.06,1.22,1.45,1.71,2.18,2.4,2.63,2.95,3.35,3.54,3.7,4.06,4.87,5.12,5.25,5.6,5.79,6.15,6.35,6.47,6.75,6.85,6.95,7.31,8.13],"recap-9":[0.0,0.31,0.65,0.77,1.02,1.29,1.62,1.75,2.04,2.31,2.51,2.59,3.83,4.04,4.25,4.34,4.54,4.82,5.74,5.9,6.11,6.34,6.56,6.71,7.17,7.38,7.58,7.87,8.06,9.33,9.72,10.01,10.33,10.6,10.81,11.08,11.26,11.84,12.16,12.59,13.28],"recap-10":[0.0,0.42,1.16,1.33,1.59,1.73,2.08,2.33,2.45,3.01,3.2,3.39,3.53,3.71,3.91,4.19,4.54,5.24,5.45,5.75,5.85,5.97,6.37,7.2],"recap-11":[0.0,0.3,0.58,0.69,0.95,1.23,1.65,1.88,2.15,2.55,3.39,3.59,3.85,4.18,4.49,4.87,4.98,5.12,5.42,5.63,6.64,6.83,7.11,7.28,7.74,8.02,8.15,8.93,9.15,9.62,9.8,10.09,10.22,10.59,10.89,11.26,12.34,13.1],"recap-12":[0.0,0.24,0.55,0.7,1.52,1.78,2.36,2.48,2.94,3.16,3.45,3.7,3.88,4.69]};
+var WORDS={"c1-1":[0.0,0.29,0.71,1.02,1.29,1.45,1.54,1.79,2.37,2.52,2.79,2.97,3.11,3.41,3.71,4.45,4.85,5.22,5.48],"c1-2":[0.0,0.28,0.42,0.59,0.79,0.91,1.29,1.5,2.17,2.5,2.69,3.01,3.15,3.42,3.54,3.65,4.55,4.78,5.07,5.18,5.32,5.75],"c1-3":[0.0,0.22,0.52,0.69,1.15,1.89,2.25,2.53,2.66,2.95,3.06,3.38,3.66,3.81,4.23,5.2,5.45,5.88,6.17,6.28,6.4,6.84,7.43,7.78,7.89,8.32],"c1-4":[0.0,0.34,0.49,0.71,2.0,2.46,2.75,2.84,3.55,3.79,3.95,4.2,4.34,4.56,5.6,5.94,6.06,6.44,6.69,7.08,7.7,7.84,8.15,8.28,8.38,8.63,9.97,10.33,10.52,11.7,12.1,12.31,12.46,12.92,13.08,13.27],"c1-5":[0.0,0.22,0.44,0.69,0.91,1.21,1.35,1.76,2.47,2.87,3.31,3.56,3.73,3.99],"c1-6":[0.0,0.28,0.57,0.7,0.8,1.42,1.56,1.66,2.62,2.8,3.2,3.42,3.7,3.91,4.38,4.59,4.76,5.08,5.36],"c1-7":[0.0,0.46,0.81,1.07,1.47,1.65,2.02,2.79,2.94,3.19,3.34,3.47,3.94,4.11,4.35,5.03,5.24,5.42,5.65,5.82,5.98,6.19,7.11,7.4,7.69,7.88,8.17,8.6,8.95,9.08,9.66,10.0,10.54],"c1-8":[0.0,0.46,0.7,0.92,1.23,1.38,1.8,1.99,2.8,3.15,3.47,3.58,3.7,3.84,3.91,4.14,4.87,5.04,5.33,5.62,5.9,6.25,6.36,6.76,7.31,7.57,8.1,8.56,8.67],"c1-9":[0.0,0.43,0.96,2.07,2.22,2.76,2.95,3.25,3.56,3.83,3.99,4.09,4.39,5.07,5.32,5.54,5.67],"c2-1":[0.0,0.34,0.61,1.0,1.29,1.59,2.01,2.18,3.11,3.29,3.48,3.98,4.35,4.69,5.03,5.34,5.61,5.71,6.01],"c2-2":[0.0,0.27,0.5,0.81,1.02,1.36,1.62,1.92,2.62,2.93,3.13,3.51,3.63,3.85,4.25,4.57],"c2-3":[0.0,0.35,0.46,1.45,1.94,2.16,2.6,2.71,3.48,3.68,3.99,4.41,5.76,5.91,6.21,6.37,6.49,6.61],"c2-4":[0.0,0.43,0.58,0.84,1.26,1.42,1.99,2.14,2.32,2.62,2.87,3.01,3.6,3.82,4.0,4.49],"c2-5":[0.0,0.22,0.58,0.8,0.91,1.2,1.32,1.41,1.9,2.88,3.23,3.34,3.7,3.99,4.08,5.13,5.36,5.7,6.01,6.13,6.3,6.58,7.05,7.37,7.51,7.86,8.12],"c2-6":[0.0,0.27,0.53,0.81,0.88],"c2-7":[0.0,0.23,0.44,0.58,0.79,0.99,1.31,1.59,1.74,2.16,2.33,2.45,2.86,2.96,3.05],"c2-8":[0.0,0.27,0.51,0.63,0.88,1.31,2.25,2.43,2.69,3.16,3.25,3.37,3.99,4.23,4.57,4.87,5.06,5.4],"c2-9":[0.0,0.49,0.86,1.15,1.39,1.5,1.59,1.72,2.12,2.37,2.5,3.18,3.38,3.69,3.87,4.26,4.54,4.66,4.99,5.27,6.17,6.38,6.72,7.27,7.49,7.69,8.17],"c2-10":[0.0,0.23,0.45,0.58,0.77,1.11,1.45],"c2-11":[0.0,0.37,0.51,0.6,0.91,1.2,1.43,1.67,1.86,2.06,2.59,2.74,2.91,3.03,3.32,3.5,4.33,4.57,4.92,5.05,5.18,5.46,5.71],"c2-12":[0.0,0.36,0.57,1.42,1.67,2.0,2.24,2.35,2.59,2.84,2.94,3.13,3.68,3.84,4.1,4.49,4.71,5.0,5.22,6.06,6.32,6.56,6.7,7.02,7.27,7.38],"c2-13":[0.0,0.22,0.84,1.23,1.35,1.82,2.32,2.63,2.81,3.01,3.68,3.92,4.34,4.52,4.66],"c2-14":[0.0,0.35,0.76,1.17,1.41,1.53,1.79,2.1,2.38,2.61,2.88,3.03,3.45,4.3,4.5,4.66,4.98,5.27,5.67,6.15],"c2-15":[0.0,0.41,0.92,1.28,1.51,2.37,2.53,2.81,3.08,3.42,3.84,4.24,4.49,5.6,5.83,5.98,6.26,6.55,6.68,7.04,8.96,9.2,9.4,9.53],"c3-1":[0.0,0.5,0.85,1.11,1.25,1.39,1.5,2.18,2.42,2.57,2.84,3.05,3.54,4.39,4.59,4.83,4.97,5.1,5.4,5.75],"c3-2":[0.0,0.3,0.59,1.37,1.65,1.95,2.19,2.33,2.48,2.88,3.05,3.65,3.81,4.0,4.14,4.52,4.82],"c3-3":[0.0,0.26,0.37,0.65,0.8,1.44,1.59,1.9,2.04,2.14,2.42,2.57,2.76,3.74,3.92,4.2,4.41,6.63,6.87,7.12,7.55,7.79,8.19],"c3-4":[0.0,0.23,0.45,0.67,0.89,1.16,1.25,1.36,1.76,2.44,2.76,2.89,3.23,3.41,3.52],"c3-5":[0.0,0.26,0.36,1.31,1.49,1.78,1.96,2.59,2.75,3.0,3.18,3.4,3.99,4.19,4.46,4.79,5.19,5.77,5.99,6.17,6.32,6.79,7.14],"c3-6":[0.0,0.34,0.52,0.87,1.04,1.21,2.04,2.43,2.71,3.02,3.26,3.58,3.9,4.1,4.41,4.6,4.68,5.56,5.75,6.04,6.33,6.47,6.77,6.91,7.27,7.74,7.89,8.37],"c3-7":[0.0,0.21,0.4,0.64,0.78,0.94,1.65,1.94,2.16,2.45,3.37,3.55,3.66,3.91,4.16,4.43,4.56,5.0,5.31,5.75,6.56,6.75,6.86,7.12,7.37,7.73,7.85,8.21,8.53,8.68],"c3-8":[0.0,0.21,0.4,0.67,1.14,2.6,2.91,3.23,3.31,3.41,3.79],"c3-9":[0.0,0.29,0.63,0.94,1.08,1.17,1.88,2.02,2.21,2.44,2.55,2.94,3.06,3.27,3.65,3.94,4.08,4.47,5.1,5.28,5.53,5.85,6.07,6.24],"c3-10":[0.0,0.29,1.07,1.28,1.87,2.21,2.47,2.53,2.88,2.97,3.27,3.45,4.66,4.87,5.13,5.32,5.68,6.56,6.78,7.36,7.58,7.87,8.05,9.43,9.67,9.88,10.01],"c4-1":[0.0,0.23,0.49,0.76,1.25,1.64,2.6,3.25,3.53,3.84,4.0,4.11,4.25,4.57,5.19,5.46,5.6,6.14,6.38,6.54],"c4-2":[0.0,0.44,0.64,0.88,1.26,2.59,2.76,2.96,3.25,3.54,3.67,3.95,4.25,4.38,4.81,5.45,5.61,5.71,6.17],"c4-3":[0.0,0.36,0.87,1.22,1.47,1.56,1.94,2.12,2.28,3.26,3.52,3.82,5.93,6.14,6.46,6.78,6.9,7.8,7.98,8.29,8.54,8.68,8.77,9.01,9.57,9.75,9.83,10.12,10.47,10.61],"c4-4":[0.0,0.27,0.6,0.73,1.03,1.29,1.52,3.32,3.65,3.85,4.45,4.6,5.49,5.76,6.06,6.21,6.73],"c4-5":[0.0,0.31,0.52,0.64,0.76,1.02,1.15,1.51,1.82,1.99],"c4-6":[0.0,0.33,0.51,0.99,2.02,2.19,2.48,2.82,2.95,4.47,5.08,5.38,5.49,5.7,6.05,7.0,7.62,8.12,8.45,8.6,8.96],"c4-7":[0.0,0.27,0.51,0.84,0.92,1.23,1.61,2.45,2.65,2.83,3.02,3.17,3.51,3.73,3.87,4.16,4.42,4.63,5.07,5.42],"c4-8":[0.0,0.28,0.44,0.66,0.85,1.08,1.51,2.31,2.54,2.67,3.0,3.47,3.74,3.96,4.79,4.99,5.12,5.62,5.78,6.12,6.33,6.82,7.45,7.66,7.8,8.27,8.45,8.73,8.88,9.22,9.44,9.75,10.05],"c4-9":[0.0,0.4,1.29,1.45,1.68,1.81,2.14,2.39,2.5,2.81,3.09,3.35,4.84,5.06,5.28,5.64,6.64,7.0,7.31,7.57,7.96,8.1,8.42,9.18,9.38,9.71,10.7,10.84,11.12,11.25,11.56,12.28,12.52,12.72,12.85],"recap-1":[0.0,0.38,1.07,1.3,1.54,1.97,2.18,2.36,2.77,3.19,3.42,3.7,3.81,3.91,4.3,5.11],"recap-2":[0.0,1.01,1.32,1.44,1.85,2.11,2.28,2.46,2.74,2.9,3.33,3.99],"recap-3":[0.0,0.38,1.2,1.36,1.61,1.73,2.04,2.32,2.48,3.66,3.85,4.18,5.07,5.26,5.5,5.63,5.99,6.14,6.84,7.05,7.15,7.43,7.52,7.64,8.1,8.96],"recap-4":[0.0,0.22,0.44,0.69,0.88,1.01,1.57,1.88,2.01,2.29,2.42,2.54,2.9,3.03,3.59,3.81,4.1,4.24,4.7,4.96,5.06,5.33,5.51,5.93,6.56,6.72,7.0,7.19,7.3,7.51,7.67,8.05,8.7,8.97,9.28,9.42,9.69,9.81,9.93,10.31,10.48,10.68,11.48,11.73,12.03,12.29,12.52,12.81,12.96,13.65],"recap-5":[0.0,0.3,0.57,0.67,0.94,1.25,1.56,1.68,2.02,2.22,2.39,2.84,3.83,4.02,4.12,4.41,4.66,4.75,5.04,5.83,6.03,6.38,6.62,6.84,7.15,7.48,7.61,7.75,8.67,9.02,9.22,9.47,9.62,10.14,10.87],"recap-6":[0.0,0.44,0.7,0.87,1.3,1.56,1.99,2.63,2.82,2.93,3.33,3.65,3.8,4.18,4.55,5.11],"recap-7":[0.0,0.28,1.09,1.33,1.45,1.67,1.97,2.3,2.6,3.17,3.44,4.31,4.47,4.67,4.78,4.99,5.33,5.76,6.48,6.68,6.87,7.66],"recap-8":[0.0,0.36,1.06,1.22,1.45,1.71,2.18,2.4,2.63,2.95,3.35,3.54,3.7,4.06,4.87,5.12,5.25,5.6,5.79,6.15,6.35,6.47,6.75,6.85,6.95,7.31,8.13],"recap-9":[0.0,0.31,0.65,0.77,1.02,1.29,1.62,1.75,2.04,2.31,2.51,2.59,3.83,4.04,4.25,4.34,4.54,4.82,5.74,5.9,6.11,6.34,6.56,6.71,7.17,7.38,7.58,7.87,8.06,9.33,9.72,10.01,10.33,10.6,10.81,11.08,11.26,11.84,12.16,12.59,13.28],"recap-10":[0.0,0.42,1.16,1.33,1.59,1.73,2.08,2.33,2.45,3.01,3.2,3.39,3.53,3.71,3.91,4.19,4.54,5.24,5.45,5.75,5.85,5.97,6.37,7.2],"recap-11":[0.0,0.31,0.64,0.76,0.99,1.22,1.62,1.89,2.18,2.58,3.33,3.53,3.8,4.14,4.47,4.85,4.96,5.1,5.39,5.6,6.61,6.77,7.02,7.2,7.73,8.01,8.14,8.97,9.2,9.58,9.73,9.98,10.1,10.43,10.68,10.99,12.16,12.91],"recap-12":[0.0,0.24,0.55,0.7,1.52,1.78,2.36,2.48,2.94,3.16,3.45,3.7,3.88,4.69]};
 /* Pauses: a short breath between lines, and a longer beat before the lines listed here ("clip-line"). */
 var BREATH=0.2,BEAT={"1-2":0.5,"1-3":0.5,"1-4":0.7,"1-5":0.45,"1-6":0.35,"1-7":0.6,"1-8":0.5,"1-9":0.7,"2-2":0.4,"2-3":0.6,"2-5":0.6,"2-6":0.35,"2-7":0.4,"2-8":0.35,"2-10":0.6,"2-11":0.35,"2-12":0.7,"2-14":0.6,"2-15":0.7,"3-2":0.6,"3-3":0.35,"3-4":0.45,"3-5":0.35,"3-6":0.6,"3-7":0.6,"3-8":0.5,"3-9":0.35,"3-10":0.8,"4-2":0.5,"4-3":0.6,"4-4":0.4,"4-5":0.45,"4-6":0.35,"4-7":0.5,"4-8":0.6,"4-9":0.8};
 CAPS=CAPS.map(function(cs,i){var t=0.35;return cs.map(function(c,k){if(k)t+=BEAT[(i+1)+"-"+(k+1)]||BREATH;var r=[t,t+LEN[i][k],c[2]];t=r[1];return r;});});
@@ -742,8 +745,8 @@ var ST=[],TOTAL=0;CHS.forEach(function(c){ST.push(TOTAL);TOTAL+=c.dur;});
 
 function chAt(g){for(var i=CHS.length-1;i>=0;i--){if(g>=ST[i])return i;}return 0;}
 var KEYS=[
- ["*Whose money* is it?","The firm's own: *business account*","Looked after for others: *client account*","£5,000 *towards Leo's fees*","Isn't it *Leo's money*?","Holding it *isn't owning it*","Before the bill: *client money*","*On account of costs*: paid up front","No bill yet. *Where does it go?*"],
- ["Before the bill: *client money*","Money that *isn't for fees*","£20,000 *for the seller*","Never his to keep: *client money*","Held for *both sides*","Leo is a *stakeholder*","Isn't that *a business word*?","Stakeholder: *holds it for both sides*","It isn't his: *client money*","Why be *so strict*?","Mixed money can be *spent or lost*","An *executor* carries out a will","Collect, pay, *pass on*","Looking after it for *somebody else?*","£80,000 from her aunt. *Where does it go?*"],
+ ["*Whose money* is it?","The firm's own: *business account*","Looked after for others: *client account*","£5,000 *towards Leo's fees*","Is it *Leo's money*?","Looking after it *isn't owning it*","Before the bill: *client money*","*On account of costs*: paid up front","No bill yet. *Where does it go?*"],
+ ["Before the bill: *client money*","Money that *isn't for fees*","£20,000 *for the seller*","Never his to keep: *client money*","Held for *both sides*","Leo is a *stakeholder*","You may know *another meaning*","Stakeholder: *holds it for both sides*","It isn't his: *client money*","Why be *so strict*?","Mixed money can be *spent or lost*","An *executor* carries out a will","Collect, pay, *pass on*","Looking after it for *somebody else?*","£80,000 from her aunt. *Where does it go?*"],
  ["What if *the bill comes first*?","Another client: *nothing up front*","Bill first, *then she pays*","From a client, so *client account*?","It pays the bill: *the firm's own money*","Not from a client. *Looked after for somebody.*","For fees: *what came first?*","And *Nadia's £5,000*?","Bill sent: *move that amount only*","Bill on Monday, paid on Friday. *Where does it go?*"],
  ["*Other people* need paying too","*Disbursements*: paid to somebody else","£450 for an expert, *not paid yet*","Waiting to be paid out: *client money*","What if it's *already paid*?","The firm paid *with its own money*","Paid back: *it's yours*","Has the firm *already paid*?","£300, *already paid* by the firm. *Where does it go?*"]];
 function capAt(i,lt){var cs=CAPS[i];for(var k=0;k<cs.length;k++){var c=cs[k];if(lt>=c[0]&&lt<=c[1])return {idx:k,txt:c[2],key:KEYS[i][k],a:Math.min(lin(lt,c[0],c[0]+0.25),1-lin(lt,c[1]-0.25,c[1]))};}return {idx:-1,txt:"",key:"",a:0};}
@@ -788,8 +791,13 @@ function ui(){
 var AU=new Audio();AU.preload="auto";
 AU.addEventListener("error",function(){if(!AU.getAttribute("src"))return;$("p-sound").hidden=false;if(!FULL)setFull(true);});
 AU.addEventListener("playing",function(){$("p-sound").hidden=true;});
+/* Playback speed changes the voice and the pictures together. Remembered in this browser. */
+var RATE=1,RATE_KEY="lesson-speed";
+function setRate(r){RATE=r;AU.defaultPlaybackRate=AU.playbackRate=r;$("p-speed").value=String(r);try{localStorage.setItem(RATE_KEY,String(r));}catch(e){}}
+(function(){var r=1;try{r=+localStorage.getItem(RATE_KEY);}catch(e){}setRate([0.75,1,1.25,1.5,1.75,2].indexOf(r)>=0?r:1);})();
+$("p-speed").onchange=function(){setRate(+this.value);};
 function speaking(){return !AU.paused&&!AU.ended&&!AU.error;}
-function sound(){var p=AU.play();if(p&&p.catch)p.catch(function(){});}
+function sound(){AU.playbackRate=RATE;var p=AU.play();if(p&&p.catch)p.catch(function(){});}
 function hush(){AU.pause();}
 function unload(){hush();AU.removeAttribute("src");V.lastCap="";}
 function narrate(){var i=chAt(V.g),lt=V.g-ST[i],c=capAt(i,lt),key=i+":"+c.idx;
@@ -804,7 +812,7 @@ function play(){if(V.atQ>=0)return;if(!V.started){V.started=true;V.g=0;}
   if(V.g>=TOTAL-0.01)V.g=0;
   V.playing=true;V.last=performance.now();if(AU.getAttribute("src")&&!AU.ended)sound();narrate();ui();cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(tick);}
 function stop(){V.playing=false;cancelAnimationFrame(V.raf);hush();ui();}
-function tick(now){if(!V.playing)return;var dt=Math.min(0.1,(now-V.last)/1000);V.last=now;
+function tick(now){if(!V.playing)return;var dt=Math.min(0.1,(now-V.last)/1000)*RATE;V.last=now;
   var i=chAt(V.g),end=ST[i]+CHS[i].dur,ng=holdFor(i,V.g,V.g+dt);
   if(ng>=end-0.001){
     if(!V.solved[i]){V.g=end-0.001;stop();openQ(i);paint();return;}
@@ -813,7 +821,7 @@ function tick(now){if(!V.playing)return;var dt=Math.min(0.1,(now-V.last)/1000);V
 /* Speak a recap line, then carry on by itself. Pause works here too. Carries on anyway if the sound cannot play. */
 function recap(n,then){var tok=V.tok,name="recap-"+n,w=WORDS[name],left=w[w.length-1]+4,done=false;
   function fin(){if(done||tok!==V.tok)return;done=true;clearInterval(timer);AU.onended=AU.onerror=null;V.line=0;unload();ui();then();}
-  var timer=setInterval(function(){if(tok!==V.tok){clearInterval(timer);return;}if(!V.held&&(left-=0.5)<=0)fin();},500);
+  var timer=setInterval(function(){if(tok!==V.tok){clearInterval(timer);return;}if(!V.held&&(left-=0.5*RATE)<=0)fin();},500);
   V.line=n;V.held=false;AU.onended=fin;AU.onerror=null;AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";sound();ui();}
 function hold(){V.held=!V.held;if(V.held)hush();else sound();ui();}
 function later(ms,f){var tok=V.tok;setTimeout(function(){if(tok===V.tok)f();},ms);}
@@ -826,7 +834,7 @@ var TASK=0,TRY=0,MISS=false;
 function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function btn(txt,cls,fnc){var b=el("button",cls,txt);b.onclick=fnc;return b;}
 var IDR=0;
-function idle(now){if(V.atQ<0)return;if(!V.held)IDLE+=Math.min(0.1,Math.max(0,(now-V.last)/1000));V.last=now;paint();IDR=requestAnimationFrame(idle);}
+function idle(now){if(V.atQ<0)return;if(!V.held)IDLE+=Math.min(0.1,Math.max(0,(now-V.last)/1000))*(V.line?RATE:1);V.last=now;paint();IDR=requestAnimationFrame(idle);}
 function wake(){cancelAnimationFrame(IDR);V.last=performance.now();IDR=requestAnimationFrame(idle);}
 /* how big the waiting money is, and where each account is */
 var SPOT={rx:180,ry:80,client:[200,625],firm:[655,1080],top:275};
@@ -894,13 +902,15 @@ size();
    DECK, REVIEW, FEEDBACK
    ===================================================================== */
 var CORE=[
- ["What must a firm do about client money and its own money?","Keep them separate. Client money normally goes in the client account, and the firm's own money goes in the business account."],
- ["What question helps you spot client money?","Is the firm looking after this money for somebody else? If it is, it's usually client money."],
- ["The client account holds £5,000 a client paid towards fees. What must the firm do before moving any of it to the business account?","Send the client a bill, or another written notice of the costs. It can then move that exact amount, as long as it holds enough of that client's money."],
- ["What is a disbursement?","A cost the firm pays to somebody else for the client's case, such as a court fee or an expert's fee."],
- ["A client sends money for an expert's fee. There is no bill yet, and the firm has not paid the expert. Is it client money?","Yes. The firm is looking after it until the expert is paid."],
- ["When a law firm holds a deposit as a stakeholder, what does that mean? Is it client money?","The firm is in the middle, holding the money for both sides until the sale goes through. Yes, it's client money."],
- ["Money arrives for a firm's fees. What should you check?","Which came first. If the money came before the bill, it's client money. If the bill came before the money, it's the firm's."]];
+ ["A law firm holds its own money, and also money it is looking after for other people. How must it keep the two?","Separately. Client money normally goes in the firm's client account. The firm's own money goes in its business account."],
+ ["Some money arrives at a law firm. What one question helps you decide whether it is client money?","Is the firm looking after this money for somebody else? If it is, it's usually client money."],
+ ["A client paid a law firm £5,000 towards its fees, and the money is in the firm's client account. What must the firm do before it can move any of it to its business account?","Send the client a bill, or another written notice of the costs. It can then move that exact amount, as long as it holds enough of that client's money."],
+ ["In a law firm's accounts, what is a disbursement? Give an example.","A cost the firm pays to somebody else for a client's case. Examples are a court fee, or a fee for an expert's report."],
+ ["A client sends her law firm £450 to pay for an expert's report. The firm has not paid the expert yet, and has not sent the client a bill. Is the £450 client money, and why?","Yes, it's client money. The firm is looking after it until the expert is paid."],
+ ["In a house sale, a law firm holds the buyer's deposit as a stakeholder. What does stakeholder mean here, and is the deposit client money?","It means the firm is in the middle, holding the deposit for both the buyer and the seller until the sale goes through. It's client money, because it isn't the firm's."],
+ ["A client pays money towards a law firm's own fees. What should you check first to decide whether it is client money?","Which came first, the payment or the firm's bill. If the payment came first, it's client money. If the bill came first, it's the firm's own money."]];
+/* Shown on every card, so it can be placed in a deck that covers the whole exam. */
+var TOPIC="Solicitors' Accounts: client money";
 var S={queue:[],log:[],shown:false,use:null};
 function show(id){["st-watch","st-cards","st-review","st-done"].forEach(function(k){$(k).hidden=(k!==id);});}
 function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i].className=i<n?"done":(i===n?"on":"");}}
@@ -951,7 +961,7 @@ function line(cls,text){var d=document.createElement("div");d.className=cls;d.te
 function renderCard(){if(!S.queue.length)return finish();var c=view(S.queue[0]);S.shown=false;
   $("rv-count").textContent=S.queue.length+" card"+(S.queue.length>1?"s":"")+" left";
   $("rv-card").className="fc"+(c.missed?" err":"");$("rv-card").innerHTML="";
-  line("tag",(c.missed?"Missed checkpoint":c.from)+(c.edited?" · edited by you":""));line("front",c.front);
+  line("tag",TOPIC+" · "+(c.missed?"Missed checkpoint":c.from)+(c.edited?" · edited by you":""));line("front",c.front);
   $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=false;}
 function reveal(){if(S.shown)return;S.shown=true;var id=S.queue[0];line("back",view(id).back);$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
   Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.querySelector(".iv").textContent=span(next(BANK[id],+b.dataset.g).wait);});}

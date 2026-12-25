@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Make the narration, with character timing, for every line in the lesson.
 
-Alice teaches. George, the second voice, asks what a beginner would be wondering.
-His lines are the ones that end in ",1]" in the CAPS table.
+Amounts are sent to the voice in words ("five thousand pounds"), because it read
+"£5,000" as dollars. tools/listen.py then checks what each recording really says.
 
 The captions are read from the lesson page, so the wording lives in one place.
 A caption is only sent again if its wording or the voice settings have changed.
@@ -22,17 +22,10 @@ from tts import MODEL_ID, VOICE_ID, VOICE_SETTINGS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "prototype" / "flk2-client-account.html"
 OUT = ROOT / "prototype" / "audio" / "lesson"
-GEORGE = "JBFqnCBsd6RMkjVDRZzb"  # a preset British voice
-GEORGE_SETTINGS = {"stability": 0.45, "similarity_boost": 0.75, "speed": 0.98}
 
 
 def captions():
-    """Yield (file name, text) for every spoken line."""
-    return [(name, text) for name, text, _ in lines()]
-
-
-def lines():
-    """Yield (file name, text, is second voice) for the CAPS and RECAP tables in the page."""
+    """Yield (file name, text) for the CAPS and RECAP tables in the page."""
     page = PAGE.read_text()
     block = re.search(r"var CAPS=\[\n(.*?)\]\];\n", page, re.S).group(1)
     clip, line = 1, 0
@@ -40,31 +33,55 @@ def lines():
         if row.startswith(" [["):
             line = 0
         line += 1
-        yield f"c{clip}-{line}", re.search(r'"(.*)"', row).group(1), bool(re.search(r'",1\]', row))
+        yield f"c{clip}-{line}", re.search(r'"(.*)"', row).group(1)
         if row.rstrip(",").endswith("]]"):
             clip += 1
     recaps = json.loads(re.search(r"var RECAP=(\[.*?\]);", page).group(1))
     for number, text in enumerate(recaps, 1):
-        yield f"recap-{number}", text, False
+        yield f"recap-{number}", text
+
+
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def in_words(n):
+    """A whole number below a million, in British English."""
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + (" " + ONES[n % 10] if n % 10 else "")
+    if n < 1000:
+        return ONES[n // 100] + " hundred" + (" and " + in_words(n % 100) if n % 100 else "")
+    rest = n % 1000
+    return in_words(n // 1000) + " thousand" + ((" and " if rest < 100 else " ") + in_words(rest) if rest else "")
+
+
+def say(word):
+    """How one word of a caption is spoken: £5,000 becomes five thousand pounds."""
+    return re.sub(r"£([\d,]*\d)", lambda m: in_words(int(m[1].replace(",", ""))) + " pounds", word)
+
+
+def spoken(text):
+    return " ".join(say(w) for w in text.split())
 
 
 def main():
     from check import require
     require(audio=False)
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, text, second in lines():
-        voice, settings = (GEORGE, GEORGE_SETTINGS) if second else (VOICE_ID, VOICE_SETTINGS)
-        wanted = {"status": "draft", "text": text, "voice_id": voice,
-                  "model_id": MODEL_ID, "voice_settings": settings}
+    for name, text in captions():
+        wanted = {"status": "draft", "text": text, "spoken": spoken(text), "voice_id": VOICE_ID,
+                  "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS}
         audio, timing = OUT / f"{name}.mp3", OUT / f"{name}.timing.json"
         if audio.exists() and timing.exists():
             old = json.loads(timing.read_text())
-            if all(old.get(k) == v for k, v in wanted.items()):
+            if all(old.get(k, old["text"] if k == "spoken" else None) == v for k, v in wanted.items()):
                 continue
         req = urllib.request.Request(
-            f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
-            data=json.dumps({"text": text, "model_id": MODEL_ID,
-                             "voice_settings": settings}).encode(),
+            f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps",
+            data=json.dumps({"text": spoken(text), "model_id": MODEL_ID,
+                             "voice_settings": VOICE_SETTINGS}).encode(),
             headers={"Content-Type": "application/json"},
         )
         try:
@@ -77,26 +94,32 @@ def main():
         timing.write_text(json.dumps(wanted, indent=1) + "\n")
         print(name, "saved")
     write_lengths()
-    spoken = {name for name, _ in captions()}
+    in_use = {name for name, _ in captions()}
     for old in OUT.iterdir():
-        if old.name.split(".")[0] not in spoken:
+        if old.name.split(".")[0] not in in_use | {"heard"}:
             print("No line uses", old.name)
 
 
-def word_starts(name):
-    """When each word of a line starts, and when the line ends, in seconds."""
+def word_starts(name, text):
+    """When each word of a caption starts, and when the line ends, in seconds."""
     align = json.loads((OUT / f"{name}.timing.json").read_text())["alignment"]
     chars, starts = align["characters"], align["character_start_times_seconds"]
-    words = [round(starts[i], 2) for i, c in enumerate(chars)
+    heard = [round(starts[i], 2) for i, c in enumerate(chars)
              if not c.isspace() and (i == 0 or chars[i - 1].isspace())]
+    words, at = [], 0
+    for word in text.split():
+        words.append(heard[at])
+        at += len(say(word).split())
+    if at != len(heard):
+        sys.exit(f"{name}: the timing does not match the words")
     return words, round(align["character_end_times_seconds"][-1], 2)
 
 
 def write_lengths():
     """Put the spoken timing in the page, so the pictures keep time with the voice."""
     clips, words = {}, {}
-    for name, _ in captions():
-        words[name], end = word_starts(name)
+    for name, text in captions():
+        words[name], end = word_starts(name, text)
         if name.startswith("c"):
             clips.setdefault(name.split("-")[0], []).append(end)
         else:

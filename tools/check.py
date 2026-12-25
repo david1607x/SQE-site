@@ -3,7 +3,8 @@
 
 Looks for: misspelt words, repeated words, em-dashes, rule numbers on screen or
 in the voice, recordings that do not match their caption, and captions with no
-row in citations.md. tools/narrate.py and tools/bundle.py stop if this fails.
+row in citations.md. It also checks that tools/listen.py has heard every recording
+and that each one says the right words, numbers and currency. tools/narrate.py and tools/bundle.py stop if this fails.
 
 Needs hunspell with British English: apt-get install hunspell hunspell-en-gb
 Names and legal terms that are correct go in tools/allowed-words.txt.
@@ -47,11 +48,13 @@ def spelling(texts):
                              capture_output=True, text=True, check=True)
     except (OSError, subprocess.CalledProcessError) as err:
         sys.exit(f"Spelling was not checked, so this stops here: {err}")
-    return sorted({w for w in run.stdout.split() if w not in allowed and not re.fullmatch(r"\d+px", w)})
+    return sorted({w for w in run.stdout.split() if w not in allowed and not re.fullmatch(r"\d+(px|x)", w)})
 
 
 def problems(audio=True):
     from narrate import captions
+    from listen import HEARD, compare, fingerprint
+    heard = json.loads(HEARD.read_text()) if HEARD.exists() else {}
     texts, lines = student_text(), list(captions())
     texts += [text for _, text in lines]
     out = [f"Unknown word: {w}" for w in spelling(texts)]
@@ -59,6 +62,8 @@ def problems(audio=True):
     for t in dict.fromkeys(texts):
         if re.search(r"\b(\w+) \1\b", t, re.I):
             out.append(f"Repeated word: {t}")
+        if re.search(r"[$\u20ac]\d|\bdollars?\b|\beuros?\b", t, re.I):
+            out.append(f"Wrong currency: {t}")
         if "\u2014" in t:
             out.append(f"Em-dash: {t}")
         if re.search(r"\brules? \d|\bAccounts Rules\b", t, re.I):
@@ -72,6 +77,10 @@ def problems(audio=True):
                 out.append(f"Not recorded: {name}")
             elif json.loads(timing.read_text())["text"] != text:
                 out.append(f"Recording does not match its caption: {name}")
+            elif heard.get(name, {}).get("sha256") != fingerprint(name):
+                out.append(f"Nobody has listened to this recording yet, run tools/listen.py: {name}")
+            elif not compare(text, heard[name]["heard"])[0]:
+                out.append(f"The voice says something else: {name}: {heard[name]['heard']}")
     return out
 
 
