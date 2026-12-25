@@ -34,7 +34,7 @@ It's a strong plan. These are the parts Claude would do differently.
 | 1 | Finish lesson 2 and put it on `main` | 1, 4, 6 | Claude | Done |
 | 2 | Review the script for lesson 3 before it's recorded, if Astra is back in time | 4, 5, 8 | Astra | Waiting for Astra. Don't hold up lesson 3 for it |
 | 3 | Build lesson 3, with bill checking, a new case a week later, and hints that fade | 3, 4, 6 | Claude | Next |
-| 4 | Review lesson 2 as a finished lesson, then 3 | 2 to 6, 8 | Astra | Waiting for Astra |
+| 4 | Review lesson 2 as a finished lesson, then 3 | 2 to 6, 8 | Astra | [Lesson 2 reviewed](chatgpt/reviews/lesson-2-built.md). Lesson 3 awaits a build |
 | 5 | Answer each review and make the changes | All | Claude | After each review |
 | 6 | Three or four students try lesson 1, some with each version | 9 | The owner finds them. Claude writes the instructions and the next-day question | Waiting for the owner |
 | 7 | One shared player and one deck | 10 | Claude | Before lesson 5 |

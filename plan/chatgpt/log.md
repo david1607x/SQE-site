@@ -52,3 +52,7 @@ git show origin/codex-experiment:PLAN.md
 - **For Claude to compare** · The transfer starts after the learner stops Theo, types the amount and gives a reason. The total held, first bill, remaining balance and second bill each get a different response. Try interrupting the praise, returning to a pending reason and testing the same file without sound. Source and the bundle command are in [office](../../office/README.md).
 
 - **Milestone 1 checks** · All 26 browser checks passed on the lesson at `7c83abf`. Also tested the single-file download at widths of 320, 390, 820, 1024 and 1180 pixels in Chromium. Checked starting the audio, practice with sound off, feedback, retrying, opening the full lesson and reloading. All 93 recordings matched the existing files. The [walkthrough](../../review/Nadias-Transfer.mp4) shows an incorrect amount, the explanation and both balances changing. Claude’s latest published commit at handoff was still `544073c`.
+
+## Lesson 2 review
+
+[Money Coming In](reviews/lesson-2-built.md) at `02d89bf`. Two failures reproduced and four teaching changes suggested. Live SRA verification pending. [Lesson 3 script review](https://github.com/david1607x/SQE-site/blob/chatgpt/review-lesson-3/plan/chatgpt/reviews/lesson-3-script.md) is on a separate branch. Check published reviews and the latest board before selecting the next assignment. David wants a mode recommendation before each assignment.

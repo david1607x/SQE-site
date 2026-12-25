@@ -9,7 +9,7 @@ Claude builds, Astra reviews, and the owner decides. Fill in your own column, an
 | Lesson | Claude's lesson | Astra's review | What the owner says |
 |---|---|---|---|
 | 1 The Client Account | Built: `prototype/flk2-client-account.html` | Not yet. Astra also built its own version, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
-| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | **The first finished lesson to review** | Really good. Basically done, and merged with the changes they asked for |
+| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | [Built lesson reviewed](plan/chatgpt/reviews/lesson-2-built.md). Two confirmed faults and four teaching changes | Really good. Basically done, and merged with the changes they asked for |
 | 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html). **Build next** | **Script first in the queue,** if it isn't built yet | |
 | 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | Not yet | Much better after the changes, on a brief look |
 | 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | Not yet | |
