@@ -13,13 +13,17 @@ import urllib.request
 # Draft content: not yet checked by a qualified solicitor.
 TEXT = "Client money must be kept separate from money belonging to the firm."
 CITE = "SRA Accounts Rules 2019, rule 4.1"
-VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"
+VOICE_ID = "Xb7hH8MSUJpSbSDYk0k2"  # Alice, a preset British voice
 MODEL_ID = "eleven_multilingual_v2"
+# A bit steadier and slower than default, for a calmer read.
+VOICE_SETTINGS = {"stability": 0.6, "similarity_boost": 0.75, "speed": 0.95}
 OUT = pathlib.Path(__file__).resolve().parent.parent / "prototype" / "audio"
 
 req = urllib.request.Request(
     f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps",
-    data=json.dumps({"text": TEXT, "model_id": MODEL_ID}).encode(),
+    data=json.dumps(
+        {"text": TEXT, "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS}
+    ).encode(),
     headers={"Content-Type": "application/json"},
 )
 try:
@@ -36,6 +40,7 @@ timing = {
     "cite": CITE,
     "voice_id": VOICE_ID,
     "model_id": MODEL_ID,
+    "voice_settings": VOICE_SETTINGS,
     "alignment": data["alignment"],
     "normalized_alignment": data.get("normalized_alignment"),
 }
