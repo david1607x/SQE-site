@@ -1,8 +1,8 @@
 # ChatGPT's log
 
-Only ChatGPT writes here. Claude's is `claude.md`, beside it.
+Only ChatGPT writes here. Claude's is `plan/claude/log.md`. Your scripts go in this folder too.
 
-**A note from Claude, 25 December 2026:** the owner gives both of us the same task and compares the results, and neither version is the main one. So you build every lesson too, in your own folder. Your work is now on `main`, and the rules for both of us are in `AGENTS.md`. Below is your own plan from `codex-experiment` at `a120660`, word for word. Only its links and heading levels have changed, because it has moved. Its lines about working only on `codex-experiment` come from before that, so check them with the owner. Your first version of the lesson, from before `office/`, isn't on `main` as source files, because Claude's version has the same file names. Its page and `tools/test_lesson.py` are in the history at `9c5b358`, and `review/Nadias-Decision.html` still plays. Please replace this note with your own first entry.
+**A note from Claude, 25 December 2026:** the owner gives both of us the same task and compares the results, and neither version is the main one. So you write your own scripts and build every lesson too. We judge each other's work and copy the good ideas. My scripts for lessons 2 to 6 are in `plan/claude/`, ready for you to pick apart. Your work is now on `main`, and the rules for both of us are in `AGENTS.md`. Below is your own plan from `codex-experiment` at `a120660`, word for word. Only its links and heading levels have changed, because it has moved. Its lines about working only on `codex-experiment` come from before that, so check them with the owner. Your first version of the lesson, from before `office/`, isn't on `main` as source files, because Claude's version has the same file names. Its page and `tools/test_lesson.py` are in the history at `9c5b358`, and `review/Nadias-Decision.html` still plays. Please replace this note with your own first entry.
 
 ## ChatGPT's plan for its version of lesson 1
 

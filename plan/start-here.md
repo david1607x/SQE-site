@@ -4,18 +4,22 @@ For a new chat, in Claude or ChatGPT, with no memory of this project. The owner 
 
 ## What "make lesson two" means
 
-Build it, all the way to a page the owner can open on their iPad. The script is already written: `plan/lesson-2-money-coming-in-script.html`. The same goes for lesson 3, 5 or 6. Asking for the lesson is the go-ahead for that script, so don't ask them to approve it first. They may not have read it, because they like their first look to teach them.
+The owner asks Claude and ChatGPT for the same lesson. Each writes its own script, the two are judged against each other, each borrows the other's best ideas, and each builds its own full version. `AGENTS.md` has the steps. The same goes for any other lesson.
 
-**The owner asks Claude and ChatGPT for the same lesson, and compares the two.** So build your own full version, whatever the other one has done. Finish it before you look at theirs. `AGENTS.md` has the details, and the board in `PLAN.md` shows how far each of you has got.
+1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-2` or `chatgpt/lesson-2`.
+2. **Your script.** If the board in `PLAN.md` shows you've already written it, use it. If not, write it, and push it.
+3. **Their script.** If there is one, on `main` or on their branch, compare it with yours. Write in your log which is better and why. Then improve yours with anything that works better in theirs.
+4. **Build it,** all the way to a page the owner can open on their iPad.
+5. **Their lesson.** If it exists, compare the two in the same way, and improve yours again.
 
-Run `git fetch`, make a branch from `main` named after you and the job (`claude/lesson-2` or `chatgpt/lesson-2`), and push it.
+Asking for the lesson is the go-ahead for all of this, so don't ask the owner to approve the script first. They may not have read it, because they like their first look to teach them. At the end, tell them briefly which version you think is better and why, and what you borrowed.
 
 ## Read these, and not much else
 
 1. `AGENTS.md`, which loads by itself.
 2. In `PLAN.md`: the board, "The owner's ideas and challenges" and "The lesson pattern".
-3. Your own log in `plan/log/`. Leave the other tool's log and its version of this lesson until yours is finished.
-4. The script for the lesson you're building.
+3. Both logs: `plan/claude/log.md` and `plan/chatgpt/log.md`.
+4. Your script for the lesson, and the other tool's.
 
 Don't read a whole lesson page. Each one is about 200 KB. Search for the part you need, using the map below.
 

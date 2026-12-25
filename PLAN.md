@@ -4,20 +4,20 @@ Claude and ChatGPT both keep this up to date. The rules for working together are
 
 ## The board
 
-Both tools build every lesson, and the owner compares them. Fill in your own column, and leave the last one for what the owner says.
+Both tools write and build every lesson, compare the two, and borrow each other's best ideas. Fill in your own column, and leave the last one for what the owner says.
 
-| Lesson | Script or outline | Claude's version | ChatGPT's version | What the owner says |
-|---|---|---|---|---|
-| 1 The Client Account | In the pages | Built: `prototype/flk2-client-account.html` | Built, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
-| 2 Money coming in | `plan/lesson-2-money-coming-in-script.html` | Not started. **Next** | Not started. **Next** | |
-| 3 Money going out | `plan/lesson-3-money-going-out-script.html` | Not started | Not started | |
-| 4 The Ledger | `plan/lesson-4-ledger-script.html` | Built: `prototype/flk2-ledger.html` | Not started | Of Claude's: much better after the changes, on a brief look |
-| 5 Bills and VAT | `plan/lesson-5-bills-and-vat-script.html` | Not started | Not started | |
-| 6 Paying other people | `plan/lesson-6-paying-other-people-script.html` | Not started | Not started | |
-| 7 to 10 | `plan/solicitors-accounts-lessons.html` | Outlines only | Outlines only | |
-| Introduction film | In the page | An experiment: `prototype/intro.html` | Planned, in its log | Likes parts of Claude's |
+| Lesson | Claude | ChatGPT | What the owner says |
+|---|---|---|---|
+| 1 The Client Account | Built: `prototype/flk2-client-account.html` | Built, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
+| 2 Money coming in | [Script](plan/claude/lesson-2-money-coming-in-script.html). **Build next** | **Script next** | |
+| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html) | Not started | |
+| 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | Not started | Of Claude's: much better after the changes, on a brief look |
+| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | Not started | |
+| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | Not started | |
+| 7 to 10 | Not started | Not started | |
+| Introduction film | An experiment: `prototype/intro.html` | Planned, in its log | Likes parts of Claude's |
 
-Claude wrote the scripts so far. They're a shared starting point, not Claude's property.
+All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude drafted that list, and either tool can suggest a better one.
 
 **Next:** lesson 2 from both, then lesson 3.
 
@@ -41,7 +41,8 @@ Added whenever the owner questions something or suggests something new. They app
 | 25 December 2026 | After a first playthrough, they don't want to watch the whole lesson again to spot what changed | A review copy lists every change and plays only those parts. Anything they didn't mention, they're happy with | Done for lesson 4 (`tools/review.js`, `plan/changes/ledger.json`) |
 | 25 December 2026 | A new chat should know where to pick up from "make lesson two" | Keep `plan/start-here.md` up to date, and use one chat for each lesson to save usage | Done |
 | 25 December 2026 | Claude and ChatGPT should work alongside each other, with neither as the main one, and see each other's work | One set of rules (`AGENTS.md`), one board, and a branch, a folder and a log each. `main` holds both versions | Done |
-| 25 December 2026 | Both tools are doing the exact same task, and the owner is comparing which does it better. It isn't one lesson each | Both build every lesson in full, in their own folders. Each finishes its own first version before looking at the other's | Done. The first setup got this wrong, and shared the lessons out |
+| 25 December 2026 | Both tools are doing the exact same task, and the owner is comparing which does it better. It isn't one lesson each | Both write and build every lesson in full, in their own folders | Done. The first setup got this wrong, and shared the lessons out |
+| 25 December 2026 | Each tool makes its own scripts, then they judge the two against each other. Copying is fine, because both should build on each other's good ideas | Write, compare, borrow, build, compare again. Each log says which version is better and why, and what was taken | Done. The second setup got this wrong too, with one shared script and no looking until the end |
 
 ## The lesson pattern
 
@@ -73,14 +74,6 @@ The states are for Claude's version of lesson 1. Use the same list for every les
 | 9 | It works in Safari on the owner's iPad | Needs the owner |
 | 10 | A solicitor has checked the law | Needs a solicitor. Labelled draft until then |
 
-## The scripts, for anybody reviewing them
-
-- **Lesson 2, Money coming in:** paying in promptly, splitting one payment that's part client money and part the firm's, and the few times client money can stay out. This is where the exceptions that lesson one mentions are taught.
-- **Lesson 3, Money going out:** the two main reasons money can leave, never spending more for a client than the firm holds for them, giving back what's left, and not acting as a bank. It ends with the £4,500 that opens lesson 4.
-- **Lesson 5, Bills and VAT:** sending a bill changes the client's page but not the bank. The VAT moves with the fee, and comes off with it too.
-- **Lesson 6, Paying other people:** two matching invoices, one in the client's name and one in the firm's. Both clients end up paying £720.
-- **Worth challenging:** is anything there too much for somebody with no bookkeeping, and is any wrong answer explained without saying why it's tempting?
-
 ## Later
 
 - Come back to the introduction film (`prototype/intro.html`). The owner likes parts of it. Its examples are now from across the SQE, but the lesson pages still don't link to it.
@@ -91,5 +84,5 @@ The states are for Claude's version of lesson 1. Use the same list for every les
 
 ## The logs
 
-- `plan/log/claude.md`: what Claude has done, what it took from ChatGPT's work, and what it would like checked.
-- `plan/log/chatgpt.md`: the same for ChatGPT. It starts with ChatGPT's own plan for its version of lesson 1.
+- `plan/claude/log.md`: what Claude has done, what it took from ChatGPT's work, and what it would like checked.
+- `plan/chatgpt/log.md`: the same for ChatGPT. It starts with ChatGPT's own plan for its version of lesson 1.
