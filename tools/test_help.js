@@ -102,6 +102,35 @@ test("help when somebody is stuck, and list cards", { concurrency: 3 }, async (t
       assert.deepEqual(page.errors, []);
     });
 
+    add("a second tab never loses the student's place, with captions on", async () => {
+      const page = await open({ rate: 4 });
+      const until = (secs) => page.waitForFunction((s) => { const [m, x] = document.querySelector("#p-time").textContent.split(" / ")[0].split(":"); return m * 60 + +x >= s; }, secs, { timeout: 45000 });
+      if (await page.innerText("#p-full") === "Captions off") await page.click("#p-full");
+      await page.click("#p-play");
+      await until(6);
+      await page.click("#p-play");
+      const kept = await saved(page);
+      assert.ok(kept.g > 5 && kept.captions, "the place and the captions were saved");
+      /* open it twice more, and leave each one without touching it */
+      for (let n = 0; n < 2; n++) {
+        const tab = await page.context().newPage();
+        await tab.goto(page.url(), { waitUntil: "domcontentloaded" });
+        await tab.waitForFunction(() => window.__vid);
+        assert.equal(await tab.isVisible("#p-kept"), true, "tab " + (n + 2) + " says the place was kept");
+        assert.deepEqual(await saved(page), kept, "opening a tab changes nothing");
+      }
+      /* the first tab gets further, and then a tab nobody has touched is hidden */
+      const [, idle] = page.context().pages();
+      await page.click("#p-play");
+      await until(12);
+      await page.click("#p-play");
+      const further = await saved(page);
+      assert.ok(further.g > kept.g, "the first tab got further");
+      await idle.evaluate(() => { Object.defineProperty(document, "hidden", { get: () => true }); document.dispatchEvent(new Event("visibilitychange")); });
+      assert.deepEqual(await saved(page), further, "a tab nobody has touched doesn't save its older place");
+      assert.deepEqual(page.errors, []);
+    });
+
     add("a list card with steps comes one at a time, and a set comes all at once", async () => {
       const page = await finished({}, L.lists);
       await page.click("#deck-open");

@@ -26,7 +26,7 @@ Write one file: `plan/chatgpt/reviews/scripts-5-to-10.md`. Give at most five poi
 
 ## Consultation 2: the finished course, before any student pays for it
 
-When the board in `PLAN.md` says that all ten lessons are built, go through them as a student would. Run them. Get things wrong on purpose. Do the flashcards. Try a phone and a tablet.
+When the board in `PLAN.md` says that all ten lessons and the chapter finish are built, go through them as a student would. The chapter finish is two full cases, a house purchase and an estate, with questions like the exam's. Run them. Get things wrong on purpose. Do the flashcards. Try a phone and a tablet.
 
 Write one file: `plan/chatgpt/reviews/finished-course.md`. Start with the ten changes that would make the biggest difference. After those, at most three for each lesson.
 

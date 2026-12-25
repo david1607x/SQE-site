@@ -10,7 +10,7 @@ Claude builds, Astra is consulted twice, and the owner decides. `AGENTS.md` has 
 
 1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-3`.
 2. **Look for reviews.** Astra's are in `plan/chatgpt/reviews/`, on `main` or on a branch that starts with `chatgpt/`. Answer any that haven't been answered in `plan/claude/answers/`, and make the changes you agree with. If there aren't any, carry on.
-3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. For lesson 3, both are done, and the script is ready to record.
+3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. For lesson 3, both are done, and the script is ready to record. For lessons 5 to 10, first make the changes from Astra's report, `plan/chatgpt/reviews/scripts-5-to-10.md` on the branch `chatgpt/consultation-1`. It's finished, and hasn't been answered yet.
 4. **The phases.** Look in `plan/ten-phases.md` for anything that belongs in this lesson.
 5. **Build it,** all the way to a page the owner can open on their iPad.
 

@@ -9,20 +9,21 @@ Claude builds, Astra is consulted twice, and the owner decides. Fill in your own
 | Lesson | Claude's lesson | Astra's review | What the owner says |
 |---|---|---|---|
 | 1 The Client Account | Built: `prototype/flk2-client-account.html` | In consultation 2. Astra also built its own version, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
-| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | In consultation 2 | Really good. Basically done, and merged with the changes they asked for |
+| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | Reviewed as built, and [all six points answered](plan/claude/answers/lesson-2-built.md). In consultation 2 | Really good. Basically done, and merged with the changes they asked for |
 | 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html), revised after the review. **Build next** | [Script reviewed](plan/chatgpt/reviews/lesson-3-script.md), and [all nine points answered](plan/claude/answers/lesson-3-script.md) | |
 | 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | In consultation 2 | Much better after the changes, on a brief look |
-| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | **In consultation 1** | |
-| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | **In consultation 1** | |
-| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | **In consultation 1** | |
-| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | **In consultation 1** | |
-| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | **In consultation 1** | |
-| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | **In consultation 1** | |
+| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | Consultation 1 done. **Claude's changes next** | |
+| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | Consultation 1 done. **Claude's changes next** | |
+| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | Consultation 1 done. **Claude's changes next** | |
+| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | Consultation 1 done. **Claude's changes next** | |
+| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | Consultation 1 done. **Claude's changes next** | |
+| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | Consultation 1 done. **Claude's changes next** | |
+| Chapter finish | Not written. Two full cases, a house purchase and an estate, with exam-style questions | In consultation 2 | |
 | Introduction film | An experiment: `prototype/intro.html` | Not yet | Likes parts of it |
 
 All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude drafted that list, and Astra can suggest a better one.
 
-**Next:** Claude builds lesson 3. Astra does consultation 1 in `plan/astra-brief.md`, on the scripts for lessons 5 to 10, before lesson 5 is recorded.
+**Next:** Claude builds lesson 3. Then it makes Astra's changes to the scripts for lessons 5 to 10, before lesson 5 is recorded. The report is `plan/chatgpt/reviews/scripts-5-to-10.md`, on the branch `chatgpt/consultation-1`. Astra is next needed for consultation 2.
 
 ## The owner's ideas and challenges
 
@@ -54,6 +55,7 @@ Added whenever the owner questions something or suggests something new. They app
 | 25 December 2026 | Write the script for every other lesson | All ten lessons are written before the rest are built, so one can set up another | Done. 7 to 10 are new. 3, 5 and 6 are revised to fit |
 | 25 December 2026 | Astra keeps running into its limit, and it's good at scrutinising. Could it review Claude's work instead? Put its ten phases into place, in order, and give it a way to know its job when it's back | Claude builds and Astra reviews. The phases are a checklist for every lesson | Done, in `AGENTS.md`, `plan/ten-phases.md` and `plan/astra-brief.md`. The owner agreed to it. The one side-by-side test left is the two versions of lesson 1, with real students |
 | 25 December 2026 | One review at a time uses up Astra's limit. Could it be a consultant that reads everything at once and says what it would change, so that Claude can make the changes in one go? And whether students learn the content, and the law, matter most | Two consultations: all the scripts before they're recorded, and the finished course. Between them, two checkers of Claude's own read each script, one for learning and one for the law | Done, in `AGENTS.md`, `plan/astra-brief.md`, `plan/learning-check.md` and `.claude/agents/`. Both checkers have been through lesson 3 |
+| 25 December 2026 | What share of SQE1 would somebody have covered after this chapter? And is the topic finished after ten lessons? | Roughly 3 to 5%, or 10 to 15 questions out of 340. That's an estimate from one training site, which gives accounts 6 to 9% of the second paper. The SRA counts accounts inside property and wills, and its exam site can't be opened from here. After the ten lessons, the chapter finish and a solicitor's check are left | Answered. The chapter finish wasn't in the ten phases or Astra's brief, and now it's in both. Check the share against the SRA's own table before it's used in any advert |
 
 ## The lesson pattern
 

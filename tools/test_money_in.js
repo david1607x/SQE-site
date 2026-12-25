@@ -46,7 +46,7 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
     await press(page, SPLIT);
     await amount(page, "500");
     await asked(page, "in the client account?");
-    await amount(page, "£1,800");
+    await amount(page, "£1,500");
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
     inOrder(await heard(page), await LINES(page));
     inOrder(await heard(page), ["c1-3", "recap-32", "recap-33", "recap-34", "c1-4", "recap-1", "c2-1", "recap-38", "recap-39", "recap-40", "c2-10", "recap-6", "c3-1", "recap-44", "recap-45", "recap-46", "c3-10", "recap-14", "c4-1", "recap-20", "recap-22", "recap-23", "recap-27", "recap-28", "c5-1", "c5-6"]);
@@ -80,8 +80,10 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
     await Promise.all([[["£350", 7], ["1,000", 8]], [["1350.00", 9], ["77", 10]]].map(async (wrongs) => {
       const page = await open({ rate: 4, device: phone });
       await page.evaluate(() => window.__vid.jump(1));
-      await amount(page, "lots");
-      assert.match(await page.innerText(".amt .hint"), /Type a number/);
+      for (const typo of ["lots", "6,50", "6£50", "1,00,000", "12.345"]) {
+        await amount(page, typo);
+        assert.match(await page.innerText(".amt .hint"), /Type a number.*full stop for pence/, typo);
+      }
       assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
       for (const [typed, why] of wrongs) {
         await amount(page, typed);
@@ -102,9 +104,9 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
 
   add("the last question: every wrong answer in all three steps is explained", async () => {
     await Promise.all([
-      { f2: [["2000", 24], ["800", 25]], f3: [["1500", 29], ["300", 30]] },
-      { f2: [["1500", 24], ["300", 25]], f3: [["2300", 31]] },
-      { f2: [["7", 26]], f3: [] },
+      { f2: [["2000", 24], ["800", 25]], f3: [["1800", 29], ["300", 30]] },
+      { f2: [["1500", 24], ["300", 25]], f3: [["2300", 31], ["800", 68]] },
+      { f2: [["1,800", 67], ["7", 26]], f3: [] },
     ].map(async (plan, n) => {
       const page = await open({ rate: 4, device: ipad });
       await page.evaluate(() => window.__vid.jump(3));
@@ -121,7 +123,7 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
       await amount(page, "500");
       await asked(page, "in the client account?");
       for (const [typed, why] of plan.f3) await wrong(typed, why);
-      await amount(page, "1800");
+      await amount(page, "1500");
       await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
       assert.deepEqual((await saved(page)).misses, n < 2 ? { q4: true, f2: true, f3: true } : { q4: true, f2: true });
       const deck = await saved(page, DECK);
@@ -234,7 +236,7 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
     await waitHeard(page, "recap-23");
     await back();
     await asked(page, "in the client account?");
-    await amount(page, "1800");
+    await amount(page, "1500");
     await waitHeard(page, "recap-28");
     await page.reload({ waitUntil: "domcontentloaded" });
     assert.equal(await page.isVisible("#deck-open"), true, "the flashcards are ready");
@@ -303,7 +305,7 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
       const moves = [bar, picture, picture, () => any("#p-play"), () => $("#screen").click(), () => any("#p-replay"), () => any("#chapters button"), () => any("#script button"),
         () => any(".chipb"), () => any(".chipb"), () => any(".chipb"), () => any(".chipb"),
         () => window.__vid.jump(Math.max(0, JSON.parse(localStorage.getItem(KEY)).solved.indexOf(false)), 3),
-        () => { const f = $(".amt"); if (f) { f.querySelector("input").value = ["650", "280", "500", "1800", "5"][Math.floor(rnd() * 5)]; f.requestSubmit(); } }];
+        () => { const f = $(".amt"); if (f) { f.querySelector("input").value = ["650", "280", "500", "1500", "5"][Math.floor(rnd() * 5)]; f.requestSubmit(); } }];
       for (let n = 0; n < 260; n++) {
         moves[Math.floor(rnd() * moves.length)]();
         await wait(40 + rnd() * 160);
