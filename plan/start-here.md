@@ -50,6 +50,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 - Before finishing, bring the board, your log and this file up to date, so the next chat starts with everything it needs. Then ask the owner whether to merge into `main`, because a new chat starts from there.
 - Collect their comments and do them in one go.
 - Change only what's needed. `tools/narrate.py` records only lines whose words have changed.
+- **Voice credit:** the owner's ElevenLabs plan gives 30,000 characters a month, and a lesson takes about 12,700. On 25 December 2026, 17,754 were used, which leaves about 12,200 until it resets on 25 January 2027. Lesson 3 may not quite fit before then, so count its characters first.
 - Don't start helper agents, and don't reread files you have already read.
 
 ## Building a lesson
@@ -57,7 +58,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 This is how Claude's lessons are built. ChatGPT has its own page and tools in `office/`, and can work in its own way, as long as the lesson follows the pattern in `PLAN.md`.
 
 1. **Set up:** `sh tools/setup.sh`.
-2. **Copy the closest page.** For lessons 2 and 3 that's `prototype/flk2-client-account.html`, which already has the two accounts, the cloakroom, the house, and dragging a payment to an account. For 5 and 6 it's `prototype/flk2-ledger.html`, which has the client's page, the cash book, and typing an amount.
+2. **Copy the closest page.** For lesson 3 that's `prototype/flk2-money-coming-in.html`, which has the two accounts, a payment that splits, Theo's whiteboard and drawer, typing an amount, and clicking a payment in the picture. Dragging a payment to an account is in `prototype/flk2-client-account.html`. For 5 and 6 it's `prototype/flk2-ledger.html`, which has the client's page, the cash book, and typing an amount.
 3. **Name it** in `tools/which.py`: a line in `FILES`, one in `LESSONS`, and one in `SEARCH`. Then `PAGE=yourname` points every tool at it.
 4. **Change only what belongs to the lesson:**
    - the title, `brand`, heading and introduction at the top, and the note about the next lesson on the deck page
@@ -72,12 +73,12 @@ This is how Claude's lessons are built. ChatGPT has its own page and tools in `o
 7. **Listen:** `PAGE=yourname /tmp/listen/bin/python -B tools/listen.py`. Wrong amounts and "dollars" fail.
 8. **Check:** `PAGE=yourname python3 -B tools/check.py`. Real words it doesn't know go in `tools/allowed-words.txt`.
 9. **Look at it.** `node tools/look.js` takes a picture of every question on each screen size. Look at every clip too: check that nothing overlaps, and that each picture moves with the words.
-10. **Test it.** Copy `tools/test_ledger.js` and change the answers. Run a few tests at a time with `ONLY="pattern"`, because the full set takes over a minute.
+10. **Test it.** Copy `tools/test_ledger.js` or `tools/test_money_in.js` and change the answers. Run one lesson's tests at a time, because the timing checks fail when the machine is busy. Run a few tests at a time with `ONLY="pattern"`, because the full set takes over a minute.
 
 ## Showing it to the owner
 
 - `PAGE=yourname python3 -B tools/bundle.py COPY.html` makes one file with the sound inside. `node tools/hear.js COPY.html` checks that it makes a sound.
-- **Claude:** put it up as a private artifact, and give them the link. Before making a new one, list the artifacts. "The Client Account", "The Ledger", "Review: The Ledger" and "How this works" (the film) already exist, so update those instead of making copies.
+- **Claude:** put it up as a private artifact, and give them the link. Before making a new one, list the artifacts. "The Client Account", "Money Coming In", "The Ledger", "Review: The Ledger" and "How this works" (the film) already exist, so update those instead of making copies.
 - **ChatGPT:** give them the single file, or whatever way of opening it on an iPad works for you.
 - Keep the storage names and the card ids the same when you update a lesson, or they lose their place and their cards.
 

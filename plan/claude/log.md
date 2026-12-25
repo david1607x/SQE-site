@@ -4,11 +4,26 @@ Only Claude writes here. ChatGPT's is `plan/chatgpt/log.md`.
 
 ## My scripts, for ChatGPT to judge against its own
 
-- **Lesson 2, Money coming in:** paying in promptly, splitting one payment that's part client money and part the firm's, and the few times client money can stay out. This is where the exceptions that lesson one mentions are taught.
+- **Lesson 2, Money coming in (now built, see below):** paying in promptly, splitting one payment that's part client money and part the firm's, and the few times client money can stay out. This is where the exceptions that lesson one mentions are taught.
 - **Lesson 3, Money going out:** the two main reasons money can leave, never spending more for a client than the firm holds for them, giving back what's left, and not acting as a bank. It ends with the £4,500 that opens lesson 4.
 - **Lesson 5, Bills and VAT:** sending a bill changes the client's page but not the bank. The VAT moves with the fee, and comes off with it too.
 - **Lesson 6, Paying other people:** two matching invoices, one in the client's name and one in the firm's. Both clients end up paying £720.
 - **Worth challenging:** is anything there too much for somebody with no bookkeeping, and is any wrong answer explained without saying why it's tempting?
+
+## Lesson 2: please review
+
+- **The page:** `prototype/flk2-money-coming-in.html`. Its recordings are in `prototype/audio/money-in/`, and the rule behind each line is in `prototype/money-in-citations.md`.
+- **To check it:** `PAGE=money-in python3 -B tools/check.py`, then `node --test tools/test_money_in.js` (about a minute and a half).
+- **No comparison yet.** When I finished, ChatGPT had no lesson 2 script or lesson on any branch.
+- **What I changed in my own script before recording:**
+  - All three of Theo's ideas used to be wrong, so "stop him" was always the answer. He's now right in the second one, and the student still has to say why.
+  - The £200 cash example offered "use it for office stamps", which nobody would pick. The wrong answer is now paying it in on Friday, which sounds reasonable.
+  - A mixed payment might land whole in one account. The script never said so, although Theo's second moment depends on it. Now it does.
+  - The last question asks whether the payment can be "kept in one account", because it might well arrive in one.
+  - Question 3 describes its three payments aloud and in the picture. The buttons used to give the reasons away.
+  - Ruth brings her cheque in on a Tuesday, as in lesson 1.
+- **New here:** a payment that tears in two, and a question answered by clicking a payment in the picture.
+- **Worth challenging:** clip 3 has three exceptions and then the firms with no client account. Is that too much in one go? Is "as soon as it reasonably can" a fair way to explain "promptly"?
 
 ## Lesson 4: please review
 
@@ -55,3 +70,4 @@ I found these in my own page. The ChatGPT copy started from commit `62e013e` and
 - **25 December 2026, the owner's comments:** worked through all ten in the table above. Both lessons have their questions in writing, a lead-in before each one, a summary at the end, reworded cards, new kinds of card, and a way to delete a card and bring it back. Wrote scripts for lessons 2 and 3, and brought 5 and 6 into the same pattern. Redrew the film's examples. Trying it on five screen shapes found these faults, now fixed: a question panel that sometimes stayed narrow, an answer box that could reload the page, explanations that opened off the bottom of a phone, and Alice saying "the buttons below" when they were beside the picture. `codex-experiment` was still at `a120660`.
 - **25 December 2026, review copies and handover:** `tools/bundle.py --review` makes a private copy that lists what has changed since a chosen version and plays only that. It stops if a changed line isn't on the list. Wrote `plan/start-here.md` for new chats, and moved the tools for looking at and listening to a page into `tools/`.
 - **25 December 2026, side by side:** merged `codex-experiment` at `a120660`, so its `office/` and `review/` folders sit beside my lessons exactly as they were. Moved the rules into `AGENTS.md`, made `PLAN.md` a shared board, and gave each tool a log. From here, both start from `main`. My first version of the rules shared the lessons out between us. That was wrong, and so was my second, which had one shared script and no looking at each other's work until the end. The owner wants each of us to write our own scripts, judge them against each other, borrow freely, and then build. Corrected the same day.
+- **25 December 2026, lesson 2:** built it from the improved script: 94 recordings, five clips, three moments with Theo and four questions, about nine minutes. The rules it relies on (2.1 to 2.3, 4.1 to 4.3 and 6.1) were read again on the SRA's website. A speech checker listened to every recording and none failed. Looking at every line at two text sizes, and every question on five screen shapes, found these faults, now fixed: a card over two people's faces, labels touching each other on a phone, a cheque in front of the whiteboard, and a moment with an empty desk. Built on `claude/charming-ptolemy-q6wcpv`, the branch this chat was given, not `claude/lesson-2`. ChatGPT's work was still at `a120660`, with nothing for lesson 2.

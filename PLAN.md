@@ -9,8 +9,8 @@ Both tools write and build every lesson, compare the two, and borrow each other'
 | Lesson | Claude | ChatGPT | What the owner says |
 |---|---|---|---|
 | 1 The Client Account | Built: `prototype/flk2-client-account.html` | Built, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
-| 2 Money coming in | [Script](plan/claude/lesson-2-money-coming-in-script.html). **Build next** | **Script next** | |
-| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html) | Not started | |
+| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | **Script next** | |
+| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html). **Build next** | Not started | |
 | 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | Not started | Of Claude's: much better after the changes, on a brief look |
 | 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | Not started | |
 | 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | Not started | |
@@ -19,7 +19,7 @@ Both tools write and build every lesson, compare the two, and borrow each other'
 
 All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude drafted that list, and either tool can suggest a better one.
 
-**Next:** lesson 2 from both, then lesson 3.
+**Next:** lesson 2 from ChatGPT, then compare the two. Lesson 3 from both.
 
 ## The owner's ideas and challenges
 
@@ -43,6 +43,7 @@ Added whenever the owner questions something or suggests something new. They app
 | 25 December 2026 | Claude and ChatGPT should work alongside each other, with neither as the main one, and see each other's work | One set of rules (`AGENTS.md`), one board, and a branch, a folder and a log each. `main` holds both versions | Done |
 | 25 December 2026 | Both tools are doing the exact same task, and the owner is comparing which does it better. It isn't one lesson each | Both write and build every lesson in full, in their own folders | Done. The first setup got this wrong, and shared the lessons out |
 | 25 December 2026 | Each tool makes its own scripts, then they judge the two against each other. Copying is fine, because both should build on each other's good ideas | Write, compare, borrow, build, compare again. Each log says which version is better and why, and what was taken | Done. The second setup got this wrong too, with one shared script and no looking until the end |
+| 25 December 2026 | Is there enough credit to make lesson 3 at the same time, or is one by one the real plan? | One lesson at a time, each in its own chat. A lesson uses about 12,700 characters of recorded voice, and the owner's plan allows 30,000 a month. Check what's left before recording, and get the words right first | Answered. The figures are in `plan/start-here.md` |
 
 ## The lesson pattern
 

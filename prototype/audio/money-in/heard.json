@@ -1,0 +1,378 @@
+{
+ "c1-1": {
+  "sha256": "3cf72fbb8ac20ec0e2c41f64f845d7e31c689a4583a50d8f5d9ea0f288967a04",
+  "heard": "When money arrives, a law firm asks whose it is. If it's client money, the next job is to put it somewhere safe."
+ },
+ "c1-2": {
+  "sha256": "591412fd48b742eb81d7f6e242c823bce4146bbb09d46e95229036d6f0b3efe0",
+  "heard": "Ruth is one of Leo's clients. This morning, she brings in a check for seven hundred pounds towards her fees. Leo hasn't sent her a bill yet, so it's client money."
+ },
+ "c1-3": {
+  "sha256": "07355725b625fc69a3d3a4f6921ad961e33522da8cd0341740d6bc9d5e14e5bf",
+  "heard": "I'm really busy this week. I'll keep the check in my drawer and pay everything in together on Friday."
+ },
+ "c1-4": {
+  "sha256": "4ae4d30892fe72a9ea3d5a15b8bf4e29404dea83412ea1162bef2f186b587a7b",
+  "heard": "It's like handing in your coat at a theatre. You expect it to go straight on the rail. You don't expect it to sit on the counter all evening where anybody could pick it up."
+ },
+ "c1-5": {
+  "sha256": "e61807fcc5a0d64c2f887878c70f560e72d40c538289288bcfc260408eccac39",
+  "heard": "The rules don't give a number of days. The word they use is promptly. So a firm should pay client money in as soon as it reasonably can."
+ },
+ "c1-6": {
+  "sha256": "12470f6109732a176b780559701a17c79de4fa37374fc50c582ce5802536698d",
+  "heard": "that goes for cash as well as cheques. And if client money lands in the business account by mistake, it has to be moved across promptly too."
+ },
+ "c1-7": {
+  "sha256": "62e123c49745bf3c3e133e8a5deb4b577368554466c3a62649ff24ea6174cce4",
+  "heard": "Your turn. A buyer sends Leo ten thousand pounds by bank transfer for the house they're buying. It lands in the firm's business account by mistake. What should happen next?"
+ },
+ "c2-1": {
+  "sha256": "70335604a7c03aedc78ba2c5351a4ed89f028a7458693375929be016ee6fbc85",
+  "heard": "So far, each payment has been one kind of money, but sometimes one payment is two kinds at once."
+ },
+ "c2-2": {
+  "sha256": "c20106ee5c55d2f687e9167e312c7ebb9b646caa8f141fbef8e842fe81eadd5b",
+  "heard": "This is Omar. Last month Leo sent him a bill for six hundred pounds, for work he'd already done. Now Omar wants Leo to do some more, so he sends one payment of one thousand five hundred pounds."
+ },
+ "c2-3": {
+  "sha256": "c719bcef9714fb262fbfd317b9b3bdb5ec56d9f3d3472b2ad73b315e8e93ad21",
+  "heard": "six hundred pounds of that pays the bill he's already had. The other nine hundred pounds is towards work that Leo hasn't billed yet."
+ },
+ "c2-4": {
+  "sha256": "122b42aec37e8c55b120d4466a9bfb6d9cadcb88b10d352bc0c303e03636f6ba",
+  "heard": "Most of it's client money, so does it all go in the client account?"
+ },
+ "c2-5": {
+  "sha256": "c6787ba571948f41e3a3166569003ae715c6d4ebb46b169661a5d23d36cb44af",
+  "heard": "No because six hundred pounds of it belongs to the firm, so take the two parts one at a time. For each one, ask what came first, the money or the bill."
+ },
+ "c2-6": {
+  "sha256": "128d19f9dcf2e5ff6635540d62d9348648ade0c7352ff420f8fe43e6ff694ac0",
+  "heard": "For the six hundred pounds, the bill came first. That part is the firm's own money, so it goes in the business account. For the nine hundred pounds, there's no bill yet. That part is client money, so it goes in the client account."
+ },
+ "c2-7": {
+  "sha256": "81f473d0f1d8e27744562e9acd59536777a60e21ddea5eb286ef152cf3be94fa",
+  "heard": "Say a friend hands you fifty pounds. Thirty pounds is what they owe you for dinner and twenty pounds is for you to buy their train ticket. The thirty pounds is yours, but you're only looking after the twenty pounds."
+ },
+ "c2-8": {
+  "sha256": "9b8a96ce6746ef38a7cfb24433aa2a98f13586d101ec7254ce3eb17636d0d10b",
+  "heard": "Lawyers call this a mixed payment. The whole lot might land in one account. If it does, the firm has to share it out promptly so that each part ends up in the right place."
+ },
+ "c2-9": {
+  "sha256": "df48a7f9ff9579c2f2385752f5f895462fff526bc84a7db35428af8f0ea8815a",
+  "heard": "Omar's whole one thousand five hundred pounds has landed in the client account. So I'll move the firm's six hundred pounds across to the business account today."
+ },
+ "c2-10": {
+  "sha256": "fc1353a48b1f1c1c8e3ad69cf0d4237e99c296159a7c712f4040653f37b2de15",
+  "heard": "Your turn, with a different firm. It has sent a client a bill for three hundred and fifty pounds. She sends one thousand pounds. That pays the bill, and the rest is towards work that hasn't been billed yet. How much of it belongs in the client account?"
+ },
+ "c3-1": {
+  "sha256": "f7a80dd5f3e519c0a2133148edd126fde94e62a552315f5b459a72648751a836",
+  "heard": "So client money goes into the client account and it goes in promptly, but there are a few exceptions."
+ },
+ "c3-2": {
+  "sha256": "07a9fe0435ed03656bdb055d16468ab84b20e66a300a95e7e9227a8dd3472791",
+  "heard": "The first is an agreement. A client and the firm can agree to keep the money somewhere else. It has to be in writing and it has to fit that client's own situation."
+ },
+ "c3-3": {
+  "sha256": "de89f60cffc8ad30d95ed41f89c865c3c362fe1d575aa34e2411b78f62639e14",
+  "heard": "Could we put that in the letter we send to every new client? Then, everybody's agreed to it."
+ },
+ "c3-4": {
+  "sha256": "1bb0676b975c839089164b0ffa6066c2856cff7347c0c91676f2c7b8b8599e8f",
+  "heard": "That wouldn't work. The agreement has to be about one client's circumstances. Aligning a standard letter is the same for everybody."
+ },
+ "c3-5": {
+  "sha256": "9bd1384a68bbd99bdec2891488459119573651204dc3cde38569dc825ef2b6fa",
+  "heard": "The second is legal aid. That's when the government helps to pay for somebody's legal case. The money comes from the legal aid agency. If it's for the firm's costs, it doesn't have to go through the client account."
+ },
+ "c3-6": {
+  "sha256": "b61a93671e76e5a79c79a652d5cb29fe5aa477bb1da070ce1bf11127862b0b57",
+  "heard": "The third is rarer. Sometimes the solicitor has a special job, such as looking after the money of somebody who can't manage it on their own. If the rules for that job say to keep the money somewhere else, the solicitor follows those rules."
+ },
+ "c3-7": {
+  "sha256": "ef50ff9a63a48b012db5e7da5e56ea177396e61171f1237ad0f0dd18981e77cf",
+  "heard": "And some firms may not need a client account at all. That's when the only client money they get is for their fees and for costs that the firm itself has to pay."
+ },
+ "c3-8": {
+  "sha256": "f5c6f611755208dabb54df9bc79392c769260e178ecead5b28ad81203e773bdb",
+  "heard": "But that firm has to tell its clients before any money arrives. They need to know where their money will be kept and how."
+ },
+ "c3-9": {
+  "sha256": "b79d93852ad3789e1477c49856871a12dce15686e7aa392e290644c3361f17c6",
+  "heard": "My friend works at a firm like that, and it hasn't told its clients yet. I'll message her now and say it can go on the bill when the work's finished."
+ },
+ "c3-10": {
+  "sha256": "dc709b1124012fe97e28ca0b4b4520875d2b92542b2f9ffa4548fa92f01517d9",
+  "heard": "Your turn. A firm has a client account and three payments arrive. The first is two thousand pounds towards a client's fees. The second is from the legal aid agency for the firm's costs. The third is a buyer's deposit for a house. Which one can stay out of the client account?"
+ },
+ "c4-1": {
+  "sha256": "5aaf37403b559553a702c09cb5063d2772eeb65215c6b5dd7f598b09bf1ad3a5",
+  "heard": "Let's put all of that together. It's Monday morning at Leo's firm, and three payments have come in."
+ },
+ "c4-2": {
+  "sha256": "6ac347db577c6cd03fce7ff0d7a99d8e2d2d44d7fcc159c6c21833c788f3bfdc",
+  "heard": "The first is two hundred and forty pounds, from a client who had a bill for two hundred and forty pounds last week. The bill came first, so this is the firm's own money. It goes in the business account."
+ },
+ "c4-3": {
+  "sha256": "e7bff2aa5506d86c1c2c1ddab1894d8fb9d92ca39bd6d69d2d5c44172d26f6e1",
+  "heard": "The second is a fifteen thousand pounds deposit for a house. Leo is holding it for the buyer and the seller, so it's client money and it goes in the client account."
+ },
+ "c4-4": {
+  "sha256": "be86bfde32e41345181a56d88084fe47e2bae7d85a9e9d37f05182107531f445",
+  "heard": "And the last one's for six hundred pounds. It pays a bill for two hundred and fifty pounds, and the rest is for next month's work. So that one gets split."
+ },
+ "c4-5": {
+  "sha256": "6899080991583322a5aa0c3ea024f68dc41d5b1ad0c46f53cc179b4206da4081",
+  "heard": "It does. Two hundred and fifty pounds goes in the business account and three hundred and fifty pounds goes in the client account. And all three are done before lunch, not left until Friday."
+ },
+ "c4-6": {
+  "sha256": "fc0226add2c40e8d3f14627876470542b68a4cfa6069c24aba740a92bbb86010",
+  "heard": "Last one, and there are three steps. A different firm has sent a client a bill for five hundred pounds. She sends one payment of two thousand three hundred pounds. Five hundred pounds pays that bill. One thousand five hundred pounds is towards work that hasn't been billed yet. And three hundred pounds is for a court fee that the firm hasn't paid yet. Can it all be kept in one account?"
+ },
+ "c5-1": {
+  "sha256": "e415dce4bd98b6f5906ce7d1e1405113847383ef4984825bbb56874d023faf77",
+  "heard": "That was the last question. Before the flashcards, here's a quick summary."
+ },
+ "c5-2": {
+  "sha256": "1551a8aa2ff891efa11457b1731c9f5ef7166ebd955736dec9f0f76ebfda8070",
+  "heard": "Client money goes into the client account promptly. It doesn't wait in a draw."
+ },
+ "c5-3": {
+  "sha256": "659dd9fd14c21833d143caeb1d6cc6dc1c305865256f79a18fbdca2a9fb2d88a",
+  "heard": "If one payment is part client money and part the firm's, split it. Each part goes in its own account."
+ },
+ "c5-4": {
+  "sha256": "a4d1de016f844f23dfedf8d36d5b6f352b870b4bfe61b041f2b90a7dadb3dd7c",
+  "heard": "Client money can stay out if the client has agreed to that in writing for their own situation. It can also stay out if it's a legal aid payment for the firm's costs or if a special job has its own rules."
+ },
+ "c5-5": {
+  "sha256": "cd7f2915f9cda3a8d76020728179120ad9d65d65ee6cf252c17207e82958c84e",
+  "heard": "and a firm that only holds money for its fees, and for costs it has to pay itself, may not need a client account. But it has to tell its clients first."
+ },
+ "c5-6": {
+  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
+  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+ },
+ "recap-1": {
+  "sha256": "3c19837f001a909f3df488d6e33d2cbcdaa933657dde86a5dc2a3bde30a6c01a",
+  "heard": "That's right. It's client money, so it has to be kept apart from the firm's own money. The firm moves it as soon as it spots the mistake."
+ },
+ "recap-2": {
+  "sha256": "91f3be916e3a8b2c99402ecd5a5fcefd90f24f58671e6b78b3390edbe36b2072",
+  "heard": "Writing it down doesn't keep it safe. While it's in the business account, it's mixed up with the firm's own money and it could be spent by mistake."
+ },
+ "recap-3": {
+  "sha256": "7fca152b4322b4b2bd8865c563b340d1f87102c24532b60c2a621e361f85cc5c",
+  "heard": "Let's check that with a new example. It's late on Monday afternoon and a client leaves two hundred pounds in cash for a court fee. The firm hasn't paid the court yet. What should the firm do with the cash?"
+ },
+ "recap-4": {
+  "sha256": "1aa3c611efd53a555fed7e2d8c0e625b20b69b4a9af293f514dfccc9317752ac",
+  "heard": "That's it. It's kept safe overnight and it goes into the client account as soon as the bank can take it."
+ },
+ "recap-5": {
+  "sha256": "0707471018158756c4e3e057c6686120fae2af3f7439ff207e805873290743c4",
+  "heard": "Locking it away is fine for one night, but the bank can take it on Tuesday morning. Friday is days later than it needs to be, and client money has to go in promptly."
+ },
+ "recap-6": {
+  "sha256": "ec0f491fd30fb5af98059ebcf8424c5027009d3f246d46b162ec84c0f635be83",
+  "heard": "That's right. Three hundred and fifty pounds pays the bill, so it's the firm's own money. The other six hundred and fifty pounds is client money."
+ },
+ "recap-7": {
+  "sha256": "4728232f4a3ebb8d2c1ff25fb93af87872df4a3a0cbb905730e26a5f4136720d",
+  "heard": "Three hundred and fifty pounds is the part that pays her bill, so it belongs to the firm. The client account gets the rest."
+ },
+ "recap-8": {
+  "sha256": "726258707f3a288dfbca49ffb69e9e50abf01367a097b850f9df7b2f65c19d78",
+  "heard": "That's the whole payment. But three hundred and fifty pounds of it pays a bill she's already had and that part is the firm's own money."
+ },
+ "recap-9": {
+  "sha256": "efc3467ce9824eec7457eca48de67eb2f28d8fbd09d06f29ab354d1e06afbc51",
+  "heard": "That adds the bill on. But the bill is paid out of the one thousand pounds, so take it away instead."
+ },
+ "recap-10": {
+  "sha256": "22930a00d625b6816817b75b2d25da5766565d00ad102a0223de21c86448e6a4",
+  "heard": "Start with the one thousand pounds she sent. Take away the three hundred and fifty pounds that pays her bill. What's left is client money."
+ },
+ "recap-11": {
+  "sha256": "8caf6d4bb2ac74c31c50a8a0a719794bf82aacaa7e724fe62640b77ce32b8eef",
+  "heard": "Let's check that with new figures. This time, the bill was for four hundred and twenty pounds and the client sends seven hundred pounds. The rest is towards work that hasn't been billed yet. How much belongs in the client account?"
+ },
+ "recap-12": {
+  "sha256": "fa85d5262588e6ababbe18ac2d1f966fd1ab58c626bb2bf88528fab554583562",
+  "heard": "That's it! Four hundred and twenty pounds pays the bill and two hundred and eighty pounds is client money."
+ },
+ "recap-13": {
+  "sha256": "0b747d971a3acb2d7757c8760b0438848150bc97bcc5f070288287b4ef6aca4a",
+  "heard": "The bill takes four hundred and twenty pounds of the seven hundred pounds. Take that away and what's left is client money."
+ },
+ "recap-14": {
+  "sha256": "da8b36f51611909e71aeecc60a182eeb68f98039b0fa864b7e7b710807ea20ce",
+  "heard": "That's right. Payments from the legal aid agency for the firm's costs are one of the exceptions."
+ },
+ "recap-15": {
+  "sha256": "733acd1bcd3d685dd6e8683977f514169b533b755e984b35d15326a312467bce",
+  "heard": "There's no bill yet, so this is client money. Being busy isn't one of the exceptions."
+ },
+ "recap-16": {
+  "sha256": "be5b5b02c27ae393d9e9deb3769764d5618c4f948c926185c91b230337bfe739",
+  "heard": "The firm is holding that for the buyer and the seller. Even if it's only for a week, it belongs in the client account."
+ },
+ "recap-17": {
+  "sha256": "84a3856389826fa7aae3e0e62204b9da57b1213b0ad5a56205080d2a530f04d6",
+  "heard": "Let's check that with a new example. A client is selling her business and fifty thousand pounds is about to come in for her. She and the firm agree, in writing, to keep it in a savings account in her own name. Can it stay out of the client account?"
+ },
+ "recap-18": {
+  "sha256": "06edcb3b068ce4ed64c194a1e397109df9064afdc66be6181f95a1c3298df38b",
+  "heard": "That's it. It's in writing and it's been agreed for her own situation."
+ },
+ "recap-19": {
+  "sha256": "c8c58d57929ad8262bbdbcbfe424c85a669c59663cef8676cabf95e265a50601",
+  "heard": "Client money usually has to go in, but a client and a firm can agree something different as long as it's in writing and fits that client's situation. This one does both."
+ },
+ "recap-20": {
+  "sha256": "b05d7d454a064b5aecb6cd7cefb38827408a46d093ce039eb9810618644131b9",
+  "heard": "That's right, some of it is the firm's own money and some of it is client money, so it's a mixed payment."
+ },
+ "recap-21": {
+  "sha256": "23601d138cf62fc7dc9421d9e3599fe0b4be41fea9ea43e1799acc37c8458c32",
+  "heard": "Most of it is client money. But five hundred pounds pays a bill she's already had, so that part is the firm's own money."
+ },
+ "recap-22": {
+  "sha256": "ea02527a56db5ef54800de04c256fa54b055f6b74ca0800a3e61264693d2f332",
+  "heard": "So how much of it goes in the business account?"
+ },
+ "recap-23": {
+  "sha256": "c10007ab202396d8830d2b668a367bbe27de031cb241b8ca5ed6b7f04a87ce96",
+  "heard": "That's right. Only the five hundred pounds pays a bill that's already been sent."
+ },
+ "recap-24": {
+  "sha256": "18250cb630601596394760a09c889878ed1ec7572069ddf804882b681d987274",
+  "heard": "The one thousand five hundred pounds is towards fees, but the firm hasn't billed that work yet. So for now, it's client money."
+ },
+ "recap-25": {
+  "sha256": "8d1757b7f38ce34fa4e2b65c4aa10b14ead75ac8640b670129ba2fdc5ef58571",
+  "heard": "The firm hasn't paid the court yet, so the three hundred pounds isn't the firm being paid back. It's money the firm is looking after."
+ },
+ "recap-26": {
+  "sha256": "38d64e1da818aafaa06f63c3254a144b573eb1110f153197d29177fb8e85d4d4",
+  "heard": "Look for the part that pays a bill she's already had. That's the only part that belongs to the firm."
+ },
+ "recap-27": {
+  "sha256": "47368b1c4a617943fcd67025334e3fdc6506c8fad5059312086205abcecc03ec",
+  "heard": "and how much goes in the client account."
+ },
+ "recap-28": {
+  "sha256": "d11d9020fa3cc8bd1236da18743f6ed4584ebaf3028035fc59dcc3ecd5c2785b",
+  "heard": "That's right. One thousand five hundred pounds towards fees and three hundred pounds for the court makes one thousand eight hundred pounds. Add the five hundred pounds and you're back to the two thousand three hundred pounds, she sent."
+ },
+ "recap-29": {
+  "sha256": "c5f61189eef886fb8b9dab3add9058b43b3dd6730eebbdd9fa3f7ae78a688aec",
+  "heard": "That leaves out the court fee. The firm hasn't paid it yet, so it's looking after that three hundred pounds as well."
+ },
+ "recap-30": {
+  "sha256": "a6319775c84bad3c9c829ad55943f550f97b343701b702d307d4c08269630921",
+  "heard": "That's only the court fee. The one thousand five hundred pounds hasn't been billed yet, so it's client money too."
+ },
+ "recap-31": {
+  "sha256": "c9ff506295cdc979770cf1b0ead7a949f6d4cc78e304fc3837b743b8d14e0ee2",
+  "heard": "Start with the two thousand three hundred pounds and take away the five hundred pounds that belongs to the firm."
+ },
+ "recap-32": {
+  "sha256": "32c8ecd72b87c11131e8596b967e73e979b545dd0a25d6fd16428a8c1e3a5e0f",
+  "heard": "Let's stop there. Ruth's cheque came in this morning and it's client money. Theo wants to keep it in his drawer until Friday because he's busy. Should he?"
+ },
+ "recap-33": {
+  "sha256": "3fff6393acb73b84b2a365d1c6e104127d868410a3766ea2bacedeb9316b30ce",
+  "heard": "Good call, but what's wrong with waiting until Friday?"
+ },
+ "recap-34": {
+  "sha256": "624117b8fcf60befdf5fd085c0980d82c883d27737a633549e69a087a5585b96",
+  "heard": "That's it. Ruth has trusted the firm to look after this money. It belongs in the client account and being busy isn't a reason to wait."
+ },
+ "recap-35": {
+  "sha256": "cf13afb0945f7fdc93f6a1378236432aa1c1addf90d6b9fbb5135ebda33b9415",
+  "heard": "Ruth has already given the firm the money to look after. Nobody has to ask her again before putting it somewhere safe."
+ },
+ "recap-36": {
+  "sha256": "8fcd7b08a80b9b307a3bed485a0239ae99ab9f7c6f102c28a8ecf51e0ce8795e",
+  "heard": "It would be just as wrong with seven pounds. The rule is the same for any amount."
+ },
+ "recap-37": {
+  "sha256": "8d31f0846e217b6732935db9d4e9efbc24e1c4fb3e593a35eead23532c83253e",
+  "heard": "It's only a few days, so it might sound harmless, but until it's paid in, Ruth's money is sitting in a drawer. It has to go into the client account promptly, so Theo needs stopping."
+ },
+ "recap-38": {
+  "sha256": "9066ba89b972879a3d5cf303b59b6047e3908b69475b003cd17392565f43167a",
+  "heard": "Let's stop there. All one thousand five hundred pounds of Omar's payment has landed in the client account. Theo wants to move six hundred pounds of it to the business account today. Should he?"
+ },
+ "recap-39": {
+  "sha256": "f13b6601a9944ea52e4bda1161bedc0c3b2c77239c2aa7100b45177cfc67577e",
+  "heard": "Yes, he's right. But why can't the six hundred pounds just stay where it is?"
+ },
+ "recap-40": {
+  "sha256": "3ec664612291b07bae0e52fddf848606a1ae05e33c28a4659b722ff95e91c3e9",
+  "heard": "That's it. Client money and the firm's money have to be kept separate and that works both ways. So, the six hundred pounds has to come out promptly."
+ },
+ "recap-41": {
+  "sha256": "56cbc90fa169fdd0d6542d668167358b55b4619bfc2db13ee827a49f88653f35",
+  "heard": "It did belong to Omar, until he used it to pay his bill. Now that part belongs to the firm."
+ },
+ "recap-42": {
+  "sha256": "eb072b92555f561050b726e3cc8a99b4e2a9ddeef68fde9c6e7d6214b6ea7cb5",
+  "heard": "the firm might well need it. But even if it didn't, the six hundred pounds couldn't stay there, because that account is for client money."
+ },
+ "recap-43": {
+  "sha256": "a8fe950f23b826b1903a0172e7647ca0414d2e852fa8f92f7b7f6a60be7bc5df",
+  "heard": "It might feel safer to leave it all in the client account, but that account is for client money, and six hundred pounds of this is the firm's own. It has to come out promptly, so Theo is right."
+ },
+ "recap-44": {
+  "sha256": "4d9b19df6d38a973082ab09188245dd4b38e81d3d2b46ede5e2c6dc9b9b6eed2",
+  "heard": "Let's stop there. A small firm keeps its clients' money without a client account. Theo is about to tell his friend that the firm can explain that later, on the bill. Should he send that message?"
+ },
+ "recap-45": {
+  "sha256": "00b6be79df29d65c19feb52afde62f5b3d7487140b2e6907f24ca828be37a499",
+  "heard": "Good call, but why is the bill too late?"
+ },
+ "recap-46": {
+  "sha256": "556e0421cdc0c529cb020877a9c8ae1dfeaf2492916259e847bf7e8a302e4f8a",
+  "heard": "That's it. A client should know where their money will be kept before they hand it over. By the time the bill arrives, the firm has had it for weeks."
+ },
+ "recap-47": {
+  "sha256": "f3ff060523aed165ddd32a06632e4057f2ee86597deedd7f7effac61e45af9e0",
+  "heard": "Most firms have one, but a firm whose only client money is for its fees and for costs it has to pay itself may not need one."
+ },
+ "recap-48": {
+  "sha256": "4ecf0c7b127e34927892cd30e6ff6743e1dfef4cffa519dab0feebde1844f76c",
+  "heard": "A bill can say other things too. The problem is the timing. It comes at the end."
+ },
+ "recap-49": {
+  "sha256": "03f95bd69e53843b25e88c749ae92cc6bc24bb6fc1b2f5becfcae033386303a3",
+  "heard": "The bill comes at the end, when the firm has already had the money for a while. The client has to be told in advance, so Theo needs stopping."
+ },
+ "recap-50": {
+  "sha256": "8445e8d967abf6df27d41ff31af060e6d667bba1ae72246fb5892ce8ea0ee6b6",
+  "heard": "Click the answer you choose."
+ },
+ "recap-51": {
+  "sha256": "e22a0943f377a645e1202da905193f9d0b1cec7299393a498e86e6cf06f5e026",
+  "heard": "Have another go!"
+ },
+ "recap-52": {
+  "sha256": "5402451f2b0fff9c465e3ce0692ec6d242e09558f21be9271101797d2f4e1a9c",
+  "heard": "Would you stop him or let him? Click one of the buttons."
+ },
+ "recap-53": {
+  "sha256": "0d9501d1910ea9f0b321dc5fd51e807c87c5b9d02546612190c9edfc03c0ac59",
+  "heard": "Choose the right reason."
+ },
+ "recap-54": {
+  "sha256": "ac211ebbd8570046008199e39c3fc9d9a75217d7e31795c657c74be30db1d7b4",
+  "heard": "Type the amount in the box."
+ },
+ "recap-55": {
+  "sha256": "26f5aa21d9c02e98e4522e01f466e37f991710c0cc28d5ca9de6999332dbf5a8",
+  "heard": "Click a payment in the picture or one of the buttons."
+ }
+}
