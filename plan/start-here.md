@@ -6,7 +6,7 @@ For a new chat, in Claude or ChatGPT, with no memory of this project. The owner 
 
 The owner asks Claude and ChatGPT for the same lesson. Each writes its own script, the two are judged against each other, each borrows the other's best ideas, and each builds its own full version. `AGENTS.md` has the steps. The same goes for any other lesson.
 
-1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-2` or `chatgpt/lesson-2`.
+1. Run `git fetch`. Claude has a script for all ten lessons, in `plan/claude/`. Make a branch from `main` named after you and the job, such as `claude/lesson-2` or `chatgpt/lesson-2`.
 2. **Your script.** If the board in `PLAN.md` shows you've already written it, use it. If not, write it, and push it.
 3. **Their script.** If there is one, on `main` or on their branch, compare it with yours. Write in your log which is better and why. Then improve yours with anything that works better in theirs.
 4. **Build it,** all the way to a page the owner can open on their iPad.
@@ -30,9 +30,11 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 - **Questions come as a surprise,** so nothing on the bar shows where they are. Each one is led into, set out in full in writing, and says whether to click, drag or type.
 - **Every wrong answer gets its own explanation.** No open questions, and nobody marks their own answer.
 - **No skipping ahead** the first time. No "Next" buttons in a lesson.
+- **Nobody is assumed to be a man.** Flashcards say "they" and "the client". Men and women in the stories are fine.
+- **Nobody gets stuck.** How that works is number 4 in the lesson pattern in `PLAN.md`.
 - **Students never see rule numbers.** They go in the citations file.
 - **British spelling,** and a British way of putting things. Nothing condescending.
-- **Names in use:** Leo (the solicitor), Theo (the trainee), Nadia, Omar, Ruth, Grace and Ben. The owner turned down Sam and Priya.
+- **Names in use:** Leo (the solicitor), Theo (the trainee), Nadia, Omar, Ruth, Grace and Ben. The scripts add Helen (a partner, and in charge of the accounts rules) from lesson 3, and Arthur in lesson 10. The owner hasn't seen those two yet. They turned down Sam and Priya.
 - **Voices:** Alice teaches. Theo is Ned. Both are set in `tools/`. Recording costs the owner money, so record only lines that are new or changed.
 
 ## Working with the owner
@@ -50,7 +52,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 - Before finishing, bring the board, your log and this file up to date, so the next chat starts with everything it needs. Then ask the owner whether to merge into `main`, because a new chat starts from there.
 - Collect their comments and do them in one go.
 - Change only what's needed. `tools/narrate.py` records only lines whose words have changed.
-- **Voice credit:** the owner's ElevenLabs plan gives 30,000 characters a month, and a lesson takes about 12,700. On 25 December 2026, 17,754 were used, which leaves about 12,200 until it resets on 25 January 2027. Lesson 3 may not quite fit before then, so count its characters first.
+- **Voice credit:** the owner's ElevenLabs plan gives 30,000 characters a month, and a lesson takes about 12,700. On 25 December 2026, 18,236 were used, which leaves about 11,760 until it resets on 25 January 2027. The lesson 3 script needs about 10,970, so it should just fit, with little left for second takes. Each script says how much it needs. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
 - Don't start helper agents, and don't reread files you have already read.
 
 ## Building a lesson
@@ -66,14 +68,16 @@ This is how Claude's lessons are built. ChatGPT has its own page and tools in `o
    - `CAPS` (every spoken line), `RECAP` (answers and explanations), `KEYS` (short captions), `CHS` (clip titles)
    - `QS` (questions), `BEAT` (pauses), `TIP` (which line says "click" or "drag"), `SOUNDS`, `COVER`
    - `POINTS`, `CORE`, `EXTRA` and `TOPIC` (flashcards), and the three storage names that start with `flk2-`
+   - for the help: `work` on each question (the recording that works it through), `TIP.how` and `TIP.later` (the two shared lines), and `pose` (the picture while it's worked through)
+   - in `CORE`, the fourth item is the clip a card comes from. A fifth, `"set"` or `"steps"`, makes it a list, with one item on each line of the answer
 
    The player is shared. `tools/check.py` fails if a shared function differs between lessons, so fix it in every page.
 5. **Write the citations file** beside the page: one row for each spoken line, with the words matching exactly.
-6. **Record:** `PAGE=yourname python3 -B tools/narrate.py`. In Claude's environment the key is added on the way out, so no file or command holds it. Never ask for it in chat, and never print it. If your environment has no key, build everything else and leave the recording for one that has.
+6. **Record:** `PAGE=yourname python3 -B tools/narrate.py`. It doesn't pay twice. A line that another lesson already has is copied. A line that's the end of another one is cut out of it, which is how the `work` lines are made: they're the right answer without "That's right". In Claude's environment the key is added on the way out, so no file or command holds it. Never ask for it in chat, and never print it. If your environment has no key, build everything else and leave the recording for one that has.
 7. **Listen:** `PAGE=yourname /tmp/listen/bin/python -B tools/listen.py`. Wrong amounts and "dollars" fail.
 8. **Check:** `PAGE=yourname python3 -B tools/check.py`. Real words it doesn't know go in `tools/allowed-words.txt`.
 9. **Look at it.** `node tools/look.js` takes a picture of every question on each screen size. Look at every clip too: check that nothing overlaps, and that each picture moves with the words.
-10. **Test it.** Copy `tools/test_ledger.js` or `tools/test_money_in.js` and change the answers. Run one lesson's tests at a time, because the timing checks fail when the machine is busy. Run a few tests at a time with `ONLY="pattern"`, because the full set takes over a minute.
+10. **Test it.** Copy `tools/test_ledger.js` or `tools/test_money_in.js` and change the answers. Add the lesson to `tools/test_help.js`, which checks that nobody can get stuck. Run one lesson's tests at a time, because the timing checks fail when the machine is busy. Run a few tests at a time with `ONLY="pattern"`, because the full set takes over a minute.
 
 ## Showing it to the owner
 

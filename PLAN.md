@@ -9,17 +9,20 @@ Both tools write and build every lesson, compare the two, and borrow each other'
 | Lesson | Claude | ChatGPT | What the owner says |
 |---|---|---|---|
 | 1 The Client Account | Built: `prototype/flk2-client-account.html` | Built, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
-| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | **Script next** | |
-| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html). **Build next** | Not started | |
+| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | **Script next** | Of Claude's: really good. Basically done, once the changes in the last five rows below are in |
+| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html), revised. **Build next** | Not started | |
 | 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | Not started | Of Claude's: much better after the changes, on a brief look |
-| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | Not started | |
-| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | Not started | |
-| 7 to 10 | Not started | Not started | |
+| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html), revised | Not started | |
+| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html), revised | Not started | |
+| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | Not started | |
+| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | Not started | |
+| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | Not started | |
+| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | Not started | |
 | Introduction film | An experiment: `prototype/intro.html` | Planned, in its log | Likes parts of Claude's |
 
 All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude drafted that list, and either tool can suggest a better one.
 
-**Next:** lesson 2 from ChatGPT, then compare the two. Lesson 3 from both.
+**Next:** lesson 3 from Claude. Lesson 2 from ChatGPT, then compare the two.
 
 ## The owner's ideas and challenges
 
@@ -44,19 +47,26 @@ Added whenever the owner questions something or suggests something new. They app
 | 25 December 2026 | Both tools are doing the exact same task, and the owner is comparing which does it better. It isn't one lesson each | Both write and build every lesson in full, in their own folders | Done. The first setup got this wrong, and shared the lessons out |
 | 25 December 2026 | Each tool makes its own scripts, then they judge the two against each other. Copying is fine, because both should build on each other's good ideas | Write, compare, borrow, build, compare again. Each log says which version is better and why, and what was taken | Done. The second setup got this wrong too, with one shared script and no looking until the end |
 | 25 December 2026 | Is there enough credit to make lesson 3 at the same time, or is one by one the real plan? | One lesson at a time, each in its own chat. A lesson uses about 12,700 characters of recorded voice, and the owner's plan allows 30,000 a month. Check what's left before recording, and get the words right first | Answered. The figures are in `plan/start-here.md` |
+| 25 December 2026 | What if somebody keeps getting questions wrong? Are we assuming they'll get it in the end? | A way through for somebody who's stuck, in every lesson. See number 4 in the pattern below | Done in lessons 1, 2 and 4, and tested by `tools/test_help.js`. It's in every script |
+| 25 December 2026 | Don't refer to solicitors as men all the time, especially in the flashcards | Cards say "they" and "the client". Stories can have men and women in them, and Helen is a partner at Leo's firm | Done in the three decks and all the script decks. Helen first appears in lesson 3 |
+| 25 December 2026 | Use list flashcards, both all at once and one by one | A list with an order is recalled one step at a time. A list without one is recalled all at once. The student can swap | Done. Seven list cards in the three decks, and at least two in every script from lesson 3 on |
+| 25 December 2026 | Everything has to tie together. A lesson refers to an earlier or a later one where it needs to, and the voice and pictures change to suit | Refer to other lessons by what they were about, never by number. Each script says what it looks back to, and what it leads into | Done. Nine lines were recorded for this in lessons 1, 2 and 4 |
+| 25 December 2026 | Write the script for every other lesson | All ten lessons are written before the rest are built, so one can set up another | Done. 7 to 10 are new. 3, 5 and 6 are revised to fit |
 
 ## The lesson pattern
 
 What every lesson needs, built or scripted. It comes from the comments above.
 
-1. **It belongs to the course.** It uses what the lessons before it taught, the people and their money carry on, and it never says "lesson 4" out loud. An idea such as the cloakroom comes back only where it explains something.
+1. **It belongs to the course.** It uses what the lessons before it taught, and the people and their money carry on. It points back to the lessons it needs, and says what's next. It refers to them by what they were about, never by number. An idea such as the cloakroom comes back only where it explains something.
 2. **The story stops before a question.** Alice says "Let's stop there", tells the student what's happening and what somebody is about to do, then asks. The panel appears as she starts.
 3. **The question works with the sound off.** The whole situation, the exact question and what to do ("Click Yes or No") are in writing beside the picture. Nothing covers the picture.
-4. **Every wrong answer has its own explanation,** then another go, then a new example with new facts.
+4. **Every wrong answer has its own explanation,** then another go, then a new example with new facts. **Nobody gets stuck.** After two wrong answers, the student can be shown how, or watch that part again. After three, Alice works it through with them. Anything they got wrong twice comes back at the end, with a button to watch that part and try again.
 5. **It ends with a summary** of three or four sentences, each over a picture from the lesson.
 6. **Every flashcard makes sense alone,** in a deck that mixes subjects. It names the record, the account or the person it's asking about, and shows its subject and lesson above the question.
-7. **The kind of card fits the point.** A plain question by default. A blank for a fixed term or a fixed amount. A covered picture only where the layout is the thing to learn.
-8. **The student controls the deck:** edit, delete, undo, bring back, and a count that moves with every card.
+7. **The kind of card fits the point.** A plain question by default. A blank for a fixed term or a fixed amount. A covered picture only where the layout is the thing to learn. A list one step at a time if the order matters, and all at once if it doesn't. No card assumes that a solicitor or a client is a man or a woman.
+8. **The student controls the deck:** edit, delete, undo, bring back, and a count that moves with every card. A card that keeps coming back rests until the next day, and every card can take them to the part of the lesson it came from.
+9. **Theo is sometimes right.** If the answer is always "stop him", nobody has to think. Don't let it settle into a pattern either.
+10. **Something old turns up when nobody expects it.** The last question needs a point from an earlier lesson. In some new examples, one fact changes and so does the answer. From lesson 3 on, each script has two new cases for the deck to bring back about a week later. The deck can't hold a card back like that yet, so it's a job for the lesson 3 build.
 
 ## What "done" means for a lesson
 
