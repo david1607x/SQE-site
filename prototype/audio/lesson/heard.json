@@ -370,5 +370,29 @@
  "recap-46": {
   "sha256": "0d9501d1910ea9f0b321dc5fd51e807c87c5b9d02546612190c9edfc03c0ac59",
   "heard": "Choose the right reason."
+ },
+ "recap-47": {
+  "sha256": "45b09c51746d15adf7adb0f5d210937ef322db61691d9d6f38cd788d6120470a",
+  "heard": "Now it's next month. Leo has sent Ruth a bill for four hundred pounds for the work he's done so far. How much of her seven hundred pounds can Theo move to the business account?"
+ },
+ "recap-48": {
+  "sha256": "996d65cede20bf1d210466cf3c21dc8a92c9193e558a64d6f490ef12ed9e7d7c",
+  "heard": "That's right, the bill is for four hundred pounds, so four hundred pounds can move. The other three hundred pounds stays in the client account because the firm is still looking after it for Ruth."
+ },
+ "recap-49": {
+  "sha256": "674c5928ec04070c66eaaa2c2bcd9b6b40a1d06784d29874cb6276dc88151287",
+  "heard": "Seven hundred pounds is all of Ruth's money, but Leo has only billed her for four hundred pounds. The firm is still looking after the rest so it can't take everything."
+ },
+ "recap-50": {
+  "sha256": "f36c35052c439f885100a74b7afb4222225fe61a2e73d593d56f2fbdc0177c17",
+  "heard": "Three hundred pounds is the part that has to stay because the firm is still looking after it for Ruth. The part that can move is the amount on her bill."
+ },
+ "recap-51": {
+  "sha256": "764dd3d697279d186e6555d56de39cb43b89ef9f80b58ec64cfabcec95fa4072",
+  "heard": "Look at Ruth's bill. The firm can't take more than the amount on it. But now that the bill has been sent, it can take that amount in full."
+ },
+ "recap-52": {
+  "sha256": "ac211ebbd8570046008199e39c3fc9d9a75217d7e31795c657c74be30db1d7b4",
+  "heard": "Type the amount in the box."
  }
 }

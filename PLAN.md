@@ -1,6 +1,6 @@
 # The Client Account: Claude's working plan
 
-**Now:** finishing lesson one, "The Client Account". It is the pattern for every later lesson, so it has to be right first.
+**Now:** lesson one, "The Client Account", is finished as far as I can take it. It needs a try on the owner's iPad and a solicitor's check. It is the pattern for every later lesson.
 **Next:** the ledger lesson, script first, only when the owner says so.
 
 **For Codex:** this file is on the branch `claude/festive-albattani-dyb0bf`. To read the latest copy without changing your files:
@@ -17,13 +17,13 @@ The work is under review in [pull request 2](https://github.com/david1607x/SQE-s
 | | Check | Status |
 |---|---|---|
 | 1 | Somebody with no legal knowledge can follow it, from the money arriving to the money leaving | Done |
-| 2 | Every question can be answered from the facts on the screen, without relying on memory of the voice | In progress |
+| 2 | Every question can be answered from the facts on the screen, without relying on memory of the voice | Done |
 | 3 | Every wrong answer gets its own explanation, then another go | Done |
-| 4 | The last question is a new case that uses two ideas together, not a repeat | In progress |
-| 5 | Somebody who has finished can choose to retake it with questions or just look back | In progress |
-| 6 | It says plainly that there are exceptions, and where they are taught | In progress |
-| 7 | Every recording matches its script, and all browser tests pass | Recheck after 2, 4, 5 and 6 |
-| 8 | Every legal line has a rule beside it in `prototype/citations.md` | Recheck after 4 and 6 |
+| 4 | The last question is a new case that uses two ideas together, not a repeat | Done |
+| 5 | Somebody who has finished can choose to retake it with questions or just look back | Done |
+| 6 | It says plainly that there are exceptions, and where they are taught | Done |
+| 7 | Every recording matches its script, and all browser tests pass | Done |
+| 8 | Every legal line has a rule beside it in `prototype/citations.md` | Done. The solicitor's check is number 10 |
 | 9 | It works in Safari on the owner's iPad | Needs the owner |
 | 10 | A solicitor has checked the law | Needs a solicitor. Labelled draft until then |
 
@@ -36,9 +36,23 @@ The work is under review in [pull request 2](https://github.com/david1607x/SQE-s
 | Show the order of the bill and the payment | Taken, as a day planner |
 | Nadia's cloakroom ticket | Taken |
 | Keep the unsent bill in view | Taken |
-| Keep the facts on the screen during decisions | Taking it now. My payment questions didn't show them |
-| Type an amount and watch both balances change | Taking it now, in the last question |
+| Keep the facts on the screen during decisions | Taken. Every payment question now lists its facts above it |
+| Type an amount and watch both balances change | Taken, in the last question, with a new client. Each kind of wrong amount has its own spoken explanation |
+| Leave the date alone on a card already being studied | Taken. Finishing the lesson again used to make it due at once |
+| Save a right answer before the explanation starts | Taken. Closing the page while Alice was talking used to lose the answer |
+| Don't ask a surprise question again once it has been answered | Taken |
+| Say what Theo wants to do in the question itself | Taken. It used to say only "Should Theo do that?" |
+| A separate practice run of one exercise | Not taken. It lets a student reach clip 3 before clips 1 and 2 |
+| Put the proposed amount on a track beneath the balances, so it covers nothing | Not needed yet. Mine is a card that sits below the figures. Worth using in the ledger lesson |
 | Try a new problem the next day | Later. It needs real students to test |
+
+## Worth checking in the Codex copy
+
+I found these in my own page. The Codex copy started from commit `62e013e` and still has the first one at `a120660`.
+
+- In clip 2 the client account showed £20,000 after Nadia had paid in £25,000 (£5,000 for fees and £20,000 for the house).
+- In clip 2 Nadia stood half hidden behind the will. I haven't checked this in the Codex copy.
+- Chromium sometimes gives a reloaded page an old copy of its storage, so the damaged-data test could fail with nothing wrong. It now sets up each load itself.
 
 ## Later, not needed for lesson one
 
@@ -50,3 +64,4 @@ The work is under review in [pull request 2](https://github.com/david1607x/SQE-s
 ## Log
 
 - **25 December 2026:** read `codex-experiment` at `38598f2`. The lesson there hasn't changed since I compared the two. Its new plan showed me two gaps in mine: checks 2 and 4 above.
+- **25 December 2026, later:** read `codex-experiment` at `23b57e3`, which has its new office exercise. Took four ideas from it: the dates on cards, saving answers sooner, not repeating an answered question, and naming what Theo wants to do. Finished checks 2, 4, 5, 6, 7 and 8. Then read `a120660` and watched its 65-second demonstration. The first bill turning from "sent" to "paid" as the balance falls is clearer than a caption alone.

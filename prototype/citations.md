@@ -101,11 +101,18 @@ If a caption changes, update its row here.
 | Recap 44 | Type the missing word in the box. | Not legal content | How to answer. Cut short as soon as the student answers. |
 | Recap 45 | Would you stop him, or let him? Click one of the buttons. | Not legal content | How to answer. Cut short as soon as the student answers. |
 | Recap 46 | Choose the right reason. | Not legal content | How to answer. Cut short as soon as the student answers. |
+| Recap 47 | Now it's next month. Leo has sent Ruth a bill for £400, for the work he's done so far. How much of her £700 can Theo move to the business account? | 4.3(a), 4.3(b), 4.3(c) | The last step of the final case. Assumes the firm is entitled to bill before the case ends. |
+| Recap 48 | That's right. The bill is for £400, so £400 can move. The other £300 stays in the client account, because the firm is still looking after it for Ruth. | 4.3(c), 2.1(d) |  |
+| Recap 49 | £700 is all of Ruth's money. But Leo has only billed her for £400. The firm is still looking after the rest, so it can't take everything. | 4.3(c), 2.1(d) | Only if the student types 700. |
+| Recap 50 | £300 is the part that has to stay, because the firm is still looking after it for Ruth. The part that can move is the amount on her bill. | 4.3(c), 2.1(d) | Only if the student types 300. |
+| Recap 51 | Look at Ruth's bill. The firm can't take more than the amount on it. But now that the bill has been sent, it can take that amount in full. | 4.3(a), 4.3(c) | Any other wrong amount. |
+| Recap 52 | Type the amount in the box. | Not legal content | How to answer. Cut short as soon as the student answers. |
 
 ## Checkpoint questions and flashcards
 
 Each clip ends with a task: send a payment to the right account. Clip 1 also has a missing word to type.
-After a wrong answer, the student gets a new example on the same point (Recap 13 to 24). Everybody gets Recap 25 at the end.
+After a wrong answer, the student gets a new example on the same point (Recap 13 to 24). Everybody gets the final case at the end: where Ruth's £700 goes (Recap 25), then how much of it can move once she has a bill (Recap 47).
+The facts beside each payment question repeat what has just been said, so they rely on the same rules.
 In clips 2, 3 and 4 the story stops and the student decides whether Theo should go ahead (lines 2.12, 3.10 and 4.8).
 In clips 2 and 3 the student also picks the reason, and each wrong reason has its own recording (Recap 35 to 40).
 Rule numbers are not shown to students. They are recorded here for the solicitor.
@@ -138,3 +145,4 @@ Rule numbers are not shown to students. They are recorded here for the solicitor
 ## Not yet covered by this lesson
 
 The exceptions for holding client money outside a client account (2.2 and 2.3) are not taught yet.
+The page shown after the lesson says: "There are a few exceptions to these rules. They come in the next lesson."

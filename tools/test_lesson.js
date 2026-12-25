@@ -50,7 +50,13 @@ const waitHeard = (page, name) => page.waitForFunction((n) => window.heard.inclu
 const choose = async (page, account) => {
   await page.waitForSelector(".chipb", { timeout: 45000 });
   await page.waitForTimeout(100);
+  assert.ok(await page.locator(".facts li:visible").count() >= 2, "the facts are on the screen while the student decides");
   await page.click(`.chipb:text-is("${account === "client" ? "Client" : "Business"} account")`);
+};
+const amount = async (page, n) => {
+  await page.waitForSelector(".amt input", { timeout: 45000 });
+  await page.fill(".amt input", n);
+  await page.keyboard.press("Enter");
 };
 const reason = async (page, n) => {
   await page.waitForSelector(".gap.why button:enabled", { timeout: 45000 });
@@ -102,6 +108,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await choose(page, "firm");
     await waitHeard(page, "recap-25");
     await choose(page, "client");
+    await amount(page, "400");
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
     inOrder(await heard(page), await LINES(page));
     assert.equal(await page.evaluate(() => window.clocks.every((c, i, all) => !i || c[0] >= all[i - 1][0] - 0.01 && c[1] === all[0][1])), true, "the clock only moves forward, towards the same end");
@@ -308,8 +315,12 @@ test("the lesson", { concurrency: 4 }, async (t) => {
 
   add("damaged saved data is kept, reported and replaced", async () => {
     const page = await open({ init: ([p, d]) => {
-      if (localStorage.getItem("once")) return;
-      localStorage.setItem("once", "1");
+      /* Chromium can give a reloaded page an old copy of its storage, so each load is set up here and counted by the tab's name */
+      if (window.name === "reloaded") {
+        localStorage.setItem(d, JSON.stringify({ q1: { state: "review", due: 1, ivl: 9 }, q2: { state: "review" }, q3: 7 }));
+        return;
+      }
+      window.name = "reloaded";
       localStorage.setItem(p, "{broken");
       localStorage.setItem(d, '{"q1":{"state":"new"');
     }, arg: [PROGRESS, DECK] });
@@ -318,8 +329,6 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     assert.equal(await page.evaluate((k) => localStorage.getItem(k + "-damaged"), DECK), '{"q1":{"state":"new"');
     assert.equal(await page.evaluate((k) => localStorage.getItem(k + "-damaged"), PROGRESS), "{broken");
     /* one bad card must not cost the student the others */
-    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ q1: { state: "review", due: 1, ivl: 9 }, q2: { state: "review" }, q3: 7 })), DECK);
-    await page.waitForTimeout(1000); /* Chromium saves in the background: an instant reload can miss it and run the set-up above again */
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.click("#deck-open");
     assert.equal(await page.innerText("#cd-stats"), "3 cards, 3 due now, 2 new");
@@ -378,12 +387,132 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     assert.equal(await page.innerText("#cd-go"), "Study 1 card", "a card fell due while the page was open");
     const cards = JSON.stringify(await saved(page, DECK));
     await page.click("#cd-watch");
-    await page.click("#retake");
+    await page.click("#fin-retake");
     assert.equal(JSON.stringify(await saved(page, DECK)), cards, "the flashcards are untouched");
     await page.click("#p-play");
     const p = await saved(page);
     assert.deepEqual([p.solved, p.mid, p.misses], [[false, false, false, false], [false, false, false], {}]);
     assert.match(cards, /My own words/);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("the last question wants an amount, and explains each kind of mistake", async () => {
+    const page = await open({ rate: 4, device: { ...devices["iPhone 13"], defaultBrowserType: undefined } });
+    await page.evaluate(() => window.__vid.jump(3));
+    await choose(page, "firm");
+    await waitHeard(page, "recap-25");
+    await choose(page, "client");
+    await amount(page, "lots");
+    assert.match(await page.innerText(".amt .hint"), /Type a number/);
+    assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
+    for (const [typed, why] of [["700", "recap-49"], ["£300.00", "recap-50"], ["1,000", "recap-51"]]) {
+      await amount(page, typed);
+      await waitHeard(page, why);
+      await page.waitForSelector(".amt", { state: "detached" });
+    }
+    await page.waitForSelector(".amt input", { timeout: 45000 });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.evaluate(() => window.__vid.rate(4));
+    await page.click("#p-play");
+    await amount(page, "£400");
+    await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
+    inOrder(await heard(page), ["recap-47", "recap-48", "recap-12"]);
+    assert.deepEqual((await saved(page)).misses, { amount: true });
+    assert.ok((await saved(page, DECK)).extra10, "an extra card on the point they missed");
+    assert.match(await page.innerText("#cd-more"), /few exceptions/);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("a finished lesson asks whether to retake it or look back", async () => {
+    const page = await open({ rate: 4, init: (p) => {
+      if (localStorage.getItem(p)) return;
+      localStorage.setItem(p, JSON.stringify({ g: 30, started: true, solved: [true, true, true, true], first: [true, true, true, true], tries: [1, 1, 1, 1], mid: [true, true, true], misses: {} }));
+    }, arg: PROGRESS });
+    const tap = async (f) => { const b = await page.locator("#p-bar").boundingBox(); await page.mouse.click(b.x + b.width * f, b.y + b.height / 2); };
+    assert.equal(await page.isVisible("#p-fin"), true);
+    assert.equal(await page.isVisible("#p-kept"), false, "one message at a time");
+    await page.click("#fin-look");
+    await page.waitForFunction(() => window.heard.length > 0);
+    assert.equal(await page.isVisible("#p-fin"), false);
+    assert.match(await page.innerText("#p-look"), /questions won't come up/);
+    const st = await page.evaluate(() => window.__vid.starts[1] / window.__vid.total);
+    await tap(st - 0.01);
+    await waitHeard(page, "c2-1");
+    assert.equal(await page.locator(".chipb").count(), 0, "no question at the end of clip 1");
+    await tap(await page.evaluate(() => (window.__vid.midTime(0) - 6) / window.__vid.total));
+    await waitHeard(page, "c2-13");
+    assert.equal((await heard(page)).includes("recap-28"), false, "Theo's surprise question stays away too");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(await page.isVisible("#p-fin"), true, "it asks again next time");
+    await page.click("#fin-retake");
+    await waitHeard(page, "c1-1");
+    assert.deepEqual([await page.isVisible("#p-fin"), await page.isVisible("#p-look")], [false, false]);
+    await tap(0.8);
+    assert.equal(await page.isVisible("#p-nope"), true, "skipping ahead is off again");
+    assert.deepEqual((await saved(page)).solved, [false, false, false, false]);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("closing the page while Alice is talking loses nothing", async () => {
+    const page = await open({ rate: 4 });
+    const back = async () => {
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.evaluate(() => window.__vid.rate(4));
+      await page.click("#p-play");
+    };
+    /* right first time: straight on to the next question */
+    await page.evaluate(() => window.__vid.jump(0));
+    await choose(page, "client");
+    await waitHeard(page, "recap-1");
+    await back();
+    await page.waitForSelector(".gap input", { timeout: 45000 });
+    /* right after a mistake: the new example is still to come */
+    await page.evaluate(() => window.__vid.jump(1));
+    await choose(page, "firm");
+    await waitHeard(page, "recap-4");
+    await choose(page, "client");
+    await waitHeard(page, "recap-3");
+    await back();
+    await waitHeard(page, "recap-16");
+    await choose(page, "client");
+    await waitHeard(page, "recap-17");
+    await back();
+    await waitHeard(page, "c3-1");
+    assert.equal((await heard(page)).some((n) => n.startsWith("recap")), false, "not asked twice");
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("closing the page after stopping Theo, or after the last answer, loses nothing", async () => {
+    const page = await open({ rate: 4 });
+    const DAYS = Date.now() + 4 * 86400000;
+    await page.evaluate(([k, due]) => {
+      localStorage.setItem(k, JSON.stringify({ q1: { state: "review", due, ivl: 4, ease: 2.5, step: 1 } }));
+    }, [DECK, DAYS]);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.evaluate(() => { window.__vid.rate(4); window.__vid.toMid(0); });
+    await page.click(".gap.mid .stop", { timeout: 45000 });
+    await reason(page, 1);
+    await waitHeard(page, "recap-29");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.evaluate(() => window.__vid.rate(4));
+    await page.click("#p-play");
+    await waitHeard(page, "c2-13");
+    assert.equal((await heard(page)).includes("recap-28"), false, "not asked twice");
+    await page.evaluate(() => window.__vid.jump(3));
+    await choose(page, "firm");
+    await waitHeard(page, "recap-25");
+    await choose(page, "firm");
+    await waitHeard(page, "recap-27");
+    await choose(page, "client");
+    await amount(page, "400");
+    await waitHeard(page, "recap-48");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(await page.isVisible("#p-fin"), true, "the lesson counts as finished");
+    assert.equal(await page.isVisible("#deck-open"), true, "and the flashcards are ready");
+    const deck = await saved(page, DECK);
+    assert.equal(deck.q1.due, DAYS, "a card already being studied keeps its time");
+    assert.ok(deck.extra1 && deck.q4, "new cards joined it");
     assert.deepEqual(page.errors, []);
   });
 
@@ -462,6 +591,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
       const any = (q) => { const l = [...document.querySelectorAll(q)].filter(seen); if (l.length) l[Math.floor(rnd() * l.length)].click(); };
       const moves = [bar, bar, () => any("#p-play"), () => $("#screen").click(), () => any("#p-replay"), () => any("#chapters button"), () => any("#script button"),
         () => any(".chipb"), () => any(".gap button"), () => any(".gap button"),
+        () => { const f = $(".amt"); if (f) { f.querySelector("input").value = rnd() > 0.5 ? "400" : "700"; f.requestSubmit(); } },
         () => document.dispatchEvent(new KeyboardEvent("keydown", { key: rnd() > 0.5 ? "ArrowLeft" : "ArrowRight", bubbles: true }))];
       let before = window.__vid.far();
       for (let n = 0; n < 260; n++) {
