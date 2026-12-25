@@ -898,23 +898,25 @@ function transferBoard(it,move,posted,action){
     txt(money(now[k]),x+201,198,65,700,K.night);
     txt(i?"Leo’s firm":"Held for Nadia",x+201,265,32,500,"#445470");
   });
-  var wrong=action==="why",pending=action==="amount"||action==="reason";
-  var progress=done?"Transfer complete":wrong?"Transfer stopped":action==="reason"?"Your amount":pending?"Awaiting your check":"Theo’s proposal";
+  var wrong=action==="why",checked=action==="reason"||action==="right";
+  var progress=done?"Transfer complete":wrong?"Transfer stopped":checked?"Your amount":action==="amount"?"Awaiting your check":"Theo’s proposal";
   var colour=done?"#146457":wrong?"#a43430":"#34466a";
   blob(379,333,825,92,12,done?"#d8f2e8":wrong?"#f9e1dd":"#e5e9f1");
-  fit(progress,405,381,33,600,colour,"left",389);
+  if(!posted||done)fit(progress,405,381,33,600,colour,"left",389);
   var n=money(amount),total=money(balances(fileAmounts.first).client);
   if(!posted){
     blob(827,343,349,72,12,"#fff");
-    txt(action==="reason"?n:pending?"£ ?":total,1002,382,49,700,wrong?"#ab3933":K.night);
+    txt(checked?n:action==="amount"?"£ ?":total,1002,382,49,700,wrong?"#ab3933":K.night);
     if(wrong){X.strokeStyle="#ab3933";X.lineWidth=6;seg(897,382,1108,382);}
   }else if(done){
     txt(n+" moved",1166,381,40,700,colour,"right");
   }else{
-    var sx=L(577,1004,posted),sy=269-95*Math.sin(posted*PI);
-    X.save();X.translate(sx,sy);X.rotate(-0.06*Math.sin(2*PI*posted));
-    shade(0,39,123,17,0.34);blob(-109,-46,218,92,15,K.night);
-    txt(n,0,3,50,700,"#fff");X.restore();
+    var sx=L(577,1004,posted);
+    X.save();X.lineWidth=6;X.lineCap="round";X.strokeStyle="#99a7c5";
+    seg(501,379,1110,379);seg(1090,361,1110,379);seg(1090,397,1110,379);
+    X.strokeStyle="#257268";seg(501,379,sx,379);
+    blob(sx-99,342,198,74,16,K.night);
+    txt(n,sx,380,46,700,"#fff");X.restore();
   }
   X.save();X.translate(788,525);
   shade(0,38,392,22,0.38);
@@ -925,7 +927,7 @@ function transferBoard(it,move,posted,action){
   blob(129,-32,219,64,10,"#ffe3a8");
   txt(n,238,1,46,700,K.night);
   X.restore();
-  NEXTF=posted?[L(580,1002,posted),230]:pending?[1000,510]:[994,375];
+  NEXTF=posted?[L(580,1002,posted),379]:action==="amount"?[1000,510]:[994,375];
   var speak=action==="talk",wave=CALM?0:Math.sin(it*3.1)*0.075;
   person(172,{who:"theo",dir:1,s:1.9,y:600,t:it,seed:6,
     armF:done?0.5:0.6+0.85*move+wave,armB:-0.42+wave,
@@ -935,7 +937,8 @@ function transferBoard(it,move,posted,action){
 function nadiaBoard(t,it,q){
   var active=MID===1,stage=active?MST.phase:"talk";
   if(active&&!stage)stage=decisions[1];
-  var post=stage==="right"?P(IDLE-MST.at,0.35,2.05):0;
+  if(!active&&V.mid[1]&&V.g>=midTime(1)&&V.g<ST[2]+CAPS[2][10][0])stage="right";
+  var post=stage==="right"?(active?P(IDLE-MST.at,0.35,2.05):1):0;
   if(CALM&&post>0)post=1;
   transferBoard(it,q.p(10,"move",0.92),post,stage);
 }
@@ -1170,7 +1173,8 @@ function drawFrame(g,o){o=o||{};var i=chAt(g),lt=g-ST[i];FOCUS=NEXTF;NEXTF=null;
     if(o.atQ&&m){var ak=MST.q?m.askKey:"*Should Theo* do that?";
       if(MID===1&&decisions[1]==="reason")ak="Bill 02  /  *Your amount: £500*";
       if(MID===1&&decisions[1]==="amount")ak="Enter the *transfer amount*";
-      if(MID===1&&MST.phase==="right")ak="*£500 moved*   £3,300 left for Nadia";(m.reasons||[]).forEach(function(r){if(r[1]&&r[1]===V.line)ak=r[2];});
+      if(MID===1&&MST.phase==="right")ak="*£500 moved*   £3,300 left for Nadia";
+      (m.reasons||[]).forEach(function(r){if(r[1]&&r[1]===V.line)ak=r[2];});
       cp={txt:V.line?RECAP[V.line-1]:ak.replace(/\*/g,""),key:V.line===m.right?m.done:V.line===m.why?m.because:ak,a:1};}
     else if(o.atQ){var n=CAPS[i].length-1;cp={txt:CAPS[i][n][2],key:KEYS[i][n],a:1};
       if(V.line)cp={txt:RECAP[V.line-1],key:V.tip?k.start:V.line===k.why?k.because:V.line===k.right?k.done:V.line===12?"*That's the lesson*":V.line===k.say&&k.tell?k.tell:"*Fill in* the missing word",a:1};
@@ -1311,7 +1315,13 @@ function narrate(){var i=chAt(V.g),lt=V.g-ST[i],c=capAt(i,lt),key=i+":"+c.idx;
   V.lastCap=key;aloud(c.txt);
   var name="c"+(i+1)+"-"+(c.idx+1);AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";sound();}
 /* The pictures follow the recording, so a slow start or a faster speed cannot put them out of step with the voice. */
-function follow(g,ng,to,dt){var e=to-ng;return e>0.3?to:Math.max(g,ng+e*Math.min(1,dt*20));}
+function follow(g,ng,to,dt){
+  // At double speed a delayed frame can span several words. Catch up to
+  // the recording immediately, and only smooth small clock differences.
+  var e=to-ng;
+  if(Math.abs(e)>0.05)return Math.max(g,to);
+  return Math.max(g,ng+e*Math.min(1,dt*30));
+}
 /* If a line runs longer than its caption, hold the picture there until the voice has nearly finished. */
 function holdFor(i,g,ng,dt){var c=capAt(i,g-ST[i]);if(c.idx<0||!speaking())return ng;
   var l=CAPS[i][c.idx],at=ST[i]+l[1]-0.25,left=isNaN(AU.duration)?Infinity:AU.duration-AU.currentTime;
@@ -1501,7 +1511,7 @@ function askWhy(){var m=MIDS[MID],g=$("gap"),bs;g.innerHTML="";g.className="gap 
   bs=m.reasons.map(function(r){var b=btn(r[0],"",function(){quiet();bs.forEach(function(x){x.disabled=true;});
       var note=g.querySelector(".hint");
       note.textContent=r[1]?RECAP[r[1]-1]:"";
-      if(!r[1]){V.mid[MID]=true;decisions[MID]="";stash();b.className="yes";later(600,function(){g.hidden=true;midDone();});return;}
+      if(!r[1]){V.mid[MID]=true;stash();b.className="yes";later(600,function(){g.hidden=true;midDone();});return;}
       b.className="no";MISSES["m"+MID]=true;stash();recap(r[1],function(){bs.forEach(function(x){x.disabled=x.className==="no";});tip(TIP.again);revealPanel(g);});});
     g.appendChild(b);return b;});
   var note=el("p","hint issue");note.setAttribute("role","status");g.appendChild(note);
@@ -1731,10 +1741,11 @@ $("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.te
     if(ok){st.className="saved ok";st.textContent="Saved in this browser. Thank you, that is the useful part.";$("fb-send").disabled=true;}
     else{st.className="saved";st.textContent="Could not save in this browser. Please message your answers to David.";}});};
 
-if((location.hash==="#case"||document.documentElement.hasAttribute("data-case"))&&$("st-cards").hidden)startCase(false);
+// A returning student who started the full lesson resumes there.
+if((location.hash==="#case"||(!V.started&&!built()&&document.documentElement.hasAttribute("data-case")))&&$("st-cards").hidden)startCase(false);
 
 /* frame access for automated checks */
-window.__vid={rate:setRate,recaps:RECAP,playing:function(){return V.playing||V.atQ>=0;},far:function(){return V.far;},drift:function(){var i=chAt(V.g),c=capAt(i,V.g-ST[i]);return c.idx<0||!speaking()||AU.currentTime<0.15||AU.currentTime>LEN[i][c.idx]-0.3?null:V.g-ST[i]-CAPS[i][c.idx][0]-AU.currentTime;},mids:MIDS,toMid:function(n){var i=MIDS[n].clip;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=midTime(n)-1;play();},midTime:midTime,jump:function(i,back){for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.mid=[true,true,true];V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
+window.__vid={rate:setRate,recaps:RECAP,playing:function(){return V.playing||V.atQ>=0;},far:function(){return V.far;},drift:function(){var i=chAt(V.g),c=capAt(i,V.g-ST[i]);return c.idx<0||!speaking()||AU.currentTime<0.15||AU.currentTime>LEN[i][c.idx]-0.3?null:V.g-ST[i]-CAPS[i][c.idx][0]-AU.currentTime;},mids:MIDS,toMid:function(n){V.mid[n]=false;var i=MIDS[n].clip;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=midTime(n)-1;play();},midTime:midTime,jump:function(i,back){for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.mid=[true,true,true];V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
   sheet:function(ci,n,cols){var cw=320,chh=180,rows=Math.ceil(n/cols),cv=document.createElement("canvas");cv.width=cols*cw;cv.height=rows*chh;var cx=cv.getContext("2d"),prev=X;
     for(var k=0;k<n;k++){var lt=0.05+(CHS[ci].dur-0.1)*k/(n-1),col=k%cols,row=Math.floor(k/cols);X=cx;X.setTransform(cw/W,0,0,chh/H,col*cw,row*chh);
       X.save();X.beginPath();X.rect(0,0,W,H);X.clip();drawFrame(ST[ci]+lt,{atQ:k===n-1});X.restore();
