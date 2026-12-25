@@ -11,6 +11,9 @@ import sys
 
 if len(sys.argv) != 2:
     sys.exit(__doc__)
+sys.dont_write_bytecode = True
+from check import require
+require()
 proto = pathlib.Path(__file__).resolve().parent.parent / "prototype"
 audio = {
     f.stem: "data:audio/mpeg;base64," + base64.b64encode(f.read_bytes()).decode()

@@ -39,6 +39,8 @@ def captions():
 
 
 def main():
+    from check import require
+    require(audio=False)
     OUT.mkdir(parents=True, exist_ok=True)
     for name, text in captions():
         wanted = {"status": "draft", "text": text, "voice_id": VOICE_ID,
