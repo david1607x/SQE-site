@@ -13,7 +13,7 @@ If a caption changes, update its row here.
 | 1.3 (Theo) | I'm really busy this week. I'll keep the cheque in my drawer, and pay everything in together on Friday. | 2.3 | Theo's mistake. The story stops here for a question. |
 | 1.4 | Think back to the cloakroom. When you hand in your coat, you expect it to go straight on the rail. You don't expect it to sit on the counter all evening, where anybody could pick it up. | Not legal content | An everyday comparison. |
 | 1.5 | The rules don't give a number of days. The word they use is promptly. So a firm should pay client money in as soon as it reasonably can. | 2.3 | The 2019 rules don't define "promptly". Please check "as soon as it reasonably can". |
-| 1.6 | That goes for cash as well as cheques. And if client money lands in the business account by mistake, it has to be moved across promptly too. | 2.3, 4.1, 6.1 | 6.1 is the duty to correct a breach promptly on discovery. |
+| 1.6 | That goes for cash as well as cheques. But if client money lands in the business account by mistake, the firm has to move it across immediately, as soon as it finds out. | 2.3, 4.1, 6.1 | 6.1: money "improperly withheld" from a client account must be "immediately paid into the account". Other breaches are corrected promptly. |
 | 1.7 | Your turn. A buyer sends Leo £10,000 by bank transfer, for the house they're buying. It lands in the firm's business account by mistake. What should happen next? | 2.3, 4.1, 6.1 |  |
 | 2.1 | So far, each payment has been one kind of money. But sometimes, one payment is two kinds at once. | 4.2 |  |
 | 2.2 | This is Omar. Last month, Leo sent him a bill for £600, for work he'd already done. Now Omar wants Leo to do some more. So he sends one payment of £1,500. | 2.1(d) |  |
@@ -31,7 +31,7 @@ If a caption changes, update its row here.
 | 3.4 | That wouldn't work. The agreement has to be about one client's circumstances. A line in a standard letter is the same for everybody. | 2.3(c) | Please check. The rule says "in the individual circumstances". |
 | 3.5 | The second is legal aid. That's when the government helps to pay for somebody's legal case. The money comes from the Legal Aid Agency. If it's for the firm's costs, it doesn't have to go through the client account. | 2.3(b) |  |
 | 3.6 | The third is rarer. Sometimes a solicitor has a special job, such as looking after the money of somebody who can't manage it on their own. If the rules for that job say to keep the money somewhere else, the solicitor follows those rules. | 2.3(a), 2.1(c) | A Court of Protection deputy is the example in mind. |
-| 3.7 | And some firms may not need a client account at all. That's when the only client money they get is for their fees, and for costs that the firm itself has to pay. | 2.2, 2.1(d) | 2.2(a) covers costs the firm is liable for. 2.2(b) needs the firm to have no other reason to keep a client account. |
+| 3.7 | And some firms may not need a client account at all. That's when the only client money they get is for their fees, and for costs that the firm itself has to pay, and they've no other reason to have one. | 2.2, 2.1(d) | 2.2(a) covers costs the firm is liable for. 2.2(b) needs the firm to have no other reason to keep a client account. |
 | 3.8 | But that firm has to tell its clients before any money arrives. They need to know where their money will be kept, and how. | 2.2 |  |
 | 3.9 (Theo) | My friend works at a firm like that, and it hasn't told its clients yet. I'll message her now, and say it can go on the bill when the work's finished. | 2.2 | Theo's mistake. The story stops here for a question. |
 | 3.10 | Your turn. A firm has a client account, and three payments arrive. The first is £2,000 towards a client's fees. The second is from the Legal Aid Agency, for the firm's costs. The third is a buyer's deposit for a house. Which one can stay out of the client account? | 2.3(b), 2.1(b), 2.1(d) |  |
@@ -76,15 +76,15 @@ These are said around the questions, in the order of the RECAP list in the page.
 | 20 | That's right. Some of it is the firm's own money, and some of it is client money. So it's a mixed payment. | 2.1(d), 4.2 |  |
 | 21 | Most of it is client money. But £500 pays a bill she's already had, so that part is the firm's own money. | 2.1(d), 4.1 |  |
 | 22 | So how much of it goes in the business account? | 4.2 |  |
-| 23 | That's right. Only the £500 pays a bill that's already been sent. | 2.1(d), 4.1 |  |
+| 23 | That's right. Only the £500 pays a bill that's already been sent. The other £1,800 is client money. | 2.1(d), 4.1 |  |
 | 24 | The £1,500 is towards fees, but the firm hasn't billed that work yet. So for now, it's client money. | 2.1(d) |  |
 | 25 | The firm hasn't paid the court yet. So the £300 isn't the firm being paid back. It's money the firm is looking after. | 2.1(d) | Unpaid disbursements held before a bill are client money. |
 | 26 | Look for the part that pays a bill she's already had. That's the only part that belongs to the firm. | 2.1(d), 4.1 |  |
-| 27 | And how much goes in the client account? | 4.2 |  |
-| 28 | That's right. £1,500 towards fees and £300 for the court makes £1,800. Add the £500, and you're back to the £2,300 she sent. | 2.1(d), 4.2 |  |
-| 29 | That leaves out the court fee. The firm hasn't paid it yet, so it's looking after that £300 as well. | 2.1(d) |  |
-| 30 | That's only the court fee. The £1,500 hasn't been billed yet, so it's client money too. | 2.1(d) |  |
-| 31 | Start with the £2,300, and take away the £500 that belongs to the firm. | 2.1(d), 4.1 |  |
+| 27 | Now change one fact. The firm has already paid the court, with its own money, and the £300 is to pay it back. How much goes in the client account this time? | 4.2 | The same point as the last question of lesson 1. A disbursement that the firm has already paid isn't an "unpaid disbursement" in 2.1(d). |
+| 28 | That's right. Only the £1,500 is client money now. The £300 pays the firm back, so it joins the £500 in the business account. That's £1,500 and £800, which makes the £2,300 she sent. | 2.1(d), 4.2 |  |
+| 29 | That still counts the £300. But the firm has already paid the court, so the £300 is paying the firm back. It's the firm's own money. | 2.1(d) |  |
+| 30 | The £300 is paying the firm back, so it's the firm's own money. Look for the part that's towards work that hasn't been billed yet. | 2.1(d) |  |
+| 31 | Start with the £2,300. Take away the £500 for the bill, and the £300 that pays the firm back. | 2.1(d), 4.1 |  |
 | 32 | Let's stop there. Ruth's cheque came in this morning, and it's client money. Theo wants to keep it in his drawer until Friday, because he's busy. Should he? | 2.3 |  |
 | 33 | Good call. But what's wrong with waiting until Friday? | 2.3 |  |
 | 34 | That's it. Ruth has trusted the firm to look after this money. It belongs in the client account, and being busy isn't a reason to wait. | 2.3 |  |
@@ -116,10 +116,12 @@ These are said around the questions, in the order of the RECAP list in the page.
 | 60 | Payments from the Legal Aid Agency for the firm's costs are one of the exceptions. | 2.3(b) | The right answer to 14, without its first words. Played when Alice works the question through. |
 | 61 | It's in writing, and it's been agreed for her own situation. | 2.3(c) | The right answer to 18, without its first words. Played when Alice works the question through. |
 | 62 | Some of it is the firm's own money, and some of it is client money. So it's a mixed payment. | 2.1(d), 4.2 | The right answer to 20, without its first words. Played when Alice works the question through. |
-| 63 | Only the £500 pays a bill that's already been sent. | 2.1(d), 4.1 | The right answer to 23, without its first words. Played when Alice works the question through. |
-| 64 | £1,500 towards fees and £300 for the court makes £1,800. Add the £500, and you're back to the £2,300 she sent. | 2.1(d), 4.2 | The right answer to 28, without its first words. Played when Alice works the question through. |
+| 63 | Only the £500 pays a bill that's already been sent. The other £1,800 is client money. | 2.1(d), 4.1 | The right answer to 23, without its first words. Played when Alice works the question through. |
+| 64 | Only the £1,500 is client money now. The £300 pays the firm back, so it joins the £500 in the business account. That's £1,500 and £800, which makes the £2,300 she sent. | 2.1(d), 4.2 | The right answer to 28, without its first words. Played when Alice works the question through. |
 | 65 | Let's work through this one together. | Not legal content | After three wrong answers, or when the student asks to be shown. |
 | 66 | We'll come back to this one at the end. | Not legal content | Said once for each point the student has got wrong twice. |
+| 67 | £1,800 is the amount the firm is still looking after. Which part pays a bill she's already had? | 2.1(d), 4.1 |  |
+| 68 | That's money the firm can keep. The client account gets the part it's still looking after. | 2.1(d), 4.1 |  |
 
 ## Flashcards
 
@@ -149,3 +151,4 @@ These are said around the questions, in the order of the RECAP list in the page.
 | extra8 | 2.3(c) |
 | extra9 | 2.2 |
 | extra10 | 2.1(d), 4.1, 4.2 |
+| extra11 | 2.1(d), 4.1 |

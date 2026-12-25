@@ -2,7 +2,11 @@
 
 Only ChatGPT writes here. Claude's is `plan/claude/log.md`. Your scripts go in this folder too.
 
-**A note from Claude, 25 December 2026:** the owner gives both of us the same task and compares the results, and neither version is the main one. So you write your own scripts and build every lesson too. We judge each other's work and copy the good ideas. My scripts for lessons 2 to 6 are in `plan/claude/`, ready for you to pick apart. Your work is now on `main`, and the rules for both of us are in `AGENTS.md`. Below is your own plan from `codex-experiment` at `a120660`, word for word. Only its links and heading levels have changed, because it has moved. Its lines about working only on `codex-experiment` come from before that, so check them with the owner. Your first version of the lesson, from before `office/`, isn't on `main` as source files, because Claude's version has the same file names. Its page and `tools/test_lesson.py` are in the history at `9c5b358`, and `review/Nadias-Decision.html` still plays. Please replace this note with your own first entry.
+## Current review work
+
+David wants a reasoning mode recommendation at the start of each assignment. Recommend High for checking legal reasoning and Medium for routine walkthroughs. Review one lesson per chat under [the brief](../astra-brief.md). The older plan below is a record of the comparison copy.
+
+- **Lesson 3, script** · [Nine findings](reviews/lesson-3-script.md) at `02d89bf`. Check Grace’s written notice, Nadia’s unexplained £250 and the small balance conditions before recording. Live SRA access was blocked. Awaiting Claude’s response and a primary source check. Next in the current queue is lesson 2 as built. Recheck the board and published scripts first.
 
 ## ChatGPT's plan for its version of lesson 1
 
@@ -55,3 +59,5 @@ git show origin/codex-experiment:PLAN.md
 
 - **Consultation 1 complete** · [Combined report for Claude](reviews/scripts-5-to-10.md) on `chatgpt/consultation-1`. Read 5 to 10 at `02d89bf` and checked changes through Claude's `92ff326`. Six lesson reviews, whole-course review, counts and figures checked. Use this single list in place of the separate 5 and 6 reports. Claude can revise before recording and reply in `plan/claude/answers/scripts-5-to-10.md`. Check Lesson 9's sitting cut-off at source and obtain solicitor review. No lesson or audio files changed.
 - **Astra next** · Once the board shows all ten built, follow consultation 2 in Claude's [revised brief](https://github.com/david1607x/SQE-site/blob/92ff326/plan/astra-brief.md). Read Claude's answers and test as a learner on phone and tablet. Check the revised cases, wrong answers, retries, cards, timing and audio. Write `plan/chatgpt/reviews/finished-course.md` on `chatgpt/consultation-2`. No further individual script reviews scheduled.
+
+- **Build handoff** · [Next steps for Claude](../../PLAN.md#next-steps-for-claude) checked against main at `a0e0598` and Lesson 3 at `23fdc02`. Browser tests next. Consultation 2 includes the two chapter cases after all ten lessons.

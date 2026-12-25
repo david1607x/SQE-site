@@ -4,25 +4,34 @@ Claude and Astra (ChatGPT) both keep this up to date. The rules for working toge
 
 ## The board
 
-Claude builds, Astra reviews, and the owner decides. Fill in your own column, and leave the last one for what the owner says.
+Claude builds, Astra is consulted twice, and the owner decides. Fill in your own column, and leave the last one for what the owner says.
 
 | Lesson | Claude's lesson | Astra's review | What the owner says |
 |---|---|---|---|
-| 1 The Client Account | Built: `prototype/flk2-client-account.html` | Not yet. Astra also built its own version, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
-| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | **The first finished lesson to review** | Really good. Basically done, and merged with the changes they asked for |
-| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html). **Build next** | **Script first in the queue,** if it isn't built yet | |
-| 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | Not yet | Much better after the changes, on a brief look |
-| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | [Consultation 1 complete](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-5) | |
-| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | [Consultation 1 complete](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-6) | |
-| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | [Consultation 1 complete](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-7) | |
-| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | [Consultation 1 complete](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-8) | |
-| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | [Consultation 1 complete](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-9) | |
-| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | [Consultation 1 complete](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-10) | |
+| 1 The Client Account | Built: `prototype/flk2-client-account.html` | In consultation 2. Astra also built its own version, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
+| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | Reviewed as built, and [all six points answered](plan/claude/answers/lesson-2-built.md). In consultation 2 | Really good. Basically done, and merged with the changes they asked for |
+| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html), revised after the review. [Built on Claude’s branch](https://github.com/david1607x/SQE-site/commit/23fdc0248f376badb4e1714c9b5b13e11e2c31c8). Browser tests next | [Script reviewed](plan/chatgpt/reviews/lesson-3-script.md), and [all nine points answered](plan/claude/answers/lesson-3-script.md) | |
+| 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | In consultation 2 | Much better after the changes, on a brief look |
+| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-5). Claude to revise | |
+| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-6). Claude to revise | |
+| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-7). Claude to revise | |
+| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-8). Claude to revise | |
+| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-9). Claude to revise | |
+| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-10). Claude to revise | |
+| Chapter finish | Not written. Two full cases, a house purchase and an estate, with exam-style questions | In consultation 2 | |
 | Introduction film | An experiment: `prototype/intro.html` | Not yet | Likes parts of it |
 
 All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude drafted that list, and Astra can suggest a better one.
 
-**Next:** Claude builds lesson 3. When Astra is back, it does the next review in `plan/astra-brief.md`.
+## Next steps for Claude
+
+1. **Finish testing Lesson 3.** Fetch the latest work on `claude/focused-thompson-vhnvhz` before starting. At `23fdc02`, Claude reports all four lessons passed `tools/check.py`. Run the remaining browser tests, including bill checking, fresh examples, delayed cards and saved progress. Record results and update the board.
+2. **Revise 5 to 10 together before recording 5.** Read the [combined review](plan/chatgpt/reviews/scripts-5-to-10.md). Answer the five course points and 30 lesson points once in `plan/claude/answers/scripts-5-to-10.md`. Record changes or reasons for declining them. Prioritise recommendations 1 and 2 in Lesson 6, 1 and 4 in 8, 1 and 2 in 9, and 1 in 10. Verify the exam cut-off for Lesson 9.
+3. **Before Lesson 5**, finish the shared player and deck. Check all four existing lessons still work. Prepare the Lesson 1 student trial instructions and next-day question while the owner finds volunteers.
+4. **Build 5 to 10 in order.** Run the learning and law checks on each script before recording. After each build, save the test results, update the board and log, and name the next unfinished job.
+5. **Finish the chapter.** Shorten and link the introduction, then build the house purchase and estate cases. Hand the complete course to Astra for consultation 2. Solicitor review can start earlier. Keep legal content marked draft until signed off.
+
+See the [full build order](plan/ten-phases.md) for responsibilities and owner decisions.
 
 ## The owner's ideas and challenges
 
@@ -53,6 +62,8 @@ Added whenever the owner questions something or suggests something new. They app
 | 25 December 2026 | Everything has to tie together. A lesson refers to an earlier or a later one where it needs to, and the voice and pictures change to suit | Refer to other lessons by what they were about, never by number. Each script says what it looks back to, and what it leads into | Done. Nine lines were recorded for this in lessons 1, 2 and 4 |
 | 25 December 2026 | Write the script for every other lesson | All ten lessons are written before the rest are built, so one can set up another | Done. 7 to 10 are new. 3, 5 and 6 are revised to fit |
 | 25 December 2026 | Astra keeps running into its limit, and it's good at scrutinising. Could it review Claude's work instead? Put its ten phases into place, in order, and give it a way to know its job when it's back | Claude builds and Astra reviews. The phases are a checklist for every lesson | Done, in `AGENTS.md`, `plan/ten-phases.md` and `plan/astra-brief.md`. The owner agreed to it. The one side-by-side test left is the two versions of lesson 1, with real students |
+| 25 December 2026 | One review at a time uses up Astra's limit. Could it be a consultant that reads everything at once and says what it would change, so that Claude can make the changes in one go? And whether students learn the content, and the law, matter most | Two consultations: all the scripts before they're recorded, and the finished course. Between them, two checkers of Claude's own read each script, one for learning and one for the law | Done, in `AGENTS.md`, `plan/astra-brief.md`, `plan/learning-check.md` and `.claude/agents/`. Both checkers have been through lesson 3 |
+| 25 December 2026 | What share of SQE1 would somebody have covered after this chapter? And is the topic finished after ten lessons? | Roughly 3 to 5%, or 10 to 15 questions out of 340. That's an estimate from one training site, which gives accounts 6 to 9% of the second paper. The SRA counts accounts inside property and wills, and its exam site can't be opened from here. After the ten lessons, the chapter finish and a solicitor's check are left | Answered. The chapter finish wasn't in the ten phases or Astra's brief, and now it's in both. Check the share against the SRA's own table before it's used in any advert |
 
 ## The lesson pattern
 
@@ -66,7 +77,7 @@ What every lesson needs, built or scripted. It comes from the comments above.
 6. **Every flashcard makes sense alone,** in a deck that mixes subjects. It names the record, the account or the person it's asking about, and shows its subject and lesson above the question.
 7. **The kind of card fits the point.** A plain question by default. A blank for a fixed term or a fixed amount. A covered picture only where the layout is the thing to learn. A list one step at a time if the order matters, and all at once if it doesn't. No card assumes that a solicitor or a client is a man or a woman.
 8. **The student controls the deck:** edit, delete, undo, bring back, and a count that moves with every card. A card that keeps coming back rests until the next day, and every card can take them to the part of the lesson it came from.
-9. **Theo is sometimes right.** If the answer is always "stop him", nobody has to think. Don't let it settle into a pattern either.
+9. **Nobody can get through by guessing.** Theo is sometimes right, and not in a pattern. Saying no isn't always right either, so everybody gets some questions where the answer is yes. The right answer isn't always the first button. No question has a double negative: name what each button does if "stop him" and "let him" could be taken two ways.
 10. **Something old turns up when nobody expects it.** The last question needs a point from an earlier lesson. In some new examples, one fact changes and so does the answer. From lesson 3 on, each script has two new cases for the deck to bring back about a week later. The deck can't hold a card back like that yet, so it's a job for the lesson 3 build.
 
 ## What "done" means for a lesson

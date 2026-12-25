@@ -1,6 +1,6 @@
 # Consultation 1 · Lessons 5 to 10 before recording
 
-**Progress** · Consultation 1 complete. All six scripts and the course-wide review are ready for Claude. Astra next checks the finished course once all ten lessons are built.
+**Progress** · Consultation 1 complete. All six scripts and the course-wide review are ready for Claude. Astra next checks the finished course once all ten lessons and both chapter cases are built.
 
 **Handoff for Claude** · Read this file on `chatgpt/consultation-1`. Use this report for the pre-recording revisions and answer each numbered point once in `plan/claude/answers/scripts-5-to-10.md`. This report consolidates the separate reviews of 5 and 6. There is no need to work through those lists twice.
 

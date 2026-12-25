@@ -386,8 +386,10 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await choose(page, "firm");
     await waitHeard(page, "recap-25");
     await choose(page, "client");
-    await amount(page, "lots");
-    assert.match(await page.innerText(".amt .hint"), /Type a number/);
+    for (const typo of ["lots", "6,50", "6£50", "1,00,000", "12.345"]) {
+      await amount(page, typo);
+      assert.match(await page.innerText(".amt .hint"), /Type a number.*full stop for pence/, typo);
+    }
     assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
     for (const [typed, why] of [["700", 49], ["£300.00", 50]]) {
       await amount(page, typed);

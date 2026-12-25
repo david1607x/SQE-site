@@ -20,8 +20,8 @@
   "heard": "The rules don't give a number of days. The word they use is promptly. So a firm should pay client money in as soon as it reasonably can."
  },
  "c1-6": {
-  "sha256": "12470f6109732a176b780559701a17c79de4fa37374fc50c582ce5802536698d",
-  "heard": "that goes for cash as well as cheques. And if client money lands in the business account by mistake, it has to be moved across promptly too."
+  "sha256": "1120366cfad96f19ad36d9c753b0caaf3dfb38b5c2ffbfe08a77c55b48a955b6",
+  "heard": "That goes for cash as well as checks. But if client money lands in the business account by mistake, the firm has to move it across immediately as soon as it finds out."
  },
  "c1-7": {
   "sha256": "62e123c49745bf3c3e133e8a5deb4b577368554466c3a62649ff24ea6174cce4",
@@ -92,8 +92,8 @@
   "heard": "The third is rarer. Sometimes the solicitor has a special job, such as looking after the money of somebody who can't manage it on their own. If the rules for that job say to keep the money somewhere else, the solicitor follows those rules."
  },
  "c3-7": {
-  "sha256": "ef50ff9a63a48b012db5e7da5e56ea177396e61171f1237ad0f0dd18981e77cf",
-  "heard": "And some firms may not need a client account at all. That's when the only client money they get is for their fees and for costs that the firm itself has to pay."
+  "sha256": "de46e518b06d89c9927855485d62fb4f2de85de4135e2a3f2f3079d319a693f1",
+  "heard": "And some firms may not need a client account at all, that's when the only client money they get is for their fees, and for costs that the firm itself has to pay, and they've no other reason to have one."
  },
  "c3-8": {
   "sha256": "f5c6f611755208dabb54df9bc79392c769260e178ecead5b28ad81203e773bdb",
@@ -244,8 +244,8 @@
   "heard": "So how much of it goes in the business account?"
  },
  "recap-23": {
-  "sha256": "c10007ab202396d8830d2b668a367bbe27de031cb241b8ca5ed6b7f04a87ce96",
-  "heard": "That's right. Only the five hundred pounds pays a bill that's already been sent."
+  "sha256": "2cadfbfb95f1ff0751d51f7f8171608159802c224f66158a3d4882ea15dfedb8",
+  "heard": "That's right. Only the five hundred pounds pays a bill that's already been sent. The other one thousand eight hundred pounds is client money."
  },
  "recap-24": {
   "sha256": "18250cb630601596394760a09c889878ed1ec7572069ddf804882b681d987274",
@@ -260,24 +260,24 @@
   "heard": "Look for the part that pays a bill she's already had. That's the only part that belongs to the firm."
  },
  "recap-27": {
-  "sha256": "47368b1c4a617943fcd67025334e3fdc6506c8fad5059312086205abcecc03ec",
-  "heard": "and how much goes in the client account."
+  "sha256": "e373d350fc2271ba2dd43806ad58390095f2815873801525952680b3f38bb1b0",
+  "heard": "Now change one fact. The firm has already paid the court with its own money and the three hundred pounds is to pay it back. How much goes in the client account this time?"
  },
  "recap-28": {
-  "sha256": "d11d9020fa3cc8bd1236da18743f6ed4584ebaf3028035fc59dcc3ecd5c2785b",
-  "heard": "That's right. One thousand five hundred pounds towards fees and three hundred pounds for the court makes one thousand eight hundred pounds. Add the five hundred pounds and you're back to the two thousand three hundred pounds, she sent."
+  "sha256": "b11e030b12632797b0383bfc820506c5b2481a0255d4ba7a2e6c93410bbb9d35",
+  "heard": "That's right. Only the one thousand five hundred pounds is client money now. The three hundred pounds pays the firm back, so it joins the five hundred pounds in the business account. That's one thousand five hundred pounds and eight hundred pounds, which makes the two thousand three hundred pounds she sent."
  },
  "recap-29": {
-  "sha256": "c5f61189eef886fb8b9dab3add9058b43b3dd6730eebbdd9fa3f7ae78a688aec",
-  "heard": "That leaves out the court fee. The firm hasn't paid it yet, so it's looking after that three hundred pounds as well."
+  "sha256": "bba52973d05d8604fd4920b57071d454d8b06ea807bdb76861d1ab2d5c50508b",
+  "heard": "That still counts the three-hundred pounds. But the firm has already paid the court, so the three-hundred pounds is paying the firm back. It's the firm's own money."
  },
  "recap-30": {
-  "sha256": "a6319775c84bad3c9c829ad55943f550f97b343701b702d307d4c08269630921",
-  "heard": "That's only the court fee. The one thousand five hundred pounds hasn't been billed yet, so it's client money too."
+  "sha256": "090bbe8d36e1409510b1a31444eb9b790c85e002f05142b0f6c6e9a5d43124df",
+  "heard": "The three hundred pounds is paying the firm back, so it's the firm's own money. Look for the part that's towards work that hasn't been billed yet."
  },
  "recap-31": {
-  "sha256": "c9ff506295cdc979770cf1b0ead7a949f6d4cc78e304fc3837b743b8d14e0ee2",
-  "heard": "Start with the two thousand three hundred pounds and take away the five hundred pounds that belongs to the firm."
+  "sha256": "12685cc98b75c649f0c025b0268c84128e06679b8ff0acc8e7f6d54441f6f748",
+  "heard": "Start with the two thousand three hundred pounds. Take away the five hundred pounds for the bill and the three hundred pounds that pays the firm back."
  },
  "recap-32": {
   "sha256": "32c8ecd72b87c11131e8596b967e73e979b545dd0a25d6fd16428a8c1e3a5e0f",
@@ -404,12 +404,12 @@
   "heard": "Some of it is the firm's own money and some of it is client money, so it's a mixed payment."
  },
  "recap-63": {
-  "sha256": "00adde5b9f8b1d2725bb0238cebe33143db873071b05b5877b7af106a9712432",
-  "heard": "Only the five hundred pounds pays a bill that's already been sent."
+  "sha256": "fbcad24d1494f8c20499f8eba8810342accd31363248fbec3c6455a062e56d17",
+  "heard": "Only the five hundred pounds pays a bill that's already been sent. The other one thousand eight hundred pounds is client money."
  },
  "recap-64": {
-  "sha256": "4cf12afa0e4d82fe3109d2f44afe66dba80a7c7a5680e080038220b0fcbe794e",
-  "heard": "One thousand five hundred pounds towards fees and three hundred pounds for the court makes one thousand eight hundred pounds. Add the five hundred pounds and you're back to the two thousand three hundred pounds, she sent."
+  "sha256": "48235703734a7e9d8e43614f00968110f10c472c1dd3fa107b95145764abb789",
+  "heard": "Only the one thousand five hundred pounds is client money now. The three hundred pounds pays the firm back, so it joins the five hundred pounds in the business account. That's one thousand five hundred pounds and eight hundred pounds, which makes the two thousand three hundred pounds she sent."
  },
  "recap-65": {
   "sha256": "bd4e0719d406acd19016be0f51eedbe0ac225a3128493ebbeebbe3179bf18f10",
@@ -418,5 +418,13 @@
  "recap-66": {
   "sha256": "d84b57de7b3b079b2d3728dcfa48491379528b5e287cf73871978daab7846f17",
   "heard": "We'll come back to this one at the end."
+ },
+ "recap-67": {
+  "sha256": "5492a229bc6399e5e8ae47858bffefc56dda53e829624ab9f1900cd19b31905b",
+  "heard": "One thousand eight hundred pounds is the amount the firm is still looking after. Which part pays a bill she's already had?"
+ },
+ "recap-68": {
+  "sha256": "f6d1c97d4daf1316478389d45b3a1d46c082c810892da9ea8184f07692bf8bc0",
+  "heard": "That's money the firm can keep. The client account gets the part it's still looking after."
  }
 }

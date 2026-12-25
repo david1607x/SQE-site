@@ -61,8 +61,10 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await Promise.all([[["£2,000", 2], ["1400", 3]], [["3,400.00", 4], ["77", 5]]].map(async (wrongs) => {
       const page = await open({ rate: 4, device: phone });
       await page.evaluate(() => window.__vid.jump(0));
-      await amount(page, "lots");
-      assert.match(await page.innerText(".amt .hint"), /Type a number/);
+      for (const typo of ["lots", "6,50", "6£50", "1,00,000", "12.345"]) {
+        await amount(page, typo);
+        assert.match(await page.innerText(".amt .hint"), /Type a number.*full stop for pence/, typo);
+      }
       assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
       for (const [typed, why] of wrongs) {
         await amount(page, typed);
