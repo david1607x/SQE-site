@@ -1,0 +1,21 @@
+# The office experiment
+
+Draft for evaluation. Requires a qualified solicitor's review.
+
+This folder starts from a copy of the lesson, its recordings, citations, checks and tests at Claude's commit `62e013e`. The original Codex lesson stays in the repository's top-level `prototype` folder. This copy has independent progress, review, speed and feedback storage. See [the shared plan](../PLAN.md).
+
+From this folder run a local server with the following command.
+
+```sh
+python3 -m http.server 19432 --bind 127.0.0.1 --directory prototype
+```
+
+Open [the lesson](http://127.0.0.1:19432/flk2-client-account.html). Keep the server running during tests. The checks use Node, Playwright, Chromium and Python with Hunspell and its British English dictionary.
+
+```sh
+python3 -B tools/check.py
+LESSON_URL=http://127.0.0.1:19432/flk2-client-account.html CHROMIUM_PATH=/usr/bin/chromium node --test tools/test_lesson.js
+python3 -B tools/bundle.py /path/to/new-output.html
+```
+
+Omit CHROMIUM_PATH to use the browser installed by Playwright. Bundling packages the recorded audio with the lesson. The checks use the existing transcription report. Generating paid recordings requires prior approval. No credentials are needed for playback, bundling or tests.

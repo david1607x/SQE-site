@@ -13,8 +13,8 @@ git show origin/codex-experiment:PLAN.md
 
 | Phase | What the learner should experience | Status |
 | --- | --- | --- |
-| 1. Starting point | Alice and Theo, spoken feedback and revision cards, with reliable sound, speed and saved answers | In progress |
-| 2. Animation | Follow one client’s file, the invoices and the movement of money. Keep the figures legible during decisions | Next |
+| 1. Starting point | Alice and Theo, spoken feedback and revision cards, with reliable sound, speed and saved answers | Baseline tested |
+| 2. Animation | Follow one client’s file, the invoices and the movement of money. Keep the figures legible during decisions | In progress |
 | 3. Office exercise | Place the payment, stop an incorrect transfer, check the bill, enter an amount and see both balances change | Next |
 | 4. Teaching | Respond to the specific error, then try fresh facts that test the same underlying idea | Planned |
 | 5. Narration | Check every recorded price, speaker, pause and visual cue at different speeds | Planned |
@@ -34,3 +34,5 @@ git show origin/codex-experiment:PLAN.md
 ## Progress log
 
 - **Baseline** · Verified the remote branches. Claude’s latest published work is [62e013e](https://github.com/david1607x/SQE-site/commit/62e013e). Its trainee, fresh examples, short cards and spoken explanations are worth keeping. Preserve the ability to resume immediately after a correct answer from the first Codex copy. Retain the invoice and phone, and keep the facts on screen when Theo asks for a decision.
+
+- **Phase 1** · [Separate lesson source](office/README.md) now includes the existing 93 recordings, Theo’s decisions, practice cases and deck from `62e013e`. Correct answers are recorded before the spoken explanation. Seven targeted tests passed, including reloading twice during praise, blocked sound, extra cases and the deck clock. Rechecked Claude’s branch at `62e013e`.
