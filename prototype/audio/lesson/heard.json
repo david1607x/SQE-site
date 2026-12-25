@@ -16,22 +16,26 @@
   "heard": "Here's how that works. Nadia needs a solicitor, so she goes to see Leo. Before he starts any legal work, he asks her to pay five thousand pounds towards his fees. That's what he charges for his work."
  },
  "c1-5": {
-  "sha256": "2bff7c394bdb410df49f9cf7793a06596bb40868692a116ad176d3e194af8876",
-  "heard": "you might think that makes it Leo's money. After all, it's for his fees."
+  "sha256": "b6f409179d3b6674d9f5af7d7068539074800f3d6521bae56f0cac007f197269",
+  "heard": "This is Theo. He's the firm's new trainee, which means he's training to be a solicitor. He's learning this too."
  },
  "c1-6": {
-  "sha256": "ecb45d98a4c87ad6bd2db7876ec51bc51824697f60abb517bcec958b5a84cbfe",
-  "heard": "But think of a cloakroom at a theatre. The staff look after your coat, but it's still your coat."
+  "sha256": "c0c7a63628a7546515455729e1877b8aa477fdd9b1744ec613a867a30088353a",
+  "heard": "The money's for Leo's fees, so isn't it Leo's money?"
  },
  "c1-7": {
+  "sha256": "f69205e1b4b9a0d1973fbfaee0a40bf1e8d611ff8b7f59f10ebd936029334551",
+  "heard": "That's what most people think at first, but think of a cloakroom at a theatre. The staff look after your coat, but it's still your coat."
+ },
+ "c1-8": {
   "sha256": "06304f24c07775ac5291da154db70f1fa509cb3955ff81d5679cb8105ecca831",
   "heard": "Leo hasn't sent Nadia a bill yet. The bill is the document that says exactly what she owes him for his work. If money for fees arrives before the bill, it's client money."
  },
- "c1-8": {
+ "c1-9": {
   "sha256": "2a595b78d671e7bdde5c58ba24f5ac4e596a1f4085027e218edbd9fc9308f4b9",
   "heard": "Lawyers call this money on account of costs. That's nothing to do with a bank account. It means money paid towards the firm's charges upfront before the bill."
  },
- "c1-9": {
+ "c1-10": {
   "sha256": "a8c3ed1c3b099731b0238b6302eaead2caf6258ddea9c185aab9eeeeee928cf5",
   "heard": "So, Nadia's five thousand pounds has arrived and Leo hasn't sent her a bill yet. Where should it go?"
  },
@@ -72,26 +76,30 @@
   "heard": "Leo can't just hand it to the buyer or the seller, he keeps it safe until the sale goes through. It isn't his, so it's client money."
  },
  "c2-10": {
-  "sha256": "ae05c3cb34a80a8d68db9cab138feee17e2051d75a9abee3336cd8382590f7b3",
-  "heard": "So why be so strict about it?"
+  "sha256": "b5e05cfa212e13669c3bab4f350e5fe2753c7373f34f62c2c80cc2043c13585a",
+  "heard": "Why be so strict about it? Couldn't the firm keep everything in one account?"
  },
  "c2-11": {
-  "sha256": "3d6f6dd48ff5780331010fd8378deee840ce1dee835f84dc5ea6f6e065071de9",
-  "heard": "Because if a firm mixed this money with its own, it could be spent by mistake or lost if the firm went bust."
+  "sha256": "1a549cab1cf7af589ea057845f68a746ca2bf77421636d657349c9e0ee7b4b87",
+  "heard": "It could go badly wrong. If a firm mixed this money with its own, it could be spent by mistake or lost if the firm went bust."
  },
  "c2-12": {
+  "sha256": "ded77b5f43913fb00cb9a53c5fb85d8039cfa044f12fb8f8e08a50b91d466c8e",
+  "heard": "The office rent is due and it's three thousand pounds, there's twenty thousand pounds just sitting in the client account. I'll borrow the rent from there and we'll put it back tomorrow."
+ },
+ "c2-13": {
   "sha256": "c68f11d97f658f6f782c588f7b96ea3ab6ef26cd2bbfe51653e791e448dcd4f2",
   "heard": "There's one more. Some people name a law firm in their will to sort everything out after they die. That job is called being an executor."
  },
- "c2-13": {
+ "c2-14": {
   "sha256": "e0642c1f201e43321cb538648cfe06bb3acdc4f9c9d3ddd762166e4a9a2b9a53",
   "heard": "The executor collects the person's money, pays what they owed and passes on the rest."
  },
- "c2-14": {
+ "c2-15": {
   "sha256": "b0a9515884732f5bcd341e31a11ab00d92318e1181c4824a5cccc305505512c0",
   "heard": "So always ask, is the firm looking after this money for somebody else? If it is, it's usually client money."
  },
- "c2-15": {
+ "c2-16": {
   "sha256": "82069e81a9abe405e4f7f65d179ff1c193adeb900729e68b85e0d6a882a1dae0",
   "heard": "Now Nadia's aunt has died, the aunt's will names Leo's firm as executor, and her bank sends the firm eighty thousand pounds. Where should it go?"
  },
@@ -108,12 +116,12 @@
   "heard": "When the work is finished, he sends her a bill for his fees. It comes to one thousand two hundred pounds. Two days later, she pays it."
  },
  "c3-4": {
-  "sha256": "6a419c25bc1ba693a11635599d94abf9588da6ffadba0c2ef5f1af47204bde63",
-  "heard": "You might think this goes in the client account because it came from a client."
+  "sha256": "6136f19363583bdc87aa315e627a6165499e9f55b4468c501e89a9c1a7b9cab6",
+  "heard": "It came from a client, so it goes in the client account, doesn't it?"
  },
  "c3-5": {
-  "sha256": "a021d3bc0299cf07ccc619cf10d438105e8b5fb890883cebe1aef9d1828c0908",
-  "heard": "But it doesn't. The work is done, the bill has been sent, and this money pays it. So it's the firm's own money."
+  "sha256": "823efbf84b3806141b80fc7b1fa7a39217f710118a0ffa207bacfa8a8b5a364d",
+  "heard": "It's an easy mistake, but no. The work is done, the bill has been sent and this money pays it. So it's the firm's own money."
  },
  "c3-6": {
   "sha256": "6781c0b162f04f9e2a10f4fccf2f4152b2c4beb4fcdf90a364772b05890f699c",
@@ -124,14 +132,18 @@
   "heard": "So when money is for fees, check what came first. If the money came before the bill, it's client money. If the bill came before the money, it's the firms."
  },
  "c3-8": {
-  "sha256": "8d9ad4cf46298d2c9fba2bcab0b8278dd09cd2040c3630b24cd56275d0f252b3",
-  "heard": "So what about Nadia's five thousand pounds, still sitting in the client account?"
+  "sha256": "b9a06677f5ef97e5622ca882174bb31eacabc568f5c9d581b6c1bfb0a43c774a",
+  "heard": "What about Nadia's five thousand pounds? It's still in the client account, can Leo have it now?"
  },
  "c3-9": {
-  "sha256": "8901ba6d88a188ab12e7903eb670e5a4fca31caf7804f6cfdb48818f6d1651a8",
-  "heard": "Once Leo sends her a bill, he can move the amount on that bill into the business account. The rest stays where it is."
+  "sha256": "0a1ebcca2cf90944113d62f4b130794e516f8f3fa2d1c4951296fda3d8b21bbc",
+  "heard": "Not yet. Once Leo sends her a bill, he can move the amount on that bill into the business account. The rest stays where it is."
  },
  "c3-10": {
+  "sha256": "2a657d01b6932979c5727332956f8acefeaab40fd98a84a878e9b59bd0b99ed9",
+  "heard": "Leo has just sent Nadia another bill for five hundred pounds, she still has three thousand eight hundred pounds in the client account, so I'll move all of that across."
+ },
+ "c3-11": {
   "sha256": "980acb2bf0cf3d2d7bbbb463b90a24ded6dc399241be1a6f4460371a46280010",
   "heard": "Your turn. On Monday, Leo sends a client a bill for eight hundred pounds for work he's already done. On Friday, she pays the eight hundred pounds. Where should it go?"
  },
@@ -164,10 +176,14 @@
   "heard": "It's like buying a friend's cinema ticket. When they pay you back, you're not looking after their money. It's yours."
  },
  "c4-8": {
+  "sha256": "9ead4db6ddb77427aed2fcf089bd58920e86f8a2c2a0906c95ee528424458025",
+  "heard": "So the firm paid the expert four hundred and fifty pounds out of its own money. Now Nadia has paid that four hundred and fifty pounds back. I'll put it in the business account."
+ },
+ "c4-9": {
   "sha256": "34783e807b1586eee70fed34e0615c7709310630f39c7ee6a753b78ffc987d5e",
   "heard": "So when there's no bill yet, ask, has the firm already paid this cost? If it hasn't, the money is client money. If it has, the firm is getting its own money back."
  },
- "c4-9": {
+ "c4-10": {
   "sha256": "57a56ec8c635218c940daad7dd0047b44ba050021b2030b9e0fad2bfccfaf3e3",
   "heard": "Last question. The firm has already paid a court fee of three hundred pounds with its own money. Leo hasn't sent Nadia a bill yet. She sends three hundred pounds to cover the court fee. Where should it go?"
  },
@@ -218,5 +234,93 @@
  "recap-12": {
   "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
   "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+ },
+ "recap-13": {
+  "sha256": "3955fa2aa4dbc15f383d68dd3ace49d65bd58d1965f2fcbe90eace60a0077630",
+  "heard": "Let's check that with a new client. Omar pays nine hundred pounds towards his fees on Monday. The firm sends its bill on Friday. When the nine hundred pounds arrives, where should it go?"
+ },
+ "recap-14": {
+  "sha256": "0fd049d2aeb6122eb2e584128fa9e09445eb083d46ea6c0ea3228fb7f1a7865c",
+  "heard": "That's it. The nine hundred pounds came before the bill so it goes in the client account."
+ },
+ "recap-15": {
+  "sha256": "e050dafd31ad51b3771a8449e1e3d1f2c4c0911553c36951109fab3aa665bd33",
+  "heard": "Look at the order again. The money came on Monday, but the bill didn't go out until Friday. So when the nine hundred pounds arrived, there was no bill for it to pay. The firm was looking after it for Omar."
+ },
+ "recap-16": {
+  "sha256": "cc753a1db3170eb9873461db4173f2fc959723385b319c23fd5c95b99191d59b",
+  "heard": "Let's check that with a different example. A buyer pays a deposit of fifteen thousand pounds. The firm holds it for the buyer and the seller until the house sale goes through. Where should it go?"
+ },
+ "recap-17": {
+  "sha256": "7a1c0cc894c28a430eae8f0e107bdacee7f4d7d2e9ba6aec7b26aa7b84a139ef",
+  "heard": "That's it. The firm is in the middle, holding it for both sides, so it goes in the client account."
+ },
+ "recap-18": {
+  "sha256": "1ad8255aaa92b4631d4d2dd78d91b21bdb12750019d5f7b5d31ad631fc0dfc77",
+  "heard": "The firm is holding it, but it isn't the firm's money. It's there for the buyer and the seller, and the firm is only looking after it until the sale goes through."
+ },
+ "recap-19": {
+  "sha256": "20fd64a503dafacce2d17bf7cee302598119e3b2c2c8d2ea3a740a77f24a87e0",
+  "heard": "Let's check that with a new client. Grace pays six hundred pounds towards her fees on Tuesday. The firm sends its bill on Thursday. When the six hundred pounds arrives, where should it go?"
+ },
+ "recap-20": {
+  "sha256": "b5bfaa504f4cb40434a470a3e339aea078130c2d0e1afbb627ec50da9a271a91",
+  "heard": "That's it! This time the money came first, so it goes in the client account."
+ },
+ "recap-21": {
+  "sha256": "fef18fa35a4d395b04a8c50c8f236a9c0ecf484b4ec34aaed7e1043ed0f958c3",
+  "heard": "This one is the other way round. Grace paid on Tuesday but the bill didn't go out until Thursday. The money came first so the firm was looking after it for her."
+ },
+ "recap-22": {
+  "sha256": "f8cbd52f8e06b15dcb8946e2b72ee90b7192d0745ffd84e63f2ecc8e3c564ff7",
+  "heard": "Let's check that with a new client. Ben sends two hundred and fifty pounds for a report from an expert. The firm hasn't paid the expert yet, and it hasn't sent Ben a bill. Where should it go?"
+ },
+ "recap-23": {
+  "sha256": "2fb4fe5c6e60f0a5aba81cb92c0b38475f158852eec312d13729728b35a96f1e",
+  "heard": "That's it. The expert still has to be paid, so the firm is looking after the two hundred and fifty pounds until then. It goes in the client account."
+ },
+ "recap-24": {
+  "sha256": "66586e1fb1a6c34e9304ac511bf994edae0d3c3167df63a7387e7a1bfdc31298",
+  "heard": "Think about who has been paid. The firm hasn't paid the expert yet, so this isn't its own money coming back. It's looking after the two hundred and fifty pounds until the expert is paid. That makes it client money."
+ },
+ "recap-25": {
+  "sha256": "8bb3cb6971f7948200c096f3945cfdfbbc8bee32775b4ad4060d5490575721f6",
+  "heard": "One more to help Theo. Ruth is a new client. On Tuesday, she sends the firm seven hundred pounds towards her fees. Her bill won't go out until next month. Where should the seven hundred pounds go?"
+ },
+ "recap-26": {
+  "sha256": "b6ef26a00833ea1370d6f2466546192ee56f65f60bdd70fc7040b6c52495b592",
+  "heard": "That's right. The money came before the bill, so for now the firm is looking after it for Ruth. It goes in the client account."
+ },
+ "recap-27": {
+  "sha256": "3a00b299a650e857d544377b97a60ff84c38d8fba3f38f62809b98c8bef386d0",
+  "heard": "This one goes back to the start of the lesson. Ruth paid on Tuesday, but her bill won't go out until next month. Until then, the firm is looking after that seven hundred pounds for her."
+ },
+ "recap-28": {
+  "sha256": "ef17c41d21c097226fefdebba6198e1794e6fddf092efb6ee8ee7788fdc7672f",
+  "heard": "What do you think? Should Theo do that?"
+ },
+ "recap-29": {
+  "sha256": "354bb9c6727f915d515fff8ae252e0bbdd3138dc65c3308e83354d07bad33c3d",
+  "heard": "Good call. That twenty thousand pounds is there to buy Nadiya's house. The firm can't use it to pay its own rent, even for a day."
+ },
+ "recap-30": {
+  "sha256": "592d3b607ad03d3ba505c9137846c660ca3dd3478405fc6f3348d58dda18fba8",
+  "heard": "It sounds harmless because he'd put it back, but that twenty thousand pounds is there to buy Nadia's house. The firm has to pay its rent with its own money, so Theo needs stopping."
+ },
+ "recap-31": {
+  "sha256": "631eb5eea298fad51d2cef5da655ed40de3c6fd819aa3008610121ff132ad93f",
+  "heard": "Good call. The bill is for five hundred pounds, so only five hundred pounds can move. The other three thousand three hundred pounds stays in the client account."
+ },
+ "recap-32": {
+  "sha256": "a99d6f7472c04e16c8ced72b4e48b376ce7270b87c4b7804ea24bcf08c1d20f7",
+  "heard": "It's easy to think the bill unlocks all of it, but this bill only covers five hundred pounds. The firm is still looking after the other three thousand three hundred pounds for Nadia, so Theo needs stopping."
+ },
+ "recap-33": {
+  "sha256": "73146f0d51d5971a399a3a25be39a7437efe9a7b59bc958e6ee89839e9e5e169",
+  "heard": "Yes, he's got it right this time. The firm had already paid the expert so it's getting its own money back."
+ },
+ "recap-34": {
+  "sha256": "7aa93cfa9602eba18efc818381012b6ccc8b7743bb2fbac133867d6137a1c5c1",
+  "heard": "He's actually right this time. The firm had already paid the expert out of its own money. So it isn't looking after this four hundred and fifty pounds for anybody. It's being paid back."
  }
 }

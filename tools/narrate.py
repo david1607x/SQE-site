@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Make the narration, with character timing, for every line in the lesson.
 
-Amounts are sent to the voice in words ("five thousand pounds"), because it read
+Alice teaches. Theo, the trainee, has the second voice: the lines marked 1 in the
+CAPS table. Amounts are sent to the voice in words ("five thousand pounds"), because it read
 "£5,000" as dollars. tools/listen.py then checks what each recording really says.
 
 The captions are read from the lesson page, so the wording lives in one place.
-A caption is only sent again if its wording or the voice settings have changed.
+A line is only sent again if its wording or voice has changed. A line that has
+moved keeps its old recording under its new name.
 No API key appears here: the session's network proxy adds the xi-api-key header.
 """
 import base64
@@ -22,10 +24,17 @@ from tts import MODEL_ID, VOICE_ID, VOICE_SETTINGS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "prototype" / "flk2-client-account.html"
 OUT = ROOT / "prototype" / "audio" / "lesson"
+THEO = "TWc7ep5mednt9BzWOs2Q"  # Arthur, a young British voice. Needs a paid plan.
+THEO_SETTINGS = {"stability": 0.45, "similarity_boost": 0.75, "speed": 0.97}
 
 
 def captions():
     """Yield (file name, text) for the CAPS and RECAP tables in the page."""
+    return ((name, text) for name, text, _ in lines())
+
+
+def lines():
+    """Yield (file name, text, whether Theo says it)."""
     page = PAGE.read_text()
     block = re.search(r"var CAPS=\[\n(.*?)\]\];\n", page, re.S).group(1)
     clip, line = 1, 0
@@ -33,12 +42,12 @@ def captions():
         if row.startswith(" [["):
             line = 0
         line += 1
-        yield f"c{clip}-{line}", re.search(r'"(.*)"', row).group(1)
+        yield f"c{clip}-{line}", re.search(r'"(.*)"', row).group(1), bool(re.search(r'",1\]', row))
         if row.rstrip(",").endswith("]]"):
             clip += 1
-    recaps = json.loads(re.search(r"var RECAP=(\[.*?\]);", page).group(1))
+    recaps = json.loads(re.search(r"var RECAP=(\[.*?\]);", page, re.S).group(1))
     for number, text in enumerate(recaps, 1):
-        yield f"recap-{number}", text
+        yield f"recap-{number}", text, False
 
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
@@ -66,22 +75,36 @@ def spoken(text):
     return " ".join(say(w) for w in text.split())
 
 
+def key(line):
+    """What makes two recordings the same: the words, the voice and its settings."""
+    return json.dumps([line["text"], line.get("spoken", line["text"]), line["voice_id"], line["model_id"],
+                       line["voice_settings"]], sort_keys=True)
+
+
 def main():
     from check import require
     require(audio=False)
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, text in captions():
-        wanted = {"status": "draft", "text": text, "spoken": spoken(text), "voice_id": VOICE_ID,
-                  "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS}
+    have = {}
+    for path in OUT.glob("*.timing.json"):
+        mp3 = path.with_name(path.name.replace(".timing.json", ".mp3"))
+        if mp3.exists():
+            old = json.loads(path.read_text())
+            have[key(old)] = (mp3.read_bytes(), old)
+    for name, text, theo in lines():
+        voice, settings = (THEO, THEO_SETTINGS) if theo else (VOICE_ID, VOICE_SETTINGS)
+        wanted = {"status": "draft", "text": text, "spoken": spoken(text), "voice_id": voice,
+                  "model_id": MODEL_ID, "voice_settings": settings}
         audio, timing = OUT / f"{name}.mp3", OUT / f"{name}.timing.json"
-        if audio.exists() and timing.exists():
-            old = json.loads(timing.read_text())
-            if all(old.get(k, old["text"] if k == "spoken" else None) == v for k, v in wanted.items()):
-                continue
+        if key(wanted) in have:
+            sound, old = have[key(wanted)]
+            audio.write_bytes(sound)
+            timing.write_text(json.dumps(old, indent=1) + "\n")
+            continue
         req = urllib.request.Request(
-            f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps",
+            f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
             data=json.dumps({"text": spoken(text), "model_id": MODEL_ID,
-                             "voice_settings": VOICE_SETTINGS}).encode(),
+                             "voice_settings": settings}).encode(),
             headers={"Content-Type": "application/json"},
         )
         try:

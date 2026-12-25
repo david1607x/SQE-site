@@ -63,7 +63,8 @@ def listen(names):
 def main():
     lines = dict(captions())
     known = json.loads(HEARD.read_text()) if HEARD.exists() else {}
-    known = {n: v for n, v in known.items() if n in lines and v["sha256"] == fingerprint(n)}
+    known = {v["sha256"]: v for v in known.values()}
+    known = {n: known[fingerprint(n)] for n in lines if fingerprint(n) in known}
     todo = [n for n in lines if n not in known]
     with concurrent.futures.ProcessPoolExecutor(2) as pool:
         for part in pool.map(listen, [todo[0::2], todo[1::2]]) if todo else []:

@@ -21,7 +21,7 @@ PAGE = ROOT / "prototype" / "flk2-client-account.html"
 CITES = ROOT / "prototype" / "citations.md"
 AUDIO = ROOT / "prototype" / "audio" / "lesson"
 ALLOWED = ROOT / "tools" / "allowed-words.txt"
-CODE = re.compile(r"rgba?\(|[{}=;]|^[#.\[]|^[a-z0-9-]+( [a-z0-9-]+)?$|https?:|\.mp3|^\w+:|\w\.\w+\(|^\d+px|^M?\d|Segoe|^sev |png|^Dk$|^\\s*ok$")
+CODE = re.compile(r"rgba?\(|[{}=;]|^[#.\[]|^[a-z0-9-]+( [a-z0-9-]+)?$|https?:|\.mp3|^\w+:|\w\.\w+\(|^\d+px|^M?\d|Segoe|^sev |png|^Dk$|^Arrow|^\\s*ok$")
 
 
 def student_text():
