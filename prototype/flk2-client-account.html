@@ -360,7 +360,10 @@ function person(x,o){
   X.save();rr(-30,-124,60,82,22);X.clip();X.fillStyle=c.topShade;X.fillRect(dir>0?-30:8,-124,22,82);X.restore();
   X.fillStyle=C.white;X.beginPath();X.moveTo(-13,-123);X.lineTo(13,-123);X.lineTo(0,-98);X.closePath();X.fill();
   if(c.tie){X.fillStyle=c.tie;X.beginPath();X.moveTo(-5,-120);X.lineTo(5,-120);X.lineTo(8,-84);X.lineTo(0,-72);X.lineTo(-8,-84);X.closePath();X.fill();}
-  head(c,dir,t,seed,o.face);
+  X.save();
+  X.translate(0,-122);X.rotate(o.tilt||0);X.translate(0,122);
+  head(c,dir,t,seed,o.face,o.look||0);
+  X.restore();
   arm(dir*SHX,aF,dir,c,false);
   X.restore();
   var ta=(o.tagA==null?1:o.tagA)*(o.a==null?1:o.a);
@@ -368,7 +371,7 @@ function person(x,o){
   var by=y+bob*s,hf=handAt(aF,dir),hb=handAt(aB,dir);
   return {f:{x:x+s*(dir*SHX+hf.x),y:by+s*(SHY+hf.y)},b:{x:x+s*(-dir*SHX+hb.x),y:by+s*(SHY+hb.y)}};
 }
-function head(c,dir,t,seed,face){
+function head(c,dir,t,seed,face,look){
   var hy=-164;
   if(c.style==="bun"){X.fillStyle=c.hair;dot(-dir*34,hy-30,19);blob(-46,hy-42,92,88,34,c.hair);}
   blob(-42,hy-44,84,92,34,c.skin);
@@ -379,7 +382,7 @@ function head(c,dir,t,seed,face){
   else if(c.style==="short"){blob(-44,hy-48,88,26,14,c.hair);blob(dir>0?-45:31,hy-34,14,34,7,c.hair);}
   else{X.beginPath();X.moveTo(-43*dir,hy+2);X.quadraticCurveTo(-52*dir,hy-54,0,hy-52);X.quadraticCurveTo(50*dir,hy-54,43*dir,hy-20);
     X.quadraticCurveTo(14*dir,hy-20,-2*dir,hy-32);X.quadraticCurveTo(-30*dir,hy-20,-32*dir,hy+2);X.closePath();X.fill();}
-  var ex=dir*2,ex2=dir*27,ey=hy-2,blink=((t+seed*1.37)%3.9)<0.14;
+  var ex=dir*2,ex2=dir*27,ey=hy-2+look*5,blink=((t+seed*1.37)%3.9)<0.14;
   X.strokeStyle=C.ink;X.fillStyle=C.ink;
   [ex,ex2].forEach(function(e){
     if(blink){X.lineWidth=3;seg(e-5,ey,e+5,ey);}else{X.beginPath();X.ellipse(e,ey,4.2,6,0,0,TAU);X.fill();X.fillStyle=C.white;dot(e+dir*1.4,ey-2,1.5);X.fillStyle=C.ink;}
@@ -587,7 +590,7 @@ function cues(i,t){function a(k,s,n){var c=CAPS[i][k-1];return c[0]+(typeof s===
 /* Play a list of [start, draw] scenes, fading from one to the next. */
 function scenes(t,list){var n=0;list.forEach(function(v,i){if(t>=v[0])n=i;});var f=lin(t,list[n][0],list[n][0]+0.35);
   X.save();X.beginPath();X.rect(0,0,W,LOW);X.clip();if(f<1&&n)list[n-1][1]();layer(n?eio(f):1,list[n][1]);X.restore();box(0,LOW,W,H-LOW,K.desk);}
-function leoDesk(it,o){o=o||{};var h=person(640,{who:"leo",dir:o.dir||-1,s:1.6,y:570,t:it,seed:1,armF:o.f==null?0.7:o.f,armB:o.b==null?-0.7:o.b,face:o.face});desk(390,500);return h;}
+function leoDesk(it,o){o=o||{};var h=person(640,{who:"leo",dir:o.dir||-1,s:1.6,y:570,t:it,seed:1,armF:o.f==null?0.7:o.f,armB:o.b==null?-0.7:o.b,face:o.face,look:o.look,tilt:o.tilt});desk(390,500);return h;}
 function visitor(it,who,arm,o){o=o||{};return person(o.x||225,{who:who,dir:o.dir||1,s:1.6,y:604,t:it,seed:o.seed||2,armF:arm,face:o.face});}
 function label(x,y,s,k,a){if(a>0)tag(x,y,s,{bg:k==="no"?"#b8352f":K[k],fg:k==="no"?"#fff":"#1d2642",size:26,padX:32,a:a});}
 /* money moving from one place to another along a curve */
@@ -618,6 +621,91 @@ function cue2(it){[-1,1].forEach(function(d){for(var n=0;n<3;n++){var f=(it*0.8+
 
 
 /* ---------- clip 1: whose money is it? ---------- */
+/* Nadia's payment. The same purple band travels from her hand to the file. */
+function firstMeeting(t,it,q){
+  var p=q.p,arrive=p(4,0,1.8),ask=p(4,"asks",0.7),give=p(4,"£5,000",1.25);
+  var wave=p(4,"Leo",0.3)*(1-p(4,5.3,0.35)),look=ask*(1-p(4,"charges",0.5));
+  var nod=Math.sin(PI*give);
+  office();
+  leoDesk(it,{f:0.5+wave*1.55+look*0.65,tilt:0.07*wave-0.12*nod,look:look});
+  var h=person(L(86,225,arrive),{who:"nadia",s:1.6,y:604,t:it,seed:2,
+    walk:arrive<1?t*6:null,armF:0.38+1.15*ask*(1-give),look:look,tilt:0.09*nod});
+  nameTag(225,191,"Nadia, client",p(4,"Nadia",0.3)*(1-ask));
+  nameTag(640,185,"Leo, solicitor",p(4,"Leo",0.3)*(1-ask));
+  var k=p(4,"Before",0.55);
+  X.save();X.globalAlpha*=k;X.translate(993,L(292,245,k));X.rotate(0.035);
+  paper(0,0,356,226,null);
+  box(-178,-113,356,14,"#2b3a67");
+  txt("Nadia’s file",0,-55,35,700,K.night);
+  txt("Work not started",0,3,30,500,K.night);
+  txt("No bill sent",0,61,32,700,"#a23430");
+  X.restore();
+  pay([h.f.x+10,h.f.y-12],[482,381],give,ask*1.14,"£5,000",46);
+  label(474,302,"Towards fees","plain",p(4,"fees",0.35));
+}
+
+/* Freeze the payment and the rent side by side before the explanation. */
+function rentDecision(t,q){
+  var reveal=q.p(5,0.12,0.62),ask=q.p(5,"isn't",0.35);
+  var result=V.atQ===0&&TASK===0?decisionMark:null;
+  var k=result?P(IDLE-result.at,0,0.4):0;
+  place("desktop",paintDesktop);
+  X.save();X.translate(320,325);X.rotate(-0.035);
+  shade(0,164,252,52,0.4);
+  blob(-220,-185,218,68,16,"#dda341");
+  blob(-220,-146,440,316,16,"#f8bd5e");
+  paper(0,-15,406,247,null);
+  txt("Nadia’s payment",0,-83,39,700,K.night);
+  txt("£5,000",0,-5,66,700,K.night);
+  blob(-220,49,440,132,16,"#ffcc77");
+  txt("No bill sent",0,117,37,600,K.night);
+  X.restore();
+  X.save();X.translate(930,L(-252,319,reveal));X.rotate(0.035);
+  paper(0,0,334,392,null);
+  box(-167,-196,334,16,K.night);
+  txt("Office rent",0,-122,42,700,K.night);
+  rules(-122,-63,244,3,21);
+  txt("£3,000",0,56,62,700,K.night);
+  txt("Due today",0,137,32,600,"#9c342b");
+  X.restore();
+  X.save();X.globalAlpha*=ask;
+  var x=648,y=324;
+  X.fillStyle=result?(result.ok?"#17665f":"#ac3d31"):K.night;
+  dot(x,y,65+4*Math.sin(k*PI));
+  if(!result)txt("?",x,y,76,700,"#ffffff");
+  else{
+    X.lineWidth=10;X.strokeStyle="#fff";X.lineCap="round";
+    if(result.ok){seg(x-28,y,x-9,y+19);seg(x-9,y+19,x+L(-9,30,k),y+L(19,-21,k));}
+    else{seg(x-22,y-22,x+22,y+22);seg(x-22,y+22,x+22,y-22);}
+    stamped(324,107,1.5,"HELD FOR NADIA",k,"#fff7e3");
+  }
+  X.restore();
+}
+function claimTicket(x,y,angle,scale){
+  X.save();X.translate(x,y);X.rotate(angle);X.scale(scale,scale);
+  blob(-43,-30,86,60,9,"#f9d379");
+  X.strokeStyle="#986132";X.lineWidth=2;rr(-38,-25,76,50,6);X.stroke();
+  txt("27",0,1,34,700,K.night);
+  X.restore();
+}
+function cloakroom(t,it,q){
+  var p=q.p,reach=p(6,"Think",0.6),hang=p(6,"cloakroom",1.23),take=p(6,"your",0.88);
+  place("cloak",paintCloak);
+  var clerk=person(615,{who:"clerk",dir:-1,s:1.54,y:573,t:it,seed:5,
+    armF:0.38+1.02*reach*(1-take),armB:-0.48,tilt:-0.08*take});
+  shade(810,606,400,18,0.45);blob(440,440,740,166,4,"#6b442b");
+  for(var n=0;n<6;n++)blob(458+n*120,476,106,114,4,"#7b5135");
+  blob(422,420,776,26,6,"#96653f");
+  var nadia=person(225,{who:"nadia",s:1.6,y:604,t:it,seed:2,armF:1.58-0.46*take,tilt:0.08*reach});
+  var pos=bez([nadia.f.x+14,nadia.f.y-14],[630,58],[834,172],hang);
+  X.save();X.translate(pos.x,pos.y);
+  X.rotate(0.13*(1-hang)+0.12*Math.sin(PI*hang*3)*(1-p(6,"but",0.5)));
+  coat(0,0,1.05,"#c4453f","#a03530");
+  claimTicket(38,102,0.12,0.76);X.restore();
+  var ticket=bez([clerk.f.x,clerk.f.y],[440,307],[nadia.f.x,nadia.f.y],take);
+  if(hang>0.85)claimTicket(ticket.x,ticket.y,-0.13,L(0.9,1.15,take));
+  label(875,416,"Nadia’s coat","client",p(6,"but",0.35));
+}
 function ch1(t){var it=t+IDLE,q=cues(0,t),a=q.a,p=q.p;
   scenes(t,[
   [0,function(){street(0);var w=lin(t,0.2,3.2),h=person(L(110,470,w),{who:"nadia",dir:1,s:1.5,y:600,t:it,seed:2,walk:w<1?t*8:null,armF:1.1});cash(h.f.x+16,h.f.y-18,0.8,"£");}],
@@ -625,12 +713,9 @@ function ch1(t){var it=t+IDLE,q=cues(0,t),a=q.a,p=q.p;
   [a(2,0)-0.3,function(){place("screen",paintScreen);var r=p(2,"rent"),w=p(2,"wages"),c=p(3,"client"),h=p(3,"looking"),e=p(3,"somebody");
     layer(L(0.25,1,c),function(){account("client",120,money(20000*h+300*e),[["For a client's new house","£20,000",h],["For a court fee","£300",e]],p(3,"called"));});
     account("firm",120,money(12000-3000*r-4000*w),[["The firm's own money","",1],["Rent","-£3,000",r,"#b8352f"],["Wages","-£4,000",w,"#b8352f"]],p(2,"business")*(1-p(3,0)));}],
-  [a(4,0)-0.3,function(){office();leoDesk(it);var g=p(4,"£5,000",1),h=visitor(it,"nadia",L(1.5,0.35,p(4,"towards")));pay([h.f.x+20,h.f.y-20],[470,392],g,0.8*p(4,"asks"),"£5,000");
-    nameTag(225,190,"Nadia, client",p(4,"Nadia",0.3)*(1-p(5,0)));nameTag(640,186,"Leo, solicitor",p(4,"Leo",0.3)*(1-p(5,0)));label(470,326,"Leo's money?","no",p(5,"isn't",0.3));}],
-  [a(6,0)-0.3,function(){place("cloak",paintCloak);person(700,{who:"clerk",dir:-1,s:1.5,y:570,t:it,seed:5,armF:0.7,armB:-0.7});var h=p(6,"have",0.8);
-    X.save();X.translate(L(520,834,h),L(250,172,h));coat(0,0,1.05,"#c4453f","#a03530");X.restore();
-    shade(810,606,400,18,0.45);blob(440,440,740,166,4,"#6b442b");for(var n=0;n<6;n++)blob(458+n*120,476,106,114,4,"#7b5135");blob(422,420,776,26,6,"#96653f");
-    visitor(it,"nadia",L(1.5,0.3,h));label(834,398,"Nadia's coat","client",p(6,"but",0.3));}],
+  [a(4,0)-0.3,function(){firstMeeting(t,it,q);}],
+  [a(5,-0.25),function(){rentDecision(t,q);}],
+  [a(6,0),function(){cloakroom(t,it,q);}],
   [a(7,0)-0.3,function(){place("desktop",paintDesktop);bill(900,290,L(0.6,1.85,p(7,0.2)),"Bill","£ ?");stamped(900,312,2,"NOT SENT YET",lin(t,a(7,"yet"),a(7,"yet")+0.25));cash(360,300,2*p(7,0.2),"£5,000");arrow(520,300,730,300,p(7,"before"),0);
     label(360,430,"Client money","client",p(7,"client",0.3)*(1-p(8,0)));label(360,172,"Money on account of costs","plain",p(8,"money",0.3));label(360,430,"Paid up front","client",p(8,"up",0.3));label(900,530,"Comes later","plain",p(8,"before",0.3));}],
   [a(9,0)-0.3,function(){question(0,p(9,0.1));}]]);}
@@ -823,11 +908,20 @@ var QS=[
   cite:"SRA Accounts Rules 2019, rules 2.1(d), 2.3 and 4.1",
   card:["A client pays £5,000 towards fees before there is any bill. Where does it go, and why?","The client account. Money for fees that arrives before the bill is client money, so it is kept apart from the firm's own money."],
   tasks:[
+   {type:"reason",afterLine:5,cardId:"nadia-rent",start:"*Your turn*   Can Leo use the money?",
+    ask:"Nadia has paid £5,000 towards future fees. No bill has been sent. What should Leo do about the rent?",
+    options:["Use £3,000 and keep the other £2,000.","Borrow the money and replace it on Friday.","Leave Nadia’s £5,000 alone."],
+    a:2,
+    feedback:["£3,000 covers the rent, but none of Nadia’s payment is the firm’s to spend yet. Try again.",
+              "Putting it back on Friday would still mean using Nadia’s money for the firm today. Try again.",
+              "Exactly. Leo is looking after all £5,000 for Nadia."],
+    card:["A client pays £5,000 towards future fees before any bill. Can the firm borrow £3,000 of it for rent and replace it on Friday?",
+          "No. The firm holds the whole £5,000 as client money. A promise to replace it does not make the firm’s rent a permitted use."]},
    {type:"sort",ask:"Where should Nadia's £5,000 go?",amt:"£5,000",from:"from Nadia, for fees",a:"client",right:1,why:5,back:"For",
     chips:[[313,["No bill yet"],"hasn't"],[967,["Looked after","for Nadia"],"looking"]],
     start:"*Drag the £5,000* to an account",done:"No bill yet, so it's *client money*",because:"No bill yet, so *it isn't the firm's*",
     good:"There's no bill yet, so it's client money.",bad:"Not quite. Here's why."},
-   {type:"blank",say:6,right:2,why:7,before:"Money for fees is client money, if it arrives before the firm sends the",a:["bill","bills","bill of costs"],near:["invoice","invoices"],show:"bill",
+   {type:"blank",cardId:"q1-1",say:6,right:2,why:7,before:"Money for fees is client money, if it arrives before the firm sends the",a:["bill","bills","bill of costs"],near:["invoice","invoices"],show:"bill",
     start:"Type the *missing word*",done:"Before *the bill*: client money",because:"What Leo hasn't sent yet: *his bill*",
     card:["Money for fees is client money, if it arrives before the firm sends the ____.","Bill"]}]},
  {id:"q2",topic:"Money held for somebody else",
@@ -842,7 +936,7 @@ var QS=[
   cite:"SRA Accounts Rules 2019, rules 2.1(d) and 4.1",
   card:["A firm sends a client a bill for £800, and then she pays it. Which account, and why?","The business account. The bill came first, so this money pays what she owes. It is the firm's own money."],
   tasks:[
-   {type:"reason",afterLine:3,start:"*Your turn*   Which fact matters?",
+   {type:"reason",afterLine:3,cardId:"q3-0",start:"*Your turn*   Which fact matters?",
     ask:"Leo has received £1,200. Which fact tells him where it belongs?",
     options:["The money came from a client.","It pays a bill Leo already sent.","The payment is over £1,000."],
     a:1,
@@ -910,7 +1004,7 @@ function fmt(x){var m=Math.floor(x/60),s=Math.floor(x%60);return m+":"+(s<10?"0"
    PLAYER
    ===================================================================== */
 var vc=$("vc"),VX=vc.getContext("2d"),scale=1;
-var V={g:0,playing:false,started:false,passed:QS.map(()=>0),tries:QS.map(()=>0),atQ:-1,narr:true,lastCap:"",raf:0,last:0,tok:0,line:0,held:false};
+var V={misses:[],g:0,playing:false,started:false,passed:QS.map(()=>0),tries:QS.map(()=>0),atQ:-1,narr:true,lastCap:"",raf:0,last:0,tok:0,line:0,held:false};
 function solved(i){return V.passed[i]===QS[i].tasks.length;}
 function firstTry(i){return solved(i)&&V.tries[i]===V.passed[i];}
 
@@ -924,7 +1018,7 @@ function saveProgress(){
     started:V.started,
     time:complete?(ST[i+1]||TOTAL-0.001):V.g,
     question:i>=0&&!complete&&!(QS[i].tasks[TASK].afterLine&&V.passed[i]>TASK),
-    billMiss:!!V.billMiss,
+    misses:V.misses,
     deck:(complete&&i===QS.length-1)||!$("st-cards").hidden||!$("st-review").hidden,
     passed:V.passed,tries:V.tries,narr:V.narr,full:FULL,speed:speed
   });
@@ -933,8 +1027,16 @@ function validProgress(p){
   if(!p||!Number.isFinite(p.time)||p.time<0||p.time>=TOTAL)return false;
   if(![p.started,p.question,p.deck,p.narr,p.full].every(v=>typeof v==="boolean"))return false;
   if(![p.passed,p.tries].every(a=>Array.isArray(a)&&a.length===QS.length))return false;
-  // Earlier versions had only the final sorting task in clip three.
-  if(p.billMiss===undefined&&p.passed[2]===1){p.passed[2]++;p.tries[2]++;}
+  // Keep existing students at their original task when new decisions are inserted.
+  if(p.misses===undefined){
+    p.misses=p.billMiss?["q3-0"]:[];
+    if(p.billMiss===undefined&&p.passed[2]===1){p.passed[2]++;p.tries[2]++;}
+    if(p.passed[0]>0||p.question||p.time>CAPS[0][4][1]){p.passed[0]++;p.tries[0]++;}
+    QS.forEach(function(q,i){
+      if(p.tries[i]>p.passed[i]&&!(i===2&&p.billMiss))p.misses.push(q.id);
+    });
+  }
+  if(!Array.isArray(p.misses)||!p.misses.every(id=>typeof id==="string"))return false;
   var unlocked=true;
   return QS.every(function(q,i){
     var count=p.passed[i],attempts=p.tries[i];
@@ -948,7 +1050,7 @@ function restoreProgress(){
   var p=readRecord(PROGRESS_KEY,validProgress,null);
   if(!p)return;
   V.passed=p.passed;
-  V.billMiss=!!p.billMiss;
+  V.misses=p.misses;
   V.tries=p.tries;
   V.started=p.started;
   V.g=lastSave=Math.min(p.time,maxG());
@@ -965,6 +1067,8 @@ function restoreProgress(){
 }
 function recordAnswer(i,correct){
   V.tries[i]++;
+  var id=QS[i].tasks[TASK].cardId||QS[i].id;
+  if(!correct&&!V.misses.includes(id))V.misses.push(id);
   if(correct){
     V.passed[i]++;
     if(firstUnsolved()<0)buildDeck();
@@ -1120,7 +1224,7 @@ function seekTo(g,go){var wasQ=V.atQ>=0;stop();closeQ();if(!V.started)V.started=
 
 /* ---------- checkpoint questions ---------- */
 /* Short tasks used while learning. */
-var TASK=0;
+var TASK=0,decisionMark=null;
 function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function btn(txt,cls,fnc){var b=el("button",cls,txt);b.onclick=fnc;return b;}
 var IDR=0;
@@ -1137,13 +1241,14 @@ function openQ(i,restoring){
   var k=QS[i].tasks[TASK];
   if(k.type==="reason"){showReason(i,k);return;}
   if(k.type==="blank"){
-    SORT.place=QS[i].tasks[0].a;
+    SORT.place=QS[i].tasks.find(task=>task.type==="sort").a;
     SORT.at=IDLE-1;
     if(restoring){gap(i,k);return;}
   }
   showTask(i);
 }
 function showReason(i,k){
+  decisionMark=null;
   var panel=$("qpanel"),choices=el("div","reasons"),reply=el("div","say");
   panel.hidden=false;
   panel.replaceChildren(el("p","qtext",k.ask),choices,reply);
@@ -1151,7 +1256,7 @@ function showReason(i,k){
   k.options.forEach(function(text,j){
     var button=btn(text,"",function(){
       var correct=j===k.a;
-      if(!correct)V.billMiss=true;
+      decisionMark={ok:correct,at:IDLE};
       recordAnswer(i,correct);
       button.disabled=true;
       button.className=correct?"right":"wrong";
@@ -1213,7 +1318,7 @@ $("p-play").onclick=function(){if(V.line)hold();else if(V.playing)stop();else pl
 $("screen").onclick=function(){if(V.atQ>=0)return;if(V.playing)stop();else play();};
 $("p-replay").onclick=function(){seekTo(ST[chAt(V.g)],true);};
 $("restart").onclick=function(){
-  V.billMiss=false;
+  V.misses=[];
   V.passed.fill(0);
   V.tries.fill(0);
   seekTo(0,true);
@@ -1262,9 +1367,9 @@ function gapsHtml(){return QS.map(function(q,i){var ok=firstTry(i);return '<li><
    Scheduling follows the usual Anki pattern: short learning steps, then growing intervals. */
 var DECK_KEY="flk2-client-account-deck",MIN=60000,DAY=86400000;
 function allCards(){var a=[];QS.forEach(function(q){a.push({id:q.id,front:q.card[0],back:q.card[1],from:"Checkpoint"});
-    (q.tasks||[]).forEach(function(k,n){
-      var id=q.id+"-"+n;
-      if(k.type==="reason"&&!V.billMiss&&!BANK[id])return;
+    q.tasks.forEach(function(k){
+      var id=k.cardId;
+      if(k.type==="reason"&&!V.misses.includes(id)&&!BANK[id])return;
       if(k.card)a.push({id:id,front:k.card[0],back:k.card[1],from:"Checkpoint"});
     });});
   return a
@@ -1353,12 +1458,11 @@ function buildDeck(){
   allCards().forEach(function(c){
     if(!BANK[c.id])BANK[c.id]={state:"new",due:now};
   });
-  QS.forEach(function(q,i){
-    if(!firstTry(i)){
-      var m=BANK[i===2&&V.billMiss?"q3-0":q.id];
-      m.missed=true;
-      if(m.state==="new"&&m.due<=now)m.due=now-1;
-    }
+  allCards().forEach(function(c){
+    if(!V.misses.includes(c.id))return;
+    var m=BANK[c.id];
+    m.missed=true;
+    if(m.state==="new"&&m.due<=now)m.due=now-1;
   });
   keep();
   refreshSchedule();

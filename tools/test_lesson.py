@@ -131,6 +131,57 @@ class Lesson(unittest.TestCase):
         else:
             expect(self.find(".chipb")).to_have_count(2)
 
+    def pass_rent_decision(self):
+        self.seek_to_checkpoint(reason=True)
+        self.tap(".reasons button:last-child")
+        expect(self.find(".verdict.good")).to_contain_text("£5,000")
+        expect(self.find(".reasons")).to_be_hidden()
+
+    def test_rent_feedback_and_revision(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.open()
+        self.tap("#p-play")
+        self.seek_to_checkpoint(reason=True)
+        expect(self.find("#qpanel")).to_contain_text("rent")
+        self.tap(".reasons button:first-child")
+        expect(self.find(".verdict.bad")).to_contain_text("covers the rent")
+        self.page.reload()
+        self.tap(".reasons button:nth-child(2)")
+        expect(self.find(".verdict.bad")).to_contain_text("Friday")
+        self.tap(".reasons button:last-child")
+        self.page.reload()
+        self.assertEqual(self.record(PROGRESS)["misses"], ["nadia-rent"])
+        self.assertEqual(self.record(PROGRESS)["tries"], [3, 0, 0, 0])
+        expect(self.find("#chapters button").nth(1)).to_be_disabled()
+        # Exercise deck creation after an isolated mistake in the rent decision.
+        self.page.evaluate("__vid.jump(3, 0.25)")
+        self.tap(".chipb:text-is('Business account')")
+        self.page.reload()
+        expect(self.find("#cd-go")).to_have_text("Study 13 cards")
+        self.tap("#cd-go")
+        expect(self.find("#rv-card")).to_contain_text("rent")
+        self.assertNotIn("q3-0", self.record(DECK))
+
+    def test_existing_card_edits_and_progress(self):
+        self.open()
+        self.page.evaluate("""([key, deck]) => {
+            localStorage.setItem(key, JSON.stringify({
+                passed:[1,0,0,0], tries:[1,0,0,0], question:true, deck:false,
+                time:70, started:true, narr:true, full:false, billMiss:false
+            }));
+            localStorage.setItem(deck, JSON.stringify({
+                "q1-1": {state:"new", due:0, front:"My missing word card"}
+            }));
+        }""", [PROGRESS, DECK])
+        self.page.reload()
+        expect(self.find("#gap input")).to_be_visible()
+        self.page.fill("#gap input", "bill")
+        self.tap("#gap button")
+        self.page.reload()
+        self.tap("#deck-open")
+        expect(self.find("#cd-gaps")).to_contain_text("My missing word card")
+        self.assertEqual(self.record(PROGRESS)["passed"][0], 3)
+
     def test_touch_playback_resume(self):
         for width, height in [(390, 844), (820, 1180), (1180, 820)]:
             with self.subTest(width=width):
@@ -156,6 +207,7 @@ class Lesson(unittest.TestCase):
     def test_interruption_during_checkpoint(self):
         self.open()
         self.tap("#p-play")
+        self.pass_rent_decision()
         self.seek_to_checkpoint()
         self.tap(".chipb:text-is('Business account')")
         expect(self.find(".verdict.bad")).to_be_visible()
@@ -178,8 +230,8 @@ class Lesson(unittest.TestCase):
         expect(self.find("#chapters button").nth(1)).to_be_enabled()
         expect(self.find("#chapters button").nth(2)).to_be_disabled()
         state = self.record(PROGRESS)
-        self.assertEqual(state["tries"], [3, 0, 0, 0])
-        self.assertEqual(state["passed"], [2, 0, 0, 0])
+        self.assertEqual(state["tries"], [4, 0, 0, 0])
+        self.assertEqual(state["passed"], [3, 0, 0, 0])
         self.assertAlmostEqual(state["time"], self.page.evaluate("__vid.starts[1]"))
 
     def test_bill_feedback_and_revision(self):
@@ -222,6 +274,7 @@ class Lesson(unittest.TestCase):
         self.page.on("response", lambda r: recordings.add(r.url.split("/")[-1]) if r.ok else None)
         self.open()
         self.tap("#p-play")
+        self.pass_rent_decision()
         self.seek_to_checkpoint()
         self.tap(".chipb:text-is('Business account')")
         expect(self.find(".chipb")).to_have_count(2, timeout=25000)
@@ -393,6 +446,7 @@ class Lesson(unittest.TestCase):
         self.open()
         self.page.select_option("#p-speed", "1.5")
         self.tap("#p-play")
+        self.pass_rent_decision()
         self.seek_to_checkpoint()
         self.tap(".chipb:text-is('Business account')")
         self.page.wait_for_function("voice.src.endsWith('recap-5.mp3') && voice.currentTime > 0.1")
@@ -409,6 +463,7 @@ class Lesson(unittest.TestCase):
         self.open()
         expect(self.find("#storage-warning")).to_be_visible()
         self.tap("#p-play")
+        self.pass_rent_decision()
         self.seek_to_checkpoint()
         self.tap(".chipb:text-is('Client account')")
         expect(self.find(".verdict.good")).to_be_visible()

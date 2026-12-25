@@ -91,3 +91,13 @@ The exceptions for holding client money outside a client account (2.2 and 2.3) a
 ## Clip 3 decision and follow-up card (draft)
 
 The £1,200 payment settles a bill already delivered for completed work. The payer's identity and the amount alone do not decide the account. The comparison with Nadia assumes an advance towards fees before billing. Source for the decision, both hints, the £50 comparison and the additional flashcard is SRA Accounts Rules 2019, rules 2.1(d) and 4.1. The £1,000 distractor is deliberately incorrect. No other basis for holding this payment as client money is assumed. Awaiting solicitor review.
+
+## Clip 1 decision and follow-up card (draft)
+
+Nadia has paid £5,000 towards future fees before a bill. The office rent
+is an expense of the firm, unrelated to her matter. No client instruction,
+authorisation or applicable exception is assumed. Treating part of her
+advance as rent or borrowing it temporarily are deliberately incorrect
+choices. The decision, feedback, animation and revision card rely on
+SRA Accounts Rules 2019, rules 2.1(d), 2.3, 4.1, 4.3 and 5.1.
+The cloakroom tickets are a teaching analogy. Awaiting solicitor review.

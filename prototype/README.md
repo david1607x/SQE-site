@@ -2,7 +2,8 @@
 
 This is a draft lesson for testing. It needs independent solicitor review.
 The Phase 1 experiment starts from commit `8a2b575`. The comparison version
-uses two voices. This experiment changes playback recovery and card scheduling.
+uses two voices. This experiment adds decisions during the story, playback
+speed controls, playback recovery and scheduled card reviews.
 
 ## Run locally
 
@@ -67,12 +68,26 @@ To produce a standalone copy with recorded audio, run
 `python3 -B tools/bundle.py /path/to/lesson.html` with a new output path
 outside the checkout. Edit the source HTML and audio in this directory.
 
-## Sterling recordings and the bill decision
+## Decisions during the story
+
+Clip 1 pauses when the second voice asks whether Nadia's £5,000 belongs to
+Leo. Try using £3,000 for office rent, then try borrowing it until Friday.
+Each choice has its own explanation. Leave the money alone to continue
+to the cloakroom and follow the two tickets marked 27.
 
 Clip 3 pauses after the client pays £1,200. The student must identify the
 decisive fact before the account is revealed. Missing this question adds a
 targeted revision card. The later £800 exercise still tests the same idea
-with different facts.
+with different facts. Both decisions use written feedback. The existing
+recordings resume after the correct answer.
+
+Each missed decision adds its own card when the lesson ends. A first
+attempt with both decisions correct produces 12 cards. Missing both
+produces 14. Retaking the lesson keeps previously earned cards. The saved
+card identifiers stay the same as questions are added, so edits and review
+dates carry over when the page is updated at the same address.
+
+## Sterling recordings
 
 The corrected money recordings and their timing files come from project
 commit `9b04c42`. The matching entries from that revision's speech recognition
