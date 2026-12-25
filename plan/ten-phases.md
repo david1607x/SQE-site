@@ -39,7 +39,7 @@ It's a strong plan. These are the parts Claude would do differently.
 | 6 | Three or four students try lesson 1, some with each version | 9 | The owner finds them. Claude writes the instructions and the next-day question | Waiting for the owner |
 | 7 | One shared player and one deck | 10 | Claude | Before lesson 5 |
 | 8 | Build lessons 5 to 10, one at a time. Claude's two checkers read each script first | 2 to 6, 8 | Claude | Scripts ready |
-| 9 | Shorten the introduction and link the lessons to it | 7 | Claude | After the lessons that need it |
+| 9 | Shorten the introduction, or make it a few short films, and link the lessons to it. Read `plan/research/` first | 7 | Claude | After the lessons that need it |
 | 10 | Chapter finish: two full cases, a house purchase and an estate, with five-option questions like the exam's | 4, 8 | Claude writes and builds it. The two checkers read it first | After lesson 10 |
 | 11 | Consultation 2: go through the finished course as a student, with the chapter finish | 2, 8 | Astra, then Claude makes the changes | When everything above is built |
 | 12 | A solicitor checks the law | 8 | The owner finds one | Can start at any time. Each script has a table of sources for them |

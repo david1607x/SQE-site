@@ -56,7 +56,7 @@ Don't read a whole lesson page. Each one is 200 to 250 KB. Search for the part y
 - Collect their comments and do them in one go.
 - Change only what's needed. `tools/narrate.py` records only lines whose words have changed.
 - **Voice credit:** the owner added more on 25 December 2026. There were 132,764 characters, none of them used, and the count resets on 25 January 2027. Lesson 3 used 14,557 of them. Each script says how much it needs, and lessons 5 to 10 come to about 65,000 altogether. So there's room for all of them, with some left for second takes. Still get the words right first. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
-- The two checkers are the only helper agents to start without being asked, once each for a script. Don't reread files you have already read.
+- **The helper agents** are in `.claude/agents/`. The two checkers are the only ones to start without being asked, once each for a script. The market researcher runs when the owner asks for research, and writes in `plan/research/`. In the chat where an agent was first written, it may not be offered as a type, so give a general one the file to follow. Don't reread files you have already read.
 
 ## Building a lesson
 
