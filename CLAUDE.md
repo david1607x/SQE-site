@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The standing rules are in `AGENTS.md`, so that Claude and ChatGPT follow the same ones.
+The standing rules are in `AGENTS.md`, so that Claude and Astra (ChatGPT) follow the same ones.
 
 @AGENTS.md
 

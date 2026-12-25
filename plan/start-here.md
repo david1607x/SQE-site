@@ -1,25 +1,28 @@
 # Start here
 
-For a new chat, in Claude or ChatGPT, with no memory of this project. The owner might open with only "make lesson two". This says what that means, how they like to work, and how to do it without wasting their usage limit.
+For a new chat with no memory of this project. The owner might open with only "make lesson three". This says what that means, how they like to work, and how to do it without wasting their usage limit.
 
-## What "make lesson two" means
+**If you're Astra (ChatGPT),** read `plan/astra-brief.md` instead. The rest of this page is for whoever is building.
 
-The owner asks Claude and ChatGPT for the same lesson. Each writes its own script, the two are judged against each other, each borrows the other's best ideas, and each builds its own full version. `AGENTS.md` has the steps. The same goes for any other lesson.
+## What "make lesson three" means
 
-1. Run `git fetch`. Claude has a script for all ten lessons, in `plan/claude/`. Make a branch from `main` named after you and the job, such as `claude/lesson-2` or `chatgpt/lesson-2`.
-2. **Your script.** If the board in `PLAN.md` shows you've already written it, use it. If not, write it, and push it.
-3. **Their script.** If there is one, on `main` or on their branch, compare it with yours. Write in your log which is better and why. Then improve yours with anything that works better in theirs.
-4. **Build it,** all the way to a page the owner can open on their iPad.
-5. **Their lesson.** If it exists, compare the two in the same way, and improve yours again.
+Claude builds, Astra reviews, and the owner decides. `AGENTS.md` has the steps. The same goes for any other lesson.
 
-Asking for the lesson is the go-ahead for all of this, so don't ask the owner to approve the script first. They may not have read it, because they like their first look to teach them. At the end, tell them briefly which version you think is better and why, and what you borrowed.
+1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-3`.
+2. **Look for reviews.** Astra's are in `plan/chatgpt/reviews/`, on `main` or on a branch that starts with `chatgpt/`. Answer any that haven't been answered in `plan/claude/answers/`, and make the changes you agree with. If there aren't any, carry on.
+3. **The script.** All ten are written, in `plan/claude/`. Improve this one if you see how.
+4. **The phases.** Look in `plan/ten-phases.md` for anything that belongs in this lesson.
+5. **Build it,** all the way to a page the owner can open on their iPad.
+
+Asking for the lesson is the go-ahead for all of this, so don't ask the owner to approve the script first. They may not have read it, because they like their first look to teach them.
 
 ## Read these, and not much else
 
 1. `AGENTS.md`, which loads by itself.
 2. In `PLAN.md`: the board, "The owner's ideas and challenges" and "The lesson pattern".
-3. Both logs: `plan/claude/log.md` and `plan/chatgpt/log.md`.
-4. Your script for the lesson, and the other tool's.
+3. `plan/ten-phases.md`, for what's next and why.
+4. The end of `plan/claude/log.md`, and any new review from Astra.
+5. The script for the lesson.
 
 Don't read a whole lesson page. Each one is about 200 KB. Search for the part you need, using the map below.
 
@@ -57,7 +60,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 
 ## Building a lesson
 
-This is how Claude's lessons are built. ChatGPT has its own page and tools in `office/`, and can work in its own way, as long as the lesson follows the pattern in `PLAN.md`.
+This is how Claude's lessons are built. Astra's own version of lesson 1 has its page and tools in `office/`.
 
 1. **Set up:** `sh tools/setup.sh`.
 2. **Copy the closest page.** For lesson 3 that's `prototype/flk2-money-coming-in.html`, which has the two accounts, a payment that splits, Theo's whiteboard and drawer, typing an amount, and clicking a payment in the picture. Dragging a payment to an account is in `prototype/flk2-client-account.html`. For 5 and 6 it's `prototype/flk2-ledger.html`, which has the client's page, the cash book, and typing an amount.
@@ -82,8 +85,7 @@ This is how Claude's lessons are built. ChatGPT has its own page and tools in `o
 ## Showing it to the owner
 
 - `PAGE=yourname python3 -B tools/bundle.py COPY.html` makes one file with the sound inside. `node tools/hear.js COPY.html` checks that it makes a sound.
-- **Claude:** put it up as a private artifact, and give them the link. Before making a new one, list the artifacts. "The Client Account", "Money Coming In", "The Ledger", "Review: The Ledger" and "How this works" (the film) already exist, so update those instead of making copies.
-- **ChatGPT:** give them the single file, or whatever way of opening it on an iPad works for you.
+- Put it up as a private artifact, and give them the link. Before making a new one, list the artifacts. "The Client Account", "Money Coming In", "The Ledger", "Review: The Ledger" and "How this works" (the film) already exist, so update those instead of making copies.
 - Keep the storage names and the card ids the same when you update a lesson, or they lose their place and their cards.
 
 ## The review copy: showing only what changed

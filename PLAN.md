@@ -1,32 +1,32 @@
 # The shared plan
 
-Claude and ChatGPT both keep this up to date. The rules for working together are in `AGENTS.md`. New to the project? Read `plan/start-here.md` first.
+Claude and Astra (ChatGPT) both keep this up to date. The rules for working together are in `AGENTS.md`. New to the project? Read `plan/start-here.md` first. The order of work is in `plan/ten-phases.md`.
 
 ## The board
 
-Both tools write and build every lesson, compare the two, and borrow each other's best ideas. Fill in your own column, and leave the last one for what the owner says.
+Claude builds, Astra reviews, and the owner decides. Fill in your own column, and leave the last one for what the owner says.
 
-| Lesson | Claude | ChatGPT | What the owner says |
+| Lesson | Claude's lesson | Astra's review | What the owner says |
 |---|---|---|---|
-| 1 The Client Account | Built: `prototype/flk2-client-account.html` | Built, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
-| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | **Script next** | Of Claude's: really good. Basically done, once the changes in the last five rows below are in |
-| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html), revised. **Build next** | Not started | |
-| 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | Not started | Of Claude's: much better after the changes, on a brief look |
-| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html), revised | Not started | |
-| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html), revised | Not started | |
-| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | Not started | |
-| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | Not started | |
-| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | Not started | |
-| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | Not started | |
-| Introduction film | An experiment: `prototype/intro.html` | Planned, in its log | Likes parts of Claude's |
+| 1 The Client Account | Built: `prototype/flk2-client-account.html` | Not yet. Astra also built its own version, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
+| 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | **The first finished lesson to review** | Really good. Basically done, and merged with the changes they asked for |
+| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html). **Build next** | **Script first in the queue,** if it isn't built yet | |
+| 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | Not yet | Much better after the changes, on a brief look |
+| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | Not yet | |
+| 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | Not yet | |
+| 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | Not yet | |
+| 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | Not yet | |
+| 9 Checks and records | [Script](plan/claude/lesson-9-checks-and-records-script.html) | Not yet | |
+| 10 Other kinds of account | [Script](plan/claude/lesson-10-other-kinds-of-account-script.html) | Not yet | |
+| Introduction film | An experiment: `prototype/intro.html` | Not yet | Likes parts of it |
 
-All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude drafted that list, and either tool can suggest a better one.
+All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude drafted that list, and Astra can suggest a better one.
 
-**Next:** lesson 3 from Claude. Lesson 2 from ChatGPT, then compare the two.
+**Next:** Claude builds lesson 3. When Astra is back, it does the next review in `plan/astra-brief.md`.
 
 ## The owner's ideas and challenges
 
-Added whenever the owner questions something or suggests something new. They apply to both tools.
+Added whenever the owner questions something or suggests something new. They apply to both tools. Where an early row says that both tools build every lesson, the last row replaces it.
 
 | Date | What the owner said | What it means for every lesson | Status |
 |---|---|---|---|
@@ -52,6 +52,7 @@ Added whenever the owner questions something or suggests something new. They app
 | 25 December 2026 | Use list flashcards, both all at once and one by one | A list with an order is recalled one step at a time. A list without one is recalled all at once. The student can swap | Done. Seven list cards in the three decks, and at least two in every script from lesson 3 on |
 | 25 December 2026 | Everything has to tie together. A lesson refers to an earlier or a later one where it needs to, and the voice and pictures change to suit | Refer to other lessons by what they were about, never by number. Each script says what it looks back to, and what it leads into | Done. Nine lines were recorded for this in lessons 1, 2 and 4 |
 | 25 December 2026 | Write the script for every other lesson | All ten lessons are written before the rest are built, so one can set up another | Done. 7 to 10 are new. 3, 5 and 6 are revised to fit |
+| 25 December 2026 | Astra keeps running into its limit, and it's good at scrutinising. Could it review Claude's work instead? Put its ten phases into place, in order, and give it a way to know its job when it's back | Claude builds and Astra reviews. The phases are a checklist for every lesson | Done, in `AGENTS.md`, `plan/ten-phases.md` and `plan/astra-brief.md`. The owner also asked whether to keep testing side by side. Claude's advice is to do that with the two versions of lesson 1, and real students |
 
 ## The lesson pattern
 
@@ -70,7 +71,7 @@ What every lesson needs, built or scripted. It comes from the comments above.
 
 ## What "done" means for a lesson
 
-The states are for Claude's version of lesson 1. Use the same list for every lesson, from either tool.
+The states are for Claude's version of lesson 1. Use the same list for every lesson.
 
 | | Check | Status |
 |---|---|---|
@@ -95,5 +96,5 @@ The states are for Claude's version of lesson 1. Use the same list for every les
 
 ## The logs
 
-- `plan/claude/log.md`: what Claude has done, what it took from ChatGPT's work, and what it would like checked.
-- `plan/chatgpt/log.md`: the same for ChatGPT. It starts with ChatGPT's own plan for its version of lesson 1.
+- `plan/claude/log.md`: what Claude has done, what it took from Astra's work, and what it would like checked. Its answers to reviews are in `plan/claude/answers/`.
+- `plan/chatgpt/log.md`: the same for Astra. It starts with Astra's own ten-phase plan for lesson 1. Its reviews go in `plan/chatgpt/reviews/`.
