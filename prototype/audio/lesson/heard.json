@@ -300,16 +300,16 @@
   "heard": "What do you think? Should Theo do that?"
  },
  "recap-29": {
-  "sha256": "354bb9c6727f915d515fff8ae252e0bbdd3138dc65c3308e83354d07bad33c3d",
-  "heard": "Good call. That twenty thousand pounds is there to buy Nadiya's house. The firm can't use it to pay its own rent, even for a day."
+  "sha256": "d6e57b147c85192c65949d27b29d44bc39190417034608ef61ef5b17ae58087e",
+  "heard": "That's it. That twenty thousand pounds is there to buy Nadia's house. The firm can't use it to pay its own rent, even for a day."
  },
  "recap-30": {
   "sha256": "592d3b607ad03d3ba505c9137846c660ca3dd3478405fc6f3348d58dda18fba8",
   "heard": "It sounds harmless because he'd put it back, but that twenty thousand pounds is there to buy Nadia's house. The firm has to pay its rent with its own money, so Theo needs stopping."
  },
  "recap-31": {
-  "sha256": "631eb5eea298fad51d2cef5da655ed40de3c6fd819aa3008610121ff132ad93f",
-  "heard": "Good call. The bill is for five hundred pounds, so only five hundred pounds can move. The other three thousand three hundred pounds stays in the client account."
+  "sha256": "b842fd1b9d30e813275bbb82be7836cb42e3a8305064270b80b0d76225a14df0",
+  "heard": "That's it. The bill is for five hundred pounds, so only five hundred pounds can move. The other three thousand three hundred pounds stays in the client account."
  },
  "recap-32": {
   "sha256": "a99d6f7472c04e16c8ced72b4e48b376ce7270b87c4b7804ea24bcf08c1d20f7",
@@ -322,5 +322,29 @@
  "recap-34": {
   "sha256": "7aa93cfa9602eba18efc818381012b6ccc8b7743bb2fbac133867d6137a1c5c1",
   "heard": "He's actually right this time. The firm had already paid the expert out of its own money. So it isn't looking after this four hundred and fifty pounds for anybody. It's being paid back."
+ },
+ "recap-35": {
+  "sha256": "c1652c9431e06394b1378634f7db6436e69e4edfa62515f6e7e8e8ceccc1a81e",
+  "heard": "Good call, but why can't he borrow it if he's going to put it back?"
+ },
+ "recap-36": {
+  "sha256": "3d965527fb16ba0be4da2f8f8416742317835a43c0234b915c299c4876925429",
+  "heard": "asking Leo wouldn't make it all right. That money is there to buy Nadia's house, so Leo can't use it for the rent either."
+ },
+ "recap-37": {
+  "sha256": "9e9367904ac76a7fb457985be7f8353a30e3510616b596467b78ad0e4cbb53b4",
+  "heard": "even an hour would be too long. It doesn't matter how quickly he puts it back, he'd still be paying the firm's rent with Nadia's money."
+ },
+ "recap-38": {
+  "sha256": "1d223b5c7283be61c59abbb66f6fceee050d033f639c5b9167f286f4171db8b1",
+  "heard": "Good call, but why can't he move all of it?"
+ },
+ "recap-39": {
+  "sha256": "51d90655ccf072c45389e6c5716a98a62d2f02b8c07d7811eafab604f9ba3224",
+  "heard": "Leo doesn't have to wait for the case to finish. He's sent a bill for five hundred pounds. So five hundred pounds can move now. It's the rest that has to stay."
+ },
+ "recap-40": {
+  "sha256": "5529b4234f545561e62d3944244505a93e8fdd5172203499129f8e4ede45d2d0",
+  "heard": "where it came from doesn't settle it. All three thousand eight hundred pounds came from Nadia and five hundred pounds of it can move now. What matters is the amount on the bill."
  }
 }

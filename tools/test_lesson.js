@@ -1,0 +1,289 @@
+/* Plays the lesson in a real browser and checks that it behaves.
+
+   Usage: node --test tools/test_lesson.js
+   Needs Node and Playwright with Chromium. The tests run side by side and take about a minute and a half.
+   They cannot check Safari on an iPad: try that by hand. */
+const { test, before, after } = require("node:test");
+const assert = require("node:assert");
+const path = require("node:path");
+function find(name) {
+  try { return require(name); } catch (e) {
+    return require(path.join(require("node:child_process").execSync("npm root -g").toString().trim(), name));
+  }
+}
+const { chromium, devices } = find("playwright");
+const PAGE = "file://" + path.join(__dirname, "..", "prototype", "flk2-client-account.html");
+const PROGRESS = "flk2-client-account-progress", DECK = "flk2-client-account-deck";
+let browser;
+before(async () => { browser = await chromium.launch(); });
+after(async () => { await browser.close(); });
+
+/* Open the lesson. heard lists each recording as it starts to play. */
+async function open(o = {}) {
+  const page = await (await browser.newContext(o.device || { viewport: { width: 1280, height: 760 } })).newPage();
+  page.errors = [];
+  page.on("pageerror", (e) => page.errors.push(e.message));
+  await page.addInitScript(() => {
+    window.heard = [];
+    const Real = window.Audio;
+    window.Audio = function () {
+      const a = new Real();
+      a.addEventListener("playing", () => {
+        const n = a.src.split("/").pop().replace(".mp3", "");
+        if (window.heard[window.heard.length - 1] !== n) window.heard.push(n);
+      });
+      return a;
+    };
+  });
+  if (o.clock) await page.clock.install({ time: new Date("2027-01-05T10:00:00Z") });
+  if (o.init) await page.addInitScript(o.init, o.arg);
+  await page.goto(PAGE);
+  await page.waitForFunction(() => window.__vid);
+  if (o.rate) await page.evaluate((r) => window.__vid.rate(r), o.rate);
+  return page;
+}
+const heard = (page) => page.evaluate(() => window.heard.slice());
+const saved = (page, key = PROGRESS) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
+const waitHeard = (page, name) => page.waitForFunction((n) => window.heard.includes(n), name, { timeout: 45000 });
+const choose = async (page, account) => {
+  await page.waitForSelector(".chipb", { timeout: 45000 });
+  await page.waitForTimeout(100);
+  await page.click(`.chipb:text-is("${account === "client" ? "Client" : "Business"} account")`);
+};
+const reason = async (page, n) => {
+  await page.waitForSelector(".gap.why button:enabled", { timeout: 45000 });
+  await page.click(`.gap.why button >> nth=${n}`);
+};
+function inOrder(all, wanted) {
+  let at = 0;
+  for (const n of all) if (n === wanted[at]) at++;
+  assert.equal(at, wanted.length, `expected ${wanted[at]} next in: ${all.join(" ")}`);
+}
+const blockSound = () => {
+  const real = HTMLMediaElement.prototype.play;
+  window.blocked = true;
+  HTMLMediaElement.prototype.play = function () {
+    return window.blocked ? Promise.reject(new DOMException("blocked", "NotAllowedError")) : real.call(this);
+  };
+};
+/* Alice's lines and Theo's for every clip, in order. */
+const LINES = (page) => page.evaluate(() => window.__vid.caps.flatMap((c, i) => c.map((_, k) => `c${i + 1}-${k + 1}`)));
+
+test("the lesson", { concurrency: 4 }, async (t) => {
+  const it = (name, fn) => t.test(name, { timeout: 170000 }, fn);
+  const jobs = [];
+  const add = (name, fn) => jobs.push(it(name, fn));
+
+  add("the whole lesson plays in order, and all answers right makes a short deck", async () => {
+    const page = await open({ rate: 8 });
+    await page.click("#p-play");
+    await choose(page, "client");
+    await page.waitForSelector(".gap input", { timeout: 45000 });
+    await page.fill(".gap input", "Bill");
+    await page.keyboard.press("Enter");
+    await page.click(".gap.mid .stop", { timeout: 45000 });
+    await reason(page, 1);
+    await choose(page, "client");
+    await page.click(".gap.mid .stop", { timeout: 45000 });
+    await reason(page, 2);
+    await choose(page, "firm");
+    await page.click(".gap.mid .go", { timeout: 45000 });
+    await choose(page, "firm");
+    await waitHeard(page, "recap-25");
+    await choose(page, "client");
+    await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
+    inOrder(await heard(page), await LINES(page));
+    assert.match(await page.innerText("#cd-lede"), /every question right first time/);
+    assert.equal(await page.innerText("#cd-go"), "Study 12 cards");
+    assert.deepEqual((await saved(page)).misses, {});
+    assert.deepEqual(page.errors, []);
+  });
+
+  for (const [n, plan] of [
+    { wrong: ".go", ok: ".stop", why: "recap-30", ask: "recap-35", bad: [[0, "recap-36"], [2, "recap-37"]], good: 1, right: "recap-29", next: "c2-13" },
+    { wrong: ".go", ok: ".stop", why: "recap-32", ask: "recap-38", bad: [[0, "recap-39"], [1, "recap-40"]], good: 2, right: "recap-31", next: "c3-11" },
+    { wrong: ".stop", ok: ".go", why: "recap-34", right: "recap-33", next: "c4-9" },
+  ].entries()) add(`surprise question ${n + 1}: every wrong choice is explained, then asked again`, async () => {
+    const page = await open({ rate: 4, device: { ...devices["iPhone 13"], defaultBrowserType: undefined } });
+    await page.evaluate((k) => window.__vid.toMid(k), n);
+    await page.click(`.gap.mid ${plan.wrong}`, { timeout: 45000 });
+    await page.click(`.gap.mid ${plan.ok}`, { timeout: 45000 });
+    for (const [b] of plan.bad || []) {
+      await reason(page, b);
+      assert.equal(await page.locator(".gap.why button.no:disabled").count() > 0, true);
+    }
+    if (plan.bad) {
+      const cut = await page.$$eval(".gap.why button", (bs) => bs.some((b) => b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight));
+      assert.equal(cut, false, "a reason does not fit on a phone");
+      await reason(page, plan.good);
+    }
+    await waitHeard(page, plan.next);
+    inOrder(await heard(page), ["recap-28", plan.why, ...(plan.bad ? [plan.ask, ...plan.bad.map((b) => b[1])] : []), plan.right, plan.next]);
+    const p = await saved(page);
+    assert.equal(p.mid[n], true);
+    assert.equal(p.misses["m" + n], true);
+    assert.deepEqual(page.errors, []);
+  });
+
+  for (const [i, q] of [
+    { a: "client", b: "firm", why: 5, right: 1, say: 13, altWhy: 15, altRight: 14 },
+    { a: "client", b: "firm", why: 4, right: 3, say: 16, altWhy: 18, altRight: 17, next: "c3-1" },
+    { a: "firm", b: "client", why: 9, right: 8, say: 19, altWhy: 21, altRight: 20, next: "c4-1" },
+    { a: "firm", b: "client", why: 11, right: 10, say: 22, altWhy: 24, altRight: 23, next: "recap-25" },
+  ].entries()) add(`question ${i + 1}: a wrong answer is explained, then tested on a new example`, async () => {
+    const page = await open({ rate: 4 });
+    await page.evaluate((k) => window.__vid.jump(k), i);
+    await choose(page, q.b);
+    await waitHeard(page, `recap-${q.why}`);
+    await choose(page, q.a);
+    await waitHeard(page, `recap-${q.say}`);
+    await choose(page, "firm");
+    await waitHeard(page, `recap-${q.altWhy}`);
+    await choose(page, "client");
+    await waitHeard(page, `recap-${q.altRight}`);
+    if (i === 0) {
+      await page.waitForSelector(".gap input", { timeout: 45000 });
+      await page.fill(".gap input", "money");
+      await page.keyboard.press("Enter");
+      await waitHeard(page, "recap-7");
+      await page.waitForSelector(".gap input:not([disabled])", { timeout: 45000 });
+      await page.reload();
+      assert.equal(await page.isVisible("#p-kept"), true, "the page says the place was kept");
+      await page.evaluate(() => window.__vid.rate(4));
+      await page.click("#p-play");
+      await page.waitForSelector(".gap input:not([disabled])", { timeout: 45000 });
+      await page.fill(".gap input", "bill");
+      await page.keyboard.press("Enter");
+    }
+    await waitHeard(page, q.next || "c2-1");
+    assert.equal((await saved(page)).misses["q" + (i + 1)], true);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("the first recording starts inside the tap, which Safari needs", async () => {
+    const page = await open({ init: () => {
+      const real = HTMLMediaElement.prototype.play;
+      window.asked = 0;
+      HTMLMediaElement.prototype.play = function () { window.asked++; return real.call(this); };
+    } });
+    const inTap = () => page.evaluate(() => { window.asked = 0; document.querySelector("#p-play").click(); return window.asked; });
+    assert.equal(await inTap(), 1);
+    await page.waitForTimeout(1500);
+    assert.equal(await inTap(), 0);
+    assert.equal(await inTap(), 1);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("blocked sound stops the lesson and says so", async () => {
+    const page = await open({ init: blockSound });
+    await page.click("#p-play");
+    await page.waitForSelector("#p-sound:visible");
+    const at = (await saved(page)).g;
+    await page.waitForTimeout(800);
+    assert.equal((await saved(page)).g, at, "nothing plays in silence");
+    assert.match(await page.innerText("#p-sound"), /blocked the sound/);
+    await page.evaluate(() => { window.blocked = false; });
+    await page.click("#p-retry");
+    await waitHeard(page, "c1-1");
+    assert.equal(await page.isVisible("#p-sound"), false);
+    /* and during a question, carrying on with captions */
+    await page.evaluate(() => { window.blocked = true; window.__vid.toMid(0); });
+    await page.waitForSelector("#p-sound:visible");
+    await page.click("#p-quiet");
+    await page.waitForSelector(".gap.mid .btn", { timeout: 45000 });
+    assert.equal(await page.isVisible("#p-sound"), false);
+    assert.equal(await page.innerText("#p-narr"), "Narration off");
+    assert.equal(await page.innerText("#p-full"), "Captions on");
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("a recording that cannot load stops the lesson and can be tried again", async () => {
+    const page = await open({ rate: 4, init: () => { window.LESSON_AUDIO = { "c1-2": "missing.mp3" }; } });
+    await page.click("#p-play");
+    await page.waitForSelector("#p-sound:visible", { timeout: 15000 });
+    assert.match(await page.innerText("#p-sound"), /couldn't load/);
+    await page.click("#p-retry");
+    await page.waitForSelector("#p-sound:visible", { timeout: 15000 });
+    await page.evaluate(() => { window.LESSON_AUDIO = {}; });
+    await page.click("#p-retry");
+    await waitHeard(page, "c1-3");
+    assert.deepEqual(page.errors, []);
+  });
+
+  for (const rate of [1, 2]) add(`pictures keep in step with the voice at ${rate}x`, async () => {
+    const page = await open({ rate });
+    await page.click("#p-play");
+    const worst = await page.evaluate(() => new Promise((done) => {
+      const seen = [], end = performance.now() + 9000;
+      (function look() {
+        const d = window.__vid.drift();
+        if (d != null) seen.push(Math.abs(d));
+        if (performance.now() < end) requestAnimationFrame(look); else done([seen.length, Math.max(...seen)]);
+      })();
+    }));
+    assert.ok(worst[0] > 100, `only ${worst[0]} looks`);
+    assert.ok(worst[1] < 0.15, `out by ${worst[1].toFixed(2)}s`);
+  });
+
+  add("damaged saved data is kept, reported and replaced", async () => {
+    const page = await open({ init: ([p, d]) => {
+      if (localStorage.getItem("once")) return;
+      localStorage.setItem("once", "1");
+      localStorage.setItem(p, "{broken");
+      localStorage.setItem(d, '{"q1":{"state":"new"');
+    }, arg: [PROGRESS, DECK] });
+    assert.equal(await page.isVisible("#p-lost"), true);
+    assert.match(await page.innerText("#p-lost"), /couldn't read your saved/);
+    assert.equal(await page.evaluate((k) => localStorage.getItem(k + "-damaged"), DECK), '{"q1":{"state":"new"');
+    assert.equal(await page.evaluate((k) => localStorage.getItem(k + "-damaged"), PROGRESS), "{broken");
+    /* one bad card must not cost the student the others */
+    await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ q1: { state: "review", due: 1, ivl: 9 }, q2: { state: "review" }, q3: 7 })), DECK);
+    await page.reload();
+    await page.click("#deck-open");
+    assert.equal(await page.innerText("#cd-stats"), "3 cards, 3 due now, 2 new");
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("the deck follows the clock, and retaking the lesson keeps it", async () => {
+    const page = await open({ clock: true, init: ([p, d]) => {
+      if (localStorage.getItem("once")) return;
+      localStorage.setItem("once", "1");
+      const now = Date.now(), yes = [true, true, true, true];
+      localStorage.setItem(p, JSON.stringify({ g: 380, started: false, solved: yes, first: yes, tries: [1, 1, 1, 1], mid: [true, true, true], misses: { m0: true } }));
+      localStorage.setItem(d, JSON.stringify({ q1: { state: "new", due: now }, q2: { state: "review", ivl: 3, due: now + 2 * 3600000 }, core1: { state: "new", due: now, front: "My own words?" } }));
+    }, arg: [PROGRESS, DECK] });
+    assert.equal(await page.innerText("#deck-open"), "Open your deck (2 due)");
+    await page.click("#deck-open");
+    assert.equal(await page.innerText("#cd-go"), "Study 2 cards");
+    await page.click("#cd-go");
+    for (const key of ["1", "4"]) { await page.click("#rv-show"); await page.keyboard.press(key); }
+    await page.click("#rv-show");
+    await page.keyboard.press("3");
+    await page.click("#rv-show");
+    await page.keyboard.press("3");
+    assert.equal(await page.isVisible("#st-done"), true);
+    assert.equal(await page.innerText("#dn-next"), "Your next card is due in 2 hours.");
+    await page.click("#dn-deck");
+    assert.equal(await page.innerText("#cd-go"), "Nothing due yet");
+    await page.clock.runFor(2 * 3600000 + 61000);
+    assert.equal(await page.innerText("#cd-go"), "Study 1 card", "a card fell due while the page was open");
+    const cards = JSON.stringify(await saved(page, DECK));
+    await page.click("#cd-watch");
+    await page.click("#retake");
+    assert.equal(JSON.stringify(await saved(page, DECK)), cards, "the flashcards are untouched");
+    await page.click("#p-play");
+    const p = await saved(page);
+    assert.deepEqual([p.solved, p.mid, p.misses], [[false, false, false, false], [false, false, false], {}]);
+    assert.match(cards, /My own words/);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("a full browser store is reported", async () => {
+    const page = await open();
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error("full"); }; });
+    await page.click("#p-play");
+    await page.waitForSelector("#p-unsaved:visible", { timeout: 15000 });
+  });
+
+  await Promise.all(jobs);
+});
