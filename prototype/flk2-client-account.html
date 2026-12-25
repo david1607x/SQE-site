@@ -652,22 +652,32 @@ function ui(){
     else if(j===u){st.textContent=V.atQ===j?"Checkpoint open":"Up next";st.className="s next";b.disabled=false;}
     else{st.textContent="Locked";st.className="s";b.disabled=true;}}
 }
-function speak(txt){if(!V.narr||!window.speechSynthesis)return;try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang="en-GB";u.rate=1.0;window.speechSynthesis.speak(u);}catch(e){}}
-function hush(){try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}}
+/* Narration is one recorded file per caption, made by tools/narrate.py. */
+var AU=new Audio();AU.preload="auto";
+function speaking(){return !AU.paused&&!AU.ended&&!AU.error;}
+function sound(){var p=AU.play();if(p&&p.catch)p.catch(function(){});}
+function hush(){AU.pause();}
+function unload(){hush();AU.removeAttribute("src");V.lastCap="";}
 function narrate(){var i=chAt(V.g),lt=V.g-ST[i],c=capAt(i,lt),key=i+":"+c.idx;
-  if(key!==V.lastCap){V.lastCap=key;if(c.idx>=0&&lt-CAPS[i][c.idx][0]<0.7)speak(c.txt);}}
+  if(c.idx<0||key===V.lastCap)return;
+  V.lastCap=key;var into=lt-CAPS[i][c.idx][0];
+  AU.src="audio/lesson/c"+(i+1)+"-"+(c.idx+1)+".mp3";if(into>0.3)AU.currentTime=into;sound();}
+/* If a line runs longer than its caption, hold the picture there until the voice has nearly finished. */
+function holdFor(i,g,ng){var c=capAt(i,g-ST[i]);if(c.idx<0||!speaking())return ng;
+  var at=ST[i]+CAPS[i][c.idx][1]-0.25,left=isNaN(AU.duration)?Infinity:AU.duration-AU.currentTime;
+  return (g<=at&&ng>=at&&left>0.25)?at:ng;}
 function play(){if(V.atQ>=0)return;if(!V.started){V.started=true;V.g=0;}
   if(V.g>=TOTAL-0.01)V.g=0;
-  V.playing=true;V.last=performance.now();narrate();ui();cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(tick);}
+  V.playing=true;V.last=performance.now();if(AU.getAttribute("src")&&!AU.ended)sound();narrate();ui();cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(tick);}
 function stop(){V.playing=false;cancelAnimationFrame(V.raf);hush();ui();}
 function tick(now){if(!V.playing)return;var dt=Math.min(0.1,(now-V.last)/1000);V.last=now;
-  var i=chAt(V.g),end=ST[i]+CHS[i].dur,ng=V.g+dt;
+  var i=chAt(V.g),end=ST[i]+CHS[i].dur,ng=holdFor(i,V.g,V.g+dt);
   if(ng>=end-0.001){
     if(!V.solved[i]){V.g=end-0.001;stop();openQ(i);paint();return;}
     if(i===CHS.length-1){V.g=TOTAL-0.001;stop();paint();return;}}
   V.g=ng;narrate();paint();V.raf=requestAnimationFrame(tick);}
 function seekTo(g,go){var wasQ=V.atQ>=0;stop();closeQ();if(!V.started)V.started=true;
-  V.g=Math.max(0,Math.min(maxG(),g));V.lastCap="";paint();if(go||wasQ)play();}
+  V.g=Math.max(0,Math.min(maxG(),g));unload();paint();if(go||wasQ)play();}
 
 /* ---------- checkpoint questions ---------- */
 function openQ(i){V.atQ=i;var q=QS[i],p=$("qpanel");
@@ -686,7 +696,7 @@ function answer(i,k){var q=QS[i],ok=(k===q.a),btns=$("qpanel").querySelectorAll(
   var row=$("q-btns");
   if(ok){V.solved[i]=true;var last=(i===CHS.length-1);
     var go=document.createElement("button");go.className="btn";go.textContent=last?"Build my deck":"Carry on to clip "+CHS[i+1].n;
-    go.onclick=function(){if(last){closeQ();ui();buildDeck();}else{closeQ();V.g=ST[i+1];V.lastCap="";play();}};
+    go.onclick=function(){if(last){closeQ();ui();buildDeck();}else{closeQ();V.g=ST[i+1];unload();play();}};
     row.appendChild(go);
   }else{
     var rp=document.createElement("button");rp.className="btn";rp.textContent="Replay this clip";
@@ -705,9 +715,8 @@ function answer(i,k){var q=QS[i],ok=(k===q.a),btns=$("qpanel").querySelectorAll(
 $("p-play").onclick=function(){if(V.playing)stop();else play();};
 $("screen").onclick=function(){if(V.atQ>=0)return;if(V.playing)stop();else play();};
 $("p-replay").onclick=function(){seekTo(ST[chAt(V.g)],true);};
-$("p-narr").onclick=function(){V.narr=!V.narr;$("p-narr").textContent=V.narr?"Narration on":"Narration off";$("p-narr").classList.toggle("off",!V.narr);if(!V.narr)hush();};
+$("p-narr").onclick=function(){V.narr=!V.narr;$("p-narr").textContent=V.narr?"Narration on":"Narration off";$("p-narr").classList.toggle("off",!V.narr);AU.muted=!V.narr;};
 $("p-bar").onclick=function(e){var r=$("p-bar").getBoundingClientRect();seekTo((e.clientX-r.left)/r.width*TOTAL,V.playing);};
-if(!window.speechSynthesis){V.narr=false;$("p-narr").hidden=true;}
 window.addEventListener("resize",size);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
 size();
