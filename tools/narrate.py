@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Make Alice's narration, with character timing, for every caption in the lesson.
+"""Make the narration, with character timing, for every line in the lesson.
+
+Alice teaches. George, the second voice, asks what a beginner would be wondering.
+His lines are the ones that end in ",1]" in the CAPS table.
 
 The captions are read from the lesson page, so the wording lives in one place.
 A caption is only sent again if its wording or the voice settings have changed.
@@ -19,10 +22,17 @@ from tts import MODEL_ID, VOICE_ID, VOICE_SETTINGS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "prototype" / "flk2-client-account.html"
 OUT = ROOT / "prototype" / "audio" / "lesson"
+GEORGE = "JBFqnCBsd6RMkjVDRZzb"  # a preset British voice
+GEORGE_SETTINGS = {"stability": 0.45, "similarity_boost": 0.75, "speed": 0.98}
 
 
 def captions():
-    """Yield (file name, text) for the CAPS and RECAP tables in the page."""
+    """Yield (file name, text) for every spoken line."""
+    return [(name, text) for name, text, _ in lines()]
+
+
+def lines():
+    """Yield (file name, text, is second voice) for the CAPS and RECAP tables in the page."""
     page = PAGE.read_text()
     block = re.search(r"var CAPS=\[\n(.*?)\]\];\n", page, re.S).group(1)
     clip, line = 1, 0
@@ -30,30 +40,31 @@ def captions():
         if row.startswith(" [["):
             line = 0
         line += 1
-        yield f"c{clip}-{line}", re.search(r'"(.*)"', row).group(1)
+        yield f"c{clip}-{line}", re.search(r'"(.*)"', row).group(1), bool(re.search(r'",1\]', row))
         if row.rstrip(",").endswith("]]"):
             clip += 1
     recaps = json.loads(re.search(r"var RECAP=(\[.*?\]);", page).group(1))
     for number, text in enumerate(recaps, 1):
-        yield f"recap-{number}", text
+        yield f"recap-{number}", text, False
 
 
 def main():
     from check import require
     require(audio=False)
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, text in captions():
-        wanted = {"status": "draft", "text": text, "voice_id": VOICE_ID,
-                  "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS}
+    for name, text, second in lines():
+        voice, settings = (GEORGE, GEORGE_SETTINGS) if second else (VOICE_ID, VOICE_SETTINGS)
+        wanted = {"status": "draft", "text": text, "voice_id": voice,
+                  "model_id": MODEL_ID, "voice_settings": settings}
         audio, timing = OUT / f"{name}.mp3", OUT / f"{name}.timing.json"
         if audio.exists() and timing.exists():
             old = json.loads(timing.read_text())
             if all(old.get(k) == v for k, v in wanted.items()):
                 continue
         req = urllib.request.Request(
-            f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps",
+            f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
             data=json.dumps({"text": text, "model_id": MODEL_ID,
-                             "voice_settings": VOICE_SETTINGS}).encode(),
+                             "voice_settings": settings}).encode(),
             headers={"Content-Type": "application/json"},
         )
         try:
@@ -66,20 +77,37 @@ def main():
         timing.write_text(json.dumps(wanted, indent=1) + "\n")
         print(name, "saved")
     write_lengths()
+    spoken = {name for name, _ in captions()}
+    for old in OUT.iterdir():
+        if old.name.split(".")[0] not in spoken:
+            print("No line uses", old.name)
+
+
+def word_starts(name):
+    """When each word of a line starts, and when the line ends, in seconds."""
+    align = json.loads((OUT / f"{name}.timing.json").read_text())["alignment"]
+    chars, starts = align["characters"], align["character_start_times_seconds"]
+    words = [round(starts[i], 2) for i, c in enumerate(chars)
+             if not c.isspace() and (i == 0 or chars[i - 1].isspace())]
+    return words, round(align["character_end_times_seconds"][-1], 2)
 
 
 def write_lengths():
-    """Put each line's spoken length in the page, so the pictures keep time with the voice."""
-    clips = {}
+    """Put the spoken timing in the page, so the pictures keep time with the voice."""
+    clips, words = {}, {}
     for name, _ in captions():
+        words[name], end = word_starts(name)
         if name.startswith("c"):
-            ends = json.loads((OUT / f"{name}.timing.json").read_text())["alignment"]["character_end_times_seconds"]
-            clips.setdefault(name.split("-")[0], []).append(round(ends[-1], 2))
+            clips.setdefault(name.split("-")[0], []).append(end)
+        else:
+            words[name].append(end)
     page = PAGE.read_text()
-    new, count = re.subn(r"var LEN=.*;\n", f"var LEN={json.dumps(list(clips.values()))};\n", page)
-    if count != 1:
-        sys.exit("Could not find the LEN table in the page")
-    PAGE.write_text(new)
+    for table, value in (("LEN", list(clips.values())), ("WORDS", words)):
+        text = json.dumps(value, separators=(",", ":"))
+        page, count = re.subn(rf"var {table}=.*;\n", f"var {table}={text};\n", page)
+        if count != 1:
+            sys.exit(f"Could not find the {table} table in the page")
+    PAGE.write_text(page)
 
 
 if __name__ == "__main__":
