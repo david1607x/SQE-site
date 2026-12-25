@@ -8,7 +8,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = os.environ.get("PAGE", "lesson")
-FILES = {"lesson": ("flk2-client-account.html", "citations.md"), "intro": ("intro.html", "intro-sources.md"),
+FILES = {"home": ("index.html", "citations.md"), "lesson": ("flk2-client-account.html", "citations.md"), "intro": ("intro.html", "intro-sources.md"),
          "ledger": ("flk2-ledger.html", "ledger-citations.md"),
          "money-in": ("flk2-money-coming-in.html", "money-in-citations.md"),
          "money-out": ("flk2-money-going-out.html", "money-out-citations.md")}

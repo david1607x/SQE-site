@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from which import AUDIO, NOTES as CITES, PAGE, ROOT, parts
+from which import AUDIO, NAME, NOTES as CITES, PAGE, ROOT, parts
 
 ALLOWED = ROOT / "tools" / "allowed-words.txt"
 # The British dictionary also accepts "organize", so American spellings are looked for by name.
@@ -82,7 +82,8 @@ def problems(audio=True):
     from narrate import captions
     from listen import HEARD, compare, fingerprint
     heard = json.loads(HEARD.read_text()) if HEARD.exists() else {}
-    texts, lines = student_text(), list(captions())
+    # The home page has cards from every lesson, and nothing spoken.
+    texts, lines = student_text(), [] if NAME == "home" else list(captions())
     texts += [text for _, text in lines]
     out = [f"Unknown word: {w}" for w in spelling(texts)]
     cites = CITES.read_text()

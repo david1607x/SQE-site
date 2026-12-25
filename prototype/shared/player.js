@@ -192,10 +192,10 @@ function comeBack(p,go){if(HARD[p]!==1||REDO){go();return;}HARD[p]=2;stash();rec
 /* Trying a point again from the deck page: that clip plays, asks only what they got wrong, then goes back to the deck. */
 function clipFor(key){var m=/^m(\d)$/.exec(key),n=0;if(m)return MIDS[+m[1]].clip;QS.forEach(function(q,i){if(q.id===key||q.tasks.some(function(k){return k.key===key;}))n=i;});return n;}
 function shaky(p){return p[1].filter(function(k){return MISSES[k]&&HARD[k]!=="got";});}
-function tryAgain(p){var ks=shaky(p),c;if(!ks.length)return;endRedo();c=clipFor(ks[0]);ks=ks.filter(function(k){return clipFor(k)===c;});
+function tryAgain(p,wait){var ks=shaky(p),c;if(!ks.length)return;endRedo();c=clipFor(ks[0]);ks=ks.filter(function(k){return clipFor(k)===c;});
   REDO={clip:c,keys:ks,ask:ks.some(function(k){return !/^m\d$/.test(k);}),miss:{}};
   Object.keys(WRONG).forEach(function(t){if(ks.indexOf(t)>=0||REDO.ask&&t.indexOf(QS[c].id+"-")===0)delete WRONG[t];});
-  ks.forEach(function(k){if(/^m\d$/.test(k))V.mid[+k.slice(1)]=false;});toLesson();seekTo(ST[c],true);}
+  ks.forEach(function(k){if(/^m\d$/.test(k))V.mid[+k.slice(1)]=false;});toLesson();seekTo(ST[c],!wait);}
 function endRedo(){if(!REDO)return;REDO=null;V.mid=MIDS.map(function(m,n){return V.mid[n]||V.solved[m.clip];});}
 function doneRedo(){REDO.keys.forEach(function(k){if(!REDO.miss[k])HARD[k]="got";});endRedo();stash();closeQ();showDeck();}
 function toLesson(){stage(0);show("st-watch");offerDeck();size();}

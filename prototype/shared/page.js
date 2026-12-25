@@ -68,7 +68,7 @@ if(window.LESSON){var TITLE=CARDS[LESSON.key];document.body.insertAdjacentHTML("
     <h2 class="big" id="cd-head">Your flashcards</h2>
     <p class="lede" id="cd-lede"></p>
     <ul class="points" id="cd-sum"></ul>
-    <div class="btnrow"><button class="btn" id="cd-go">Start review</button><button class="btn ghost" id="cd-watch">Back to the lesson</button></div>
+    <div class="btnrow"><button class="btn" id="cd-go">Start review</button><button class="btn ghost" id="cd-watch">Back to the lesson</button><a class="btn ghost" id="cd-home" href="index.html">Cards from every lesson</a></div>
     <p class="count" id="cd-stats"></p>
     <div class="fits" id="cd-more" hidden><h3>How this fits with the other lessons</h3><ul>${LESSON.fits.map(function(f){return "<li><b>"+f[0]+"</b> "+f[1]+"</li>";}).join("")}</ul></div>
     <details class="all" id="cd-notes" hidden><summary>Read the summary</summary><ul id="cd-said"></ul></details>
@@ -101,4 +101,4 @@ if(window.LESSON){var TITLE=CARDS[LESSON.key];document.body.insertAdjacentHTML("
 </div>
 `);
 /* A lesson that's shared as one file has no home page to go back to. */
-$("home").hidden=!!window.LESSON_AUDIO;}
+$("home").hidden=$("cd-home").hidden=!!window.ALONE;}

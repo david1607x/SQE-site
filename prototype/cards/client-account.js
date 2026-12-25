@@ -2,7 +2,7 @@
    Never change or reuse an id: it's how a student's progress is matched to a card. Put a new card at the end, with a new id.
    clip: the part of the lesson it comes from, counting from 0. list: "set" is a list in any order, and "steps" is a list in order.
    needs: an extra card, which joins the deck only if the student got one of these points wrong. later: a new case, which joins about a week after the lesson. */
-CARDS["flk2-client-account"]={no:1,name:"The Client Account",page:"flk2-client-account.html",topic:"Solicitors' Accounts, lesson 1: client money",minutes:10,
+CARDS["flk2-client-account"]={no:1,name:"The Client Account",page:"flk2-client-account.html",topic:"Solicitors' Accounts, lesson 1: client money",minutes:11,
  clips:["Whose money is it?", "Looking after other people's money", "The bill is the switch", "Disbursement traps", "Summary"],
  /* What the lesson teaches, and the points in it that show whether a student knew it. */
  points:[

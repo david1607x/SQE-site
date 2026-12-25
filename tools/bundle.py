@@ -33,7 +33,7 @@ for file in parts():
     page = page.replace(tag, f"<script>\n{code}</script>")
 for link in re.findall(r'<link rel="stylesheet" href="(shared/[^"]+)">\n', page):
     page = page.replace(f'<link rel="stylesheet" href="{link}">', f"<style>\n{(PAGE.parent / link).read_text()}</style>")
-page = page.replace("<script>", f"<script>window.LESSON_AUDIO={json.dumps(audio)};</script>\n<script>", 1)
+page = page.replace("<script>", f"<script>window.ALONE=true;window.LESSON_AUDIO={json.dumps(audio)};</script>\n<script>", 1)
 about = SEARCH[NAME]
 if review:
     from changes import add_review

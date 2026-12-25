@@ -58,6 +58,10 @@ $("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.te
 /* Cards added since somebody finished the lesson join their deck. */
 if(built()&&firstUnsolved()<0)addCards(LESSON.key,V.first,MISSES);
 offerDeck();watchDeck();
+/* The home page can send somebody to one part of the lesson (#clip-2), or back to a point they got wrong (#try-3). It waits for them to press play, because a browser won't start the sound by itself. */
+(function(){var m=/^#(clip|try)-(\d+)$/.exec(location.hash),n=m?+m[2]-1:-1;if(!m)return;
+  if(m[1]==="try"){if(POINTS[n]&&shaky(POINTS[n]).length)tryAgain(POINTS[n],true);}
+  else if(ST[n]!=null&&ST[n]<=reach())seekTo(ST[n],false);})();
 
 /* frame access for automated checks */
 window.__vid={rate:setRate,recaps:RECAP,playing:function(){return V.playing||V.atQ>=0;},far:function(){return V.far;},drift:function(){var i=chAt(V.g),c=capAt(i,V.g-ST[i]);return c.idx<0||!speaking()||AU.currentTime<0.15||AU.currentTime>LEN[i][c.idx]-0.3?null:V.g-ST[i]-CAPS[i][c.idx][0]-AU.currentTime;},mids:MIDS,toMid:function(n){var i=MIDS[n].clip;stop();closeQ();V.rt=0;V.mid[n]=false;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.g=midTime(n)-1;play();},midTime:midTime,jump:function(i,back){stop();closeQ();V.rt=0;for(var j=0;j<i;j++)V.solved[j]=V.first[j]=true;V.started=true;V.mid=MIDS.map(function(){return true;});V.g=ST[i]+CHS[i].dur-(back||1.5);play();},caps:CAPS,total:TOTAL,starts:ST,durs:CHS.map(function(c){return c.dur;}),
