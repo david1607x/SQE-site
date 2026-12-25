@@ -5,7 +5,8 @@
 <title>The Client Account</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<!-- "print" stops a slow font holding up the page. It switches on when it arrives. -->
+<link id="font" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
 <style>
 /* Layout: one study column, sticky stage rail, a 16:9 cartoon player as the centrepiece, ledger-ruled cards */
 :root{
@@ -976,7 +977,7 @@ function ui(){
   $("p-play").innerHTML=(V.playing||V.line&&!V.held)?"&#10074;&#10074;":"&#9654;";
   $("p-play").setAttribute("aria-label",(V.playing||V.line&&!V.held)?"Pause":"Play");
   $("p-play").disabled=V.atQ>=0&&!V.line;
-  script();$("retake").hidden=firstUnsolved()>=0||V.atQ>=0;
+  script();$("retake").hidden=!V.solved[0]||V.playing||V.atQ>=0||!$("p-kept").hidden;
   var cur=chAt(V.g),u=firstUnsolved(),lis=$("chapters").children;
   for(var j=0;j<lis.length;j++){var st=lis[j].querySelector(".s"),b=lis[j].querySelector("button");
     lis[j].className=(V.started&&j===cur)?"now":"";
@@ -1155,9 +1156,8 @@ $("p-full").onclick=function(){setFull(!FULL);};
 $("p-bar").onclick=function(e){var r=$("p-bar").getBoundingClientRect();seekTo((e.clientX-r.left)/r.width*TOTAL,V.playing);};
 window.addEventListener("resize",size);
 function redo(){SETS={};size();}
-$("p-again").onclick=function(){seekTo(0,true);};
 /* Every question is asked again. The flashcards stay. */
-$("retake").onclick=function(){V.solved=CHS.map(function(){return false;});V.first=CHS.map(function(){return null;});V.tries=CHS.map(function(){return 0;});V.mid=MIDS.map(function(){return false;});MISSES={};SHOWN=-2;seekTo(0,true);};
+$("retake").onclick=$("p-again").onclick=function(){V.solved=CHS.map(function(){return false;});V.first=CHS.map(function(){return null;});V.tries=CHS.map(function(){return 0;});V.mid=MIDS.map(function(){return false;});MISSES={};SHOWN=-2;seekTo(0,true);};
 /* ---------- the words, to read or to jump back to ---------- */
 var SHOWN=-2;
 function script(){var u=firstUnsolved(),box=$("script");if(box.hidden||u===SHOWN)return;SHOWN=u;box.innerHTML="";
@@ -1172,7 +1172,8 @@ document.addEventListener("keydown",function(e){if($("st-watch").hidden||/INPUT|
   if(e.key===" "){e.preventDefault();$("p-play").click();}else if(e.key==="ArrowLeft"&&V.atQ<0)seekTo(V.g-5,V.playing);else if(e.key==="ArrowRight"&&V.atQ<0)seekTo(V.g+5,V.playing);});
 unstash();
 /* Canvas text does not trigger font loading by itself, so ask for each weight. */
-if(document.fonts&&document.fonts.load)Promise.all([300,400,500,600,700].map(function(w){return document.fonts.load(w+" 20px Outfit");})).then(redo,redo);
+function dress(){if(document.fonts&&document.fonts.load)Promise.all([300,400,500,600,700].map(function(w){return document.fonts.load(w+" 20px Outfit");})).then(redo,redo);}
+dress();$("font").addEventListener("load",dress);
 size();
 
 /* =====================================================================

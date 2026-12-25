@@ -37,7 +37,8 @@ async function open(o = {}) {
   });
   if (o.clock) await page.clock.install({ time: new Date("2027-01-05T10:00:00Z") });
   if (o.init) await page.addInitScript(o.init, o.arg);
-  await page.goto(PAGE);
+  if (o.stuck) await page.route(/fonts\.googleapis/, () => {});
+  await page.goto(PAGE, { waitUntil: "domcontentloaded", timeout: 10000 });
   await page.waitForFunction(() => window.__vid);
   if (o.rate) await page.evaluate((r) => window.__vid.rate(r), o.rate);
   return page;
@@ -147,7 +148,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
       await page.keyboard.press("Enter");
       await waitHeard(page, "recap-7");
       await page.waitForSelector(".gap input:not([disabled])", { timeout: 45000 });
-      await page.reload();
+      await page.reload({ waitUntil: "domcontentloaded" });
       assert.equal(await page.isVisible("#p-kept"), true, "the page says the place was kept");
       await page.evaluate(() => window.__vid.rate(4));
       await page.click("#p-play");
@@ -238,7 +239,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     assert.equal(await page.evaluate((k) => localStorage.getItem(k + "-damaged"), PROGRESS), "{broken");
     /* one bad card must not cost the student the others */
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ q1: { state: "review", due: 1, ivl: 9 }, q2: { state: "review" }, q3: 7 })), DECK);
-    await page.reload();
+    await page.reload({ waitUntil: "domcontentloaded" });
     await page.click("#deck-open");
     assert.equal(await page.innerText("#cd-stats"), "3 cards, 3 due now, 2 new");
     assert.deepEqual(page.errors, []);
@@ -275,6 +276,32 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     const p = await saved(page);
     assert.deepEqual([p.solved, p.mid, p.misses], [[false, false, false, false], [false, false, false], {}]);
     assert.match(cards, /My own words/);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("start again, part way through, asks the questions again", async () => {
+    const page = await open({ init: (p) => {
+      if (localStorage.getItem("once")) return;
+      localStorage.setItem("once", "1");
+      localStorage.setItem(p, JSON.stringify({ g: 150, started: true, solved: [true, false, false, false], first: [false, null, null, null], tries: [2, 0, 0, 0], mid: [false, false, false], misses: { q1: true } }));
+    }, arg: PROGRESS });
+    assert.equal(await page.isVisible("#retake"), false, "one way to start again at a time");
+    await page.click("#p-again");
+    await waitHeard(page, "c1-1");
+    await page.click("#p-play");
+    const p = await saved(page);
+    assert.deepEqual([p.g < 5, p.solved[0], p.misses], [true, false, {}]);
+    /* paused after a question, the button is offered instead */
+    await page.evaluate(() => window.__vid.jump(1));
+    await page.click("#p-play");
+    assert.equal(await page.isVisible("#retake"), true);
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("the lesson opens and plays even if its font never arrives", async () => {
+    const page = await open({ stuck: true });
+    await page.click("#p-play");
+    await waitHeard(page, "c1-1");
     assert.deepEqual(page.errors, []);
   });
 
