@@ -60,7 +60,7 @@ If a caption changes, update its row here.
 | 5.3 | When money is for fees, check what came first. If it arrives before the bill, it's client money. If it pays a bill that's already been sent, it's the firm's own money. | 2.1(d), 4.1 |  |
 | 5.4 | Once there's a bill, the firm can move the amount on that bill, and no more. | 4.3(a), 4.3(c) |  |
 | 5.5 | If the money is for somebody else, like a court or an expert, check who has been paid. If the firm is still waiting to pay them, it's client money. If the firm has already paid them itself, it's getting its own money back. | 2.1(d), 4.1 |  |
-| 5.6 | And that's the lesson. Your flashcards are ready, so let's make it stick. | Not legal content |  |
+| 5.6 | And that's the lesson. Next time, we'll follow a payment as it comes in. But first, your flashcards are ready, so let's make it stick. | Not legal content |  |
 | Recap 1 | That's right. No bill yet, so it's client money. It goes in the client account. | 2.1(d), 2.3 | Same assumption as 1.9. |
 | Recap 2 | Exactly. Before the bill, money for her fees is client money. | 2.1(d) |  |
 | Recap 3 | That's right. The firm is looking after the £80,000 for other people. It isn't the firm's to keep, so it goes in the client account. | 2.1(c), 2.3 |  |
@@ -114,6 +114,19 @@ If a caption changes, update its row here.
 | Recap 51 | Look at Ruth's bill. The firm can't take more than the amount on it. But now that the bill has been sent, it can take that amount in full. | 4.3(a), 4.3(c) | Any other wrong amount. |
 | Recap 52 | Type the amount in the box. | Not legal content | How to answer. Cut short as soon as the student answers. |
 | Recap 53 | Let's stop there. The firm paid Nadia's expert £450 with its own money. Now Nadia has paid the £450 back, and Theo wants to put it in the business account. Should he? | 2.1(d), 4.1 | Sets out the third moment with Theo. Theo is right. |
+| Recap 54 | No bill yet, so it's client money. It goes in the client account. | 2.1(d), 2.3 | The right answer to Recap 1, without its first words. Played when Alice works the question through. |
+| Recap 55 | The £900 came before the bill, so it goes in the client account. | 2.1(d), 2.3 | The right answer to Recap 14, without its first words. Played when Alice works the question through. |
+| Recap 56 | Before the bill, money for her fees is client money. | 2.1(d) | The right answer to Recap 2, without its first words. Played when Alice works the question through. |
+| Recap 57 | The firm is looking after the £80,000 for other people. It isn't the firm's to keep, so it goes in the client account. | 2.1(c), 2.3 | The right answer to Recap 3, without its first words. Played when Alice works the question through. |
+| Recap 58 | The firm is in the middle, holding it for both sides. So it goes in the client account. | 2.1(b), 2.3 | The right answer to Recap 17, without its first words. Played when Alice works the question through. |
+| Recap 59 | The bill came first, so this money pays what she already owes. It's the firm's own money, and it goes in the business account. | 2.1(d), 4.1 | The right answer to Recap 8, without its first words. Played when Alice works the question through. |
+| Recap 60 | This time the money came first, so it goes in the client account. | 2.1(d), 2.3 | The right answer to Recap 20, without its first words. Played when Alice works the question through. |
+| Recap 61 | The firm has already paid the court, so this is its own money coming back. It goes in the business account. | 2.1(d), 4.1 | The right answer to Recap 10, without its first words. Played when Alice works the question through. |
+| Recap 62 | The expert still has to be paid, so the firm is looking after the £250 until then. It goes in the client account. | 2.1(d), 2.3 | The right answer to Recap 23, without its first words. Played when Alice works the question through. |
+| Recap 63 | The money came before the bill, so for now the firm is looking after it for Ruth. It goes in the client account. | 2.1(d), 2.3 | The right answer to Recap 26, without its first words. Played when Alice works the question through. |
+| Recap 64 | The bill is for £400, so £400 can move. The other £300 stays in the client account, because the firm is still looking after it for Ruth. | 4.3(c), 2.1(d) | The right answer to Recap 48, without its first words. Played when Alice works the question through. |
+| Recap 65 | Let's work through this one together. | Not legal content | After three wrong answers, or when the student asks to be shown. |
+| Recap 66 | We'll come back to this one at the end. | Not legal content | Said once for each point the student has got wrong twice. |
 
 ## Checkpoint questions and flashcards
 
@@ -141,6 +154,9 @@ Rule numbers are not shown to students. They are recorded here for the solicitor
 | Which came first, the money or the bill | 2.1(d) |
 | Blank: money on account of costs | 2.1(d) |
 | Blank: executor | 2.1(c) |
+| List: what an executor does with the money | 2.1(c) |
+| List: three kinds of payment that count as client money | 2.1(a), 2.1(b), 2.1(d) |
+| List: two kinds of payment that are the firm's own | 2.1(d), 4.1 |
 | Extra: Omar's £900 | 2.1(d), 2.3 |
 | Extra: why money for fees isn't the firm's straight away | 2.1(d), 4.3 |
 | Extra: why an executor doesn't own the money | 2.1(c) |
@@ -152,7 +168,9 @@ Rule numbers are not shown to students. They are recorded here for the solicitor
 | Extra: borrowing client money for the rent | 4.1, 5.1 |
 | Extra: £500 bill, £3,800 held | 4.3 |
 
+A list card comes in one of two ways. Steps are recalled one at a time, in order. A set is recalled all at once. The student can swap between the two.
+
 ## Not yet covered by this lesson
 
-The exceptions for holding client money outside a client account (2.2 and 2.3) are not taught yet.
-The page shown after the lesson says: "There are a few exceptions to these rules. They come in the next lesson."
+The exceptions for holding client money outside a client account (2.2 and 2.3) are taught in lesson 2.
+The page shown after the lesson says which lessons come next, and what each one covers.

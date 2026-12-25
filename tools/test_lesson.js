@@ -45,7 +45,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     const last = await page.evaluate(() => window.clocks[window.clocks.length - 1]);
     assert.ok(last[1] - last[0] <= 2, `the lesson ended at ${last[0]} of ${last[1]} seconds`);
     assert.match(await page.innerText("#cd-lede"), /every question right first time/);
-    assert.equal(await page.innerText("#cd-go"), "Study 14 cards");
+    assert.equal(await page.innerText("#cd-go"), "Study 17 cards");
     assert.deepEqual((await saved(page)).misses, {});
     assert.deepEqual(page.errors, []);
   });
@@ -322,7 +322,10 @@ test("the lesson", { concurrency: 4 }, async (t) => {
       localStorage.setItem("once", "1");
       const now = Date.now(), yes = [true, true, true, true];
       localStorage.setItem(p, JSON.stringify({ g: 380, started: false, solved: yes, first: yes, tries: [1, 1, 1, 1], mid: [true, true, true], misses: { m0: true } }));
-      localStorage.setItem(d, JSON.stringify({ q1: { state: "new", due: now }, q2: { state: "review", ivl: 3, due: now + 2 * 3600000 }, core1: { state: "new", due: now, front: "My own words?" } }));
+      /* a real deck holds every card. The others here aren't due for a month */
+      const rest = {};
+      for (const id of ["q3", "q4", "q1-1", "final", "extra9", ...Array.from({ length: 11 }, (_, i) => "core" + (i + 2))]) rest[id] = { state: "review", ivl: 30, due: now + 30 * 86400000 };
+      localStorage.setItem(d, JSON.stringify({ ...rest, q1: { state: "new", due: now }, q2: { state: "review", ivl: 3, due: now + 2 * 3600000 }, core1: { state: "new", due: now, front: "My own words?" } }));
     }, arg: [PROGRESS, DECK] });
     assert.equal(await page.innerText("#deck-open"), "Open your deck (2 due)");
     await page.click("#deck-open");
@@ -386,7 +389,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await amount(page, "lots");
     assert.match(await page.innerText(".amt .hint"), /Type a number/);
     assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
-    for (const [typed, why] of [["700", 49], ["£300.00", 50], ["1,000", 51]]) {
+    for (const [typed, why] of [["700", 49], ["£300.00", 50]]) {
       await amount(page, typed);
       await written(page, why);
     }
@@ -394,12 +397,14 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.evaluate(() => window.__vid.rate(4));
     await page.click("#p-play");
-    await amount(page, "£400");
+    /* the third wrong amount is explained, then Alice works it through. The two from before the reload still count. */
+    await amount(page, "1,000");
+    await written(page, 51);
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
-    inOrder(await heard(page), ["recap-47", "recap-48", "c5-1", "c5-6"]);
+    inOrder(await heard(page), ["recap-47", "recap-51", "recap-65", "recap-64", "recap-66", "c5-1", "c5-6"]);
     assert.deepEqual((await saved(page)).misses, { amount: true });
     assert.ok((await saved(page, DECK)).extra10, "an extra card on the point they missed");
-    assert.match(await page.innerText("#cd-more"), /few exceptions/);
+    assert.match(await page.innerText("#cd-more"), /few times client money can stay out/);
     assert.deepEqual(page.errors, []);
   });
 

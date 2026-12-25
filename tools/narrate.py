@@ -7,12 +7,15 @@ CAPS table. Amounts are sent to the voice in words ("five thousand pounds"), bec
 
 The captions are read from the lesson page, so the wording lives in one place.
 A line is only sent again if its wording or voice has changed. A line that has
-moved keeps its old recording under its new name.
+moved keeps its old recording under its new name. A line that is the end of
+another line in the same voice is cut out of that recording, and a line another
+lesson already has is copied, so neither costs anything.
 No API key appears here: the session's network proxy adds the xi-api-key header.
 """
 import base64
 import json
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -96,12 +99,35 @@ def key(line):
                        line["voice_settings"]], sort_keys=True)
 
 
+def cut(wanted, have):
+    """The end of a recording we already have, if that is all this line is. Needs ffmpeg."""
+    for sound, old in have:
+        same = all(old[k] == wanted[k] for k in ("voice_id", "model_id", "voice_settings"))
+        if not (same and old["text"].endswith(" " + wanted["text"]) and old.get("spoken", old["text"]).endswith(" " + wanted["spoken"])):
+            continue
+        was = old["alignment"]
+        first = len(was["characters"]) - len(wanted["spoken"])
+        if "".join(was["characters"][first:]) != wanted["spoken"]:
+            continue
+        # Half way through the breath before the first word, so no word is clipped.
+        starts, ends = was["character_start_times_seconds"], was["character_end_times_seconds"]
+        begin = max(starts[first] - 0.12, (starts[first - 1] + starts[first]) / 2)
+        out = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ss", f"{begin:.3f}", "-af", "afade=t=in:st=%.3f:d=0.03" % begin,
+                              "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"], input=sound, capture_output=True, check=True).stdout
+        return out, {**wanted, "alignment": {
+            "characters": was["characters"][first:],
+            "character_start_times_seconds": [round(t - begin, 3) for t in starts[first:]],
+            "character_end_times_seconds": [round(t - begin, 3) for t in ends[first:]]}}
+    return None
+
+
 def main():
     from check import require
     require(audio=False)
     OUT.mkdir(parents=True, exist_ok=True)
     have = {}
-    for path in OUT.glob("*.timing.json"):
+    # Every lesson's recordings, with this lesson's own last, so that its own are preferred.
+    for path in sorted(OUT.parent.glob("*/*.timing.json"), key=lambda p: (p.parent == OUT, p)):
         mp3 = path.with_name(path.name.replace(".timing.json", ".mp3"))
         if mp3.exists():
             old = json.loads(path.read_text())
@@ -115,6 +141,12 @@ def main():
             sound, old = have[key(wanted)]
             audio.write_bytes(sound)
             timing.write_text(json.dumps(old, indent=1) + "\n")
+            continue
+        part = cut(wanted, have.values())
+        if part:
+            audio.write_bytes(part[0])
+            timing.write_text(json.dumps(part[1], indent=1) + "\n")
+            print(name, "cut from a recording we already have")
             continue
         req = urllib.request.Request(
             f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",

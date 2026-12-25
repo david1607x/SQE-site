@@ -8,10 +8,10 @@ If a caption changes, update its row here.
 
 | Clip and line | Caption | Rules | For the solicitor |
 |---|---|---|---|
-| 1.1 | When money arrives, a law firm asks whose it is. If it's client money, the next job is to put it somewhere safe. | 2.1, 2.3 |  |
+| 1.1 | When a payment arrives, we ask the question from last time. Whose money is it? If it's client money, the next job is to put it somewhere safe. | 2.1, 2.3 |  |
 | 1.2 | Ruth is one of Leo's clients. This morning, she brings in a cheque for £700 towards her fees. Leo hasn't sent her a bill yet, so it's client money. | 2.1(d), 2.3 | The same £700 as the last question of lesson 1. |
 | 1.3 (Theo) | I'm really busy this week. I'll keep the cheque in my drawer, and pay everything in together on Friday. | 2.3 | Theo's mistake. The story stops here for a question. |
-| 1.4 | It's like handing in your coat at a theatre. You expect it to go straight on the rail. You don't expect it to sit on the counter all evening, where anybody could pick it up. | Not legal content | An everyday comparison. |
+| 1.4 | Think back to the cloakroom. When you hand in your coat, you expect it to go straight on the rail. You don't expect it to sit on the counter all evening, where anybody could pick it up. | Not legal content | An everyday comparison. |
 | 1.5 | The rules don't give a number of days. The word they use is promptly. So a firm should pay client money in as soon as it reasonably can. | 2.3 | The 2019 rules don't define "promptly". Please check "as soon as it reasonably can". |
 | 1.6 | That goes for cash as well as cheques. And if client money lands in the business account by mistake, it has to be moved across promptly too. | 2.3, 4.1, 6.1 | 6.1 is the duty to correct a breach promptly on discovery. |
 | 1.7 | Your turn. A buyer sends Leo £10,000 by bank transfer, for the house they're buying. It lands in the firm's business account by mistake. What should happen next? | 2.3, 4.1, 6.1 |  |
@@ -46,7 +46,7 @@ If a caption changes, update its row here.
 | 5.3 | If one payment is part client money and part the firm's, split it. Each part goes in its own account. | 4.2 |  |
 | 5.4 | Client money can stay out if the client has agreed to that in writing, for their own situation. It can also stay out if it's a legal aid payment for the firm's costs, or if a special job has its own rules. | 2.3(a), 2.3(b), 2.3(c) |  |
 | 5.5 | And a firm that only holds money for its fees, and for costs it has to pay itself, may not need a client account. But it has to tell its clients first. | 2.2 |  |
-| 5.6 | And that's the lesson. Your flashcards are ready, so let's make it stick. | Not legal content |  |
+| 5.6 | And that's the lesson. Next time, it's money going out. But first, your flashcards are ready, so let's make it stick. | Not legal content |  |
 
 ## Questions, answers and explanations
 
@@ -109,6 +109,17 @@ These are said around the questions, in the order of the RECAP list in the page.
 | 53 | Choose the right reason. | Not legal content |  |
 | 54 | Type the amount in the box. | Not legal content |  |
 | 55 | Click a payment in the picture, or one of the buttons. | Not legal content |  |
+| 56 | It's client money, so it has to be kept apart from the firm's own money. The firm moves it as soon as it spots the mistake. | 2.3, 4.1, 6.1 | The right answer to 1, without its first words. Played when Alice works the question through. |
+| 57 | It's kept safe overnight, and it goes into the client account as soon as the bank can take it. | 2.3 | The right answer to 4, without its first words. Played when Alice works the question through. |
+| 58 | £350 pays the bill, so it's the firm's own money. The other £650 is client money. | 2.1(d), 4.1 | The right answer to 6, without its first words. Played when Alice works the question through. |
+| 59 | £420 pays the bill, and £280 is client money. | 2.1(d), 4.1 | The right answer to 12, without its first words. Played when Alice works the question through. |
+| 60 | Payments from the Legal Aid Agency for the firm's costs are one of the exceptions. | 2.3(b) | The right answer to 14, without its first words. Played when Alice works the question through. |
+| 61 | It's in writing, and it's been agreed for her own situation. | 2.3(c) | The right answer to 18, without its first words. Played when Alice works the question through. |
+| 62 | Some of it is the firm's own money, and some of it is client money. So it's a mixed payment. | 2.1(d), 4.2 | The right answer to 20, without its first words. Played when Alice works the question through. |
+| 63 | Only the £500 pays a bill that's already been sent. | 2.1(d), 4.1 | The right answer to 23, without its first words. Played when Alice works the question through. |
+| 64 | £1,500 towards fees and £300 for the court makes £1,800. Add the £500, and you're back to the £2,300 she sent. | 2.1(d), 4.2 | The right answer to 28, without its first words. Played when Alice works the question through. |
+| 65 | Let's work through this one together. | Not legal content | After three wrong answers, or when the student asks to be shown. |
+| 66 | We'll come back to this one at the end. | Not legal content | Said once for each point the student has got wrong twice. |
 
 ## Flashcards
 
@@ -126,6 +137,8 @@ These are said around the questions, in the order of the RECAP list in the page.
 | core6 | 2.3(a), 2.1(c) |
 | core7 | 2.2 |
 | core8 | 2.2 |
+| core9 (list, all at once) | 2.3(a), 2.3(b), 2.3(c) |
+| core10 (list, one step at a time) | 2.1(d), 4.1, 4.2 |
 | extra1 | 2.1(d), 2.3 |
 | extra2 | 4.1, 6.1 |
 | extra3 | 2.1(d), 2.3 |

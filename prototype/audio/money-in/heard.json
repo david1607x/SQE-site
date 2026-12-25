@@ -1,7 +1,7 @@
 {
  "c1-1": {
-  "sha256": "3cf72fbb8ac20ec0e2c41f64f845d7e31c689a4583a50d8f5d9ea0f288967a04",
-  "heard": "When money arrives, a law firm asks whose it is. If it's client money, the next job is to put it somewhere safe."
+  "sha256": "131fe5b3d18d4ce1e006cfbc1b9d26b4c3e36b9d7a7f4ccd743efcf2f4dc17c6",
+  "heard": "When a payment arrives, we ask the question from last time, whose money is it? If it's client money, the next job is to put it somewhere safe."
  },
  "c1-2": {
   "sha256": "591412fd48b742eb81d7f6e242c823bce4146bbb09d46e95229036d6f0b3efe0",
@@ -12,8 +12,8 @@
   "heard": "I'm really busy this week. I'll keep the check in my drawer and pay everything in together on Friday."
  },
  "c1-4": {
-  "sha256": "4ae4d30892fe72a9ea3d5a15b8bf4e29404dea83412ea1162bef2f186b587a7b",
-  "heard": "It's like handing in your coat at a theatre. You expect it to go straight on the rail. You don't expect it to sit on the counter all evening where anybody could pick it up."
+  "sha256": "70f24995f6c787dc719643ba7c53df545577e29023bfdaa2748cb4c4f028b8a2",
+  "heard": "Think back to the cloakroom. When you hand in your coat, you expect it to go straight on the rail. You don't expect it to sit on the counter all evening, where anybody could pick it up."
  },
  "c1-5": {
   "sha256": "e61807fcc5a0d64c2f887878c70f560e72d40c538289288bcfc260408eccac39",
@@ -152,8 +152,8 @@
   "heard": "and a firm that only holds money for its fees, and for costs it has to pay itself, may not need a client account. But it has to tell its clients first."
  },
  "c5-6": {
-  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
-  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+  "sha256": "7f72378e4c9fd864efb8b16c327d906f7116b7b83ce22f44bc5ee03161723b6e",
+  "heard": "And that's the lesson. Next time, it's money going out. But first your flashcards are ready, so let's make it stick."
  },
  "recap-1": {
   "sha256": "3c19837f001a909f3df488d6e33d2cbcdaa933657dde86a5dc2a3bde30a6c01a",
@@ -374,5 +374,49 @@
  "recap-55": {
   "sha256": "26f5aa21d9c02e98e4522e01f466e37f991710c0cc28d5ca9de6999332dbf5a8",
   "heard": "Click a payment in the picture or one of the buttons."
+ },
+ "recap-56": {
+  "sha256": "dc981968fcd77d7cba656805687e391ca305d6fd9b33affae40f40ea5656f188",
+  "heard": "It's client money, so it has to be kept apart from the firm's own money. The firm moves it as soon as it spots the mistake."
+ },
+ "recap-57": {
+  "sha256": "7d17d66547136ea1d6981f6487f81bc52d6bec63893c882dcfabd9252b5dcdb2",
+  "heard": "It's kept safe overnight and it goes into the client account as soon as the bank can take it."
+ },
+ "recap-58": {
+  "sha256": "6f1507b90341919bc903a8fba86c1ec28e1b99ccdcb9c171571f07f952c964ea",
+  "heard": "Three hundred and fifty pounds pays the bill, so it's the firm's own money. The other six hundred and fifty pounds is client money."
+ },
+ "recap-59": {
+  "sha256": "869b2931a683d2a5446f43dfe38dcb56e4e15a67e2a2f036c12d7f791ca47be2",
+  "heard": "Four hundred and twenty pounds pays the bill and two hundred and eighty pounds is client money."
+ },
+ "recap-60": {
+  "sha256": "9b990c0a62dbca0a3a769db33c534ae535668912e2df40a91946de1a7912929b",
+  "heard": "Payments from the legal aid agency for the firm's costs are one of the exceptions."
+ },
+ "recap-61": {
+  "sha256": "7deac9b4ec29c3e6a69769da5d998a001230e58cea8f3049decc7e9dc29af953",
+  "heard": "It's in writing and it's been agreed for her own situation."
+ },
+ "recap-62": {
+  "sha256": "0b7903a3d527b4181cd171f88421aab0b10b3cc3b44517b3e99460f8cf1ef18d",
+  "heard": "Some of it is the firm's own money and some of it is client money, so it's a mixed payment."
+ },
+ "recap-63": {
+  "sha256": "00adde5b9f8b1d2725bb0238cebe33143db873071b05b5877b7af106a9712432",
+  "heard": "Only the five hundred pounds pays a bill that's already been sent."
+ },
+ "recap-64": {
+  "sha256": "4cf12afa0e4d82fe3109d2f44afe66dba80a7c7a5680e080038220b0fcbe794e",
+  "heard": "One thousand five hundred pounds towards fees and three hundred pounds for the court makes one thousand eight hundred pounds. Add the five hundred pounds and you're back to the two thousand three hundred pounds, she sent."
+ },
+ "recap-65": {
+  "sha256": "bd4e0719d406acd19016be0f51eedbe0ac225a3128493ebbeebbe3179bf18f10",
+  "heard": "Let's work through this one together."
+ },
+ "recap-66": {
+  "sha256": "d84b57de7b3b079b2d3728dcfa48491379528b5e287cf73871978daab7846f17",
+  "heard": "We'll come back to this one at the end."
  }
 }

@@ -208,8 +208,8 @@
   "heard": "If the money is for somebody else like a court or an expert, check who has been paid. If the firm is still waiting to pay them, it's client money. If the firm has already paid them itself, it's getting its own money back."
  },
  "c5-6": {
-  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
-  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+  "sha256": "5768c71d0215413166b8304ba97ca808697392d9e7eb83b39a79fdcc56e4183a",
+  "heard": "And that's the lesson. Next time, we'll follow a payment as it comes in. But first your flashcards are ready, so let's make it stick."
  },
  "recap-1": {
   "sha256": "9de22e7fc9aa0316abe557cabaa8b29959f62a79baaeb5fd7600c9e8fd1c25e3",
@@ -422,5 +422,57 @@
  "recap-53": {
   "sha256": "85e1730bcd38aaf94745d152c0b1404d3d8eae25e901b87c5004c4ac8db41cbe",
   "heard": "Let's stop there. The firm paid Nadia's expert four hundred and fifty pounds with its own money. Now Nadia has paid the four hundred and fifty pounds back and Theo wants to put it in the business account. Should he?"
+ },
+ "recap-54": {
+  "sha256": "87588d79516d97294b774c4296729398464e7ff657a64b23d8fef6438cfbf1dd",
+  "heard": "No bill yet, so it's client money, it goes in the client account."
+ },
+ "recap-55": {
+  "sha256": "5a6b2f303326fabe58b6a974babc727d26ceb670a391693fdadadad937fe33ea",
+  "heard": "The nine hundred pounds came before the bill so it goes in the client account."
+ },
+ "recap-56": {
+  "sha256": "7a586522f127bc80259846209837647a1ffc7ec6b29043e2f8086287d3e69b4a",
+  "heard": "Before the bill, money for her fees is client money."
+ },
+ "recap-57": {
+  "sha256": "3063235596296ed23348bd86104508ff6845a7d2d20fa59440f90558069138dd",
+  "heard": "The firm is looking after the eighty thousand pounds for other people. It isn't the firm's to keep, so it goes in the client account."
+ },
+ "recap-58": {
+  "sha256": "f8a34200aea798a529b21f1f10d4116ff57def1e9451a77962a6d1d7d0961d02",
+  "heard": "The firm is in the middle, holding it for both sides, so it goes in the client account."
+ },
+ "recap-59": {
+  "sha256": "036cbfb3055210ff65e96a85abeb5b2726603fd62870fcea22be0cf8dbb06c3b",
+  "heard": "The bill came first so this money pays what she already owes. It's the firm's own money and it goes in the business account."
+ },
+ "recap-60": {
+  "sha256": "2fcd8709a1050ba163592a3bd5ad7edbb8eb5c262cb5873697f741216006017a",
+  "heard": "This time the money came first, so it goes in the client account."
+ },
+ "recap-61": {
+  "sha256": "0ae9e5942965dc5fa103b23c2d203625ab849925e9178528ed9b245f1ac51e41",
+  "heard": "The firm has already paid the court, so this is its own money coming back. It goes in the business account."
+ },
+ "recap-62": {
+  "sha256": "1bebc8d6d68d3d4ed83353d85e7ef197729f1429bf02ea0072abff77f282fdd2",
+  "heard": "The expert still has to be paid, so the firm is looking after the two hundred and fifty pounds until then. It goes in the client account."
+ },
+ "recap-63": {
+  "sha256": "98766c7d19c9b81404a3200e77cfaab60b812fb26f96a26e6ece3304c8022b83",
+  "heard": "The money came before the bill, so for now the firm is looking after it for Ruth. It goes in the client account."
+ },
+ "recap-64": {
+  "sha256": "46d8eb44e6f9803ac6eaaac63ea24c8075c8bf8c1e1e219f41f75fa75aa65ed9",
+  "heard": "The bill is for four hundred pounds, so four hundred pounds can move. The other three hundred pounds stays in the client account because the firm is still looking after it for Ruth."
+ },
+ "recap-65": {
+  "sha256": "bd4e0719d406acd19016be0f51eedbe0ac225a3128493ebbeebbe3179bf18f10",
+  "heard": "Let's work through this one together."
+ },
+ "recap-66": {
+  "sha256": "d84b57de7b3b079b2d3728dcfa48491379528b5e287cf73871978daab7846f17",
+  "heard": "We'll come back to this one at the end."
  }
 }

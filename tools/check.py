@@ -56,7 +56,7 @@ def spelling(texts):
 
 
 # These do the same job in each lesson but are meant to be written differently.
-OWN = {"question", "mid", "ch1", "ch2", "ch3", "ch4", "ch5", "drawFrame", "openQ", "begin", "showTask", "amount", "closeQ", "lay"}
+OWN = {"question", "mid", "ch1", "ch2", "ch3", "ch4", "ch5", "drawFrame", "openQ", "begin", "showTask", "amount", "closeQ", "lay", "pose"}
 
 
 def functions(page):

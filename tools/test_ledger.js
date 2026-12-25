@@ -52,31 +52,33 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     inOrder(await heard(page), await LINES(page));
     inOrder(await heard(page), ["recap-1", "recap-32", "recap-34", "recap-9", "recap-53", "recap-38", "recap-14", "recap-54", "recap-41", "recap-19", "recap-22", "recap-23", "recap-26", "recap-27", "c5-1", "c5-6"]);
     assert.match(await page.innerText("#cd-lede"), /every question right first time/);
-    assert.equal(await page.innerText("#cd-go"), "Study 15 cards");
+    assert.equal(await page.innerText("#cd-go"), "Study 17 cards");
     assert.deepEqual((await saved(page)).misses, {});
     assert.deepEqual(page.errors, []);
   });
 
   add("question 1: each kind of wrong amount has its own explanation, then new figures", async () => {
-    const page = await open({ rate: 4, device: phone });
-    await page.evaluate(() => window.__vid.jump(0));
-    await amount(page, "lots");
-    assert.match(await page.innerText(".amt .hint"), /Type a number/);
-    assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
-    for (const [typed, why] of [["£2,000", 2], ["1400", 3], ["3,400.00", 4], ["77", 5]]) {
-      await amount(page, typed);
-      await written(page, why);
-    }
-    await amount(page, "600");
-    await waitHeard(page, "recap-1");
-    await asked(page, "£3,000");
-    await amount(page, "3800");
-    await written(page, 8);
-    await amount(page, "2200");
-    await waitHeard(page, "c2-1");
-    inOrder(await heard(page), ["recap-2", "recap-3", "recap-4", "recap-5", "recap-1", "recap-6", "recap-8", "recap-7", "c2-1"]);
-    assert.deepEqual((await saved(page)).misses, { q1: true });
-    assert.deepEqual(page.errors, []);
+    await Promise.all([[["£2,000", 2], ["1400", 3]], [["3,400.00", 4], ["77", 5]]].map(async (wrongs) => {
+      const page = await open({ rate: 4, device: phone });
+      await page.evaluate(() => window.__vid.jump(0));
+      await amount(page, "lots");
+      assert.match(await page.innerText(".amt .hint"), /Type a number/);
+      assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
+      for (const [typed, why] of wrongs) {
+        await amount(page, typed);
+        await written(page, why);
+      }
+      await amount(page, "600");
+      await waitHeard(page, "recap-1");
+      await asked(page, "£3,000");
+      await amount(page, "3800");
+      await written(page, 8);
+      await amount(page, "2200");
+      await waitHeard(page, "c2-1");
+      inOrder(await heard(page), [...wrongs.map((w) => "recap-" + w[1]), "recap-1", "recap-6", "recap-8", "recap-7", "c2-1"]);
+      assert.deepEqual((await saved(page)).misses, { q1: true });
+      assert.deepEqual(page.errors, []);
+    }));
   });
 
   for (const [i, q] of [
@@ -110,23 +112,33 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await wrong("Business side, debit", "recap-20");
     await wrong("Business side, credit", "recap-20");
     await wrong("Client side, debit", "recap-21");
-    await press(page, "Client side, credit");
+    /* every wrong answer has been tried, so Alice works it through and carries on */
+    await waitHeard(page, "recap-61");
     await asked(page, "£200");
     await wrong("Business side, debit", "recap-24");
     await wrong("Business side, credit", "recap-24");
     await wrong("Client side, credit", "recap-25");
-    await press(page, "Client side, debit");
-    for (const [typed, why] of [["1,000", 28], ["800", 29], ["£200", 30], ["5", 31]]) {
+    await waitHeard(page, "recap-62");
+    for (const [typed, why] of [["1,000", 28], ["800", 29], ["£200", 30]]) {
       await amount(page, typed);
       await written(page, why);
     }
-    await amount(page, "600");
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
     assert.deepEqual((await saved(page)).misses, { q4: true, f2: true, f3: true });
     const deck = await saved(page, DECK);
     assert.ok(deck.extra8 && deck.extra9 && deck.extra10, "extra cards on what they missed");
     assert.ok(!deck.extra1, "and none on what they got right");
     assert.deepEqual(page.errors, []);
+    const other = await open({ rate: 4, device: phone });
+    await other.evaluate(() => window.__vid.jump(3));
+    await press(other, "Client side, credit");
+    await asked(other, "£200");
+    await press(other, "Client side, debit");
+    await amount(other, "5");
+    await written(other, 31);
+    await amount(other, "600");
+    await other.waitForSelector("#cd-go:visible", { timeout: 45000 });
+    assert.deepEqual((await saved(other)).misses, { f3: true });
   });
 
   for (const [n, plan] of [

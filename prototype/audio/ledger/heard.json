@@ -1,7 +1,7 @@
 {
  "c1-1": {
-  "sha256": "dde4d11a7f015cf3eb4dd7801ab7491f7e5c844c9936549307704576cf757db3",
-  "heard": "Leo is looking after money for Nadia in the client account. He can only spend what's hers, so he has to know exactly how much that is."
+  "sha256": "99fa0f55a3cde3543f67f4b20bb143dcc013d065524b30c76108297dc4138ab7",
+  "heard": "Leo is looking after money for Nadia in the client account. As we saw last time, he can only spend what's hers. So he has to know exactly how much that is."
  },
  "c1-2": {
   "sha256": "925d8eacf72d5406f252f270e993432444eacd2132fd0cce0ca71ecb74dfb4b6",
@@ -28,8 +28,8 @@
   "heard": "Nadia's page says three thousand three hundred pounds, Omar's says nine hundred pounds and Ruth's says three hundred pounds. Add them up and you get four thousand five hundred pounds. That's the same as the bank."
  },
  "c1-8": {
-  "sha256": "e2a2d53fe388a113264cedf51276ec8a3d6119c92a1dfb49ea49c46b43b3e6db",
-  "heard": "they should match. If they don't, the firm has to find out why and put it right."
+  "sha256": "833adc2a0530e000768487dd59ed438ece88a30fdfeb797dcd1d4356a127d3ed",
+  "heard": "They should match. If they don't, the firm has to find out why and put it right. That check has a lesson of its own later on."
  },
  "c1-9": {
   "sha256": "1addc2e7cb03a15465eaea4be4e949047b3edd86878f5ef65afe10fa59af7172",
@@ -140,8 +140,8 @@
   "heard": "This half is the client side, it's for client money. The other half is the business side, and that's for the firm's own money."
  },
  "c4-3": {
-  "sha256": "4dd0612f4715feea9ee961adf5c069af9fff52fd16b356c1c1e53aef38d6beb2",
-  "heard": "So before you write anything down, ask one question. Whose money is it? The answer tells you which half to use."
+  "sha256": "4f9a5b063d6959c9e28d78dc545411ada053ac75a35ab2aae195c61a5ddaf1fd",
+  "heard": "So, before you write anything down, ask the question this all started with. Whose money is it? The answer tells you which half to use."
  },
  "c4-4": {
   "sha256": "667d4c486cd7eeac5d7ea0c9aa3126b1c015e4add9a7a2980e2ae7c54944e57b",
@@ -196,8 +196,8 @@
   "heard": "The page has two halves. The client side is for client money. The business side is for the firm's own money."
  },
  "c5-6": {
-  "sha256": "7c2304bf4e1c5c724e85f12d4f18572861e40e0b08f9e0402c70d1f9de58254f",
-  "heard": "And that's the lesson. Your flashcards are ready, so let's make it stick."
+  "sha256": "b32d55dea063032a31e626cc179731faa1af250091426c90629d75d4f6059e4f",
+  "heard": "And that's the lesson. Next time, we'll write the bill itself on the page. But first, your flashcards are ready, so let's make it stick."
  },
  "recap-1": {
   "sha256": "a2c5f586bd2c249be1eb11f9047b7473b382ad95b79e55657d3ccc379395ea2c",
@@ -414,5 +414,49 @@
  "recap-54": {
   "sha256": "47c3d9f5a579d7c9301cd11929f10878ae5e9618ceae4ffdfbab6aace58c4c46",
   "heard": "Let's stop there. Leo sent Grace a bill for one thousand two hundred pounds and she's just paid it. Theo is about to write that one thousand two hundred pounds on the client side of her page. Should he?"
+ },
+ "recap-55": {
+  "sha256": "669ea4c6309d4efa08be50134605bfb65cf811cdeadbb1352a3ab65eb715b7be",
+  "heard": "The pages have to add up to what's in the account. One thousand four hundred pounds for Grace and six hundred pounds for Ben makes two thousand pounds."
+ },
+ "recap-56": {
+  "sha256": "65532d7bc48e16c86fe80b73f46ecbb804d4224ffedd199cc8ebd03b4afe8abe",
+  "heard": "Eight hundred pounds for Grace and two thousand two hundred pounds for Ben makes three thousand pounds."
+ },
+ "recap-57": {
+  "sha256": "a7f71fb3208788b415c26e4d6b08c770258e232c8ef45de672acac0e4acb99bf",
+  "heard": "One hundred and fifty pounds has left Ruth's money, so it's a debit. Her page goes down from three hundred pounds to one hundred and fifty pounds."
+ },
+ "recap-58": {
+  "sha256": "499d4b084cb0796ced240bd130f8a2a4e939afdb7beb60aa3038f7fc90bd46c8",
+  "heard": "It's money in, so it's a credit. Omar's page goes up to nine hundred pounds."
+ },
+ "recap-59": {
+  "sha256": "c53a18e3420b106e708fc52e903db99feafb1ecb2eae131bfb05b491eff728df",
+  "heard": "The bank account has nine hundred pounds more, so that's a debit in the cash book. Omar's page goes up by nine hundred pounds, so that's a credit."
+ },
+ "recap-60": {
+  "sha256": "acc4e8a14517635d381ba8539f3f3d4d0081a6cc31fae0bcad2a16efd973d64b",
+  "heard": "Grace has eighty pounds less, so her page gets the debit. The bank account has eighty pounds less, so the cash book gets the credit."
+ },
+ "recap-61": {
+  "sha256": "910c46b6b7688481ffc4e79c064814e5e45b90e26548e1425595bda0c9886fee",
+  "heard": "It came before the bill so it goes on the client side and it's money in so it's a credit."
+ },
+ "recap-62": {
+  "sha256": "3f79b6f608efe05c61d7e3bad304e590db89478c040cae580c327d43cba143b0",
+  "heard": "It's client money going out, so it's a debit on the client side."
+ },
+ "recap-63": {
+  "sha256": "f1b303d1f37fb1d4b8bcc80c1c22f134b3a0d7f38e870cf2d7d1c85449111445",
+  "heard": "Eight hundred pounds came in and two hundred pounds went out, so there's six hundred pounds left."
+ },
+ "recap-64": {
+  "sha256": "bd4e0719d406acd19016be0f51eedbe0ac225a3128493ebbeebbe3179bf18f10",
+  "heard": "Let's work through this one together."
+ },
+ "recap-65": {
+  "sha256": "d84b57de7b3b079b2d3728dcfa48491379528b5e287cf73871978daab7846f17",
+  "heard": "We'll come back to this one at the end."
  }
 }

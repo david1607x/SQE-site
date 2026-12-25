@@ -198,6 +198,17 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
 .fc .front mark{background:color-mix(in srgb,var(--accent) 14%,transparent);color:inherit;border-radius:6px;padding:1px 8px;font-weight:600;white-space:nowrap}.fc .front mark.on{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .fc canvas{display:block;width:100%;max-width:560px;height:auto;margin-top:16px;border-radius:12px}.fc .note{width:100%;font-size:16px;color:var(--ink-soft);border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}
 .gone{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:14px;font-size:14.5px;color:var(--ink-soft)}.all li p{flex:1;font-size:15px;line-height:1.45}
+.chipb.no:disabled{text-decoration:line-through;text-decoration-thickness:1px}
+.help .psmall,.points .psmall,.tired .psmall,.gone .psmall{background:var(--surface-2)}.full{margin:0;font-size:18px;line-height:1.5}.full b{color:var(--ok)}
+.help{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.points button{display:block;margin-top:7px}.tired{margin-top:18px;font-size:15.5px}.tired p{margin:0 0 8px}.tired .psmall{margin:0 8px 8px 0}
+.lst{width:100%;max-width:30em;margin-top:14px;text-align:left}.lst .hint{text-align:center;margin:0 0 12px}.lst ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:8px}
+.lst li{display:flex;gap:12px;align-items:stretch;counter-increment:n}.lst.steps li::before{content:counter(n);flex:0 0 1.2em;align-self:center;text-align:right;font-weight:600;color:var(--ink-soft)}
+.lst .slot,.lst button{flex:1;min-height:46px;border-radius:12px;padding:10px 14px;font-size:16.5px;line-height:1.4;text-align:left}.lst .slot{border:1.5px dashed color-mix(in srgb,var(--ink-soft) 45%,var(--surface))}
+.lst button{border:1.5px solid var(--rule);background:var(--surface);color:inherit;font-family:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lst button::after{content:"";flex:0 0 18px;height:18px;border:1.5px solid var(--ink-soft);border-radius:5px;display:grid;place-items:center;font-size:14px;line-height:1}
+.lst button[aria-pressed=true]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}.lst button[aria-pressed=true]::after{content:"\2713";border-color:var(--ok);background:var(--ok);color:#fff}
+.grades button.rec{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}#rv-showrow{gap:14px}#rv-foot span:first-child{display:flex;flex-wrap:wrap;gap:8px}
+.fits{margin-top:22px;font-size:15.5px;line-height:1.5}.fits h3{font-size:15px;margin:0 0 6px}.fits ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.fits b{font-weight:600}
 </style>
 
 <div class="wrap">
@@ -209,7 +220,7 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
   <!-- WATCH -->
   <section id="st-watch" class="card">
     <div class="top"><h1>A payment has arrived. What next?</h1><span class="btnrow" style="margin:0"><button class="psmall" id="retake" hidden>Retake the lesson</button><button class="psmall" id="deck-open" hidden></button></span></div>
-    <p class="lede" id="p-intro">Client money has to be put away safely. But how quickly, and what if one payment is for two things at once? The SQE tests this in Solicitors' Accounts. The lesson takes about 10 minutes, and ends with a short summary and your flashcards.</p>
+    <p class="lede" id="p-intro">Client money has to be put away safely. But how quickly, and what if one payment is for two things at once? It follows on from The Client Account, and the SQE tests it in Solicitors' Accounts. The lesson takes about 10 minutes, and ends with a short summary and your flashcards.</p>
     <p class="kept" id="p-kept" hidden>We've kept your place. Press play to carry on, or <button id="p-again">start again</button>.</p>
     <p class="kept" id="p-look" hidden>You're looking back, so the questions won't come up. <button id="look-retake">Retake with questions</button></p>
     <p class="kept warn" id="p-unsaved" role="alert" hidden>This browser isn't saving your progress. If you close this page, you'll lose your place and your flashcards. Private browsing or full storage can cause this.</p>
@@ -247,9 +258,9 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
     <h2 class="big" id="cd-head">Your flashcards</h2>
     <p class="lede" id="cd-lede"></p>
     <ul class="points" id="cd-sum"></ul>
-    <p class="lede" id="cd-more" hidden>This lesson leaves out when money can leave the client account. That comes in the next lesson.</p>
     <div class="btnrow"><button class="btn" id="cd-go">Start review</button><button class="btn ghost" id="cd-watch">Back to the lesson</button></div>
     <p class="count" id="cd-stats"></p>
+    <div class="fits" id="cd-more" hidden><h3>How this fits with the other lessons</h3><ul><li><b>The client account</b> is where the two questions came from. Whose money is it? And what came first, the money or the bill?</li><li><b>Money going out</b> comes next. It covers when client money can leave the client account.</li><li><b>The ledger</b> shows how Ruth's and Omar's payments are written down.</li><li><b>Other kinds of account</b> has more about keeping a client's money outside the client account.</li></ul></div>
     <details class="all" id="cd-notes" hidden><summary>Read the summary</summary><ul id="cd-said"></ul></details>
     <details class="all"><summary id="cd-all">See all cards</summary><ul id="cd-gaps"></ul></details>
     <details class="all" id="cd-bin" hidden><summary id="cd-binned"></summary><ul id="cd-old"></ul></details>
@@ -265,7 +276,7 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
       <div class="field"><label for="rv-back">Answer</label><textarea id="rv-back"></textarea></div>
       <div class="btnrow"><button class="btn" id="rv-save">Save card</button><button class="btn ghost" id="rv-cancel">Cancel</button><button class="btn ghost" id="rv-restore">Restore original wording</button></div>
     </div>
-    <div class="btnrow" id="rv-showrow"><button class="btn" id="rv-show">Show answer</button></div>
+    <div class="btnrow" id="rv-showrow"><button class="btn" id="rv-show">Show answer</button><button class="psmall" id="rv-mode" hidden></button></div>
     <div class="grades" id="rv-grades" hidden>
       <button data-g="0"><span class="g">Again</span><span class="iv"></span></button>
       <button data-g="1"><span class="g">Hard</span><span class="iv"></span></button>
@@ -273,8 +284,9 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
       <button data-g="3"><span class="g">Easy</span><span class="iv"></span></button>
     </div>
     <div class="btnrow" id="rv-rest" hidden><button class="btn ghost" id="rv-later">Finish for now</button></div>
-    <div class="btnrow foot" id="rv-foot"><span><button class="psmall" id="rv-edit">Edit card</button><button class="psmall" id="rv-drop">Delete card</button></span><span class="saved keys">Space shows the answer. Keys 1 to 4 grade it.</span></div>
+    <div class="btnrow foot" id="rv-foot"><span><button class="psmall" id="rv-edit">Edit card</button><button class="psmall" id="rv-drop">Delete card</button><button class="psmall" id="rv-src">Watch where this comes from</button></span><span class="saved keys">Space shows the answer. Keys 1 to 4 grade it.</span></div>
     <p class="gone" id="rv-gone" role="status" hidden>Card deleted. <button class="psmall" id="rv-undo">Undo</button></p>
+    <p class="gone" id="rv-stuck" role="status" hidden>That last card is resting until tomorrow, because it kept coming back. <button class="psmall" id="rv-look">Watch that part again</button></p>
   </section>
 
   <!-- DONE -->
@@ -283,6 +295,7 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
     <h2 style="font-size:22px;margin-top:6px">Where you stand on this topic</h2>
     <div class="stats" id="dn-stats"></div>
     <ul class="points" id="dn-gaps"></ul>
+    <div class="tired" id="dn-tired" hidden></div>
     <p class="count" id="dn-next"></p>
     <div class="btnrow"><button class="btn ghost" id="dn-deck">Your flashcards</button><button class="btn ghost" id="dn-watch">Back to the lesson</button></div>
     <h3 style="font-size:17px;margin-top:26px">Three quick questions</h3>
@@ -806,7 +819,7 @@ function ch1(t){var it=t+IDLE,q=cues(0,t),a=q.a,p=q.p;
   [a(2,0)-0.3,function(){office();leoDesk(it);tray(p(2,"hasn't",0.4));var g=p(2,"cheque",1),h=visitor(it,"ruth",L(1.5,0.35,g),{seed:3}),c=hop([h.f.x+24,h.f.y-24],[480,396],g,40);cheque(c.x,c.y,0.74*p(2,"brings",0.4),"£700",L(-0.1,0,g));
     nameTag(225,190,"Ruth, client",p(2,"Ruth",0.3));nameTag(640,186,"Leo, solicitor",p(2,"Leo's",0.3));label(480,484,"Client money","client",p(2,"client",0.3));}],
   [a(3,0)-0.3,function(){mid(0,t,p(3,"drawer",1.3),it);}],
-  [a(4,0)-0.3,function(){place("cloak",paintCloak);var h=p(4,"handing",0.8),r=p(4,"straight",0.9),b=p(4,"don't",0.7),w=p(4,"evening",1.4),g=p(4,"anybody",0.9),u=p(4,"pick",0.6);
+  [a(4,0)-0.3,function(){place("cloak",paintCloak);var h=p(4,"hand",0.8),r=p(4,"straight",0.9),b=p(4,"don't",0.7),w=p(4,"evening",1.4),g=p(4,"anybody",0.9),u=p(4,"pick",0.6);
     clockAt(230,132,62,L(7,10.5,w));person(700,{who:"clerk",dir:-1,s:1.5,y:570,t:it,seed:5,armF:L(0.7,1.5,Math.sin(PI*r)),armB:-0.7});
     X.save();var cx=hop([470,250],[834,172],r,40);X.translate(h<1&&r<=0?L(360,470,h):cx.x,h<1&&r<=0?L(262,250,h):cx.y);coat(0,0,1.05,"#c4453f","#a03530");X.restore();
     shade(810,606,400,18,0.45);blob(440,440,740,166,4,"#6b442b");for(var n=0;n<6;n++)blob(458+n*120,476,106,114,4,"#7b5135");blob(422,420,776,26,6,"#96653f");
@@ -919,10 +932,10 @@ function ch5(t){var it=t+IDLE,q=cues(4,t),a=q.a,p=q.p,MAIN=["Client money goes i
 
 /* ---------- captions and checkpoint questions ---------- */
 var CAPS=[
- [[0,0,"When money arrives, a law firm asks whose it is. If it's client money, the next job is to put it somewhere safe."],
+ [[0,0,"When a payment arrives, we ask the question from last time. Whose money is it? If it's client money, the next job is to put it somewhere safe."],
   [0,0,"Ruth is one of Leo's clients. This morning, she brings in a cheque for £700 towards her fees. Leo hasn't sent her a bill yet, so it's client money."],
   [0,0,"I'm really busy this week. I'll keep the cheque in my drawer, and pay everything in together on Friday.",1],
-  [0,0,"It's like handing in your coat at a theatre. You expect it to go straight on the rail. You don't expect it to sit on the counter all evening, where anybody could pick it up."],
+  [0,0,"Think back to the cloakroom. When you hand in your coat, you expect it to go straight on the rail. You don't expect it to sit on the counter all evening, where anybody could pick it up."],
   [0,0,"The rules don't give a number of days. The word they use is promptly. So a firm should pay client money in as soon as it reasonably can."],
   [0,0,"That goes for cash as well as cheques. And if client money lands in the business account by mistake, it has to be moved across promptly too."],
   [0,0,"Your turn. A buyer sends Leo £10,000 by bank transfer, for the house they're buying. It lands in the firm's business account by mistake. What should happen next?"]],
@@ -957,7 +970,7 @@ var CAPS=[
   [0,0,"If one payment is part client money and part the firm's, split it. Each part goes in its own account."],
   [0,0,"Client money can stay out if the client has agreed to that in writing, for their own situation. It can also stay out if it's a legal aid payment for the firm's costs, or if a special job has its own rules."],
   [0,0,"And a firm that only holds money for its fees, and for costs it has to pay itself, may not need a client account. But it has to tell its clients first."],
-  [0,0,"And that's the lesson. Your flashcards are ready, so let's make it stick."]]];
+  [0,0,"And that's the lesson. Next time, it's money going out. But first, your flashcards are ready, so let's make it stick."]]];
 
 /* Said around the questions: answers, explanations of a wrong choice, and how to answer. Recorded as recap-1, recap-2 and so on. */
 var RECAP=["That's right. It's client money, so it has to be kept apart from the firm's own money. The firm moves it as soon as it spots the mistake.",
@@ -1014,7 +1027,18 @@ var RECAP=["That's right. It's client money, so it has to be kept apart from the
  "Would you stop him, or let him? Click one of the buttons.",
  "Choose the right reason.",
  "Type the amount in the box.",
- "Click a payment in the picture, or one of the buttons."];
+ "Click a payment in the picture, or one of the buttons.",
+ "It's client money, so it has to be kept apart from the firm's own money. The firm moves it as soon as it spots the mistake.",
+ "It's kept safe overnight, and it goes into the client account as soon as the bank can take it.",
+ "£350 pays the bill, so it's the firm's own money. The other £650 is client money.",
+ "£420 pays the bill, and £280 is client money.",
+ "Payments from the Legal Aid Agency for the firm's costs are one of the exceptions.",
+ "It's in writing, and it's been agreed for her own situation.",
+ "Some of it is the firm's own money, and some of it is client money. So it's a mixed payment.",
+ "Only the £500 pays a bill that's already been sent.",
+ "£1,500 towards fees and £300 for the court makes £1,800. Add the £500, and you're back to the £2,300 she sent.",
+ "Let's work through this one together.",
+ "We'll come back to this one at the end."];
 
 /* Each clip ends with a question, and each of those has a new example that is asked only after a wrong answer. The last clip's question has three steps.
    pic draws what is on the screen behind it. */
@@ -1022,40 +1046,40 @@ var QS=[
  {id:"q1",topic:"Client money in the wrong account",
   cite:"SRA Accounts Rules 2019, rules 2.1(a), 2.3, 4.1 and 6.1",
   card:["Client money lands in a law firm's business account by mistake. What does the firm have to do, and how quickly?","Move it to the client account, promptly."],
-  tasks:[{type:"choice",pic:wrongPic,right:1,a:"move",btns:[["move","Move it to the client account promptly"],["note","Leave it there, and write down whose it is"]],ask:"What should the firm do now?",how:"Click one of the two answers.",facts:["A buyer has sent £10,000 for the house they're buying. The firm is only looking after it, so it's client money.","It should have gone into the client account.","It's in the business account by mistake."],
+  tasks:[{type:"choice",pic:wrongPic,right:1,work:56,a:"move",btns:[["move","Move it to the client account promptly"],["note","Leave it there, and write down whose it is"]],ask:"What should the firm do now?",how:"Click one of the two answers.",facts:["A buyer has sent £10,000 for the house they're buying. The firm is only looking after it, so it's client money.","It should have gone into the client account.","It's in the business account by mistake."],
     wrong:{note:{why:2,because:"It's *still mixed up* with the firm's money"}},
     start:"£10,000 in the *wrong account*",done:"Client money: *move it promptly*",
-    alt:{type:"choice",pic:cashPic,say:3,right:4,a:"next",btns:[["next","Lock it away, and pay it in on Tuesday morning"],["friday","Lock it away, and pay it in on Friday with everything else"]],ask:"What should the firm do with the cash?",how:"Click one of the two answers.",facts:["It's late on Monday afternoon. A client has left £200 in cash.","It's for a court fee that the firm hasn't paid yet, so it's client money.","The bank can take the cash on Tuesday morning."],
+    alt:{type:"choice",pic:cashPic,say:3,right:4,work:57,a:"next",btns:[["next","Lock it away, and pay it in on Tuesday morning"],["friday","Lock it away, and pay it in on Friday with everything else"]],ask:"What should the firm do with the cash?",how:"Click one of the two answers.",facts:["It's late on Monday afternoon. A client has left £200 in cash.","It's for a court fee that the firm hasn't paid yet, so it's client money.","The bank can take the cash on Tuesday morning."],
      wrong:{friday:{why:5,because:"Friday is *days later* than it needs to be"}},tell:"£200 in cash, *late on Monday*",
      start:"£200 in cash. *What happens to it?*",done:"Safe overnight, *then paid in*"}}]},
  {id:"q2",topic:"Splitting a payment that's for two things",
   cite:"SRA Accounts Rules 2019, rules 2.1(d), 4.1 and 4.2",
-  card:["A client sends a law firm £1,500. £600 of it pays a bill she's already had, and the rest is towards work that hasn't been billed. Where does each part go?","£600 goes in the business account, and £900 goes in the client account."],
-  tasks:[{type:"amount",pic:sharePic({all:1000,bill:350,cue:["£1,000","£350","rest"]}),right:6,a:650,go:"Check",ask:"How much of the £1,000 belongs in the client account?",how:"Type the amount, then click Check.",facts:["The firm has already sent a client a bill for £350.","She sends one payment of £1,000. It pays that bill.","The rest is towards work that the firm hasn't billed yet."],
+  card:["A client sends a law firm £1,500. £600 of it pays a bill the client has already had, and the rest is towards work that hasn't been billed. Where does each part go?","£600 goes in the business account, and £900 goes in the client account."],
+  tasks:[{type:"amount",pic:sharePic({all:1000,bill:350,cue:["£1,000","£350","rest"]}),right:6,work:58,a:650,go:"Check",ask:"How much of the £1,000 belongs in the client account?",how:"Type the amount, then click Check.",facts:["The firm has already sent a client a bill for £350.","She sends one payment of £1,000. It pays that bill.","The rest is towards work that the firm hasn't billed yet."],
     wrong:[{n:350,why:7,because:"£350 is *the firm's part*"},{n:1000,why:8,because:"£350 of it *pays her bill*"},{n:1350,why:9,because:"Take the bill away, *don't add it on*"},{why:10,because:"£1,000, *take away £350*"}],
     start:"Type *how much is client money*",done:"*£350* to business, *£650* to client",
-    alt:{type:"amount",pic:sharePic({all:700,bill:420,cue:["£700","£420","rest"]}),say:11,right:12,a:280,go:"Check",ask:"How much of the £700 belongs in the client account?",how:"Type the amount, then click Check.",facts:["The firm has already sent a client a bill for £420.","She sends one payment of £700. It pays that bill.","The rest is towards work that the firm hasn't billed yet."],
+    alt:{type:"amount",pic:sharePic({all:700,bill:420,cue:["£700","£420","rest"]}),say:11,right:12,work:59,a:280,go:"Check",ask:"How much of the £700 belongs in the client account?",how:"Type the amount, then click Check.",facts:["The firm has already sent a client a bill for £420.","She sends one payment of £700. It pays that bill.","The rest is towards work that the firm hasn't billed yet."],
      wrong:[{why:13,because:"£700, *take away £420*"}],tell:"New figures: *how much is client money?*",start:"Type *how much is client money*",done:"*£420* to business, *£280* to client"}}]},
  {id:"q3",topic:"When client money can stay out of the client account",
   cite:"SRA Accounts Rules 2019, rules 2.3(b) and 2.3(c)",
   card:["Client money can stay out of a law firm's client account if it's a payment from the {{Legal Aid Agency}} for the firm's costs.",""],
-  tasks:[{type:"choice",pic:threePic,right:14,tip:55,a:"aid",btns:[["fees","The £2,000 for fees"],["aid","The Legal Aid Agency's payment"],["deposit","The buyer's deposit"]],ask:"Which payment can stay out of the client account?",how:"Click one of the three payments in the picture, or click an answer.",facts:["A client has sent £2,000 towards her fees. The firm hasn't sent a bill yet, and it's too busy to go to the bank.","The Legal Aid Agency has sent £800 for the firm's costs.","A buyer has sent a £15,000 deposit for a house. The sale goes through next week."],
+  tasks:[{type:"choice",pic:threePic,right:14,work:60,tip:55,a:"aid",btns:[["fees","The £2,000 for fees"],["aid","The Legal Aid Agency's payment"],["deposit","The buyer's deposit"]],ask:"Which payment can stay out of the client account?",how:"Click one of the three payments in the picture, or click an answer.",facts:["A client has sent £2,000 towards her fees. The firm hasn't sent a bill yet, and it's too busy to go to the bank.","The Legal Aid Agency has sent £800 for the firm's costs.","A buyer has sent a £15,000 deposit for a house. The sale goes through next week."],
     wrong:{fees:{why:15,because:"*Being busy* isn't an exception"},deposit:{why:16,because:"Held for both sides, *even for a week*"}},
     start:"*Which one* can stay out?",done:"Legal aid, *for the firm's costs*",
-    alt:{type:"choice",pic:savingsPic,say:17,right:18,a:"yes",btns:[["yes","Yes"],["no","No"]],ask:"Can the £50,000 stay out of the client account?",how:"Click Yes or No.",facts:["The firm is about to receive £50,000 for a client who's selling her business.","She and the firm have agreed to keep it in a savings account in her own name.","The agreement is in writing, and it's about her own situation."],
+    alt:{type:"choice",pic:savingsPic,say:17,right:18,work:61,a:"yes",btns:[["yes","Yes"],["no","No"]],ask:"Can the £50,000 stay out of the client account?",how:"Click Yes or No.",facts:["The firm is about to receive £50,000 for a client who's selling her business.","She and the firm have agreed to keep it in a savings account in her own name.","The agreement is in writing, and it's about her own situation."],
      wrong:{no:{why:19,because:"In writing, *for her own situation*"}},tell:"£50,000, and *an agreement in writing*",
      start:"Can it *stay out*?",done:"In writing, *for her situation*"}}]},
  {id:"q4",topic:"A payment for three things at once",
   cite:"SRA Accounts Rules 2019, rules 2.1(d), 4.1 and 4.2",
   card:["A client sends a law firm £300 for a court fee that the firm hasn't paid yet. There's no bill. Which account does it go in, and why?","The client account. The firm is looking after it until the court is paid."],
   tasks:[
-   {type:"choice",pic:lastPic(1),right:20,a:"split",btns:[["split","No, it has to be split"],["all","Yes, it's all client money"]],ask:"Can the whole £2,300 be kept in one account?",how:"Click one of the two answers.",facts:["The client sends one payment of £2,300.","£500 pays a bill she's already had.","£1,500 is towards work that hasn't been billed yet.","£300 is for a court fee. The firm hasn't paid the court yet."],
+   {type:"choice",pic:lastPic(1),right:20,work:62,a:"split",btns:[["split","No, it has to be split"],["all","Yes, it's all client money"]],ask:"Can the whole £2,300 be kept in one account?",how:"Click one of the two answers.",facts:["The client sends one payment of £2,300.","£500 pays a bill she's already had.","£1,500 is towards work that hasn't been billed yet.","£300 is for a court fee. The firm hasn't paid the court yet."],
     wrong:{all:{why:21,because:"£500 is *the firm's own money*"}},
     start:"£2,300 for three things. *One account?*",done:"Two kinds of money: *split it*"},
-   {type:"amount",key:"f2",pic:lastPic(2),say:22,right:23,a:500,go:"Check",ask:"How much of the £2,300 goes in the business account?",how:"Type the amount, then click Check.",facts:["The client sends one payment of £2,300.","£500 pays a bill she's already had.","£1,500 is towards work that hasn't been billed yet.","£300 is for a court fee. The firm hasn't paid the court yet."],
+   {type:"amount",key:"f2",pic:lastPic(2),say:22,right:23,work:63,a:500,go:"Check",ask:"How much of the £2,300 goes in the business account?",how:"Type the amount, then click Check.",facts:["The client sends one payment of £2,300.","£500 pays a bill she's already had.","£1,500 is towards work that hasn't been billed yet.","£300 is for a court fee. The firm hasn't paid the court yet."],
     wrong:[{n:2000,why:24,because:"The £1,500 *hasn't been billed yet*"},{n:1500,why:24,because:"The £1,500 *hasn't been billed yet*"},{n:800,why:25,because:"The court *hasn't been paid yet*"},{n:300,why:25,because:"The court *hasn't been paid yet*"},{why:26,because:"Find the part that *pays a bill*"}],
     tell:"How much is *the firm's own*?",start:"Type *how much goes in business*",done:"*£500* pays a bill already sent"},
-   {type:"amount",key:"f3",pic:lastPic(3),say:27,right:28,a:1800,go:"Check",ask:"How much of the £2,300 goes in the client account?",how:"Type the amount, then click Check.",facts:["The client sends one payment of £2,300.","£500 pays a bill she's already had. It's now in the business account.","£1,500 is towards work that hasn't been billed yet.","£300 is for a court fee. The firm hasn't paid the court yet."],
+   {type:"amount",key:"f3",pic:lastPic(3),say:27,right:28,work:64,a:1800,go:"Check",ask:"How much of the £2,300 goes in the client account?",how:"Type the amount, then click Check.",facts:["The client sends one payment of £2,300.","£500 pays a bill she's already had. It's now in the business account.","£1,500 is towards work that hasn't been billed yet.","£300 is for a court fee. The firm hasn't paid the court yet."],
     wrong:[{n:1500,why:29,because:"The firm is looking after *the £300 too*"},{n:300,why:30,because:"The *£1,500* is client money too"},{why:31,because:"£2,300, *take away £500*"}],
     tell:"How much is *client money*?",start:"Type *how much goes in client*",done:"£1,500 and £300: *£1,800*"}]}];
 
@@ -1065,9 +1089,9 @@ var CHS=[{n:"01",title:"Put it away promptly",draw:ch1},
          {n:"04",title:"Three payments before lunch",draw:ch4},
          {n:"05",title:"Summary",draw:ch5}];
 /* Spoken length of each line in seconds. Written by tools/narrate.py from the recordings. */
-var LEN=[[7.29,10.63,6.16,9.98,9.15,9.06,10.73],[6.87,12.86,7.94,4.56,10.59,14.86,12.59,11.47,9.2,15.23],[6.13,10.31,5.44,8.59,13.61,15.37,10.17,7.06,8.32,17.79],[5.71,11.84,10.08,9.76,11.98,25.91],[4.64,4.64,7.06,13.75,10.68,4.69]];
+var LEN=[[8.78,10.63,6.16,11.19,9.15,9.06,10.73],[6.87,12.86,7.94,4.56,10.59,14.86,12.59,11.47,9.2,15.23],[6.13,10.31,5.44,8.59,13.61,15.37,10.17,7.06,8.32,17.79],[5.71,11.84,10.08,9.76,11.98,25.91],[4.64,4.64,7.06,13.75,10.68,7.2]];
 /* When each word starts, in seconds from the start of its line. Written by tools/narrate.py. */
-var WORDS={"c1-1":[0.0,0.28,0.52,1.09,1.24,1.46,1.76,2.36,2.73,2.89,3.63,3.83,4.02,4.41,4.76,4.91,5.19,5.41,5.53,5.63,5.85,6.0,6.49],"c1-2":[0.0,0.48,0.72,0.88,1.01,1.39,2.37,2.62,3.02,3.2,3.53,3.69,3.8,4.18,4.38,5.53,5.91,6.08,7.22,7.57,7.87,8.13,8.28,8.36,8.62,9.02,9.31,9.54,9.93],"c1-3":[0.0,0.32,0.88,1.12,1.28,2.04,2.24,2.4,2.56,2.76,2.88,3.24,3.64,3.92,4.24,4.64,4.8,5.2,5.44],"c1-4":[0.0,0.29,0.55,0.91,1.02,1.22,1.51,1.64,1.75,2.76,2.96,3.38,3.48,3.59,3.8,4.2,4.32,4.45,5.22,5.39,5.63,6.07,6.18,6.29,6.51,6.61,6.73,7.17,7.37,8.0,8.27,8.78,8.97,9.21,9.38],"c1-5":[0.0,0.22,0.56,0.81,1.1,1.29,1.66,1.79,2.57,2.73,2.96,3.18,3.48,3.79,4.87,5.08,5.17,5.46,5.68,5.9,6.28,6.62,6.97,7.21,7.44,7.58,7.74,8.39],"c1-6":[0.0,0.3,0.58,0.77,1.25,1.52,1.76,1.9,2.87,3.08,3.2,3.56,3.84,4.17,4.27,4.4,4.79,5.14,5.38,6.38,6.59,6.8,6.92,7.06,7.34,7.73,8.29],"c1-7":[0.0,0.3,1.04,1.21,1.51,1.79,2.12,3.35,3.58,3.87,4.43,4.59,4.72,5.02,5.26,6.07,6.27,6.57,6.66,6.77,7.13,7.51,7.91,8.2,9.14,9.37,9.57,9.88],"c2-1":[0.0,0.31,0.7,0.99,1.39,1.54,1.78,2.01,2.33,2.47,3.15,3.35,4.0,4.25,4.7,4.97,5.29,5.72,6.0],"c2-2":[0.0,0.29,0.46,1.39,1.72,2.12,2.46,2.73,2.87,2.95,3.23,3.42,4.71,4.91,5.18,5.35,5.69,6.55,6.93,7.3,7.58,7.89,8.02,8.21,8.43,9.08,9.29,9.4,9.72,9.94,10.34,10.51],"c2-3":[0.0,1.16,1.26,1.47,1.76,1.87,2.1,2.32,2.73,3.41,3.58,3.81,4.85,5.08,5.51,5.8,6.0,6.44,6.83,7.21],"c2-4":[0.0,0.36,0.48,0.92,1.2,2.04,2.48,2.76,2.96,3.2,3.32,3.44,3.64,3.84],"c2-5":[0.0,0.41,0.77,1.71,1.82,1.94,2.32,2.46,2.6,3.62,3.98,4.3,4.41,4.66,5.07,5.31,5.45,5.54,6.21,6.42,6.75,7.29,7.66,7.88,8.17,8.89,9.07,9.47,9.72,9.85],"c2-6":[0.0,0.2,0.33,1.61,1.76,2.03,2.32,3.35,3.62,3.92,4.05,4.18,4.6,4.9,5.31,5.51,5.63,5.91,6.0,6.11,6.5,7.55,7.71,7.85,9.02,9.4,9.66,9.94,10.94,11.2,11.51,11.69,12.18,12.75,12.95,13.06,13.36,13.46,13.58,14.01],"c2-7":[0.0,0.33,0.42,0.74,1.01,1.18,2.55,3.31,3.44,3.6,3.81,4.0,4.14,4.3,4.9,5.12,5.84,5.98,6.11,6.25,6.37,6.58,6.77,7.05,7.98,8.15,8.89,9.16,10.02,10.17,10.41,10.66,10.96,11.24,11.36],"c2-8":[0.0,0.45,0.7,0.93,1.15,1.58,2.62,2.8,3.06,3.35,3.61,3.89,4.06,4.3,5.33,5.53,5.64,6.09,6.27,6.56,6.75,6.9,7.21,7.36,7.69,8.57,8.74,8.96,9.29,9.62,9.86,10.03,10.14,10.3,10.6],"c2-9":[0.0,0.56,0.96,2.8,3.04,3.36,3.44,3.52,3.92,4.96,5.36,5.6,5.8,5.92,6.4,7.36,7.68,7.8,7.92,8.4,8.76],"c2-10":[0.0,0.3,0.76,0.96,1.04,1.45,2.32,2.5,2.61,2.84,2.91,3.27,3.38,3.68,3.87,5.86,6.06,6.38,7.96,8.23,8.51,8.63,9.21,9.38,9.5,9.76,9.89,10.25,10.53,10.73,11.05,11.25,11.55,12.59,12.83,13.08,13.2,13.32,13.73,13.84,13.96,14.37],"c3-1":[0.0,0.37,0.74,1.01,1.26,1.46,1.57,1.92,2.47,2.67,2.79,3.05,3.23,4.14,4.31,4.49,4.66,4.76,4.99],"c3-2":[0.0,0.22,0.61,0.79,0.88,1.99,2.15,2.6,2.79,2.91,3.2,3.35,3.68,3.82,4.09,4.19,4.5,5.0,5.85,6.05,6.25,6.36,6.49,6.62,7.5,7.71,7.84,8.05,8.2,8.43,8.63,9.12,9.44],"c3-3":[0.0,0.24,0.44,0.64,0.92,1.0,1.12,1.44,1.64,1.88,2.08,2.4,2.64,3.52,4.0,4.56,4.88,5.08],"c3-4":[0.0,0.26,0.59,1.42,1.58,2.06,2.26,2.38,2.51,2.83,3.12,3.59,4.98,5.14,5.41,5.53,5.61,6.11,6.51,6.7,6.86,7.2,7.44],"c3-5":[0.0,0.22,0.86,1.23,1.66,2.47,2.77,2.95,3.06,3.53,3.84,3.98,4.24,4.4,4.99,5.38,6.19,6.35,6.7,7.05,7.23,7.4,7.83,8.15,9.18,9.38,9.54,9.68,9.82,10.29,10.87,11.06,11.45,11.66,11.77,11.97,12.25,12.35,12.75],"c3-6":[0.0,0.23,0.69,1.01,2.02,2.63,2.73,3.27,3.47,3.56,4.05,4.77,5.03,5.16,5.47,5.76,5.91,6.24,6.37,6.86,7.08,7.42,7.79,7.93,8.05,8.28,9.25,9.47,9.65,10.04,10.18,10.41,10.74,10.97,11.09,11.34,11.47,11.77,12.19,12.92,13.07,13.7,14.18,14.54],"c3-7":[0.0,0.27,0.5,0.85,1.1,1.33,1.57,1.64,1.99,2.36,2.52,3.18,3.5,3.66,3.81,4.13,4.47,4.71,4.91,5.35,5.62,5.76,6.01,6.86,7.08,7.25,7.59,7.74,7.86,8.2,9.01,9.27,9.4],"c3-8":[0.0,0.23,0.49,0.82,1.02,1.15,1.36,1.52,1.94,2.31,2.67,2.96,3.84,4.08,4.27,4.38,4.59,4.83,5.04,5.26,5.45,5.56,6.06,6.36],"c3-9":[0.0,0.24,0.56,0.84,0.96,1.04,1.36,1.52,2.08,2.4,2.64,2.92,3.2,3.48,3.76,4.6,4.88,5.12,5.36,5.72,5.92,6.12,6.24,6.4,6.52,6.64,6.8,7.12,7.24,7.4,7.68],"c3-10":[0.0,0.28,0.96,1.13,1.39,1.56,1.64,1.99,2.48,2.73,3.04,3.48,4.38,4.53,4.84,4.98,6.09,6.46,6.53,6.95,7.89,8.06,8.46,8.63,8.82,8.96,9.33,9.59,10.26,10.43,10.54,10.98,11.99,12.14,12.52,12.67,12.77,13.19,13.7,13.92,14.04,14.96,15.28,15.5,15.7,16.0,16.31,16.42,16.52,16.88],"c4-1":[0.0,0.34,0.52,0.67,0.77,0.99,1.92,2.21,2.55,2.88,3.0,3.39,3.9,4.16,4.43,4.84,4.98,5.21],"c4-2":[0.0,0.2,0.55,0.71,2.58,2.79,2.86,3.19,3.33,3.47,3.55,3.83,3.97,5.34,5.63,6.62,6.78,7.01,7.29,7.93,8.13,8.31,8.44,8.56,8.96,9.28,9.9,10.1,10.38,10.47,10.6,11.02],"c4-3":[0.0,0.21,0.61,0.76,0.85,2.15,2.62,2.81,2.94,3.82,4.26,4.45,4.81,4.92,5.07,5.21,5.72,5.98,6.09,6.79,7.19,7.45,7.81,8.19,8.43,8.56,8.85,8.95,9.08,9.51],"c4-4":[0.0,0.2,0.4,0.64,1.0,1.2,2.8,2.96,3.2,3.4,3.6,3.84,5.52,5.68,5.84,6.32,6.56,6.72,7.04,7.36,8.24,8.48,8.72,8.88,9.24],"c4-5":[0.0,0.22,1.1,2.51,2.76,2.84,2.95,3.31,4.0,4.21,5.93,6.22,6.32,6.44,6.91,7.92,8.15,8.31,8.6,8.77,9.02,9.39,10.03,10.29,10.62,10.99],"c4-6":[0.0,0.42,0.77,1.02,1.22,1.39,1.72,2.65,2.79,3.17,3.69,3.91,4.16,4.23,4.61,4.71,5.08,5.29,6.9,7.11,7.43,7.66,8.21,8.5,11.02,12.11,12.41,12.64,13.47,15.38,15.6,16.02,16.44,16.67,17.04,17.25,17.55,18.31,18.58,19.76,19.99,20.17,20.27,20.64,20.99,21.18,21.32,21.66,22.07,22.46,23.23,23.48,23.61,23.92,24.06,24.45,24.68,24.95],"c5-1":[0.0,0.28,0.45,0.57,0.84,1.81,2.17,2.28,3.1,3.37,3.46,3.76],"c5-2":[0.0,0.43,0.71,0.99,1.17,1.28,1.61,2.01,2.86,3.03,3.35,3.68,3.8,3.89],"c5-3":[0.0,0.26,0.55,0.99,1.15,1.43,1.79,2.1,2.31,2.58,2.69,3.31,3.74,4.34,4.64,4.95,5.29,5.47,5.69,6.01],"c5-4":[0.0,0.46,0.77,0.97,1.31,2.03,2.28,2.39,2.76,2.9,3.26,3.38,3.6,3.73,4.55,4.71,4.98,5.25,6.69,6.86,7.01,7.34,7.65,7.92,8.06,8.26,8.41,8.87,9.15,9.59,9.73,9.87,10.33,11.29,11.6,11.76,11.83,12.29,12.59,12.78,12.98,13.19],"c5-5":[0.0,0.29,0.38,0.66,0.87,1.26,1.62,1.92,2.08,2.29,3.15,3.37,3.53,3.88,4.02,4.21,4.33,4.55,5.43,5.65,5.85,6.13,6.2,6.58,7.83,8.06,8.19,8.42,8.62,8.97,9.18,9.72],"c5-6":[0.0,0.24,0.55,0.7,1.52,1.78,2.36,2.48,2.94,3.16,3.45,3.7,3.88],"recap-1":[0.0,0.35,1.2,1.46,1.93,2.47,2.67,2.79,2.98,3.09,3.2,3.47,3.8,3.96,4.08,4.53,4.82,5.74,5.91,6.19,6.51,6.68,6.91,7.13,7.26,7.41,7.81,7.93,8.87],"recap-2":[0.0,0.46,0.59,0.95,1.3,1.58,1.73,2.61,2.87,3.04,3.13,3.24,3.62,4.3,4.56,4.87,5.0,5.16,5.27,5.72,6.05,6.73,6.93,7.04,7.29,7.42,7.77,7.96,9.01],"recap-3":[0.0,0.34,0.59,0.79,0.97,1.09,1.3,2.36,2.68,3.05,3.25,3.66,4.57,4.77,4.84,5.21,5.53,6.51,6.69,7.16,7.34,7.45,7.84,8.78,8.94,9.24,9.57,9.9,10.03,10.33,11.17,11.44,11.69,11.82,12.14,12.33,12.5,12.63,13.47],"recap-4":[0.0,0.42,1.03,1.3,1.56,1.88,2.76,2.96,3.05,3.29,3.47,3.58,3.91,4.31,4.43,4.67,4.78,4.9,5.16,5.34,5.72,6.32],"recap-5":[0.0,0.43,0.55,0.85,1.03,1.37,1.54,1.74,2.54,2.73,2.86,3.15,3.32,3.6,3.75,3.91,4.49,5.39,5.85,6.03,6.43,6.84,7.0,7.13,7.44,7.58,8.1,8.36,8.73,9.03,9.27,9.39,9.61,9.87,10.87],"recap-6":[0.0,0.35,1.2,2.81,3.12,3.25,3.85,4.05,4.21,4.34,4.77,5.07,5.88,6.03,6.26,7.95,8.22,8.72,9.43],"recap-7":[0.0,1.88,2.11,2.23,2.48,2.67,3.02,3.22,3.87,4.08,4.17,4.56,4.69,4.83,5.75,5.91,6.26,6.63,6.92,7.11,7.94],"recap-8":[0.0,0.37,0.48,0.69,1.61,1.87,3.26,3.38,3.51,3.79,3.87,4.1,4.32,4.7,5.31,5.49,5.7,6.05,6.25,6.4,6.9,7.22,7.94],"recap-9":[0.0,0.3,0.56,0.67,0.91,1.57,1.75,1.87,2.08,2.23,2.51,2.71,2.81,2.96,4.31,4.54,4.82,4.93,5.22,6.18],"recap-10":[0.0,0.42,0.59,0.79,2.16,2.36,3.25,3.53,3.81,3.95,5.5,5.72,6.14,6.35,7.34,7.7,8.22,8.49,9.01,9.71],"recap-11":[0.0,0.31,0.58,0.78,1.01,1.25,2.18,2.45,2.84,3.01,3.24,3.42,3.61,5.61,5.79,5.9,6.27,6.61,8.52,8.7,8.97,9.11,9.51,9.81,10.01,10.34,10.56,10.91,12.12,12.35,12.62,13.06,13.17,13.27,13.66,14.54],"recap-12":[0.0,0.4,1.15,2.52,2.79,2.89,3.44,3.67,5.34,5.61,6.08,6.83],"recap-13":[0.0,0.21,0.45,0.79,2.42,2.57,2.68,4.3,4.6,4.82,5.63,5.84,6.14,6.5,6.76,7.27,7.99],"recap-14":[0.0,0.41,1.18,1.66,1.85,1.97,2.35,2.62,3.18,3.33,3.46,3.96,4.5,4.78,4.98,5.08,5.21,6.36],"recap-15":[0.0,0.33,0.52,0.8,1.09,1.28,1.49,1.62,2.02,2.59,2.89,3.25,3.54,3.68,3.76,3.88,5.02],"recap-16":[0.0,0.21,0.48,0.64,1.04,1.28,1.41,1.53,1.96,2.18,2.3,3.08,3.37,3.5,3.69,3.91,4.09,4.19,4.64,4.83,5.25,5.35,5.48,5.97,6.87],"recap-17":[0.0,0.33,0.6,0.79,0.95,1.07,1.28,2.37,2.53,2.96,3.08,3.41,3.59,4.19,4.47,5.79,5.92,6.21,6.33,6.55,6.7,6.88,7.75,7.99,8.1,8.22,8.56,9.2,9.45,10.28,10.43,10.65,10.79,10.93,11.03,11.53,11.99,12.21,12.42,12.74,13.78,14.01,14.13,14.43,14.74,14.86,14.98,15.37,16.25],"recap-18":[0.0,0.42,0.92,1.2,1.31,1.92,2.11,2.26,2.44,2.81,2.98,3.17,3.46,4.64],"recap-19":[0.0,0.45,0.79,1.24,1.47,1.59,1.86,2.63,2.83,2.91,3.42,3.68,3.77,4.13,4.31,4.67,5.16,6.04,6.28,6.48,6.59,6.78,6.91,7.43,7.72,8.01,8.24,8.65,10.14,10.41,10.63,10.95,11.8],"recap-20":[0.0,0.35,1.03,1.28,1.41,1.54,1.68,1.81,2.17,2.35,2.71,2.94,3.15,3.27,3.45,3.66,4.09,4.72,5.04,5.31,5.47,5.88,6.78],"recap-21":[0.0,0.35,0.46,0.63,0.88,1.38,2.11,2.33,3.3,3.55,3.65,3.9,4.13,4.53,5.12,5.31,5.51,5.83,5.94,6.08,6.51,6.87,7.57],"recap-22":[0.0,0.4,0.59,0.81,0.92,1.02,1.25,1.35,1.45,1.82,2.6],"recap-23":[0.0,0.35,1.23,1.52,1.65,2.67,2.91,3.0,3.19,3.44,3.79,4.0,4.78],"recap-24":[0.0,0.23,1.78,1.9,2.31,3.09,3.25,3.37,3.65,3.95,4.24,4.45,4.76,5.63,5.83,5.99,6.49,6.79,7.28,7.99],"recap-25":[0.0,0.2,0.45,0.74,1.01,1.13,1.41,2.06,2.25,2.37,3.3,3.65,3.76,4.02,4.26,4.53,5.33,5.7,6.05,6.18,6.43,6.56,6.87,7.62],"recap-26":[0.0,0.29,0.42,0.53,0.82,1.0,1.3,1.38,1.64,1.88,2.28,2.91,3.22,3.44,3.83,4.1,4.25,4.63,4.76,4.89,5.71],"recap-27":[0.0,0.22,0.38,0.63,0.87,0.97,1.08,1.45,2.23],"recap-28":[0.0,0.36,1.38,2.96,3.34,3.79,4.04,5.04,5.18,5.32,6.01,6.37,8.99,9.27,9.39,10.7,10.91,11.12,11.36,11.48,11.61,13.56,13.79,14.58],"recap-29":[0.0,0.3,0.59,0.78,0.89,1.21,1.89,2.06,2.33,2.66,2.95,3.06,3.53,3.71,3.87,4.17,4.43,4.66,5.68,5.83,6.5],"recap-30":[0.0,0.36,0.58,0.7,1.0,1.6,1.79,3.27,3.53,3.74,4.08,4.54,4.75,4.92,5.33,5.63,6.36],"recap-31":[0.0,0.45,0.6,0.73,2.97,3.16,3.39,3.62,3.76,4.82,4.98,5.43,5.57,5.71,6.5],"recap-32":[0.0,0.3,0.57,1.26,1.6,1.9,2.15,2.25,2.45,2.83,3.03,3.22,3.6,4.34,4.64,4.87,4.97,5.18,5.29,5.4,5.54,5.8,6.12,6.64,6.95,7.15,7.93,8.26,8.78],"recap-33":[0.0,0.31,0.87,1.06,1.26,1.44,1.59,1.94,2.25,3.16],"recap-34":[0.0,0.4,1.22,1.52,1.7,2.12,2.24,2.53,2.65,2.86,3.15,3.37,4.06,4.25,4.63,4.74,4.84,5.24,6.01,6.28,6.54,6.97,7.34,7.46,7.88,8.06,8.87],"recap-35":[0.0,0.36,0.52,0.92,1.2,1.31,1.62,1.75,2.06,2.19,2.42,3.27,3.79,3.98,4.12,4.38,4.54,4.92,5.27,5.63,5.77,6.25,7.06],"recap-36":[0.0,0.19,0.38,0.55,0.85,0.97,1.23,1.43,2.59,2.76,3.01,3.13,3.25,3.53,3.71,3.99,4.88],"recap-37":[0.0,0.3,0.53,0.61,0.84,1.23,1.43,1.54,1.82,2.15,2.97,3.17,3.44,3.63,3.97,4.49,4.89,5.21,5.38,5.74,5.88,5.97,6.87,7.06,7.26,7.37,7.51,7.7,7.81,8.2,8.56,9.21,9.5,9.93,10.25,11.15],"recap-38":[0.0,0.36,0.67,1.45,1.75,3.5,3.62,3.98,4.45,4.66,5.04,5.13,5.24,5.61,6.53,6.88,7.16,7.3,7.57,8.68,8.81,8.96,9.11,9.25,9.66,10.03,11.06,11.38,11.94],"recap-39":[0.0,0.41,0.67,1.46,1.65,1.87,2.12,2.24,3.3,3.52,3.82,4.05,4.23,4.88],"recap-40":[0.0,0.41,1.0,1.39,1.74,1.93,2.04,2.45,2.83,3.08,3.18,3.31,3.6,4.31,4.49,4.67,5.0,5.31,6.2,6.53,6.69,7.74,7.96,8.09,8.3,8.53,9.52],"recap-41":[0.0,0.27,0.51,0.88,1.06,1.73,2.04,2.17,2.45,2.57,2.68,2.9,3.09,3.95,4.21,4.52,4.87,5.26,5.39,5.51,6.32],"recap-42":[0.0,0.23,0.51,0.77,1.04,1.37,2.03,2.3,2.62,2.76,2.89,3.52,3.69,4.71,5.04,5.35,5.89,6.21,6.43,6.88,7.11,7.29,7.81,8.59],"recap-43":[0.0,0.21,0.43,0.67,1.06,1.18,1.39,1.53,1.74,1.83,1.94,2.32,3.16,3.34,3.56,4.0,4.25,4.45,4.98,5.75,6.0,6.99,7.09,7.36,7.56,7.69,8.14,9.07,9.25,9.45,9.57,9.76,9.96,10.59,10.84,11.19,11.44,12.26],"recap-44":[0.0,0.36,0.7,1.58,1.75,2.09,2.42,2.74,2.91,3.33,3.61,3.98,4.08,4.43,5.63,6.01,6.14,6.42,6.55,6.82,7.0,7.34,7.49,7.63,7.93,8.1,8.63,8.88,9.47,9.72,9.85,10.76,11.06,11.27,11.59,11.84,12.72],"recap-45":[0.0,0.3,0.72,0.92,1.16,1.3,1.41,1.62,1.88,2.6],"recap-46":[0.0,0.38,1.01,1.16,1.5,1.71,1.9,2.08,2.28,2.51,2.69,2.82,3.24,3.56,3.76,4.0,4.16,5.06,5.26,5.39,5.64,5.76,5.93,6.53,6.7,6.99,7.15,7.35,7.48,7.73,8.64],"recap-47":[0.0,0.35,0.67,0.93,1.58,1.78,1.86,2.14,2.39,2.71,3.08,3.4,3.55,3.7,3.9,4.78,5.0,5.16,5.5,5.64,5.85,5.99,6.21,7.0,7.25,7.46,7.81,8.45],"recap-48":[0.0,0.17,0.45,0.64,0.84,1.06,1.38,2.09,2.25,2.65,2.82,2.97,3.62,3.88,4.39,4.69,4.88,5.57],"recap-49":[0.0,0.2,0.44,0.71,0.8,0.94,1.47,1.66,1.78,2.04,2.18,2.55,2.73,2.84,3.12,3.29,3.35,4.23,4.38,4.76,4.95,5.05,5.18,5.5,5.63,6.59,6.84,7.23,7.56,8.41],"recap-50":[0.0,0.38,0.52,0.86,1.02,1.81],"recap-51":[0.0,0.31,0.7,1.3],"recap-52":[0.0,0.3,0.49,0.81,1.06,1.3,1.57,2.06,2.35,2.48,2.57,2.67,3.44],"recap-53":[0.0,0.41,0.56,0.87,1.39],"recap-54":[0.0,0.38,0.49,0.82,0.92,1.02,1.72],"recap-55":[0.0,0.34,0.42,0.85,0.95,1.07,1.68,1.95,2.11,2.22,2.33,3.25]};
+var WORDS={"c1-1":[0.0,0.24,0.33,0.76,1.29,1.46,1.67,1.79,2.19,2.42,2.69,3.33,3.67,3.96,4.17,4.99,5.2,5.4,5.88,6.28,6.44,6.73,7.01,7.15,7.26,7.46,7.58,7.96],"c1-2":[0.0,0.48,0.72,0.88,1.01,1.39,2.37,2.62,3.02,3.2,3.53,3.69,3.8,4.18,4.38,5.53,5.91,6.08,7.22,7.57,7.87,8.13,8.28,8.36,8.62,9.02,9.31,9.54,9.93],"c1-3":[0.0,0.32,0.88,1.12,1.28,2.04,2.24,2.4,2.56,2.76,2.88,3.24,3.64,3.92,4.24,4.64,4.8,5.2,5.44],"c1-4":[0.0,0.35,0.61,0.73,0.86,1.93,2.14,2.3,2.55,2.67,2.87,3.52,3.66,4.06,4.17,4.27,4.47,4.96,5.14,5.29,6.24,6.4,6.64,7.07,7.17,7.29,7.5,7.61,7.72,8.2,8.49,9.23,9.46,9.91,10.12,10.37,10.55],"c1-5":[0.0,0.22,0.56,0.81,1.1,1.29,1.66,1.79,2.57,2.73,2.96,3.18,3.48,3.79,4.87,5.08,5.17,5.46,5.68,5.9,6.28,6.62,6.97,7.21,7.44,7.58,7.74,8.39],"c1-6":[0.0,0.3,0.58,0.77,1.25,1.52,1.76,1.9,2.87,3.08,3.2,3.56,3.84,4.17,4.27,4.4,4.79,5.14,5.38,6.38,6.59,6.8,6.92,7.06,7.34,7.73,8.29],"c1-7":[0.0,0.3,1.04,1.21,1.51,1.79,2.12,3.35,3.58,3.87,4.43,4.59,4.72,5.02,5.26,6.07,6.27,6.57,6.66,6.77,7.13,7.51,7.91,8.2,9.14,9.37,9.57,9.88],"c2-1":[0.0,0.31,0.7,0.99,1.39,1.54,1.78,2.01,2.33,2.47,3.15,3.35,4.0,4.25,4.7,4.97,5.29,5.72,6.0],"c2-2":[0.0,0.29,0.46,1.39,1.72,2.12,2.46,2.73,2.87,2.95,3.23,3.42,4.71,4.91,5.18,5.35,5.69,6.55,6.93,7.3,7.58,7.89,8.02,8.21,8.43,9.08,9.29,9.4,9.72,9.94,10.34,10.51],"c2-3":[0.0,1.16,1.26,1.47,1.76,1.87,2.1,2.32,2.73,3.41,3.58,3.81,4.85,5.08,5.51,5.8,6.0,6.44,6.83,7.21],"c2-4":[0.0,0.36,0.48,0.92,1.2,2.04,2.48,2.76,2.96,3.2,3.32,3.44,3.64,3.84],"c2-5":[0.0,0.41,0.77,1.71,1.82,1.94,2.32,2.46,2.6,3.62,3.98,4.3,4.41,4.66,5.07,5.31,5.45,5.54,6.21,6.42,6.75,7.29,7.66,7.88,8.17,8.89,9.07,9.47,9.72,9.85],"c2-6":[0.0,0.2,0.33,1.61,1.76,2.03,2.32,3.35,3.62,3.92,4.05,4.18,4.6,4.9,5.31,5.51,5.63,5.91,6.0,6.11,6.5,7.55,7.71,7.85,9.02,9.4,9.66,9.94,10.94,11.2,11.51,11.69,12.18,12.75,12.95,13.06,13.36,13.46,13.58,14.01],"c2-7":[0.0,0.33,0.42,0.74,1.01,1.18,2.55,3.31,3.44,3.6,3.81,4.0,4.14,4.3,4.9,5.12,5.84,5.98,6.11,6.25,6.37,6.58,6.77,7.05,7.98,8.15,8.89,9.16,10.02,10.17,10.41,10.66,10.96,11.24,11.36],"c2-8":[0.0,0.45,0.7,0.93,1.15,1.58,2.62,2.8,3.06,3.35,3.61,3.89,4.06,4.3,5.33,5.53,5.64,6.09,6.27,6.56,6.75,6.9,7.21,7.36,7.69,8.57,8.74,8.96,9.29,9.62,9.86,10.03,10.14,10.3,10.6],"c2-9":[0.0,0.56,0.96,2.8,3.04,3.36,3.44,3.52,3.92,4.96,5.36,5.6,5.8,5.92,6.4,7.36,7.68,7.8,7.92,8.4,8.76],"c2-10":[0.0,0.3,0.76,0.96,1.04,1.45,2.32,2.5,2.61,2.84,2.91,3.27,3.38,3.68,3.87,5.86,6.06,6.38,7.96,8.23,8.51,8.63,9.21,9.38,9.5,9.76,9.89,10.25,10.53,10.73,11.05,11.25,11.55,12.59,12.83,13.08,13.2,13.32,13.73,13.84,13.96,14.37],"c3-1":[0.0,0.37,0.74,1.01,1.26,1.46,1.57,1.92,2.47,2.67,2.79,3.05,3.23,4.14,4.31,4.49,4.66,4.76,4.99],"c3-2":[0.0,0.22,0.61,0.79,0.88,1.99,2.15,2.6,2.79,2.91,3.2,3.35,3.68,3.82,4.09,4.19,4.5,5.0,5.85,6.05,6.25,6.36,6.49,6.62,7.5,7.71,7.84,8.05,8.2,8.43,8.63,9.12,9.44],"c3-3":[0.0,0.24,0.44,0.64,0.92,1.0,1.12,1.44,1.64,1.88,2.08,2.4,2.64,3.52,4.0,4.56,4.88,5.08],"c3-4":[0.0,0.26,0.59,1.42,1.58,2.06,2.26,2.38,2.51,2.83,3.12,3.59,4.98,5.14,5.41,5.53,5.61,6.11,6.51,6.7,6.86,7.2,7.44],"c3-5":[0.0,0.22,0.86,1.23,1.66,2.47,2.77,2.95,3.06,3.53,3.84,3.98,4.24,4.4,4.99,5.38,6.19,6.35,6.7,7.05,7.23,7.4,7.83,8.15,9.18,9.38,9.54,9.68,9.82,10.29,10.87,11.06,11.45,11.66,11.77,11.97,12.25,12.35,12.75],"c3-6":[0.0,0.23,0.69,1.01,2.02,2.63,2.73,3.27,3.47,3.56,4.05,4.77,5.03,5.16,5.47,5.76,5.91,6.24,6.37,6.86,7.08,7.42,7.79,7.93,8.05,8.28,9.25,9.47,9.65,10.04,10.18,10.41,10.74,10.97,11.09,11.34,11.47,11.77,12.19,12.92,13.07,13.7,14.18,14.54],"c3-7":[0.0,0.27,0.5,0.85,1.1,1.33,1.57,1.64,1.99,2.36,2.52,3.18,3.5,3.66,3.81,4.13,4.47,4.71,4.91,5.35,5.62,5.76,6.01,6.86,7.08,7.25,7.59,7.74,7.86,8.2,9.01,9.27,9.4],"c3-8":[0.0,0.23,0.49,0.82,1.02,1.15,1.36,1.52,1.94,2.31,2.67,2.96,3.84,4.08,4.27,4.38,4.59,4.83,5.04,5.26,5.45,5.56,6.06,6.36],"c3-9":[0.0,0.24,0.56,0.84,0.96,1.04,1.36,1.52,2.08,2.4,2.64,2.92,3.2,3.48,3.76,4.6,4.88,5.12,5.36,5.72,5.92,6.12,6.24,6.4,6.52,6.64,6.8,7.12,7.24,7.4,7.68],"c3-10":[0.0,0.28,0.96,1.13,1.39,1.56,1.64,1.99,2.48,2.73,3.04,3.48,4.38,4.53,4.84,4.98,6.09,6.46,6.53,6.95,7.89,8.06,8.46,8.63,8.82,8.96,9.33,9.59,10.26,10.43,10.54,10.98,11.99,12.14,12.52,12.67,12.77,13.19,13.7,13.92,14.04,14.96,15.28,15.5,15.7,16.0,16.31,16.42,16.52,16.88],"c4-1":[0.0,0.34,0.52,0.67,0.77,0.99,1.92,2.21,2.55,2.88,3.0,3.39,3.9,4.16,4.43,4.84,4.98,5.21],"c4-2":[0.0,0.2,0.55,0.71,2.58,2.79,2.86,3.19,3.33,3.47,3.55,3.83,3.97,5.34,5.63,6.62,6.78,7.01,7.29,7.93,8.13,8.31,8.44,8.56,8.96,9.28,9.9,10.1,10.38,10.47,10.6,11.02],"c4-3":[0.0,0.21,0.61,0.76,0.85,2.15,2.62,2.81,2.94,3.82,4.26,4.45,4.81,4.92,5.07,5.21,5.72,5.98,6.09,6.79,7.19,7.45,7.81,8.19,8.43,8.56,8.85,8.95,9.08,9.51],"c4-4":[0.0,0.2,0.4,0.64,1.0,1.2,2.8,2.96,3.2,3.4,3.6,3.84,5.52,5.68,5.84,6.32,6.56,6.72,7.04,7.36,8.24,8.48,8.72,8.88,9.24],"c4-5":[0.0,0.22,1.1,2.51,2.76,2.84,2.95,3.31,4.0,4.21,5.93,6.22,6.32,6.44,6.91,7.92,8.15,8.31,8.6,8.77,9.02,9.39,10.03,10.29,10.62,10.99],"c4-6":[0.0,0.42,0.77,1.02,1.22,1.39,1.72,2.65,2.79,3.17,3.69,3.91,4.16,4.23,4.61,4.71,5.08,5.29,6.9,7.11,7.43,7.66,8.21,8.5,11.02,12.11,12.41,12.64,13.47,15.38,15.6,16.02,16.44,16.67,17.04,17.25,17.55,18.31,18.58,19.76,19.99,20.17,20.27,20.64,20.99,21.18,21.32,21.66,22.07,22.46,23.23,23.48,23.61,23.92,24.06,24.45,24.68,24.95],"c5-1":[0.0,0.28,0.45,0.57,0.84,1.81,2.17,2.28,3.1,3.37,3.46,3.76],"c5-2":[0.0,0.43,0.71,0.99,1.17,1.28,1.61,2.01,2.86,3.03,3.35,3.68,3.8,3.89],"c5-3":[0.0,0.26,0.55,0.99,1.15,1.43,1.79,2.1,2.31,2.58,2.69,3.31,3.74,4.34,4.64,4.95,5.29,5.47,5.69,6.01],"c5-4":[0.0,0.46,0.77,0.97,1.31,2.03,2.28,2.39,2.76,2.9,3.26,3.38,3.6,3.73,4.55,4.71,4.98,5.25,6.69,6.86,7.01,7.34,7.65,7.92,8.06,8.26,8.41,8.87,9.15,9.59,9.73,9.87,10.33,11.29,11.6,11.76,11.83,12.29,12.59,12.78,12.98,13.19],"c5-5":[0.0,0.29,0.38,0.66,0.87,1.26,1.62,1.92,2.08,2.29,3.15,3.37,3.53,3.88,4.02,4.21,4.33,4.55,5.43,5.65,5.85,6.13,6.2,6.58,7.83,8.06,8.19,8.42,8.62,8.97,9.18,9.72],"c5-6":[0.0,0.22,0.51,0.65,1.36,1.67,2.03,2.37,2.69,3.01,3.6,3.82,4.13,4.31,4.9,5.03,5.6,5.77,6.0,6.22,6.35],"recap-1":[0.0,0.35,1.2,1.46,1.93,2.47,2.67,2.79,2.98,3.09,3.2,3.47,3.8,3.96,4.08,4.53,4.82,5.74,5.91,6.19,6.51,6.68,6.91,7.13,7.26,7.41,7.81,7.93,8.87],"recap-2":[0.0,0.46,0.59,0.95,1.3,1.58,1.73,2.61,2.87,3.04,3.13,3.24,3.62,4.3,4.56,4.87,5.0,5.16,5.27,5.72,6.05,6.73,6.93,7.04,7.29,7.42,7.77,7.96,9.01],"recap-3":[0.0,0.34,0.59,0.79,0.97,1.09,1.3,2.36,2.68,3.05,3.25,3.66,4.57,4.77,4.84,5.21,5.53,6.51,6.69,7.16,7.34,7.45,7.84,8.78,8.94,9.24,9.57,9.9,10.03,10.33,11.17,11.44,11.69,11.82,12.14,12.33,12.5,12.63,13.47],"recap-4":[0.0,0.42,1.03,1.3,1.56,1.88,2.76,2.96,3.05,3.29,3.47,3.58,3.91,4.31,4.43,4.67,4.78,4.9,5.16,5.34,5.72,6.32],"recap-5":[0.0,0.43,0.55,0.85,1.03,1.37,1.54,1.74,2.54,2.73,2.86,3.15,3.32,3.6,3.75,3.91,4.49,5.39,5.85,6.03,6.43,6.84,7.0,7.13,7.44,7.58,8.1,8.36,8.73,9.03,9.27,9.39,9.61,9.87,10.87],"recap-6":[0.0,0.35,1.2,2.81,3.12,3.25,3.85,4.05,4.21,4.34,4.77,5.07,5.88,6.03,6.26,7.95,8.22,8.72,9.43],"recap-7":[0.0,1.88,2.11,2.23,2.48,2.67,3.02,3.22,3.87,4.08,4.17,4.56,4.69,4.83,5.75,5.91,6.26,6.63,6.92,7.11,7.94],"recap-8":[0.0,0.37,0.48,0.69,1.61,1.87,3.26,3.38,3.51,3.79,3.87,4.1,4.32,4.7,5.31,5.49,5.7,6.05,6.25,6.4,6.9,7.22,7.94],"recap-9":[0.0,0.3,0.56,0.67,0.91,1.57,1.75,1.87,2.08,2.23,2.51,2.71,2.81,2.96,4.31,4.54,4.82,4.93,5.22,6.18],"recap-10":[0.0,0.42,0.59,0.79,2.16,2.36,3.25,3.53,3.81,3.95,5.5,5.72,6.14,6.35,7.34,7.7,8.22,8.49,9.01,9.71],"recap-11":[0.0,0.31,0.58,0.78,1.01,1.25,2.18,2.45,2.84,3.01,3.24,3.42,3.61,5.61,5.79,5.9,6.27,6.61,8.52,8.7,8.97,9.11,9.51,9.81,10.01,10.34,10.56,10.91,12.12,12.35,12.62,13.06,13.17,13.27,13.66,14.54],"recap-12":[0.0,0.4,1.15,2.52,2.79,2.89,3.44,3.67,5.34,5.61,6.08,6.83],"recap-13":[0.0,0.21,0.45,0.79,2.42,2.57,2.68,4.3,4.6,4.82,5.63,5.84,6.14,6.5,6.76,7.27,7.99],"recap-14":[0.0,0.41,1.18,1.66,1.85,1.97,2.35,2.62,3.18,3.33,3.46,3.96,4.5,4.78,4.98,5.08,5.21,6.36],"recap-15":[0.0,0.33,0.52,0.8,1.09,1.28,1.49,1.62,2.02,2.59,2.89,3.25,3.54,3.68,3.76,3.88,5.02],"recap-16":[0.0,0.21,0.48,0.64,1.04,1.28,1.41,1.53,1.96,2.18,2.3,3.08,3.37,3.5,3.69,3.91,4.09,4.19,4.64,4.83,5.25,5.35,5.48,5.97,6.87],"recap-17":[0.0,0.33,0.6,0.79,0.95,1.07,1.28,2.37,2.53,2.96,3.08,3.41,3.59,4.19,4.47,5.79,5.92,6.21,6.33,6.55,6.7,6.88,7.75,7.99,8.1,8.22,8.56,9.2,9.45,10.28,10.43,10.65,10.79,10.93,11.03,11.53,11.99,12.21,12.42,12.74,13.78,14.01,14.13,14.43,14.74,14.86,14.98,15.37,16.25],"recap-18":[0.0,0.42,0.92,1.2,1.31,1.92,2.11,2.26,2.44,2.81,2.98,3.17,3.46,4.64],"recap-19":[0.0,0.45,0.79,1.24,1.47,1.59,1.86,2.63,2.83,2.91,3.42,3.68,3.77,4.13,4.31,4.67,5.16,6.04,6.28,6.48,6.59,6.78,6.91,7.43,7.72,8.01,8.24,8.65,10.14,10.41,10.63,10.95,11.8],"recap-20":[0.0,0.35,1.03,1.28,1.41,1.54,1.68,1.81,2.17,2.35,2.71,2.94,3.15,3.27,3.45,3.66,4.09,4.72,5.04,5.31,5.47,5.88,6.78],"recap-21":[0.0,0.35,0.46,0.63,0.88,1.38,2.11,2.33,3.3,3.55,3.65,3.9,4.13,4.53,5.12,5.31,5.51,5.83,5.94,6.08,6.51,6.87,7.57],"recap-22":[0.0,0.4,0.59,0.81,0.92,1.02,1.25,1.35,1.45,1.82,2.6],"recap-23":[0.0,0.35,1.23,1.52,1.65,2.67,2.91,3.0,3.19,3.44,3.79,4.0,4.78],"recap-24":[0.0,0.23,1.78,1.9,2.31,3.09,3.25,3.37,3.65,3.95,4.24,4.45,4.76,5.63,5.83,5.99,6.49,6.79,7.28,7.99],"recap-25":[0.0,0.2,0.45,0.74,1.01,1.13,1.41,2.06,2.25,2.37,3.3,3.65,3.76,4.02,4.26,4.53,5.33,5.7,6.05,6.18,6.43,6.56,6.87,7.62],"recap-26":[0.0,0.29,0.42,0.53,0.82,1.0,1.3,1.38,1.64,1.88,2.28,2.91,3.22,3.44,3.83,4.1,4.25,4.63,4.76,4.89,5.71],"recap-27":[0.0,0.22,0.38,0.63,0.87,0.97,1.08,1.45,2.23],"recap-28":[0.0,0.36,1.38,2.96,3.34,3.79,4.04,5.04,5.18,5.32,6.01,6.37,8.99,9.27,9.39,10.7,10.91,11.12,11.36,11.48,11.61,13.56,13.79,14.58],"recap-29":[0.0,0.3,0.59,0.78,0.89,1.21,1.89,2.06,2.33,2.66,2.95,3.06,3.53,3.71,3.87,4.17,4.43,4.66,5.68,5.83,6.5],"recap-30":[0.0,0.36,0.58,0.7,1.0,1.6,1.79,3.27,3.53,3.74,4.08,4.54,4.75,4.92,5.33,5.63,6.36],"recap-31":[0.0,0.45,0.6,0.73,2.97,3.16,3.39,3.62,3.76,4.82,4.98,5.43,5.57,5.71,6.5],"recap-32":[0.0,0.3,0.57,1.26,1.6,1.9,2.15,2.25,2.45,2.83,3.03,3.22,3.6,4.34,4.64,4.87,4.97,5.18,5.29,5.4,5.54,5.8,6.12,6.64,6.95,7.15,7.93,8.26,8.78],"recap-33":[0.0,0.31,0.87,1.06,1.26,1.44,1.59,1.94,2.25,3.16],"recap-34":[0.0,0.4,1.22,1.52,1.7,2.12,2.24,2.53,2.65,2.86,3.15,3.37,4.06,4.25,4.63,4.74,4.84,5.24,6.01,6.28,6.54,6.97,7.34,7.46,7.88,8.06,8.87],"recap-35":[0.0,0.36,0.52,0.92,1.2,1.31,1.62,1.75,2.06,2.19,2.42,3.27,3.79,3.98,4.12,4.38,4.54,4.92,5.27,5.63,5.77,6.25,7.06],"recap-36":[0.0,0.19,0.38,0.55,0.85,0.97,1.23,1.43,2.59,2.76,3.01,3.13,3.25,3.53,3.71,3.99,4.88],"recap-37":[0.0,0.3,0.53,0.61,0.84,1.23,1.43,1.54,1.82,2.15,2.97,3.17,3.44,3.63,3.97,4.49,4.89,5.21,5.38,5.74,5.88,5.97,6.87,7.06,7.26,7.37,7.51,7.7,7.81,8.2,8.56,9.21,9.5,9.93,10.25,11.15],"recap-38":[0.0,0.36,0.67,1.45,1.75,3.5,3.62,3.98,4.45,4.66,5.04,5.13,5.24,5.61,6.53,6.88,7.16,7.3,7.57,8.68,8.81,8.96,9.11,9.25,9.66,10.03,11.06,11.38,11.94],"recap-39":[0.0,0.41,0.67,1.46,1.65,1.87,2.12,2.24,3.3,3.52,3.82,4.05,4.23,4.88],"recap-40":[0.0,0.41,1.0,1.39,1.74,1.93,2.04,2.45,2.83,3.08,3.18,3.31,3.6,4.31,4.49,4.67,5.0,5.31,6.2,6.53,6.69,7.74,7.96,8.09,8.3,8.53,9.52],"recap-41":[0.0,0.27,0.51,0.88,1.06,1.73,2.04,2.17,2.45,2.57,2.68,2.9,3.09,3.95,4.21,4.52,4.87,5.26,5.39,5.51,6.32],"recap-42":[0.0,0.23,0.51,0.77,1.04,1.37,2.03,2.3,2.62,2.76,2.89,3.52,3.69,4.71,5.04,5.35,5.89,6.21,6.43,6.88,7.11,7.29,7.81,8.59],"recap-43":[0.0,0.21,0.43,0.67,1.06,1.18,1.39,1.53,1.74,1.83,1.94,2.32,3.16,3.34,3.56,4.0,4.25,4.45,4.98,5.75,6.0,6.99,7.09,7.36,7.56,7.69,8.14,9.07,9.25,9.45,9.57,9.76,9.96,10.59,10.84,11.19,11.44,12.26],"recap-44":[0.0,0.36,0.7,1.58,1.75,2.09,2.42,2.74,2.91,3.33,3.61,3.98,4.08,4.43,5.63,6.01,6.14,6.42,6.55,6.82,7.0,7.34,7.49,7.63,7.93,8.1,8.63,8.88,9.47,9.72,9.85,10.76,11.06,11.27,11.59,11.84,12.72],"recap-45":[0.0,0.3,0.72,0.92,1.16,1.3,1.41,1.62,1.88,2.6],"recap-46":[0.0,0.38,1.01,1.16,1.5,1.71,1.9,2.08,2.28,2.51,2.69,2.82,3.24,3.56,3.76,4.0,4.16,5.06,5.26,5.39,5.64,5.76,5.93,6.53,6.7,6.99,7.15,7.35,7.48,7.73,8.64],"recap-47":[0.0,0.35,0.67,0.93,1.58,1.78,1.86,2.14,2.39,2.71,3.08,3.4,3.55,3.7,3.9,4.78,5.0,5.16,5.5,5.64,5.85,5.99,6.21,7.0,7.25,7.46,7.81,8.45],"recap-48":[0.0,0.17,0.45,0.64,0.84,1.06,1.38,2.09,2.25,2.65,2.82,2.97,3.62,3.88,4.39,4.69,4.88,5.57],"recap-49":[0.0,0.2,0.44,0.71,0.8,0.94,1.47,1.66,1.78,2.04,2.18,2.55,2.73,2.84,3.12,3.29,3.35,4.23,4.38,4.76,4.95,5.05,5.18,5.5,5.63,6.59,6.84,7.23,7.56,8.41],"recap-50":[0.0,0.38,0.52,0.86,1.02,1.81],"recap-51":[0.0,0.31,0.7,1.3],"recap-52":[0.0,0.3,0.49,0.81,1.06,1.3,1.57,2.06,2.35,2.48,2.57,2.67,3.44],"recap-53":[0.0,0.41,0.56,0.87,1.39],"recap-54":[0.0,0.38,0.49,0.82,0.92,1.02,1.72],"recap-55":[0.0,0.34,0.42,0.85,0.95,1.07,1.68,1.95,2.11,2.22,2.33,3.25],"recap-56":[0.12,0.39,0.85,1.4,1.59,1.71,1.91,2.01,2.13,2.4,2.72,2.88,3.0,3.45,3.74,4.66,4.83,5.11,5.44,5.6,5.83,6.05,6.18,6.33,6.74,6.85,7.79],"recap-57":[0.12,0.39,0.64,0.97,1.85,2.05,2.14,2.37,2.56,2.66,3.0,3.39,3.52,3.75,3.87,3.99,4.24,4.43,4.81,5.4],"recap-58":[0.12,1.73,2.05,2.17,2.78,2.98,3.14,3.27,3.7,4.0,4.8,4.95,5.18,6.88,7.14,7.64,8.35],"recap-59":[0.12,1.49,1.76,1.86,2.41,2.64,4.31,4.58,5.05,5.8],"recap-60":[0.12,0.6,0.78,0.91,1.28,1.56,2.12,2.27,2.4,2.9,3.44,3.72,3.92,4.02,4.15,5.3],"recap-61":[0.07,0.35,0.47,1.07,1.26,1.42,1.59,1.96,2.14,2.32,2.61,3.8],"recap-62":[0.12,0.36,0.49,0.63,0.77,0.9,1.26,1.43,1.79,2.02,2.23,2.36,2.54,2.74,3.17,3.81,4.13,4.39,4.55,4.96,5.87],"recap-63":[0.12,0.41,0.54,1.56,1.8,1.88,2.08,2.33,2.67,2.89,3.67],"recap-64":[0.12,1.7,2.08,2.52,2.78,3.78,3.92,4.05,4.75,5.11,7.72,8.0,8.13,9.44,9.65,9.86,10.09,10.22,10.35,12.3,12.53,13.32],"recap-65":[0.0,0.34,0.56,0.8,1.01,1.2,2.04],"recap-66":[0.0,0.3,0.49,0.7,0.82,1.04,1.21,1.3,1.46,2.14]};
 /* Pauses: a short breath between lines, and a longer beat before the lines listed here ("clip-line"). */
 var BREATH=0.2,BEAT={"1-2":0.6,"1-3":0.6,"1-4":0.5,"1-5":0.6,"1-6":0.5,"1-7":1.4,"2-2":0.6,"2-3":0.5,"2-4":0.4,"2-5":0.4,"2-6":0.6,"2-7":0.6,"2-8":0.6,"2-9":0.6,"2-10":1.4,"3-2":0.6,"3-3":0.5,"3-4":0.4,"3-5":0.6,"3-6":0.7,"3-7":0.7,"3-8":0.5,"3-9":0.6,"3-10":1.4,"4-2":0.6,"4-3":0.6,"4-4":0.5,"4-5":0.4,"4-6":1.4,"5-2":0.6,"5-3":0.8,"5-4":0.8,"5-5":0.8,"5-6":0.9};
 CAPS=CAPS.map(function(cs,i){var t=0.35;return cs.map(function(c,k){if(k)t+=BEAT[(i+1)+"-"+(k+1)]||BREATH;var r=[t,t+LEN[i][k],c[2],c[3]];t=r[1];return r;});});
@@ -1093,9 +1117,9 @@ function drawFrame(g,o){o=o||{};var i=chAt(g),lt=g-ST[i];FOCUS=NEXTF;NEXTF=null;
   if(!o.poster){var cp=capAt(i,lt),k=CUR,m=MIDS[MID];
     if(cp.idx>=0&&CAPS[i][cp.idx][3])cp.txt="Theo: "+cp.txt;
     if(o.atQ&&m){var ak=MST.q?m.askKey:m.should;(m.reasons||[]).forEach(function(r){if(r[1]&&r[1]===V.line)ak=r[2];});
-      cp={txt:V.line?RECAP[V.line-1]:ak.replace(/\*/g,""),key:V.line===m.right?m.done:V.line===m.why?m.because:ak,a:1};}
+      cp={txt:V.line?RECAP[V.line-1]:ak.replace(/\*/g,""),key:V.line===TIP.later?BACKKEY:V.line===m.right?m.done:V.line===m.why?m.because:ak,a:1};}
     else if(o.atQ){var n=CAPS[i].length-1;cp={txt:CAPS[i][n][2],key:KEYS[i][n],a:1};
-      if(V.line)cp={txt:RECAP[V.line-1],key:V.tip?k.start:V.line===k.why?k.because:V.line===k.right?k.done:V.line===k.say&&k.tell?k.tell:k.start,a:1};
+      if(V.line)cp={txt:RECAP[V.line-1],key:V.line===TIP.how?"Let's *work through this* one":V.line===TIP.later?BACKKEY:V.tip?k.start:V.line===k.why?k.because:V.line===k.right||V.line===k.work?k.done:V.line===k.say&&k.tell?k.tell:k.start,a:1};
       else if(k&&ACT.phase==="ask")cp={txt:k.start.replace(/\*/g,""),key:k.start,a:1};}
     caption(cp.txt,cp.a,cp.key);}
   if(o.poster&&(V.look||firstUnsolved()>=0))posterOverlay();else if(o.paused)pausedBadge();X.restore();}
@@ -1117,7 +1141,7 @@ function secs(n){var w=WORDS["recap-"+n];return w[w.length-1];}
 var STOPS=MIDS.map(function(m,n){return {g:midTime(n),say:[m.lead].concat(m.reasons?[m.ask]:[],m.right)};})
   .concat(QS.map(function(q,i){var say=[];q.tasks.forEach(function(k){k.first=say.length;if(k.say)say.push(k.say);say.push(k.right);});return {g:ST[i]+CHS[i].dur,say:say};}));
 function upTo(s,n){return s.say.slice(0,n).reduce(function(t,x){return t+secs(x);},0);}
-function asked(){return V.atQ>=0||firstUnsolved()>=0;}
+function asked(){return V.atQ>=0||!!REDO||firstUnsolved()>=0;}
 function clock(g){return g+(asked()?STOPS.reduce(function(t,s){return t+(g>=s.g?upTo(s):0);},0):0);}
 function fullTime(){return TOTAL+(asked()?STOPS.reduce(function(t,s){return t+upTo(s);},0):0);}
 /* Where the clock is now, including how far through a question we are. */
@@ -1137,7 +1161,7 @@ function ui(){V.far=Math.max(V.far,V.g);
   $("p-play").setAttribute("aria-label",(V.playing||V.line&&!V.held)?"Pause":"Play");
   $("p-play").disabled=V.atQ>=0&&!V.line;
   preview();script();var over=firstUnsolved()<0;$("retake").hidden=over||!V.solved[0]||V.playing||V.atQ>=0||!$("p-kept").hidden;
-  $("p-fin").hidden=!over||V.look||V.atQ>=0;$("p-look").hidden=!over||!V.look||V.atQ>=0;
+  $("p-fin").hidden=!over||V.look||V.atQ>=0;$("p-look").hidden=!over||!V.look||V.atQ>=0||!!REDO;
   var cur=chAt(V.g),u=firstUnsolved(),lis=$("chapters").children;
   for(var j=0;j<lis.length;j++){var st=lis[j].querySelector(".s"),b=lis[j].querySelector("button");
     lis[j].className=(V.started&&j===cur)?"now":"";
@@ -1155,19 +1179,20 @@ function lost(what){$("p-lost").textContent=what;$("p-lost").hidden=false;}
 function fetchSaved(key,ok,what){var raw=null,v;try{raw=localStorage.getItem(key);}catch(e){}if(raw==null)return null;
   try{v=JSON.parse(raw);}catch(e){}if(v&&ok(v))return v;
   try{localStorage.setItem(key+"-damaged",raw);}catch(e){}lost(what);return null;}
-function stash(){store(PROG_KEY,{g:V.g,far:V.far,started:V.started,solved:V.solved,first:V.first,tries:V.tries,mid:V.mid,task:V.atQ>=0&&MID<0?V.next:V.rt,misses:MISSES,captions:FULL,narration:V.narr});}
+function stash(){store(PROG_KEY,{g:V.g,far:V.far,started:V.started,solved:V.solved,first:V.first,tries:V.tries,mid:V.mid,task:V.atQ>=0&&MID<0?V.next:V.rt,misses:MISSES,wrong:WRONG,hard:HARD,captions:FULL,narration:V.narr});}
 function unstash(){var p=fetchSaved(PROG_KEY,function(p){return typeof p.g==="number"&&[p.solved,p.first,p.tries,p.mid].every(Array.isArray);},"We couldn't read your saved place, so the lesson starts from the beginning.");
   if(!p)return;
   /* a lesson finished before it had a summary is still finished */
   V.solved=CHS.map(function(c,i){return p.solved[i]===true||i===p.solved.length&&p.solved.every(function(s){return s===true;});});V.first=CHS.map(function(c,i){return typeof p.first[i]==="boolean"?p.first[i]:null;});V.tries=CHS.map(function(c,i){return +p.tries[i]||0;});V.mid=MIDS.map(function(m,i){return p.mid[i]===true;});
-  if(p.misses&&typeof p.misses==="object")MISSES=p.misses;if(p.captions)setFull(true);if(p.narration===false)narration();
+  if(p.misses&&typeof p.misses==="object")MISSES=p.misses;if(p.hard&&typeof p.hard==="object")HARD=p.hard;
+  if(p.wrong&&typeof p.wrong==="object")Object.keys(p.wrong).forEach(function(t){if(Array.isArray(p.wrong[t]))WRONG[t]=p.wrong[t];});if(firstUnsolved()<0)V.mid=MIDS.map(function(){return true;});if(p.captions)setFull(true);if(p.narration===false)narration();
   var u0=firstUnsolved(),old=u0<0?TOTAL:Math.max(p.started?p.g:0,ST[u0]);V.far=Math.min(maxG(),typeof p.far==="number"&&p.far>=0?p.far:old);
   if(p.started&&p.g>1){V.started=true;V.g=Math.max(0,Math.min(maxG(),p.g));var i=chAt(V.g);V.rt=V.solved[i]||!QS[i]?0:Math.min(QS[i].tasks.length-0.5,Math.max(0,+p.task||0));$("p-kept").hidden=firstUnsolved()<0;$("p-intro").hidden=true;}}
 /* A tablet can close a page in the background, so pause and save as soon as it is hidden. */
 document.addEventListener("visibilitychange",function(){if(!document.hidden)return;if(V.playing)stop();else if(V.line&&!V.held)hold();stash();});
 window.addEventListener("pagehide",stash);
 /* Alice says how to answer each question. The student can answer straight away, which cuts her short. */
-var TIP={choose:50,again:51,stop:52,why:53,amount:54},LINE=0;
+var TIP={how:65,later:66,choose:50,again:51,stop:52,why:53,amount:54},LINE=0;
 function tip(n){var at=LINE;later(300,function(){if(at!==LINE)return;recap(n,function(){});V.tip=true;ui();});}
 function quiet(){LINE++;if(V.tip){V.tip=false;V.line=0;V.held=false;AU.onended=null;$("p-sound").hidden=true;unload();}}
 var AU=new Audio();AU.preload="auto";
@@ -1220,7 +1245,7 @@ function tick(now){if(!V.playing)return;var dr=Math.min(0.1,Math.max(0,(now-V.la
   for(var n=0;n<MIDS.length;n++)if(!V.mid[n]&&MIDS[n].clip===i&&V.g<midTime(n)&&ng>=midTime(n)){V.g=midTime(n)-0.001;stop();openMid(n);return;}
   if(now-V.kept>4000||!V.kept){V.kept=now;stash();}
   if(ng>=end-0.001){
-    if(!V.solved[i]&&QS[i]){V.g=end-0.001;stop();openQ(i);paint();return;}
+    if(toAsk(i)){V.g=end-0.001;stop();openQ(i);paint();return;}
     if(i===CHS.length-1){V.g=TOTAL-0.001;stop();if(!V.solved[i])complete();else paint();return;}}
   V.g=ng;narrate();paint();V.raf=requestAnimationFrame(tick);}
 /* The summary has played, so the lesson is finished. On to the flashcards. */
@@ -1233,12 +1258,51 @@ function recap(n,then){var me=++LINE,tok=V.tok,name="recap-"+n,w=WORDS[name],lef
 function hold(){V.held=!V.held;$("p-sound").hidden=true;if(V.held)hush();else sound();paint();}
 function later(ms,f){var tok=V.tok;setTimeout(function(){if(tok===V.tok)f();},ms);}
 function seekTo(g,go){var wasQ=V.atQ>=0,had=wasQ&&MID<0&&!V.solved[V.atQ]?V.next:0,clip=V.atQ;stop();closeQ();looking();if(!V.started)V.started=true;
-  V.g=Math.max(0,Math.min(reach(),g));if(wasQ)V.rt=had;if(wasQ&&chAt(V.g)!==clip)V.rt=0;unload();paint();if(go||wasQ)play(true);}
+  V.g=Math.max(0,Math.min(reach(),g));if(wasQ)V.rt=had;if(wasQ&&chAt(V.g)!==clip)V.rt=0;if(REDO&&chAt(V.g)!==REDO.clip)endRedo();unload();paint();if(go||wasQ)play(true);}
 
 /* ---------- checkpoint questions ---------- */
 var TASK=0,CUR=null;
 /* What the student got wrong: q1 to q4 for the clips, f2 and f3 for the rest of the last question, and m0 to m2 for the surprise questions. */
 var MISSES={};
+/* ---------- when somebody keeps getting it wrong ----------
+   Nobody is ever stuck. A wrong answer gets its own explanation and another go, with the answers already tried crossed out. After two,
+   the student can ask to be shown, or watch that part again. After three, or when only the right answer is left, Alice works it through.
+   A point they got wrong twice comes back on the deck page, where they can watch that part and try the question again.
+   WRONG is what has been tried in each question. HARD is each point to come back to: 1 at first, 2 once Alice has said so, "got" once they get it right.
+   REDO is the point being tried again. */
+var WRONG={},HARD={},REDO=null,BACKKEY="We'll *come back to this* at the end";
+function toAsk(i){return !!QS[i]&&(!V.solved[i]||!!REDO&&REDO.clip===i&&REDO.ask);}
+function point(i,k){return k.key||QS[i].id;}
+/* A question's own name: q1-0 for the first task of the first clip, and q1-0b for its new example. */
+function tried(i,k){var t="";QS[i].tasks.forEach(function(x,n){if(x===k)t=QS[i].id+"-"+n;else if(x.alt===k)t=QS[i].id+"-"+n+"b";});return WRONG[t]||(WRONG[t]=[]);}
+function had(t,what){return (WRONG[t]||[]).indexOf(what)>=0;}
+function newOne(i,k){return QS[i].tasks.indexOf(k)<0;}
+function miss(i,k,what){var t=tried(i,k),p=point(i,k);t.push(String(what));k.missed=true;slipped(p,newOne(i,k)||t.length>1&&!k.alt);}
+function slipped(p,twice){MISSES[p]=true;if(REDO)REDO.miss[p]=true;if(twice&&HARD[p]!==2)HARD[p]=1;stash();}
+function options(k){return k.btns?k.btns.map(function(b){return b[0];}):k.type==="sort"?["client","firm"]:null;}
+/* Nothing more to learn by guessing. */
+function spent(i,k){var t=tried(i,k),o=options(k);return t.length>2||t.length>1&&!!o&&o.every(function(x){return x===k.a||t.indexOf(x)>=0;});}
+function retry(i){if(spent(i,CUR))showHow(i);else showTask(i);}
+/* Two ways to get help, once they have had a fair try. */
+function help(i,k,p){if(tried(i,k).length<(newOne(i,k)?1:2))return;var d=el("div","help");d.appendChild(btn("Show me how","psmall",function(){showHow(i);}));
+  d.appendChild(btn("Watch that part again","psmall",function(){seekTo(ST[i],true);}));p.say.appendChild(d);}
+/* Alice works it through, with the same picture as a right answer. It is saved first, so closing the page can't trap anybody here. */
+function showHow(i){var k=CUR,p;quiet();k.drop=function(){};accepted(i,k);p=lay(i,k,false);pose(k,false);p.body.innerHTML="";p.how.hidden=true;
+  if(k.show){var full=el("p","full",k.before+" ");full.appendChild(el("b",null,k.show));full.appendChild(document.createTextNode("."));p.body.appendChild(full);}
+  reply(p,null,TIP.how);ui();
+  recap(TIP.how,function(){pose(k,true);reply(p,null,k.work);recap(k.work,function(){later(350,function(){onward(i);});});});}
+/* Say once that a hard point will come back, then carry on. */
+function comeBack(p,go){if(HARD[p]!==1||REDO){go();return;}HARD[p]=2;stash();recap(TIP.later,go);}
+/* Trying a point again from the deck page: that clip plays, asks only what they got wrong, then goes back to the deck. */
+function clipFor(key){var m=/^m(\d)$/.exec(key),n=0;if(m)return MIDS[+m[1]].clip;QS.forEach(function(q,i){if(q.id===key||q.tasks.some(function(k){return k.key===key;}))n=i;});return n;}
+function shaky(p){return p[1].filter(function(k){return MISSES[k]&&HARD[k]!=="got";});}
+function tryAgain(p){var ks=shaky(p),c;if(!ks.length)return;endRedo();c=clipFor(ks[0]);ks=ks.filter(function(k){return clipFor(k)===c;});
+  REDO={clip:c,keys:ks,ask:ks.some(function(k){return !/^m\d$/.test(k);}),miss:{}};
+  Object.keys(WRONG).forEach(function(t){if(ks.indexOf(t)>=0||REDO.ask&&t.indexOf(QS[c].id+"-")===0)delete WRONG[t];});
+  ks.forEach(function(k){if(/^m\d$/.test(k))V.mid[+k.slice(1)]=false;});toLesson();seekTo(ST[c],true);}
+function endRedo(){if(!REDO)return;REDO=null;V.mid=MIDS.map(function(m,n){return V.mid[n]||V.solved[m.clip];});}
+function doneRedo(){REDO.keys.forEach(function(k){if(!REDO.miss[k])HARD[k]="got";});endRedo();stash();closeQ();showDeck();}
+function toLesson(){stage(0);show("st-watch");offerDeck();size();}
 function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function btn(txt,cls,fnc){var b=el("button",cls,txt);b.onclick=fnc;return b;}
 var IDR=0;
@@ -1266,23 +1330,27 @@ function question(i,q,line,t){var on=V.atQ===i&&CUR,k=on?CUR:QS[i].tasks[0],now=
 function openQ(i){var k=dueTask(i);V.atQ=i;TASK=Math.floor(V.rt||0);V.rt=0;V.part=upTo(STOPS[MIDS.length+i],QS[i].tasks[TASK].first);wake();begin(i,k);}
 /* Save a right answer before Alice explains it, so closing the page while she talks cannot lose it. */
 function accepted(i,k){V.next=k.missed&&k.alt?TASK+0.5:TASK+1;if(V.next===QS[i].tasks.length){V.solved[i]=true;if(V.first[i]===null)V.first[i]=!MISSES[QS[i].id];if(i===QS.length-1)addCards();}stash();}
+/* The picture for working a question through: on is false while Alice says so, then it shows the right answer. */
+function pose(k,on){if(!on)return;var sum=k.type==="amount";act("right",sum?null:k.a,sum?k.a:0);ACT.line=k.work;ACT.lineAt=IDLE;}
 /* Start a question. If it wasn't already told at the end of the clip, Alice tells it first. */
-function begin(i,k){CUR=k;k.missed=!!(k.alt&&MISSES[k.key||QS[i].id]);V.next=TASK+(QS[i].tasks[TASK]===k?0:0.5);stash();
+function begin(i,k){CUR=k;k.missed=!!(k.alt&&MISSES[point(i,k)]&&(!REDO||REDO.miss[point(i,k)]));V.next=TASK+(QS[i].tasks[TASK]===k?0:0.5);stash();
   if(!k.say){showTask(i);return;}
   act("");lay(i,k,false);view();speak(k.say,function(){showTask(i);});}
 /* The next task or the next clip. Nobody has to press a button to carry on. */
 function onward(i){if(CUR.missed&&CUR.alt){begin(i,CUR.alt);return;}
-  if(TASK+1<QS[i].tasks.length){TASK++;begin(i,QS[i].tasks[TASK]);return;}
-  closeQ();V.g=ST[i+1];unload();play();stash();}
+  comeBack(point(i,CUR),function(){
+    if(TASK+1<QS[i].tasks.length){TASK++;begin(i,QS[i].tasks[TASK]);return;}
+    if(REDO){doneRedo();return;}
+    closeQ();V.g=ST[i+1];unload();play();stash();});}
 /* Set out a question in writing. ready is false while Alice is still telling it: the answers are there to read, but wait for her. */
 function lay(i,k,ready){var p=panel(whichOne(i,k),k.facts,k.ask,ready?k.how:WAIT,k.btns&&k.btns.map(function(b){return b[1];}));
-  if(k.type==="amount")amount(i,k,p,ready);else k.btns.forEach(function(b){var x=btn(b[1],"chipb",function(){k.drop(b[0]);});x.disabled=!ready;p.body.appendChild(x);});return p;}
+  if(k.type==="amount")amount(i,k,p,ready);else k.btns.forEach(function(b){var x=btn(b[1],"chipb",function(){k.drop(b[0]);});var no=tried(i,k).indexOf(b[0])>=0;x.disabled=!ready||no;if(no)x.classList.add("no");p.body.appendChild(x);});return p;}
 /* Alice has finished telling the question, so the student can answer it. */
 function showTask(i){var k=CUR,p;act("ask");OVER=null;
   k.drop=function(id){if(ACT.phase!=="ask")return;quiet();V.tries[i]++;var ok=id===k.a;act(ok?"right":"why",id);
     if(ok){accepted(i,k);explain(p,true,k.right);later(500,function(){speak(k.right,function(){later(350,function(){onward(i);});});});}
-    else{var w=k.wrong[id];k.why=w.why;k.because=w.because;MISSES[k.key||QS[i].id]=k.missed=true;stash();explain(p,false,w.why);later(500,function(){speak(w.why,function(){showTask(i);});});}};
-  p=lay(i,k,true);if(k.type!=="amount")tip(k.missed?TIP.again:k.tip||TIP.choose);ui();view();}
+    else{var w=k.wrong[id];k.why=w.why;k.because=w.because;miss(i,k,id);explain(p,false,w.why);later(500,function(){speak(w.why,function(){retry(i);});});}};
+  p=lay(i,k,true);if(k.type!=="amount")tip(k.missed?TIP.again:k.tip||TIP.choose);help(i,k,p);ui();view();}
 /* A box for the amount. Each kind of wrong answer has its own explanation, then the student tries again. */
 function amount(i,k,p,ready){var f=el("form","blank amt"),lab=el("label",null,"£"),inp=el("input"),go=el("button","btn",k.go),say=el("span","hint");say.setAttribute("role","status");
   inp.setAttribute("aria-label","Amount in pounds");inp.inputMode="decimal";inp.autocomplete="off";lab.appendChild(inp);f.appendChild(lab);f.appendChild(go);f.appendChild(say);p.body.appendChild(f);f.onsubmit=function(e){e.preventDefault();};if(!ready){inp.disabled=go.disabled=true;return;}
@@ -1290,7 +1358,7 @@ function amount(i,k,p,ready){var f=el("form","blank amt"),lab=el("label",null,"�
     quiet();V.tries[i]++;v=+v;
     if(v===k.a){accepted(i,k);explain(p,true,k.right);act("right",null,v);speak(k.right,function(){later(350,function(){onward(i);});});return;}
     var w=k.wrong.filter(function(x){return x.n===v||x.n==null;})[0];k.why=w.why;k.because=w.because;
-    MISSES[k.key||QS[i].id]=k.missed=true;stash();explain(p,false,w.why);act("why",null,v);speak(w.why,function(){showTask(i);});};
+    miss(i,k,v);explain(p,false,w.why);act("why",null,v);speak(w.why,function(){retry(i);});};
   tip(k.missed?TIP.again:TIP.amount);inp.focus({preventScroll:true});}
 /* Some questions can be answered by clicking a place in the picture. */
 (function(){var tap=null;
@@ -1313,31 +1381,34 @@ function panel(top,facts,ask,how,labels){var p=$("qpanel"),fs=el("ul","facts"),o
 function shut(){WRIT=-1;var p=$("qpanel");if(p.hidden)return;p.hidden=true;p.innerHTML="";$("st-watch").classList.remove("ask");}
 /* Everything Alice says about an answer is written out too. The picture shows it at the same time, so bring it back into view on a small screen. */
 function explain(p,ok,n){p.body.innerHTML="";p.how.hidden=true;reply(p,ok,n);}
-function reply(p,ok,n){p.say.innerHTML="";p.say.appendChild(el("div","verdict "+(ok?"good":"bad"),RECAP[n-1]));view(p.say);}
+function reply(p,ok,n){p.say.innerHTML="";p.say.appendChild(el("div","verdict "+(ok?"good":ok===null?"":"bad"),RECAP[n-1]));view(p.say);}
 /* Which question this is. An example that isn't in the list is the new one, asked after a mistake. */
 function whichOne(i,k){var n=QS[i].tasks.indexOf(k),all=QS[i].tasks.length,s=i===QS.length-1?"Last question":"Your turn";return n<0?"A new example":all>1?s+", part "+(n+1)+" of "+all:s;}
 function dueTask(i){var r=V.rt||0,k=QS[i].tasks[Math.floor(r)];return r%1&&k.alt?k.alt:k;}
 /* While Alice tells the question at the end of a clip, it is already there in writing. */
-function preview(){if(V.atQ>=0)return;var i=chAt(V.g),cs=CAPS[i],on=QS[i]&&V.started&&!V.solved[i]&&V.g-ST[i]>=cs[cs.length-1][0]-0.4?i:-1;
+function preview(){if(V.atQ>=0)return;var i=chAt(V.g),cs=CAPS[i],on=toAsk(i)&&V.started&&V.g-ST[i]>=cs[cs.length-1][0]-0.4?i:-1;
   if(on===WRIT)return;if(on<0)shut();else{lay(i,dueTask(i),false);WRIT=i;}}
 /* ---------- the surprise questions ---------- */
 function midTime(n){var m=MIDS[n];return ST[m.clip]+CAPS[m.clip][m.line-1][1]+0.1;}
 function openMid(n){V.atQ=MIDS[n].clip;MID=n;V.part=0;MST={phase:"",at:IDLE};wake();stash();choice(false);view();recap(MIDS[n].lead,function(){askMid();});}
 /* Set out Theo's moment in writing. ready is false while Alice is still telling it. */
 function choice(ready,pick){var m=MIDS[MID],p=panel("Stop and think",m.facts,m.q,ready?"Click one of the buttons.":WAIT);
-  p.bs=[["stop","No, stop him"],["go","Yes, let him"]].map(function(c){var b=btn(c[1],"chipb "+c[0],function(){pick(p,c[0]);});b.disabled=!ready;p.body.appendChild(b);return b;});return p;}
+  p.bs=[["stop","No, stop him"],["go","Yes, let him"]].map(function(c){var b=btn(c[1],"chipb "+c[0],function(){pick(p,c[0]);});var no=had("m"+MID,c[0]);b.disabled=!ready||no;if(no)b.classList.add("no");p.body.appendChild(b);return b;});return p;}
+function missMid(what){var t=WRONG["m"+MID]||(WRONG["m"+MID]=[]);t.push(what);slipped("m"+MID,t.length>1);}
 function askMid(again){var m=MIDS[MID];MST.phase="";
   choice(true,function(p,c){quiet();
-    if(c!==m.ok){MST={phase:"why",at:IDLE};MISSES["m"+MID]=true;stash();explain(p,false,m.why);recap(m.why,function(){askMid(true);});}
+    if(c!==m.ok){MST={phase:"why",at:IDLE};missMid(c);explain(p,false,m.why);recap(m.why,function(){askMid(true);});}
     else if(m.reasons){MST.q=true;reasons(false);view();recap(m.ask,askWhy);}
     else midDone(p);});tip(again?TIP.again:TIP.stop);ui();}
-function midDone(p){var m=MIDS[MID];V.mid[MID]=true;stash();MST={phase:"right",at:IDLE};explain(p,true,m.right);recap(m.right,function(){later(350,function(){var x=midTime(MID)+0.05;closeQ();V.g=x;unload();play();stash();});});}
+function midDone(p){var m=MIDS[MID];V.mid[MID]=true;stash();MST={phase:"right",at:IDLE};explain(p,true,m.right);recap(m.right,function(){later(350,function(){comeBack("m"+MID,function(){
+    if(REDO&&!REDO.ask&&REDO.keys.every(function(k){return V.mid[+k.slice(1)];})){doneRedo();return;}
+    var x=midTime(MID)+0.05;closeQ();V.g=x;unload();play();stash();});});});}
 /* Stopping Theo could be a lucky guess, so the student also picks the reason. */
 function reasons(ready,pick){var m=MIDS[MID],p=panel("Stop and think",m.facts,m.askKey.replace(/\*/g,""),ready?"Click the right reason.":WAIT);p.body.className="task long why";
-  p.bs=m.reasons.map(function(r){var b=btn(r[0],"chipb",function(){pick(p,b,r[1]);});b.disabled=!ready;p.body.appendChild(b);return b;});return p;}
+  p.bs=m.reasons.map(function(r){var b=btn(r[0],"chipb",function(){pick(p,b,r[1]);});var no=had("m"+MID,r[0]);b.disabled=!ready||no;if(no)b.classList.add("no");p.body.appendChild(b);return b;});return p;}
 function askWhy(){reasons(true,function(p,b,why){quiet();p.bs.forEach(function(x){x.disabled=true;});
     if(!why){b.classList.add("yes");p.say.innerHTML="";later(600,function(){midDone(p);});return;}
-    b.classList.add("no");MISSES["m"+MID]=true;stash();reply(p,false,why);recap(why,function(){p.bs.forEach(function(x){x.disabled=x.classList.contains("no");});tip(TIP.again);});});
+    b.classList.add("no");missMid(b.textContent);reply(p,false,why);recap(why,function(){p.bs.forEach(function(x){x.disabled=x.classList.contains("no");});tip(TIP.again);});});
   tip(TIP.why);ui();}
 /* ---------- build chapter list + checkpoints ---------- */
 (function(){var h="";CHS.forEach(function(c,i){h+='<li><button data-i="'+i+'"><span class="n">'+c.n+'</span><span class="t">'+c.title+'</span><span class="s"></span></button></li>';});
@@ -1361,7 +1432,7 @@ window.addEventListener("resize",size);
 var FIT=0;if(window.ResizeObserver)new ResizeObserver(function(){clearTimeout(FIT);FIT=setTimeout(function(){if(vc.offsetWidth)size();},80);}).observe(vc);
 function redo(){SETS={};size();}
 /* Every question is asked again. The flashcards stay. */
-$("retake").onclick=$("p-again").onclick=$("look-retake").onclick=$("fin-retake").onclick=function(){V.look=false;V.solved=CHS.map(function(){return false;});V.first=CHS.map(function(){return null;});V.tries=CHS.map(function(){return 0;});V.mid=MIDS.map(function(){return false;});MISSES={};SHOWN=-2;V.far=0;seekTo(0,true);};
+$("retake").onclick=$("p-again").onclick=$("look-retake").onclick=$("fin-retake").onclick=function(){V.look=false;V.solved=CHS.map(function(){return false;});V.first=CHS.map(function(){return null;});V.tries=CHS.map(function(){return 0;});V.mid=MIDS.map(function(){return false;});MISSES={};WRONG={};HARD={};REDO=null;SHOWN=-2;V.far=0;seekTo(0,true);};
 $("p-fin").onclick=function(e){e.stopPropagation();};$("fin-look").onclick=function(){play(true);};
 /* ---------- the words, to read or to jump back to ---------- */
 var SHOWN=-2;
@@ -1386,44 +1457,49 @@ size();
 /* =====================================================================
    DECK, REVIEW, FEEDBACK
    ===================================================================== */
+/* [front, back, picture, the clip it comes from, and "set" or "steps" for a list, with one item on each line of the back] */
 var CORE=[
- ["A law firm receives client money. How quickly does it have to go into the client account?","Promptly. The rules don't give a number of days, but it shouldn't be left waiting."],
- ["One payment that's part client money and part the law firm's own money is called a {{mixed payment}}.",""],
- ["The whole of a mixed payment has landed in a law firm's client account. Can the firm leave its own share there?","No. The firm's share has to come out promptly, because the two kinds of money are kept apart."],
- ["A client is happy for a law firm to keep her money outside its client account. What does the firm need from her?","An agreement in writing that fits her own circumstances."],
- ["Can a law firm use one line in its standard letter to keep every client's money out of the client account?","No. The agreement has to be about one client's own circumstances."],
- ["A solicitor has a special job, looking after the money of somebody who can't manage it on their own. The rules for that job say to keep it in an account in his name. Does it have to go in the law firm's client account?","No. If the rules for a special job say to keep the money somewhere else, the solicitor follows those rules."],
- ["Which law firms may not need a client account at all?","Firms whose only client money is for their fees, and for costs the firm itself has to pay."],
- ["A law firm doesn't have a client account. When does it have to tell a client where and how their money will be kept?","In advance, before it takes the money."]];
+ ["A law firm receives client money. How quickly does it have to go into the client account?","Promptly. The rules don't give a number of days, but it shouldn't be left waiting.",null,0],
+ ["One payment that's part client money and part the law firm's own money is called a {{mixed payment}}.","",null,1],
+ ["The whole of a mixed payment has landed in a law firm's client account. Can the firm leave its own share there?","No. The firm's share has to come out promptly, because the two kinds of money are kept apart.",null,1],
+ ["A client is happy for a law firm to keep their money outside its client account. What does the firm need from the client?","An agreement in writing that fits the client's own circumstances.",null,2],
+ ["Can a law firm use one line in its standard letter to keep every client's money out of the client account?","No. The agreement has to be about one client's own circumstances.",null,2],
+ ["A solicitor has a special job, looking after the money of somebody who can't manage it on their own. The rules for that job say to keep it in an account in that person's name. Does it have to go in the law firm's client account?","No. If the rules for a special job say to keep the money somewhere else, the solicitor follows those rules.",null,2],
+ ["Which law firms may not need a client account at all?","Firms whose only client money is for their fees, and for costs the firm itself has to pay.",null,2],
+ ["A law firm doesn't have a client account. When does it have to tell a client where and how their money will be kept?","In advance, before it takes the money.",null,2],
+ ["Client money normally goes in a law firm's client account. Name three kinds that can stay out of it.","Money the client has agreed in writing to keep somewhere else, for their own situation\nA payment from the Legal Aid Agency for the firm's costs\nMoney from a special job, if the rules for that job say to keep it somewhere else",null,2,"set"],
+ ["One payment pays a bill the client has already had, and the rest is towards work that hasn't been billed. What does the law firm do with it, step by step?","Work out how much of it pays the bill\nPut that part in the business account\nPut the rest in the client account",null,1,"steps"]];
 /* Extra practice. A card joins the deck only if the student got that point wrong. [misses it answers, front, back] */
 var EXTRA=[
  [["q1"],"A client leaves a law firm £200 in cash for a court fee, late in the day. The firm hasn't paid the court yet. What does the firm do with the cash?","Keep it safe overnight, then pay it into the client account the next morning."],
  [["q1"],"A law firm finds client money in its business account, and makes a note of whose it is. Why isn't that enough?","It's still mixed up with the firm's own money, so it could be spent by mistake. It has to move to the client account."],
- [["m0"],"A trainee at a law firm is too busy to pay in a client's £50 cheque until the end of the week. She hasn't had a bill. Is that all right, because it's only £50?","No. Client money goes into the client account promptly, whatever the amount."],
- [["q2"],"A law firm has sent a client a bill for £420. She sends £700, and the rest is towards work that hasn't been billed. How much of it is client money?","£280. The other £420 pays her bill, so it's the firm's own money."],
+ [["m0"],"A trainee at a law firm is too busy to pay in a client's £50 cheque until the end of the week. The client hasn't had a bill. Is that all right, because it's only £50?","No. Client money goes into the client account promptly, whatever the amount."],
+ [["q2"],"A law firm has sent a client a bill for £420. The client sends £700, and the rest is towards work that hasn't been billed. How much of it is client money?","£280. The other £420 pays the bill, so it's the firm's own money."],
  [["q2","q4"],"A client sends a law firm one payment for several things. There's one bill, and it's already been sent. Which part of the payment is the firm's own money?","The part that pays the bill. What's left is for work that hasn't been billed, or costs the firm hasn't paid, so it's client money."],
  [["m1"],"A law firm leaves its own money in the client account, where it's safe. Why isn't that allowed?","Client money and the firm's money have to be kept separate, and that works both ways."],
  [["q3"],"A client sends a law firm £2,000 towards its fees, and there's no bill yet. The firm is too busy to pay it in. Can it stay out of the client account?","No. It's client money, and being busy isn't one of the exceptions."],
- [["q3"],"A client agrees, in writing, that a law firm can keep her £50,000 in a savings account in her own name. It suits her own situation. Can it stay out of the client account?","Yes. A client and a firm can agree something different, in writing, for that client's situation."],
+ [["q3"],"A client agrees, in writing, that a law firm can keep their £50,000 in a savings account in the client's own name. It suits that client's situation. Can it stay out of the client account?","Yes. A client and a firm can agree something different, in writing, for that client's situation."],
  [["m2"],"A law firm without a client account tells its clients where it keeps their money at the end, on the bill. What's wrong with that?","It's too late. The firm has to tell them before it takes their money."],
- [["f2","f3"],"A client sends a law firm £900. £200 pays a bill she's already had, and £700 is for a court fee the firm hasn't paid yet. How much goes in each account?","£200 in the business account, and £700 in the client account."]];
+ [["f2","f3"],"A client sends a law firm £900. £200 pays a bill the client has already had, and £700 is for a court fee the firm hasn't paid yet. How much goes in each account?","£200 in the business account, and £700 in the client account."]];
 /* Shown on every card, so it can be placed in a deck that covers the whole exam. */
 var TOPIC="Solicitors' Accounts, lesson 2: money coming in";
-var S={queue:[],log:[],shown:false,use:null};
+var S={queue:[],log:[],tired:[],shown:false,open:0,got:[],use:null};
 function show(id){["st-watch","st-cards","st-review","st-done"].forEach(function(k){$(k).hidden=(k!==id);});}
 function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i].className=i<n?"done":(i===n?"on":"");}}
 function tile(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
 /* What the student knew and what they found harder, in plain words. */
 var POINTS=[["Paying client money in promptly",["m0","q1"]],["Splitting a payment that's for two things",["q2","q4","f2","f3"]],["Keeping the firm's own money out of the client account",["m1"]],["When client money can stay out of the client account",["q3"]],["Telling clients first, if there's no client account",["m2"]]];
-function gapsHtml(){return POINTS.map(function(p){var ok=!p[1].some(function(k){return MISSES[k];});return '<li class="'+(ok?"yes":"more")+'"><b>'+(ok?"You knew this":"Needs more work")+'</b>'+p[0]+'</li>';}).join("");}
+function gapsHtml(){return POINTS.map(function(p,n){var ok=!p[1].some(function(k){return MISSES[k];}),left=shaky(p),hard=left.some(function(k){return HARD[k];});
+  return '<li class="'+(ok||!left.length?"yes":"more")+'"><b>'+(ok?"You knew this":!left.length?"You've got this now":hard?"Worth another look":"Needs more work")+'</b>'+p[0]+(left.length?'<button class="psmall" data-p="'+n+'">Watch and try again</button>':"")+'</li>';}).join("");}
+["cd-sum","dn-gaps"].forEach(function(id){$(id).addEventListener("click",function(e){var b=e.target.closest("button[data-p]");if(b)tryAgain(POINTS[+b.dataset.p]);});});
 /* The card bank is kept in this browser (localStorage), including your edits and the schedule.
    Scheduling follows the usual Anki pattern: short learning steps, then growing intervals. */
 var DECK_KEY="flk2-money-coming-in-deck",MIN=60000,DAY=86400000;
-function allCards(){var a=[];QS.forEach(function(q){a.push({id:q.id,front:q.card[0],back:q.card[1],from:"Checkpoint"});
-    (q.tasks||[]).forEach(function(k,n){if(k.card)a.push({id:q.id+"-"+n,front:k.card[0],back:k.card[1],from:"Checkpoint"});});if(q.card[2])a.forEach(function(c){if(c.id===q.id)c.pic=q.card[2];});});
+function allCards(){var a=[];QS.forEach(function(q,i){a.push({id:q.id,front:q.card[0],back:q.card[1],from:"Checkpoint",clip:i});
+    (q.tasks||[]).forEach(function(k,n){if(k.card)a.push({id:q.id+"-"+n,front:k.card[0],back:k.card[1],from:"Checkpoint",clip:i});});if(q.card[2])a.forEach(function(c){if(c.id===q.id)c.pic=q.card[2];});});
   return a
-  .concat(CORE.map(function(c,i){return {id:"core"+(i+1),front:c[0],back:c[1],pic:c[2],from:"From the lesson"};}))
-  .concat(EXTRA.map(function(c,i){return {id:"extra"+(i+1),front:c[1],back:c[2],pic:c[3],from:"Extra card",needs:c[0]};}));}
+  .concat(CORE.map(function(c,i){return {id:"core"+(i+1),front:c[0],back:c[1],pic:c[2],from:"From the lesson",clip:c[3]||0,list:c[4]};}))
+  .concat(EXTRA.map(function(c,i){return {id:"extra"+(i+1),front:c[1],back:c[2],pic:c[3],from:"Extra card",needs:c[0],clip:clipFor(c[0][0]),list:c[4]};}));}
 function needed(c){return !c.needs||c.needs.some(function(k){return MISSES[k];});}
 var BANK=(function(){var bad="Some of your saved flashcards couldn't be read, so they've gone back to the original wording and start again as new.",all={};
   var b=fetchSaved(DECK_KEY,function(b){return typeof b==="object"&&!Array.isArray(b);},"We couldn't read your saved flashcards. You'll get a new set when you finish the lesson.")||{};
@@ -1431,7 +1507,7 @@ var BANK=(function(){var bad="Some of your saved flashcards couldn't be read, so
 function keep(){return store(DECK_KEY,BANK);}
 function built(){return Object.keys(BANK).length>0;}
 function card(id){var o=allCards().filter(function(c){return c.id===id;})[0],m=BANK[id];
-  return {id:id,from:o.from,pic:o.pic,front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
+  return {id:id,from:o.from,pic:o.pic,clip:o.clip,list:o.list,mode:o.list&&(m.mode||(o.list==="steps"?"one":"all")),front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
 /* A card never comes back before the time on its button. soon: also count cards still being learned that are due within 20 minutes. */
 /* A deleted card stays in the bank, marked as gone, so it can be put back and doesn't return by itself. */
 function has(id){return BANK[id]&&!BANK[id].gone?BANK[id]:null;}
@@ -1439,8 +1515,8 @@ function dueIds(soon){var now=Date.now();return allCards().map(function(c){retur
   .sort(function(a,b){return BANK[a].due-BANK[b].due;});}
 function sortQueue(){var now=Date.now();function rank(id){var m=BANK[id];return m.due>now?2:m.state==="learn"?0:1;}
   S.queue=S.queue.map(function(id,i){return [id,i];}).sort(function(a,b){var x=rank(a[0]),y=rank(b[0]);return x-y||(x===1?a[1]-b[1]:BANK[a[0]].due-BANK[b[0]].due);}).map(function(q){return q[0];});}
-/* What each grade would do to a card: returns its next state. */
-function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease||2.5},wait;
+/* What each grade would do to a card: returns its next state. A card marked Again four times without a Good in between rests until tomorrow, because going round and round isn't helping. */
+function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease||2.5,again:g===0?(m.again||0)+1:g===1?m.again||0:0},wait;
   if(m.state!=="review"){
     if(g===3){n.state="review";n.ivl=Math.max(4,n.ivl);}
     else if(g===2&&n.step>=1){n.state="review";n.ivl=Math.max(1,n.ivl);}
@@ -1450,6 +1526,7 @@ function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease|
     if(g===1){n.ivl=Math.max(v+1,Math.round(v*1.2));n.ease=Math.max(1.3,n.ease-0.15);}
     else if(g===2){n.ivl=Math.max(v+2,Math.round(v*n.ease));}
     else{n.ivl=Math.max(v+3,Math.round(v*n.ease*1.3));n.ease+=0.15;}}
+  if(n.again>3){n.state="learn";n.step=n.again=0;n.rests=true;wait=DAY;}
   if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
 function span(ms){return ms<59.5*MIN?Math.max(1,Math.round(ms/MIN))+"m":ms<DAY?Math.max(1,Math.round(ms/MIN/60))+"h":Math.round(ms/DAY)+"d";}
 function deckStats(){var ids=allCards().map(function(c){return c.id;}).filter(has),due=dueIds().length,fresh=ids.filter(function(id){return BANK[id].state==="new";}).length;
@@ -1482,7 +1559,7 @@ function addCards(){var now=Date.now();QS.forEach(function(q,i){var m=BANK[q.id]
     if(V.first[i]!==true){m.missed=true;if(m.state==="new")m.due=Math.min(m.due,now-1);}});
   allCards().forEach(function(c){if(!BANK[c.id]&&needed(c))BANK[c.id]={state:"new",due:now};});
   keep();offerDeck();}
-function startReview(){if(!dueIds().length)return;S.queue=dueIds(true);sortQueue();S.log=[];$("rv-gone").hidden=true;stage(2);show("st-review");renderCard();window.scrollTo({top:0,behavior:"smooth"});}
+function startReview(){if(!dueIds().length)return;S.queue=dueIds(true);sortQueue();S.log=[];S.tired=[];$("rv-gone").hidden=$("rv-stuck").hidden=true;stage(2);show("st-review");renderCard();window.scrollTo({top:0,behavior:"smooth"});}
 function line(cls,text){$("rv-card").appendChild(el("div",cls,text));}
 /* The question. Words inside {{ }} are a blank, which is filled in when the answer is shown. */
 var BLANK=/\{\{(.+?)\}\}/g;
@@ -1502,11 +1579,26 @@ function rest(){clearTimeout(REST);if($("st-review").hidden||!S.rest)return;
   REST=setTimeout(rest,500);}
 function renderCard(){clearTimeout(REST);if(!S.queue.length)return finish();var c=card(S.queue[0]);S.shown=false;S.rest=BANK[S.queue[0]].due>Date.now();$("rv-rest").hidden=!S.rest;$("rv-foot").hidden=S.rest;
   progress();
-  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",TOPIC);$("rv-card").appendChild(face(c));if(c.pic&&!S.rest)$("rv-card").appendChild(picture(c.pic));
-  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=$("rv-drop").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
+  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",TOPIC);$("rv-card").appendChild(face(c));S.open=0;S.got=[];if(c.list&&!S.rest)$("rv-card").appendChild(listed(c));$("rv-show").textContent=c.list?nextItem(c):"Show answer";$("rv-mode").hidden=!c.list||S.rest;$("rv-mode").textContent=c.mode==="one"?"All at once instead":"One at a time instead";if(c.pic&&!S.rest)$("rv-card").appendChild(picture(c.pic));
+  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=$("rv-drop").hidden=$("rv-src").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
 /* Show the answer: fill in a blank, uncover a picture, or write it underneath. A long answer has its first sentence in bold. */
-function reveal(){if(S.shown||S.rest)return;S.shown=true;var id=S.queue[0],c=card(id),bk=c.back,cutAt=bk.search(/[.?] /),box=$("rv-card"),old=box.querySelector("canvas");
-  if(c.front.search(BLANK)>=0){box.replaceChild(face(c,true),box.querySelector(".front"));if(bk)line("note",bk);}
+/* ---------- list cards ----------
+   The answer has one item on each line. A set can be remembered in any order, so it is shown all at once. Steps have an order, so they come one at a time.
+   The student can swap between the two. Once an item is showing, they can tick it if they remembered it, and the ticks suggest a grade. */
+function itemsOf(c){return c.back.split("\n").map(function(s){return s.trim();}).filter(Boolean);}
+function nextItem(c){return c.mode==="one"?(S.open?"Show the next one":"Show the first one"):"Show the list";}
+function listed(c){var its=itemsOf(c),n=S.got.filter(Boolean).length,d=el("div","lst "+c.list),ol=el("ol");
+  d.appendChild(el("p","hint",S.shown?(n?"You remembered "+n+" of "+its.length+".":"Tick the ones you remembered."):c.mode==="one"?"Try to say each one before you show it.":"Say all "+(["","one","two","three","four","five","six"][its.length]||its.length)+" to yourself, or write them down"+(c.list==="set"?", in any order.":".")));
+  its.forEach(function(s,i){var li=el("li");if(i<S.open){var b=btn(s,"",function(){S.got[i]=!S.got[i];relist();});b.setAttribute("aria-pressed",String(!!S.got[i]));li.appendChild(b);}else li.appendChild(el("span","slot","\u00a0"));ol.appendChild(li);});
+  d.appendChild(ol);return d;}
+function relist(){var c=card(S.queue[0]),its=itemsOf(c),n=S.got.filter(Boolean).length,at=Array.prototype.indexOf.call($("rv-card").querySelectorAll(".lst button"),document.activeElement);
+  $("rv-card").replaceChild(listed(c),$("rv-card").querySelector(".lst"));if(at>=0)$("rv-card").querySelectorAll(".lst button")[at].focus();
+  var g=!S.shown||!n?-1:n===its.length?2:n*2>=its.length?1:0;Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.classList.toggle("rec",+b.dataset.g===g);});}
+function swapMode(){var id=S.queue[0],c=card(id);BANK[id].mode=c.mode==="one"?"all":"one";keep();renderCard();}
+function reveal(){if(S.shown||S.rest)return;var lc=card(S.queue[0]);
+  if(lc.list){$("rv-mode").hidden=true;S.open=lc.mode==="one"?S.open+1:itemsOf(lc).length;S.shown=S.open>=itemsOf(lc).length;relist();$("rv-show").textContent=nextItem(lc);if(!S.shown)return;}
+  S.shown=true;var id=S.queue[0],c=card(id),bk=c.back,cutAt=bk.search(/[.?] /),box=$("rv-card"),old=box.querySelector("canvas");
+  if(c.list){}else if(c.front.search(BLANK)>=0){box.replaceChild(face(c,true),box.querySelector(".front"));if(bk)line("note",bk);}
   else{line("back",cutAt>0&&cutAt<62?bk.slice(0,cutAt+1):bk);if(cutAt>0&&cutAt<62)line("why",bk.slice(cutAt+2));}
   if(old)box.replaceChild(picture(c.pic,true),old);$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
   Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.querySelector(".iv").textContent=span(next(BANK[id],+b.dataset.g).wait);});}
@@ -1514,11 +1606,13 @@ function reveal(){if(S.shown||S.rest)return;S.shown=true;var id=S.queue[0],c=car
 var CUTID=null;
 function dropCard(){CUTID=S.queue.shift();BANK[CUTID].gone=true;keep();renderCard();$("rv-gone").hidden=false;}
 function undoDrop(){delete BANK[CUTID].gone;keep();S.queue.unshift(CUTID);$("rv-gone").hidden=true;renderCard();}
+/* Watch the clip a card comes from. */
+function watchFor(id){endRedo();toLesson();seekTo(ST[card(id).clip],true);window.scrollTo({top:0,behavior:"smooth"});}
 function grade(g){$("rv-gone").hidden=true;var id=S.queue.shift(),m=BANK[id],n=next(m,g);
-  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;keep();S.log.push({id:id,g:g});
+  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;m.again=n.again;keep();S.log.push({id:id,g:g});if(n.rests)S.tired.push(id);$("rv-stuck").hidden=!n.rests;S.stuck=id;
   if(n.wait<=20*MIN)S.queue.push(id);dueIds().forEach(function(d){if(S.queue.indexOf(d)<0)S.queue.push(d);});sortQueue();renderCard();}
-function editCard(){var c=card(S.queue[0]);$("rv-gone").hidden=true;$("rv-tip").hidden=c.front.search(BLANK)<0;$("rv-front").value=c.front;$("rv-back").value=c.back;
-  $("rv-editor").hidden=false;$("rv-card").hidden=true;$("rv-showrow").hidden=true;$("rv-grades").hidden=true;$("rv-edit").hidden=$("rv-drop").hidden=true;}
+function editCard(){var c=card(S.queue[0]);$("rv-gone").hidden=true;$("rv-tip").hidden=!c.list&&c.front.search(BLANK)<0;$("rv-tip").textContent=c.list?"Put each item of the answer on its own line.":"The words inside {{ }} are hidden until you show the answer.";$("rv-front").value=c.front;$("rv-back").value=c.back;
+  $("rv-editor").hidden=false;$("rv-card").hidden=true;$("rv-showrow").hidden=true;$("rv-grades").hidden=true;$("rv-edit").hidden=$("rv-drop").hidden=$("rv-src").hidden=$("rv-mode").hidden=true;}
 function saveCard(){var id=S.queue[0],o=allCards().filter(function(c){return c.id===id;})[0],f=$("rv-front").value.trim(),b=$("rv-back").value.trim();
   if(!f||!b&&f.search(BLANK)<0)return;if(f===o.front)delete BANK[id].front;else BANK[id].front=f;if(b===o.back)delete BANK[id].back;else BANK[id].back=b;keep();renderCard();}
 function restoreCard(){var m=BANK[S.queue[0]];delete m.front;delete m.back;keep();renderCard();}
@@ -1526,10 +1620,13 @@ function finish(){stage(3);show("st-done");window.scrollTo({top:0,behavior:"smoo
   var again=S.log.filter(function(x){return x.g===0;}).length,right=POINTS.filter(function(p){return !p[1].some(function(k){return MISSES[k];});}).length;
   $("dn-stats").innerHTML=tile("Points you knew",right+" / "+POINTS.length)+tile("Grades given",String(S.log.length))+tile("Marked Again",String(again));
   $("dn-gaps").innerHTML=built()&&V.first[0]!==null?gapsHtml():"";
+  var box=$("dn-tired"),cl=S.tired.map(function(id){return card(id).clip;}).filter(function(c,i,a){return a.indexOf(c)===i;});box.innerHTML="";box.hidden=!cl.length;
+  if(cl.length){box.appendChild(el("p",null,(S.tired.length===1?"One card kept catching you out, so it's":S.tired.length+" cards kept catching you out, so they're")+" resting until tomorrow. Watching that part again might help."));
+    cl.forEach(function(c){box.appendChild(btn("Watch: "+CHS[c].title,"psmall",function(){endRedo();toLesson();seekTo(ST[c],true);}));});}
   offerDeck();nextUp();watchDeck();save();}
 function offerDeck(){var b=$("deck-open");b.hidden=!built();if(built())b.textContent="Open your deck ("+dueIds().length+" due)";}
 function payload(extra){var o={completedAt:new Date().toISOString(),
-  checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:V.first[i]===true,attempts:V.tries[i]};}),missed:Object.keys(MISSES),
+  checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:V.first[i]===true,attempts:V.tries[i]};}),missed:Object.keys(MISSES),hard:Object.keys(HARD),
   grades:(S.log||[]).slice()};
   if(extra){for(var k in extra)o[k]=extra[k];}return o;}
 /* TEMPORARY: feedback is kept in this browser's localStorage only, so nothing reaches us yet.
@@ -1540,10 +1637,13 @@ function save(extra,done){var ok=false;
     list.push(payload(extra));ok=store(FB_KEY,list);}catch(e){}
   if(done)done(ok);}
 $("cd-go").onclick=startReview;$("rv-later").onclick=function(){S.rest=false;finish();};$("rv-show").onclick=reveal;
-$("rv-edit").onclick=editCard;$("rv-drop").onclick=dropCard;$("rv-undo").onclick=undoDrop;$("rv-save").onclick=saveCard;$("rv-cancel").onclick=renderCard;$("rv-restore").onclick=restoreCard;
-$("deck-open").onclick=$("dn-deck").onclick=showDeck;$("cd-watch").onclick=$("dn-watch").onclick=function(){stage(0);show("st-watch");offerDeck();size();};
+$("rv-edit").onclick=editCard;$("rv-mode").onclick=swapMode;$("rv-src").onclick=function(){watchFor(S.queue[0]);};$("rv-look").onclick=function(){watchFor(S.stuck);};$("rv-drop").onclick=dropCard;$("rv-undo").onclick=undoDrop;$("rv-save").onclick=saveCard;$("rv-cancel").onclick=renderCard;$("rv-restore").onclick=restoreCard;
+$("deck-open").onclick=$("dn-deck").onclick=showDeck;$("cd-watch").onclick=$("dn-watch").onclick=function(){toLesson();};
 document.addEventListener("keydown",function(e){if($("st-review").hidden||!$("rv-editor").hidden)return;
+  if(e.target.closest&&e.target.closest(".lst")&&(e.key===" "||e.key==="Enter"))return;
   if(e.key===" "&&!S.shown){e.preventDefault();reveal();}else if(S.shown&&e.key>="1"&&e.key<="4"){grade(+e.key-1);}});
+/* Cards added since somebody finished the lesson join their deck. */
+if(built()&&firstUnsolved()<0)addCards();
 offerDeck();watchDeck();
 Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.addEventListener("click",function(){grade(parseInt(b.dataset.g,10));});});
 Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(b){b.addEventListener("click",function(){S.use=b.dataset.v;
