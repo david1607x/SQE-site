@@ -10,7 +10,7 @@ Claude builds, Astra is consulted twice, and the owner decides. Fill in your own
 |---|---|---|---|
 | 1 The Client Account | Built: `prototype/flk2-client-account.html` | In consultation 2. Astra also built its own version, with an office exercise: `office/prototype/flk2-client-account.html` | Watched Claude's. No comparison yet |
 | 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | Reviewed as built, and [all six points answered](plan/claude/answers/lesson-2-built.md). In consultation 2 | Really good. Basically done, and merged with the changes they asked for |
-| 3 Money going out | [Script](plan/claude/lesson-3-money-going-out-script.html), revised after the review. **Build next** | [Script reviewed](plan/chatgpt/reviews/lesson-3-script.md), and [all nine points answered](plan/claude/answers/lesson-3-script.md) | |
+| 3 Money going out | Built: `prototype/flk2-money-going-out.html`, from [this script](plan/claude/lesson-3-money-going-out-script.html) | [Script reviewed](plan/chatgpt/reviews/lesson-3-script.md), and [all nine points answered](plan/claude/answers/lesson-3-script.md). In consultation 2 | |
 | 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | In consultation 2 | Much better after the changes, on a brief look |
 | 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | Consultation 1 done. **Claude's changes next** | |
 | 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | Consultation 1 done. **Claude's changes next** | |
@@ -23,7 +23,7 @@ Claude builds, Astra is consulted twice, and the owner decides. Fill in your own
 
 All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude drafted that list, and Astra can suggest a better one.
 
-**Next:** Claude builds lesson 3. Then it makes Astra's changes to the scripts for lessons 5 to 10, before lesson 5 is recorded. The report is `plan/chatgpt/reviews/scripts-5-to-10.md`, on the branch `chatgpt/consultation-1`. Astra is next needed for consultation 2.
+**Next:** the owner watches lesson 3. Claude makes Astra's changes to the scripts for lessons 5 to 10, and moves the lessons onto one shared player and one deck, before lesson 5 is recorded. The report is `plan/chatgpt/reviews/scripts-5-to-10.md`, on the branch `chatgpt/consultation-1`. Astra is next needed for consultation 2.
 
 ## The owner's ideas and challenges
 
@@ -70,7 +70,7 @@ What every lesson needs, built or scripted. It comes from the comments above.
 7. **The kind of card fits the point.** A plain question by default. A blank for a fixed term or a fixed amount. A covered picture only where the layout is the thing to learn. A list one step at a time if the order matters, and all at once if it doesn't. No card assumes that a solicitor or a client is a man or a woman.
 8. **The student controls the deck:** edit, delete, undo, bring back, and a count that moves with every card. A card that keeps coming back rests until the next day, and every card can take them to the part of the lesson it came from.
 9. **Nobody can get through by guessing.** Theo is sometimes right, and not in a pattern. Saying no isn't always right either, so everybody gets some questions where the answer is yes. The right answer isn't always the first button. No question has a double negative: name what each button does if "stop him" and "let him" could be taken two ways.
-10. **Something old turns up when nobody expects it.** The last question needs a point from an earlier lesson. In some new examples, one fact changes and so does the answer. From lesson 3 on, each script has two new cases for the deck to bring back about a week later. The deck can't hold a card back like that yet, so it's a job for the lesson 3 build.
+10. **Something old turns up when nobody expects it.** The last question needs a point from an earlier lesson. In some new examples, one fact changes and so does the answer. From lesson 3 on, each script has two new cases, and the deck brings them back about a week later. Lesson 3 is the first to do it.
 
 ## What "done" means for a lesson
 

@@ -1045,11 +1045,11 @@ function drawFrame(g,o){o=o||{};var i=chAt(g),lt=g-ST[i];FOCUS=NEXTF;NEXTF=null;
   CHS[i].draw(lt);
   if(!o.poster){var cp=capAt(i,lt),k=CUR,m=MIDS[MID];
     if(cp.idx>=0&&CAPS[i][cp.idx][3])cp.txt="Theo: "+cp.txt;
-    if(o.atQ&&m){var ak=MST.q?m.askKey:m.should;(m.reasons||[]).forEach(function(r){if(r[1]&&r[1]===V.line)ak=r[2];});
+    if(o.atQ&&m){var ak=MST.q?m.askKey:m.should;(m.reasons||[]).forEach(function(r){if(r[1]&&r[1]===V.line)ak=r[2];});if(!V.line&&MST.phase==="right")ak=m.done;else if(!V.line&&MST.phase==="why"&&!MST.q)ak=m.because;
       cp={txt:V.line?RECAP[V.line-1]:ak.replace(/\*/g,""),key:V.line===TIP.later?BACKKEY:V.line===m.right?m.done:V.line===m.why?m.because:ak,a:1};}
     else if(o.atQ){var n=CAPS[i].length-1;cp={txt:CAPS[i][n][2],key:KEYS[i][n],a:1};
       if(V.line)cp={txt:RECAP[V.line-1],key:V.line===TIP.how?"Let's *work through this* one":V.line===TIP.later?BACKKEY:V.tip?k.start:V.line===k.why?k.because:V.line===k.right||V.line===k.work?k.done:V.line===k.say&&k.tell?k.tell:k.start,a:1};
-      else if(k&&ACT.phase==="ask")cp={txt:k.start.replace(/\*/g,""),key:k.start,a:1};}
+      else if(k&&ACT.phase){var kk=ACT.phase==="right"?k.done:ACT.phase==="why"?k.because:k.start;cp={txt:kk.replace(/\*/g,""),key:kk,a:1};}}
     caption(cp.txt,cp.a,cp.key);}
   if(o.poster&&(V.look||firstUnsolved()>=0))posterOverlay();else if(o.paused)pausedBadge();X.restore();}
 function pausedBadge(){X.save();X.fillStyle="rgba(22,29,53,0.28)";X.fillRect(0,0,W,LOW);X.fillStyle="rgba(22,29,53,0.85)";rr(W/2-62,LOW/2-62,124,124,62);X.fill();X.fillStyle="#fff";X.beginPath();X.moveTo(W/2-18,LOW/2-32);X.lineTo(W/2+32,LOW/2);X.lineTo(W/2-18,LOW/2+32);X.closePath();X.fill();X.restore();}

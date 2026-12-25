@@ -1,16 +1,16 @@
 # Start here
 
-For a new chat with no memory of this project. The owner might open with only "make lesson three". This says what that means, how they like to work, and how to do it without wasting their usage limit.
+For a new chat with no memory of this project. The owner might open with only "make lesson five". This says what that means, how they like to work, and how to do it without wasting their usage limit.
 
 **If you're Astra (ChatGPT),** read `plan/astra-brief.md` instead. The rest of this page is for whoever is building.
 
-## What "make lesson three" means
+## What "make lesson five" means
 
 Claude builds, Astra is consulted twice, and the owner decides. `AGENTS.md` has the steps. The same goes for any other lesson.
 
-1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-3`.
+1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-5`.
 2. **Look for reviews.** Astra's are in `plan/chatgpt/reviews/`, on `main` or on a branch that starts with `chatgpt/`. Answer any that haven't been answered in `plan/claude/answers/`, and make the changes you agree with. If there aren't any, carry on.
-3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. For lesson 3, both are done, and the script is ready to record. For lessons 5 to 10, first make the changes from Astra's report, `plan/chatgpt/reviews/scripts-5-to-10.md` on the branch `chatgpt/consultation-1`. It's finished, and hasn't been answered yet.
+3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. Lessons 1 to 4 are built. For lessons 5 to 10, first make the changes from Astra's report, `plan/chatgpt/reviews/scripts-5-to-10.md` on the branch `chatgpt/consultation-1`. It's finished, and hasn't been answered yet. The shared player and deck, job 7 in `plan/ten-phases.md`, also come before lesson 5.
 4. **The phases.** Look in `plan/ten-phases.md` for anything that belongs in this lesson.
 5. **Build it,** all the way to a page the owner can open on their iPad.
 
@@ -24,7 +24,7 @@ Asking for the lesson is the go-ahead for all of this, so don't ask the owner to
 4. The end of `plan/claude/log.md`, and any new review from Astra.
 5. The script for the lesson.
 
-Don't read a whole lesson page. Each one is about 200 KB. Search for the part you need, using the map below.
+Don't read a whole lesson page. Each one is 200 to 250 KB. Search for the part you need, using the map below.
 
 ## What the owner wants
 
@@ -37,7 +37,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 - **Nobody gets stuck.** How that works is number 4 in the lesson pattern in `PLAN.md`.
 - **Students never see rule numbers.** They go in the citations file.
 - **British spelling,** and a British way of putting things. Nothing condescending.
-- **Names in use:** Leo (the solicitor), Theo (the trainee), Nadia, Omar, Ruth, Grace and Ben. The scripts add Helen (a partner, and in charge of the accounts rules) from lesson 3, and Arthur in lesson 10. The owner hasn't seen those two yet. They turned down Sam and Priya.
+- **Names in use:** Leo (the solicitor), Theo (the trainee), Nadia, Omar, Ruth, Grace and Ben. The scripts add Helen (a partner, and in charge of the accounts rules) from lesson 3, and Arthur in lesson 10. The owner hasn't said anything about those two yet. They turned down Sam and Priya.
 - **Voices:** Alice teaches. Theo is Ned. Both are set in `tools/`. Recording costs the owner money, so record only lines that are new or changed.
 
 ## Working with the owner
@@ -55,7 +55,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 - Before finishing, bring the board, your log and this file up to date, so the next chat starts with everything it needs. Then ask the owner whether to merge into `main`, because a new chat starts from there.
 - Collect their comments and do them in one go.
 - Change only what's needed. `tools/narrate.py` records only lines whose words have changed.
-- **Voice credit:** the owner added more on 25 December 2026. There were 132,764 characters, none of them used, and the count resets on 25 January 2027. Each script says how much it needs, and lessons 3 and 5 to 10 come to about 79,000 altogether. So there's room for all of them, with some left for second takes. Still get the words right first. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
+- **Voice credit:** the owner added more on 25 December 2026. There were 132,764 characters, none of them used, and the count resets on 25 January 2027. Lesson 3 used 14,557 of them. Each script says how much it needs, and lessons 5 to 10 come to about 65,000 altogether. So there's room for all of them, with some left for second takes. Still get the words right first. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
 - The two checkers are the only helper agents to start without being asked, once each for a script. Don't reread files you have already read.
 
 ## Building a lesson
@@ -63,7 +63,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 This is how Claude's lessons are built. Astra's own version of lesson 1 has its page and tools in `office/`.
 
 1. **Set up:** `sh tools/setup.sh`.
-2. **Copy the closest page.** For lesson 3 that's `prototype/flk2-money-coming-in.html`, which has the two accounts, a payment that splits, Theo's whiteboard and drawer, typing an amount, and clicking a payment in the picture. Dragging a payment to an account is in `prototype/flk2-client-account.html`. For 5 and 6 it's `prototype/flk2-ledger.html`, which has the client's page, the cash book, and typing an amount.
+2. **Copy the closest page.** `prototype/flk2-money-going-out.html` is the newest, and has everything the scripts now ask for: questions in several steps, a bill to check, hints, new examples for Theo's moments, and cards that wait a week. `prototype/flk2-money-coming-in.html` has the two accounts, a payment that splits, Theo's whiteboard and drawer, and clicking a payment in the picture. Dragging a payment to an account is in `prototype/flk2-client-account.html`. For 5 and 6 it's `prototype/flk2-ledger.html`, which has the client's page, the cash book, and typing an amount.
 3. **Name it** in `tools/which.py`: a line in `FILES`, one in `LESSONS`, and one in `SEARCH`. Then `PAGE=yourname` points every tool at it.
 4. **Change only what belongs to the lesson:**
    - the title, `brand`, heading and introduction at the top, and the note about the next lesson on the deck page
@@ -72,6 +72,7 @@ This is how Claude's lessons are built. Astra's own version of lesson 1 has its 
    - `QS` (questions), `BEAT` (pauses), `TIP` (which line says "click" or "drag"), `SOUNDS`, `COVER`
    - `POINTS`, `CORE`, `EXTRA` and `TOPIC` (flashcards), and the three storage names that start with `flk2-`
    - for the help: `work` on each question (the recording that works it through), `TIP.how` and `TIP.later` (the two shared lines), and `pose` (the picture while it's worked through)
+   - `nudge` on a question is its hint. The player decides who sees it. `again` on a moment or on a step of the last question is the written example that comes back from the deck page. `CASES` are the cards that wait a week. `btns` on a moment changes its two buttons, for when "Stop him" would be unclear
    - in `CORE`, the fourth item is the clip a card comes from. A fifth, `"set"` or `"steps"`, makes it a list, with one item on each line of the answer
 
    The player is shared. `tools/check.py` fails if a shared function differs between lessons, so fix it in every page.
@@ -80,12 +81,12 @@ This is how Claude's lessons are built. Astra's own version of lesson 1 has its 
 7. **Listen:** `PAGE=yourname /tmp/listen/bin/python -B tools/listen.py`. Wrong amounts and "dollars" fail.
 8. **Check:** `PAGE=yourname python3 -B tools/check.py`. Real words it doesn't know go in `tools/allowed-words.txt`.
 9. **Look at it.** `node tools/look.js` takes a picture of every question on each screen size. Look at every clip too: check that nothing overlaps, and that each picture moves with the words.
-10. **Test it.** Copy `tools/test_ledger.js` or `tools/test_money_in.js` and change the answers. Add the lesson to `tools/test_help.js`, which checks that nobody can get stuck. Run one lesson's tests at a time, because the timing checks fail when the machine is busy. Run a few tests at a time with `ONLY="pattern"`, because the full set takes over a minute.
+10. **Test it.** Copy `tools/test_money_out.js`, which covers the most, and change the answers. Add the lesson to `tools/test_help.js`, which checks that nobody can get stuck. Run one lesson's tests at a time, because the timing checks fail when the machine is busy. Run a few tests at a time with `ONLY="pattern"`, because the full set takes over a minute.
 
 ## Showing it to the owner
 
 - `PAGE=yourname python3 -B tools/bundle.py COPY.html` makes one file with the sound inside. `node tools/hear.js COPY.html` checks that it makes a sound.
-- Put it up as a private artifact, and give them the link. Before making a new one, list the artifacts. "The Client Account", "Money Coming In", "The Ledger", "Review: The Ledger" and "How this works" (the film) already exist, so update those instead of making copies.
+- Put it up as a private artifact, and give them the link. Before making a new one, list the artifacts. "The Client Account", "Money Coming In", "Money Going Out", "The Ledger", "Review: The Ledger" and "How this works" (the film) already exist, so update those instead of making copies.
 - Keep the storage names and the card ids the same when you update a lesson, or they lose their place and their cards.
 
 ## The review copy: showing only what changed

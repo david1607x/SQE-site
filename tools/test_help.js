@@ -2,7 +2,7 @@
 
    Usage: node --test tools/test_help.js
    To run some of them: ONLY="ledger|list" node --test tools/test_help.js
-   Needs Node and Playwright with Chromium. Takes about a minute.
+   Needs Node and Playwright with Chromium. Takes about two minutes.
    This part of the player is the same code in every lesson (tools/check.py makes sure of that), so add each new lesson to LESSONS below. */
 const { test } = require("node:test");
 const assert = require("node:assert");
@@ -15,11 +15,13 @@ const LESSONS = {
     lists: ["core10", "core11"], steps: "Collect the person's money", src: "c2-1" },
   "flk2-money-coming-in": { clip: 1, key: "q2", how: 65, later: 66, type: "amount", first: ["7", "8", "9"], good: "650", work: 59, next: "c3-1", point: "Splitting a payment that's for two things",
     lists: ["core10", "core9"], steps: "Work out how much of it pays the bill", src: "c2-1" },
+  "flk2-money-going-out": { clip: 1, key: "q2", how: 72, later: 73, type: "amount", first: ["7", "8", "9"], good: "2500", work: 78, next: "c3-1", point: "Spending no more than the firm holds for that client",
+    lists: ["core5", "core1"], steps: "Try to return the money, with reasonable steps to find the client", src: "c3-1" },
   "flk2-ledger": { clip: 0, key: "q1", how: 64, later: 65, type: "amount", first: ["7", "8", "9"], good: "600", work: 56, next: "c2-1", point: "What the pages should add up to",
     lists: ["core13", "core12"], steps: "Decide whose money it is. That picks the client side or the business side", src: "c4-1" },
 };
 const kits = Object.fromEntries(Object.keys(LESSONS).map((l) => [l, play(l)]));
-const DONE = { g: 0, far: 9999, started: true, solved: [true, true, true, true, true], first: [true, true, true, true], tries: [1, 1, 1, 1], mid: [true, true, true], task: 0, misses: {}, captions: false, narration: true };
+const DONE = { g: 0, far: 9999, started: true, solved: [true, true, true, true, true], first: [true, true, true, true], tries: [1, 1, 1, 1], mid: [true, true, true, true], task: 0, misses: {}, captions: false, narration: true };
 
 test("help when somebody is stuck, and list cards", { concurrency: 3 }, async (t) => {
   const jobs = [], only = process.env.ONLY && new RegExp(process.env.ONLY);
@@ -96,7 +98,7 @@ test("help when somebody is stuck, and list cards", { concurrency: 3 }, async (t
       await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
       assert.match(await row(), /You've got this now/);
       const p = await saved(page);
-      assert.deepEqual([p.solved, p.mid, p.hard], [DONE.solved, DONE.mid, { [L.key]: "got" }]);
+      assert.deepEqual([p.solved, p.mid.every(Boolean), p.hard], [DONE.solved, true, { [L.key]: "got" }]);
       /* leaving half way changes nothing, and the lesson is still finished */
       assert.equal(await page.locator("#cd-sum li button").count(), 0);
       assert.deepEqual(page.errors, []);
