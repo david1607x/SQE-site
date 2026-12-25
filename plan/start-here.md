@@ -6,11 +6,11 @@ For a new chat with no memory of this project. The owner might open with only "m
 
 ## What "make lesson three" means
 
-Claude builds, Astra reviews, and the owner decides. `AGENTS.md` has the steps. The same goes for any other lesson.
+Claude builds, Astra is consulted twice, and the owner decides. `AGENTS.md` has the steps. The same goes for any other lesson.
 
 1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-3`.
 2. **Look for reviews.** Astra's are in `plan/chatgpt/reviews/`, on `main` or on a branch that starts with `chatgpt/`. Answer any that haven't been answered in `plan/claude/answers/`, and make the changes you agree with. If there aren't any, carry on.
-3. **The script.** All ten are written, in `plan/claude/`. Improve this one if you see how.
+3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. For lesson 3, the learning check is done, and only the law check is left.
 4. **The phases.** Look in `plan/ten-phases.md` for anything that belongs in this lesson.
 5. **Build it,** all the way to a page the owner can open on their iPad.
 
@@ -56,7 +56,7 @@ Don't read a whole lesson page. Each one is about 200 KB. Search for the part yo
 - Collect their comments and do them in one go.
 - Change only what's needed. `tools/narrate.py` records only lines whose words have changed.
 - **Voice credit:** the owner added more on 25 December 2026. There were 132,764 characters, none of them used, and the count resets on 25 January 2027. Each script says how much it needs, and lessons 3 and 5 to 10 come to about 76,500 altogether. So there's room for all of them, with some left for second takes. Still get the words right first. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
-- Don't start helper agents, and don't reread files you have already read.
+- The two checkers are the only helper agents to start without being asked, once each for a script. Don't reread files you have already read.
 
 ## Building a lesson
 

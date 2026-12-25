@@ -13,7 +13,7 @@ Astra (ChatGPT) wrote this plan for lesson 1. Its own copy is in `plan/chatgpt/l
 | 3. Interactive office | The student checks bills, moves money, enters amounts, stops Theo, and sees the balances change | Dragging payments, typing amounts, stopping Theo, filling in a client's page | Checking the bill itself, as in Astra's office exercise, where the bill goes from "sent" to "paid". Lesson 3 is the place for it |
 | 4. Smarter teaching | An explanation for each mistake, fresh examples, a changed fact, fewer hints over time, and old ideas coming back | An explanation for every wrong answer, a new example after it, and help for anybody who's stuck. From lesson 3 on, the scripts bring old ideas back and change key facts | Hints that fade as the student improves |
 | 5. Narration | Check every line, amount and term, and keep it in time at every speed | A speech checker listens to every recording, and wrong amounts fail. Lesson 1 is timed at normal and double speed | The same timing check for lessons 2 and 4. They use the same player, but nobody has measured them |
-| 6. Cards and revision | Cards for each person's mistakes, better spacing, a new case days later, and a clear view of weak spots | Extra cards for each mistake, spacing, list cards, and points that come back on the deck page | A new case about a week later. From lesson 3 on, the scripts have two each, but the deck can't hold a card back yet. Then a simple view of weak spots |
+| 6. Cards and revision | Cards for each person's mistakes, better spacing, a new case days later, and a clear view of weak spots | Extra cards for each mistake, spacing, list cards, and points that come back on the deck page | A new case about a week later. From lesson 3 on, the scripts have two each, but the deck can't hold a card back yet. The deck page already lists the points that somebody missed |
 | 7. Introduction | A shorter film that can be skipped, with the bike lock test and a go at revising | The film, with the bike lock test. Every part can be skipped | Make it shorter, let the student try revising in it, and link the lessons to it |
 | 8. Testing | Every device, answer, interruption and card, plus accessibility and the law | Browser tests for each lesson, in Chromium | Safari on the owner's iPad, a proper accessibility check, and a solicitor |
 | 9. Comparison | Compare the two versions honestly | Both versions of lesson 1 exist | A few real students. See below |
@@ -24,7 +24,7 @@ Astra (ChatGPT) wrote this plan for lesson 1. Its own copy is in `plan/chatgpt/l
 It's a strong plan. These are the parts Claude would do differently.
 
 1. **Treat it as a checklist for every lesson, not ten steps for one lesson.** All ten lessons are already scripted. Writing them showed gaps in the early ones that polishing lesson 1 would have missed.
-2. **Test all the way through.** Phase 8 is near the end, but a mistake in the law or a dead end for a student costs less to fix in the script than in the recording. So Astra reviews the scripts too.
+2. **Test all the way through.** Phase 8 is near the end, but a mistake in the law or a dead end for a student costs less to fix in the script than in the recording. So each script is checked for learning and for law before it's recorded, and Astra reads them all together.
 3. **Bring real students forward.** Neither Claude nor Astra can tell whether somebody has learned something. Three or four people trying lesson 1, and then one new question the next day, would say more than either of us can.
 
 ## What happens, in order
@@ -32,15 +32,16 @@ It's a strong plan. These are the parts Claude would do differently.
 | | Job | Phases | Who | Status |
 |---|---|---|---|---|
 | 1 | Finish lesson 2 and put it on `main` | 1, 4, 6 | Claude | Done |
-| 2 | Review the script for lesson 3 before it's recorded, if Astra is back in time | 4, 5, 8 | Astra | [Script reviewed](chatgpt/reviews/lesson-3-script.md). Live SRA check pending |
+| 2 | Review the script for lesson 3 before it's recorded | 4, 5, 8 | Astra | Done. [The review](chatgpt/reviews/lesson-3-script.md) and [Claude's answers](claude/answers/lesson-3-script.md) |
 | 3 | Build lesson 3, with bill checking, a new case a week later, and hints that fade | 3, 4, 6 | Claude | Next |
-| 4 | Review lesson 2 as a finished lesson, then 3 | 2 to 6, 8 | Astra | Waiting for Astra |
-| 5 | Answer each review and make the changes | All | Claude | After each review |
+| 4 | Consultation 1: read the scripts for lessons 5 to 10 together | 3, 4, 8 | Astra | Can start at any time |
+| 5 | Make those changes in one pass, and answer each point | 3, 4, 8 | Claude | After consultation 1, and before lesson 5 is recorded |
 | 6 | Three or four students try lesson 1, some with each version | 9 | The owner finds them. Claude writes the instructions and the next-day question | Waiting for the owner |
 | 7 | One shared player and one deck | 10 | Claude | Before lesson 5 |
-| 8 | Build lessons 5 to 10, one at a time, with a review of each | 2 to 6, 8 | Claude, then Astra | Scripts ready |
+| 8 | Build lessons 5 to 10, one at a time. Claude's two checkers read each script first | 2 to 6, 8 | Claude | Scripts ready |
 | 9 | Shorten the introduction and link the lessons to it | 7 | Claude | After the lessons that need it |
-| 10 | A solicitor checks the law | 8 | The owner finds one | Can start at any time. Each script has a table of sources for them |
+| 10 | Consultation 2: go through the finished course as a student | 2, 8 | Astra, then Claude makes the changes | When all ten are built |
+| 11 | A solicitor checks the law | 8 | The owner finds one | Can start at any time. Each script has a table of sources for them |
 
 ## What needs the owner
 
