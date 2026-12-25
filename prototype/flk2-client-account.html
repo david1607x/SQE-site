@@ -157,6 +157,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <button class="psmall off" id="p-full">Captions off</button>
     </div>
 
+    <p class="saved" id="p-sound" role="status" hidden>The narration could not load, so captions are on. Keep the audio folder next to this page, and unzip the download before opening it.</p>
+
     <div class="qpanel" id="qpanel" hidden></div>
     <ul class="chapters" id="chapters"></ul>
   </section>
@@ -676,6 +678,8 @@ function ui(){
 }
 /* Narration is one recorded file per caption, made by tools/narrate.py. */
 var AU=new Audio();AU.preload="auto";
+AU.addEventListener("error",function(){if(!AU.getAttribute("src"))return;$("p-sound").hidden=false;if(!FULL)setFull(true);});
+AU.addEventListener("playing",function(){$("p-sound").hidden=true;});
 function speaking(){return !AU.paused&&!AU.ended&&!AU.error;}
 function sound(){var p=AU.play();if(p&&p.catch)p.catch(function(){});}
 function hush(){AU.pause();}
@@ -683,7 +687,7 @@ function unload(){hush();AU.removeAttribute("src");V.lastCap="";}
 function narrate(){var i=chAt(V.g),lt=V.g-ST[i],c=capAt(i,lt),key=i+":"+c.idx;
   if(c.idx<0||key===V.lastCap)return;
   V.lastCap=key;var into=lt-CAPS[i][c.idx][0];
-  AU.src="audio/lesson/c"+(i+1)+"-"+(c.idx+1)+".mp3";if(into>0.3)AU.currentTime=into;sound();}
+  var name="c"+(i+1)+"-"+(c.idx+1);AU.src=(window.LESSON_AUDIO||{})[name]||"audio/lesson/"+name+".mp3";if(into>0.3)AU.currentTime=into;sound();}
 /* If a line runs longer than its caption, hold the picture there until the voice has nearly finished. */
 function holdFor(i,g,ng){var c=capAt(i,g-ST[i]);if(c.idx<0||!speaking())return ng;
   var at=ST[i]+CAPS[i][c.idx][1]-0.25,left=isNaN(AU.duration)?Infinity:AU.duration-AU.currentTime;
