@@ -13,3 +13,12 @@ PAGE, NOTES = (ROOT / "prototype" / f for f in FILES[NAME])
 AUDIO = ROOT / "prototype" / "audio" / NAME
 # The lessons share one player, so tools/check.py keeps the code they share the same.
 LESSONS = [ROOT / "prototype" / FILES[n][0] for n in ("lesson", "ledger")]
+# What each shared copy says about itself, so its owner can find it again. tools/bundle.py adds it to the page.
+SEARCH = {
+    "lesson": "Draft animated lesson on when money counts as client money, for solicitor exam revision. Watch narrated cartoon clips, "
+              "decide whether a trainee is about to make a mistake, then review the points as spaced repetition flashcards.",
+    "ledger": "Draft animated lesson on how a law firm keeps track of each client's money, for solicitor exam revision. Watch narrated "
+              "cartoon clips, drag payments into the columns of a client ledger, then review the points as spaced repetition flashcards.",
+    "intro": "A short narrated cartoon that introduces a revision site: how a lesson works, why we forget, and why flashcards come back at "
+             "growing gaps (spaced repetition and the forgetting curve). The viewer presses play, and can skip any part or the whole film.",
+}

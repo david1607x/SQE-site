@@ -1,4 +1,6 @@
-# The Client Account: Claude's working plan
+# Claude's working plan
+
+Starting a new chat? Read `plan/start-here.md` first.
 
 **Now:** lesson one, "The Client Account", and lesson 4, "The Ledger", are both built and playable. The working assumption is that a solicitor will check every lesson before anybody relies on it, so each stays labelled draft.
 **Next:** the owner tries both lessons again, now that their comments below have been worked through. Lessons 2, 3, 5 and 6 stay as scripts (`plan/lesson-2-money-coming-in-script.html` and so on) until the owner says build. I'd build 2 and 3 first.
@@ -28,6 +30,9 @@ Added whenever the owner questions something or suggests something new. Codex sh
 | 25 December 2026 | "Which record gets the debit?" How was I supposed to know it meant the cash book? | Every card must make sense alone, in a deck that mixes topics. Name the records, and show the topic | Done. Both decks and all the script decks are reworded |
 | 25 December 2026 | It kept showing 14 cards left as they went through them | Show progress that moves with every card | Done. It counts what's left to see, what's coming back, and what's finished, and a bar fills |
 | 25 December 2026 | Use fill in the blank and image occlusion cards, only where they suit the point | A blank for a fixed term or pair. A hidden part of a picture for a layout, such as a ledger. Plain questions for everything else | Done. Each deck has a few blanks. The ledger has three pictures with one part covered |
+| 25 December 2026 | "You can go back, but not skip ahead" covers the captions | Nothing sits on top of the picture or the captions. Messages go beside the controls | Done. It's beside the clock, in both lessons |
+| 25 December 2026 | After a first playthrough, they don't want to watch the whole lesson again to spot what changed | A review copy lists every change and plays only those parts. Anything they didn't mention, they're happy with | Done for lesson 4 (`tools/review.js`, `plan/changes/ledger.json`) |
+| 25 December 2026 | A new chat should know where to pick up from "make lesson two" | Keep `plan/start-here.md` up to date, and use one chat for each lesson to save usage | Done |
 
 ## The lesson pattern
 
@@ -116,3 +121,4 @@ I found these in my own page. The Codex copy started from commit `62e013e` and s
 - **25 December 2026, sources:** checked the debit and credit entries against a published accounting textbook (Cambridge) and the Law Society of Hong Kong's accounting manual, used for bookkeeping only, and the VAT points against HMRC and the VAT Act. The entries for a law firm's bill, a reduction, and the VAT split in lesson 6 rest on study sites, so a solicitor should check those. Each script lists its sources at the end. Then wrote the lesson 6 draft. `codex-experiment` was still at `a120660`.
 - **25 December 2026, lesson 4:** built the ledger lesson from its script: 97 recordings, four clips, three moments with Theo, and four questions with new examples after a wrong answer. A speech checker listened to every recording. Checking it on three screen sizes and with the new tests found these faults, now fixed: an amount showing before the student had answered, three pictures waiting for a word that is never said, a label over somebody's face, and an answer too long for a phone. On a phone, both lessons now bring the picture back into view when a student answers with the buttons underneath it. `codex-experiment` was still at `a120660`.
 - **25 December 2026, the owner's comments:** worked through all ten in the table above. Both lessons have their questions in writing, a lead-in before each one, a summary at the end, reworded cards, new kinds of card, and a way to delete a card and bring it back. Wrote scripts for lessons 2 and 3, and brought 5 and 6 into the same pattern. Redrew the film's examples. Trying it on five screen shapes found these faults, now fixed: a question panel that sometimes stayed narrow, an answer box that could reload the page, explanations that opened off the bottom of a phone, and Alice saying "the buttons below" when they were beside the picture. `codex-experiment` was still at `a120660`.
+- **25 December 2026, review copies and handover:** `tools/bundle.py --review` makes a private copy that lists what has changed since a chosen version and plays only that. It stops if a changed line isn't on the list. Wrote `plan/start-here.md` for new chats, and moved the tools for looking at and listening to a page into `tools/`.

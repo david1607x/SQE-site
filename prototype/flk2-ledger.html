@@ -61,7 +61,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pbar{position:relative;height:8px;background:var(--rule);border-radius:4px;cursor:pointer;margin-top:14px}
 .pbar::before{content:"";position:absolute;inset:-12px 0}
 .pfill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px;width:0%}.pfill.seen{background:#aab6d3}
-.nope{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:99px;background:#fff;color:#1d2642;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px rgba(20,28,55,0.35);pointer-events:none}
+.nope{margin:0;font-size:13px;font-weight:500;line-height:1.3;color:var(--ink)}
 .pctl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .pplay{width:42px;height:42px;flex:none;border-radius:50%;background:var(--accent);color:var(--on-accent);border:0;cursor:pointer;display:grid;place-items:center;font-size:14px}
 .pplay[disabled]{opacity:.4;cursor:not-allowed}
@@ -220,10 +220,11 @@ select.psmall{font:inherit;font-size:13px;color:inherit;cursor:pointer}
       <div class="gap fin" id="p-fin" hidden><p>You've finished this lesson.</p><div class="btnrow"><button class="btn" id="fin-retake">Retake with questions</button><button class="btn ghost" id="fin-look">Just look back</button></div></div></div>
     <div class="qpanel" id="qpanel" hidden></div>
     <div class="under">
-    <div class="pbar" id="p-bar"><div class="pfill seen" id="p-seen"></div><div class="pfill" id="p-fill"></div><p class="nope" id="p-nope" role="status" hidden>You can go back, but not skip ahead.</p></div>
+    <div class="pbar" id="p-bar"><div class="pfill seen" id="p-seen"></div><div class="pfill" id="p-fill"></div></div>
     <div class="pctl">
       <button class="pplay" id="p-play" aria-label="Play">&#9654;</button>
       <span class="ptime" id="p-time">0:00 / 0:00</span>
+      <p class="nope" id="p-nope" role="status" hidden>You can go back, but not skip ahead.</p>
       <span class="spacer"></span>
       <button class="psmall" id="p-replay">Replay clip</button>
       <select class="psmall" id="p-speed" aria-label="Playback speed"><option value="0.75">Speed 0.75x</option><option value="1" selected>Speed 1x</option><option value="1.25">Speed 1.25x</option><option value="1.5">Speed 1.5x</option><option value="1.75">Speed 1.75x</option><option value="2">Speed 2x</option></select>

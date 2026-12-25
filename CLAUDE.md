@@ -2,6 +2,12 @@
 
 Standing rules for all work in this repository.
 
+## Starting a new chat
+
+- Read `plan/start-here.md` before anything else. It says what exists, what to do next, how the owner likes to work, and how to build and show a lesson.
+- "Make lesson two" means build it from its script in `plan/`, as that file describes. The owner doesn't need to explain the project again.
+- Before a chat ends, bring `plan/start-here.md` and `PLAN.md` up to date.
+
 ## Lessons
 
 - Lessons are code-drawn cartoons on a 1280x720 canvas. Characters are our own flat-shaded designs with big heads, moving arms and blinking eyes, not stick figures. Pick each character to suit the scene.
