@@ -9,7 +9,7 @@ const { test } = require("node:test");
 const assert = require("node:assert");
 const { open, heard, saved, waitHeard, press, amount, decide, reason, written, inOrder, LINES, PROGRESS, DECK, devices } = require("./play_lesson.js")("flk2-money-coming-in");
 
-const MOVE = "Move it to the client account promptly", NOTE = "Leave it there, and write down whose it is";
+const MOVE = "Move it to the client account immediately", NOTE = "Leave it there, and write down whose it is";
 const NEXT = "Lock it away, and pay it in on Tuesday morning", FRIDAY = "Lock it away, and pay it in on Friday with everything else";
 const FEES = "The £2,000 for fees", AID = "The Legal Aid Agency's payment", DEPOSIT = "The buyer's deposit";
 const SPLIT = "No, it has to be split", ALL = "Yes, it's all client money";

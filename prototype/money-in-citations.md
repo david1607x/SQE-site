@@ -13,7 +13,7 @@ If a caption changes, update its row here.
 | 1.3 (Theo) | I'm really busy this week. I'll keep the cheque in my drawer, and pay everything in together on Friday. | 2.3 | Theo's mistake. The story stops here for a question. |
 | 1.4 | Think back to the cloakroom. When you hand in your coat, you expect it to go straight on the rail. You don't expect it to sit on the counter all evening, where anybody could pick it up. | Not legal content | An everyday comparison. |
 | 1.5 | The rules don't give a number of days. The word they use is promptly. So a firm should pay client money in as soon as it reasonably can. | 2.3 | The 2019 rules don't define "promptly". Please check "as soon as it reasonably can". |
-| 1.6 | That goes for cash as well as cheques. And if client money lands in the business account by mistake, it has to be moved across promptly too. | 2.3, 4.1, 6.1 | 6.1 is the duty to correct a breach promptly on discovery. |
+| 1.6 | That goes for cash as well as cheques. But if client money lands in the business account by mistake, the firm has to move it across immediately, as soon as it finds out. | 2.3, 4.1, 6.1 | 6.1: money "improperly withheld" from a client account must be "immediately paid into the account". Other breaches are corrected promptly. |
 | 1.7 | Your turn. A buyer sends Leo £10,000 by bank transfer, for the house they're buying. It lands in the firm's business account by mistake. What should happen next? | 2.3, 4.1, 6.1 |  |
 | 2.1 | So far, each payment has been one kind of money. But sometimes, one payment is two kinds at once. | 4.2 |  |
 | 2.2 | This is Omar. Last month, Leo sent him a bill for £600, for work he'd already done. Now Omar wants Leo to do some more. So he sends one payment of £1,500. | 2.1(d) |  |

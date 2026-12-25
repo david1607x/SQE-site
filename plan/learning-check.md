@@ -7,7 +7,7 @@ The student it has in mind knows no law and no bookkeeping. They're tired, they'
 ## What to ask
 
 1. **What can they do at the end that they couldn't do at the start?** Say it for each clip, as something you could watch them do. If you can't, the clip isn't teaching anything yet.
-2. **Can they get it right without understanding it?** Look for answers given away by the wording, the length, the position, the line just before, or a pattern such as "stop him" always being right. For each question, say how a guesser would do.
+2. **Can they get it right without understanding it?** Look for answers given away by the wording, the length, the position, the line just before, or a pattern, such as "stop him" or "don't pay" nearly always being right. For each question, say how a guesser would do.
 3. **Does the question test the idea?** Or does it test a sum, a memory of the figures, or a double negative?
 4. **Is each wrong answer something a real student would think?** Is there a more likely mistake that nobody has thought of? Does the explanation deal with why it was tempting?
 5. **Does the new example change something that matters?** The best ones change one fact, and the answer changes with it.
