@@ -4,20 +4,20 @@
   "heard": "Omar's page still says nine hundred pounds. That's the money he sent towards his fees. Leo has done some of the work now, so he can send Omar a bill."
  },
  "c1-2": {
-  "sha256": "ce4a8c9887aa612d52b8d3ebf06f1b96565b08403f8cb7b9b720e4ac4500ec56",
+  "sha256": "116296ad4d72fa9582e3e421fb81db4a71d94066e7327e9b29a47d2f675bf812",
   "heard": "His fee for the work is five hundred pounds. But that isn't what Omar pays. There's VAT to add."
  },
  "c1-3": {
-  "sha256": "08740e96d1bd1af69921b0db2808dc9b494091085ce6ca338910e38a99a6ca08",
-  "heard": "That is a tax that's added to most of the things people buy. In a shop, it's usually already in the price. On Leo's bill, it has its own line."
+  "sha256": "9bb76a0a613e0ab596b41916879696df75dddb0eba2694709f35a9fc2f06d9e2",
+  "heard": "VAT is a tax that's added to most of the things people buy. In a shop, it's usually already in the price. On Leo's bill, it has its own line."
  },
  "c1-4": {
-  "sha256": "40ef1b370b4ba2127c290e0590d6c8d32b9a30657c5ac85d276afaccfd0569ac",
-  "heard": "The usual rate is twenty percent, so for every one hundred pounds of Leo's fee, there's twenty pounds of VAT on top."
+  "sha256": "2cb5c7be43d46d4298c4e4338cd6a39dc82717efcb9860565e5ca0ebc231f130",
+  "heard": "The usual rate is twenty percent. So for every one hundred pounds of Leos V, there's twenty pounds of VAT on top."
  },
  "c1-5": {
-  "sha256": "f28ac5aec5720ab8c33ed4176eb479b2b035855f770e81fb7c8f13c6717b9675",
-  "heard": "His fee is five hundred pounds, so that's one hundred pounds of that. Omar's new bill comes to six hundred pounds. His last one was six hundred pounds too, but he's paid that."
+  "sha256": "3703f54e722f05729001cce6396a54449d63f6802b89c0b92314a90684743a86",
+  "heard": "His fee is five hundred pounds, so that's one hundred pounds of VAT. Omar's new bill comes to six hundred pounds. His last one was six hundred pounds too, but he's paid that."
  },
  "c1-6": {
   "sha256": "bc631d06a89cb026aaae9fcf2ea01536e2e5f50c3a91f63cb3a777b4c1788778",
@@ -32,11 +32,11 @@
   "heard": "You'll see the five hundred pounds called profit costs. That doesn't mean it's all profit. It's the name for the fee a law firm charges for its own work."
  },
  "c1-9": {
-  "sha256": "a600691d34ad7b5e52f8899834569b3a8caaa65fadbcb29a44c32036e88d4e2a",
-  "heard": "Nadia's bill for one thousand two hundred pounds had VAT in it too. That was one thousand pounds for Leo's work and two hundred pounds of Viat."
+  "sha256": "5ef94a3c7c63f4539c33353105180355b9b59401399f1e2fe9412de5c79cabf4",
+  "heard": "Nadia's bill for one thousand two hundred pounds had VAT in it too. That was one thousand pounds for Leo's work and two hundred pounds of VAT."
  },
  "c1-10": {
-  "sha256": "4bcf8a9222b5edfe441154f53bb2136f44b670b1fd580704a1aae3ec6d80c79f",
+  "sha256": "073e2b48d9333bbbafcd7eb5d2a555b14b9816234966e3edb3763218ce09f749",
   "heard": "Your turn. Leo does some work for Ben and his fee is three hundred pounds. How much is Ben's bill with VAT added?"
  },
  "c2-1": {
@@ -52,8 +52,8 @@
   "heard": "So what has changed? Omar now owes the firm six hundred pounds. That goes on his page on the business side."
  },
  "c2-4": {
-  "sha256": "744674772161f728708d3cee0e9d81c0811045571e3e209dbb8cadb79679a3ee",
-  "heard": "Last time, the four hundred and fifty pounds for Nadia's expert was a debit on this site because she had to pay it back. Omar has to pay this bill, so it's a debit too. Five hundred pounds for the fee and one hundred pounds for the VRT. On this side, the last column is what he owes, so a debit makes it go up."
+  "sha256": "83a82f4eb3d8b04593dd1bf156418cb657d1b5b3da0e4492aa518882bf5e6048",
+  "heard": "Last time, the four hundred and fifty pounds for Nadia's expert was a debit on this side because she had to pay it back. Omar has to pay this bill, so it's a debit too. Five hundred pounds for the fee and one hundred pounds for the VAT. On this side, the last column is what he owes, so a debit makes it go up."
  },
  "c2-5": {
   "sha256": "407abf8cb49242348e0488c14ef9cc3a8226e29de4cd4a93fdc10c1a078d2aca",
@@ -64,11 +64,11 @@
   "heard": "But everything gets written down twice, so where's the second one?"
  },
  "c2-7": {
-  "sha256": "490b14cad49542d06b43d336c5613d126384d63022a7bd152111a64700a3af56",
-  "heard": "The firm has two more pages for this. One keeps track of its fees, and it's called the Profit Costs account. The other keeps track of the VAT, and you may see it called the HMRC account. They're called accounts, but they're only pages. They're not at the bank."
+  "sha256": "795ce45194ac6263a47945a54e3611b622adfe1bcf89eb0a7930973bad1bf50e",
+  "heard": "The firm has two more pages for this. One keeps track of its fees and it's called the Profit Cost Account. The other keeps track of the VAT and you may see it called the HMRC account. They're called accounts but they're only pages. They're not at the bank."
  },
  "c2-8": {
-  "sha256": "1feb8f16d3f77db1c98514e23cacaaee40ec7fb2df5b26cce34910ea070d961f",
+  "sha256": "ec6ab9728596983705c7ed76089ed1f186cfb19e48f6beebe9396e525794777d",
   "heard": "The five hundred pounds goes on the fees page and the one hundred pounds goes on the VAT page. Both of them are credits."
  },
  "c2-9": {
@@ -80,8 +80,8 @@
   "heard": "the firm also keeps all its bills together in one place. If it only tells a client in writing what the work came to, that goes in there too. Then anybody checking can find them."
  },
  "c2-11": {
-  "sha256": "d1c1d1b2cd73b4d6b8140f2ccde334918b0f74fb8e05c2058edc9aaa64033614",
-  "heard": "Now Grace, Leo sends her a bill for two hundred and forty pounds, including VAT. She hasn't paid it yet. Where does the two hundred and forty pounds go on her page?"
+  "sha256": "bcc3bd008e95e0f42eb8112ca6aeba230d64d45b936ed34cea5388099d00aed0",
+  "heard": "Now, Grace. Leo sends her a bill for two hundred and forty pounds, including VAT. She hasn't paid it yet. Where does the two hundred and forty pounds go on her page?"
  },
  "c3-1": {
   "sha256": "26592e0646355af32d1f5f61d9a7dea27a261072c569e0205070a1f87590fe80",
@@ -136,12 +136,12 @@
   "heard": "So Omar owes five hundred pounds now."
  },
  "c4-4": {
-  "sha256": "00292905c77cc309b555220ed8df26648934c677d8a9fd0a05f5115eafab7200",
+  "sha256": "c2e9e19b960629ee2362c43e5c22e4d8b8b0d7f177bc1c3f05c782bef0530f3d",
   "heard": "It's less than that. If the fee goes down, the VAT goes down as well. The VAT on one hundred pounds is twenty pounds, so one hundred and twenty pounds comes off."
  },
  "c4-5": {
-  "sha256": "861e924c187471e89c1919f2efd2a4dcf41ff41318b9ba5ca1434d5fec4d54f5",
-  "heard": "that leaves a fee of four hundred pounds and eighty pounds of VAT. So Omar owes four hundred and eighty pounds."
+  "sha256": "2024fe8429d80448156b19ffb783df9c36989c1fa5e6a236bdf153c0fe03fc43",
+  "heard": "That leaves a fee of four hundred pounds and eighty pounds of VAT, so Omar owes four hundred and eighty pounds."
  },
  "c4-6": {
   "sha256": "c38aa9d78e71cc3fadd46ad458c88ef6a9fbf1cbd3ec9ebb324ba507a329f122",
@@ -152,7 +152,7 @@
   "heard": "On Omar's page it's the bill in reverse. The bill was a debit on the business side so the one hundred and twenty pounds is a credit. Six hundred pounds goes down to four hundred and eighty pounds."
  },
  "c4-8": {
-  "sha256": "ae732c05393b1257d24a048201db55676c963e98d0bdb3481f85ef429f510304",
+  "sha256": "a602a48d35aa173d8a07ba0176d1bc6c7e59895e0f236bc5bc049a57d4ebb7ed",
   "heard": "The other two pages go down too. One hundred pounds comes off the fees and twenty pounds comes off the VAT. This time, they're debits. And both bank accounts stay the same because no money has moved."
  },
  "c4-9": {
@@ -160,7 +160,7 @@
   "heard": "Omar's bill said six hundred pounds, but I'm only going to move four hundred and eighty pounds and leave the other four hundred and twenty pounds where it is."
  },
  "c4-10": {
-  "sha256": "6ee8f5c6642d80d30041cd7954734f1ea4088abf58a282a90ee11d587ab8e86a",
+  "sha256": "591f6caf4efc39af401111cb59597421aea1a2679fe89dce1cb6cdf514674818",
   "heard": "Last one, and there are four steps. Leo is looking after two thousand pounds that Grace sent to pay for his work. He sends her a bill for one thousand two hundred pounds. That's his fee of one thousand pounds and two hundred pounds of VAT. Before any money moves, he agrees to take two hundred pounds off his fee. How much does she owe now?"
  },
  "c5-1": {
@@ -168,7 +168,7 @@
   "heard": "That was the last question. Before the flashcards, here's a quick summary."
  },
  "c5-2": {
-  "sha256": "d41a6b6693c008bd2243fe062c6ab7d6eb294ba7695f6929211d3197382bde85",
+  "sha256": "25e971c35ead6069693b2cf492d63146524ad8bdf73ab7389a62918f1afa7472",
   "heard": "A bill is the firm's fee, with VAT added. That's twenty pounds for every one hundred pounds and the firm passes it on to the government."
  },
  "c5-3": {
@@ -176,44 +176,44 @@
   "heard": "Sending a bill changes the client's page because now they owe the firm. It doesn't change the cash book because no money has moved."
  },
  "c5-4": {
-  "sha256": "fb07258bdc1f356ce995fb93c4662c58983b408d7847446772c08369adc8a834",
+  "sha256": "d8a2edb8607da4a738d1fa2fe45c67371098e713edb4d04c827d71c9a822913d",
   "heard": "Once the clients had the bill, or been told in writing what the work came to, the whole amount can move, including the VAT. It comes out of money they sent for the firm's fees, and the right person has to approve it. The rest stays where it is, while there's a reason to hold it."
  },
  "c5-5": {
-  "sha256": "1d4eda311b64b54381fd4d06e296bb2dd5601ce89a1cfc80b410b4c817866ab7",
-  "heard": "And if something comes off the fee, the VAT on it comes off too, so the firm can only move what's still owed."
+  "sha256": "eba8b3ed4fba1a0ed46aec09cc78896b03a1ee8279cb785c8dd295c15fe1bf52",
+  "heard": "and if something comes off the fee, the VAT on it comes off too, so the firm can only move what's still owed."
  },
  "c5-6": {
   "sha256": "ae81f60f11441b5f2775cf972c820b9f013c2a53bb95f7482b36da7ea45766c1",
   "heard": "And that's the lesson. Next time, two experts' bills look exactly the same and they're not. But first, your flashcards are ready, so let's make it stick."
  },
  "recap-1": {
-  "sha256": "1fc86da2dd9cb09358f7def1d277b544dc52d38f25aefb514c0bb6bb8c896fbe",
-  "heard": "That's right, three hundred pounds for the work and sixty pounds of vault makes three hundred and sixty pounds."
+  "sha256": "27376dc8fff693a33f2e650542378869024bea8d6bfa48147198d62ccb769bda",
+  "heard": "That's right, three hundred pounds for the work and sixty pounds of VAT makes three hundred and sixty pounds."
  },
  "recap-2": {
-  "sha256": "b65d8c138a53e063fb99a5c6fb70cd63f507e0102768e582bc84be523c5dd9cd",
+  "sha256": "c3d9b42bffdbe20bb0a862b447a42ab57f1af004dba1d72d9e57e4481d52319c",
   "heard": "three hundred pounds is the fee on its own. The bill has VAT on it as well."
  },
  "recap-3": {
-  "sha256": "87b9f88f18ac06e0ca12b91d7146b925dc10cd3f61c557297d034fae6cd770e2",
-  "heard": "Sixty pounds is the VAT, so that part's right. But the bill has Leo's fee on it too."
+  "sha256": "0c73144c95e7df0845537bed2416e03b53d80017a64a40b65eff9651ba984a5e",
+  "heard": "sixty pounds is the VAT so that part's right. But the bill has Leo's fee on it too."
  },
  "recap-4": {
-  "sha256": "8039fdff04d6a66ef97c3ca7f5501c59185685a30085be468b18c3c43a06c48a",
-  "heard": "Twenty pounds is the VAT on one lot of one hundred pounds. Leo's fee is three hundred pounds, so there are three lots."
+  "sha256": "c74fd8aca0943282bee8c4b7e941d2b95666b4126bf07d17f684e3571c31986a",
+  "heard": "Twenty pounds is the VAT on one lot of one hundred pounds. Leo's V is three hundred pounds, so there are three lots."
  },
  "recap-5": {
-  "sha256": "9a3ea53c579664141a69a109d8ece33a8b6bcc875a5bcf79814760ea365a6ec4",
-  "heard": "Work out the VAT first. It's twenty pounds for every one hundred pounds of the fee. Then add it to the three hundred pounds."
+  "sha256": "ba3e9df08e2a5826dd2b62266f59b03eef6bafa512b2046e9118215b3ee48161",
+  "heard": "Work out the VAT first. It's twenty pounds for every one hundred pounds of the fee, then add it to the three hundred pounds."
  },
  "recap-6": {
-  "sha256": "7bae6d00bd4bf680379d7559540f5ce07ad174ac41997ddf9ae7b4611750fd94",
-  "heard": "Let's check that with a bigger fee. Leo's fee for Grace's work is eight hundred pounds. How much is her bill with Vaati?"
+  "sha256": "c234f6fca818518a50fad8c794ccc65c99635e10346710e68934aae7c8bc490a",
+  "heard": "Let's check that with a bigger fee. Leo's fee for Grace's work is eight hundred pounds. How much is her bill with VAT?"
  },
  "recap-7": {
-  "sha256": "d0e8036bb4b8eb3d0967c397a67b66ba8b99f42d7af2719762bc6edccc686253",
-  "heard": "That's it. Eight hundred pounds for the work and one hundred and sixty pounds of that makes nine hundred and sixty pounds."
+  "sha256": "40bafd88079e1a70c70e839ff4ddedf8a648f02cb3240cfc158328cab24ee0a4",
+  "heard": "That's it. Eight hundred pounds for the work and one hundred and sixty pounds of VAT makes nine hundred and sixty pounds."
  },
  "recap-8": {
   "sha256": "0b0eabf9c595eb7ba8296043f001d772f152eaf3b6b2a8d87e8bf36e0bdd0f95",
@@ -272,15 +272,15 @@
   "heard": "You've got the right half, but a debit on this side means that she owes more. She's just paid, so she owes less."
  },
  "recap-22": {
-  "sha256": "72ebaa7a4e554b9f025b190811d1672603fbc30aa3ce9871c44d189d32d71ccf",
-  "heard": "That's right. The fee is eight hundred pounds now, and the VRT is one hundred and sixty pounds. So Grace owes nine hundred and sixty pounds."
+  "sha256": "e79147a279bfd9a80137d139b0f8a43f7c6a81aef43ad60305fb9ce0eae0234b",
+  "heard": "That's right, the fee is eight hundred pounds now, and the VAT is one hundred and sixty pounds. So Grace owes nine hundred and sixty pounds."
  },
  "recap-23": {
-  "sha256": "f277522b4db359d5295a7fa3725329e8d1bf70087897a7744d91e62cfccb5713",
-  "heard": "That takes two hundred pounds off the whole bill. But it came off the fee, so some of the V.A.T. comes off as well."
+  "sha256": "950c930aaf9ba2f70c1550548284658179695e389a72a04b903878091e550e67",
+  "heard": "That takes two hundred pounds off the whole bill, but it came off the fee so some of the VAT comes off as well."
  },
  "recap-24": {
-  "sha256": "0304eecf107e8270e4362122231eb7c3098cf8c39fcb8e399ef7459e0a7101ef",
+  "sha256": "35a66f2b66eaecbe46b776ce0c333ef48f802cbae4ecc01ae5a22a83028b55bc",
   "heard": "Eight hundred pounds is the new fee. The VAT still has to go on top."
  },
  "recap-25": {
@@ -288,7 +288,7 @@
   "heard": "two hundred and forty pounds is how much comes off. The question is, how much is left to pay?"
  },
  "recap-26": {
-  "sha256": "2c4dfc490971023a0a8e493404c43ca73220521a867a64c6abd537bacd19f19a",
+  "sha256": "23ef74e73dc11532201b292a778164704126e1aede18b8f695b829e44dbd447c",
   "heard": "Work out the new fee first, then add twenty pounds of VAT for every one hundred pounds."
  },
  "recap-27": {
@@ -336,8 +336,8 @@
   "heard": "That's what would be left if one thousand two hundred pounds had moved, but the payment was changed to nine hundred and sixty pounds."
  },
  "recap-38": {
-  "sha256": "62a4b1860ccb7c5fd0460db4d11fda8ec6d48b85f63b8a5a290274c80ee0a7f8",
-  "heard": "That leaves out the VAT, Leo's fee is eight hundred pounds, but Grace's bill is nine hundred and sixty pounds."
+  "sha256": "b2d9cafc069c55f22e4c17722a66d8a4c726be3d7f60cb8f8424a91b5206b3e2",
+  "heard": "that leaves out the VAT. Leo's fee is eight hundred pounds but Grace's bill is nine hundred and sixty pounds."
  },
  "recap-39": {
   "sha256": "6dad76033d604cfc5052d389edcc04ca432927ba2bb3fad918ff38c0ef926662",
@@ -372,31 +372,31 @@
   "heard": "the bill does get written down, so it's easy to think it goes in the cash book too. But that's only for money going in or out of the bank. Nobody has paid anything yet, so Theo is right."
  },
  "recap-47": {
-  "sha256": "5cf974da37dcc9cc11c9ec5ab5f20b51f58120751ae1d0128d50ced518c6376d",
-  "heard": "Let's stop there. Omar's bill is for five hundred pounds plus one hundred pounds of fiat. Theo wants to pay it by moving five hundred pounds to the business account, should he?"
+  "sha256": "18490134614217649f09a66f83c710d17a531125759eb430ac17ef9c437a8744",
+  "heard": "Let's stop there. Omar's bill is for five hundred pounds plus one hundred pounds of VAT. Theo wants to pay it by moving five hundred pounds to the business account. Should he?"
  },
  "recap-48": {
   "sha256": "8275112dab7308df6e91d5ce4cca099c3308543c013833fda08a7bfd97e50c11",
   "heard": "Good call, but what's wrong with moving five hundred pounds?"
  },
  "recap-49": {
-  "sha256": "0938daacd4b4404c46dc48611b2c2c21c92a294d3cb94bebfbd6ea7b5e7f73d8",
-  "heard": "That's it. The bill is for six hundred pounds with the VAT. So six hundred pounds moves and that pays it."
+  "sha256": "78694a4055af3567f86ad42a4454c18b4ee654e7e51c686e0cf4232ea14f1562",
+  "heard": "That's it. The bill is for six hundred pounds with the VAT so six hundred pounds moves and that pays it."
  },
  "recap-50": {
   "sha256": "1d9486f6443f58ee2296697d787a4f6f054d2e6db15f1642a5a657c3888659df",
   "heard": "Nine hundred pounds is everything Leo has for Omar. The bill only covers six hundred pounds, so the other three hundred pounds has to stay."
  },
  "recap-51": {
-  "sha256": "bf2dd6b66b5bc0352f07099a2869213b47d7f827b439178f41906dc2b25c9198",
+  "sha256": "26d17bdc23b7752570c07af6a53433032039cb913748b21a96c5427b719a8f95",
   "heard": "The VAT is on the bill, so it moves with the fee. The firm pays it to the government itself from the business account."
  },
  "recap-52": {
-  "sha256": "d3bd25e2fb69955173449b1da538ca27f3805d3aa6863e7e79fcf84fea9440fa",
-  "heard": "Five hundred pounds is only the fee. Omar's bill is for six hundred pounds, because it has one hundred pounds of VAT on it too. So five hundred pounds wouldn't pay it. And Theo needs stopping."
+  "sha256": "021a8b6ca0ddc1f9ae54ce4acb220458034772c0675cb483510668ba90223ccf",
+  "heard": "Five hundred pounds is only the fee, Omar's bill is for six hundred pounds because it has one hundred pounds of VAT on it too. So five hundred pounds wouldn't pay it and Theo needs stopping."
  },
  "recap-53": {
-  "sha256": "8e2110c01c5029e84422469f8879d9ffebf34e4e1752d43863fa4d2741f6b872",
+  "sha256": "528a942a6a038598e868c45565599c4fd1947f5329cc40b638d46f7630a32120",
   "heard": "Let's stop there. Omar's bill was for six hundred pounds. Then Leo took one hundred pounds off his fee and twenty pounds of VAT came off with it. Theo wants to move four hundred and eighty pounds to pay the bill. Should he?"
  },
  "recap-54": {
@@ -404,12 +404,12 @@
   "heard": "Yes, he's right. But the bill says six hundred pounds. So why is it four hundred and eighty pounds?"
  },
  "recap-55": {
-  "sha256": "34b3ae19c169916df1734667580af66d6926457f5b18d33b159672c00f8f9f93",
-  "heard": "That's it. The credit note took one hundred pounds off the fee and twenty pounds off the VRT. So four hundred and eighty pounds is all that Omar owes. And it's all that can move."
+  "sha256": "cec8aff18cee438d79ee2a7118ff39fd81a32a9ab1b624d32599b4417d0fa7e6",
+  "heard": "That's it. The credit note took one hundred pounds off the fee and twenty pounds off the VAT. So four hundred and eighty pounds is all that Omar owes. And it's all that can move."
  },
  "recap-56": {
-  "sha256": "5710144f6a0154586cffb4d8dab670ae198ee8153d0104e3d894f377ba8448c2",
-  "heard": "there's still Vati to pay. The fee is four hundred pounds now, so the Vati on it is eighty pounds. Both of those are in the four hundred and eighty pounds."
+  "sha256": "3ad804e60bc65c0e08cae53c8e6337c1f5fd07577ff93bb7da1e7f0fab5b2420",
+  "heard": "there's still VAT to pay. The fee is four hundred pounds now, so the VAT on it is eighty pounds. Both of those are in the four hundred and eighty pounds."
  },
  "recap-57": {
   "sha256": "4ce62689c34ecaa38877a47c6433220f109e91c2ea662081ed10a7c6faabf4d6",
@@ -452,12 +452,12 @@
   "heard": "We'll come back to this one at the end."
  },
  "recap-67": {
-  "sha256": "6edec0138d6fac8fb5d6b446a09714b62db3a430783f298d1597ccb79d42f372",
-  "heard": "Three hundred pounds for the work and sixty pounds of vault makes three hundred and sixty pounds."
+  "sha256": "0f6235f21d907c5114beb28a9b235e4db33e265b9c584729352702dd86fc34bf",
+  "heard": "three hundred pounds for the work and sixty pounds of VAT makes three hundred and sixty pounds."
  },
  "recap-68": {
-  "sha256": "374fa39d031dc9ed8bbe96e805e7d1069a808dc23f74be695b7d6beee6377cbe",
-  "heard": "Eight hundred pounds for the work and one hundred and sixty pounds of that makes nine hundred and sixty pounds."
+  "sha256": "a717ede282ffd371b6cfec9aa0cdf55ce8ccfc57232b28954e2f43aab893a17f",
+  "heard": "Eight hundred pounds for the work and one hundred and sixty pounds of VAT makes nine hundred and sixty pounds."
  },
  "recap-69": {
   "sha256": "5a6b7f2a0ab006710aea08ec2d6471aa955ac6ddf00815593fae04fb956aa9d8",
@@ -476,8 +476,8 @@
   "heard": "She's paying what she owes, so it's a credit on the business side. The three thousand three hundred pounds hasn't changed."
  },
  "recap-73": {
-  "sha256": "7f634c01d63783ed57ac180c77c0b688114392f854064555a2d198768dbb2487",
-  "heard": "The fee is eight hundred pounds now and the VRT is one hundred and sixty pounds. So Grace owes nine hundred and sixty pounds."
+  "sha256": "34d67bdfac1234dca18775a0b4c3a568f8391377708bfeb3afbdbbf83d88f1e4",
+  "heard": "The fee is eight hundred pounds now, and the VAT is one hundred and sixty pounds, so Grace owes nine hundred and sixty pounds."
  },
  "recap-74": {
   "sha256": "a08fee61315ce1526146e4f164d0dbbb48d1763b36b7362c7eb2cb5704335a90",

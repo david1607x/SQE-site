@@ -2,7 +2,7 @@
 
 Astra is ChatGPT, working through Codex. You're the consultant on this course. You read a lot at once, say what you'd change, and stop. Claude makes the changes in one go. The owner decides anything the two of you disagree on.
 
-**You're also in charge of how the site looks.** That's a separate job, with its own page: `plan/design-brief.md`. The owner starts it with a different line.
+**You're no longer in charge of how the site looks.** The owner is doing that with Claude. Say what you think of it in consultation 2.
 
 There are only two consultations. This replaces the first version of this brief, which asked for one review for each lesson.
 

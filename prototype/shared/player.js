@@ -28,7 +28,7 @@ function drawFrame(g,o){o=o||{};var i=chAt(g),lt=g-ST[i];FOCUS=NEXTF;NEXTF=null;
     else if(o.atQ&&m){var ak=MST.q?m.askKey:m.should;(m.reasons||[]).forEach(function(r){if(r[1]&&r[1]===V.line)ak=r[2];});if(!V.line&&MST.phase==="right")ak=m.done;else if(!V.line&&MST.phase==="why"&&!MST.q)ak=m.because;
       cp={txt:V.line?RECAP[V.line-1]:ak.replace(/\*/g,""),key:V.line===TIP.later?BACKKEY:V.line===m.right?m.done:V.line===m.why?m.because:ak,a:1};}
     else if(o.atQ){var n=CAPS[i].length-1;cp={txt:CAPS[i][n][2],key:KEYS[i][n],a:1};
-      if(V.line)cp={txt:RECAP[V.line-1],key:V.line===TIP.how?"Let's *work through this* one":V.line===TIP.later?BACKKEY:V.tip?k.start:V.line===k.why?k.because:V.line===k.right||V.line===k.work?k.done:V.line===k.say&&k.tell?k.tell:k.start,a:1};
+      if(V.line)cp={txt:RECAP[V.line-1],key:V.line===TIP.later?BACKKEY:V.tip?k.start:V.line===k.why?k.because:V.line===k.right||V.line===k.work?k.done:V.line===k.say&&k.tell?k.tell:k.start,a:1};
       else if(k&&ACT.phase){var kk=ACT.phase==="right"?k.done:ACT.phase==="why"?k.because:k.start;cp={txt:kk.replace(/\*/g,""),key:kk,a:1};}}
     caption(cp.txt,cp.a,cp.key);}
   if(o.poster&&(V.look||firstUnsolved()>=0))posterOverlay();else if(o.paused)pausedBadge();X.restore();}
@@ -161,9 +161,10 @@ var TASK=0,CUR=null;
 /* What the student got wrong: q1 to q4 for the clips, f2 and f3 for the rest of the last question, and m0 to m2 for the surprise questions. */
 var MISSES={};
 /* ---------- when somebody keeps getting it wrong ----------
-   Nobody is ever stuck. A wrong answer gets its own explanation and another go, with the answers already tried crossed out. After two,
-   the student can ask to be shown, or watch that part again. After three, or when only the right answer is left, Alice works it through.
-   A point they got wrong twice comes back on the deck page, where they can watch that part and try the question again.
+   Nobody is ever stuck. A wrong answer gets its own explanation. If there's still a real choice to make, the question opens again without
+   a word, with what they tried crossed out, and they can ask to be shown or watch that part again. After two tries, or as soon as only the
+   right answer is left, Alice gives the answer and moves on, and a new example with the facts changed does the testing.
+   A point they never got right comes back on the deck page, where they can watch that part and try the question again.
    WRONG is what has been tried in each question. HARD is each point to come back to: 1 at first, 2 once Alice has said so, "got" once they get it right.
    REDO is the point being tried again. */
 var WRONG={},HARD={},REDO=null,BACKKEY="We'll *come back to this* at the end";
@@ -173,20 +174,19 @@ function point(i,k){return k.key||QS[i].id;}
 function tried(i,k){var t="";QS[i].tasks.forEach(function(x,n){if(x===k)t=QS[i].id+"-"+n;else if(x.alt===k)t=QS[i].id+"-"+n+"b";});return WRONG[t]||(WRONG[t]=[]);}
 function had(t,what){return (WRONG[t]||[]).indexOf(what)>=0;}
 function newOne(i,k){return QS[i].tasks.indexOf(k)<0;}
-function miss(i,k,what){var t=tried(i,k),p=point(i,k);t.push(String(what));k.missed=true;slipped(p,newOne(i,k)||t.length>1&&!k.alt);}
+function miss(i,k,what){var t=tried(i,k),p=point(i,k);t.push(String(what));k.missed=true;slipped(p,newOne(i,k)||spent(i,k)&&!k.alt);}
 function slipped(p,twice){MISSES[p]=true;if(REDO)REDO.miss[p]=true;if(twice&&HARD[p]!==2)HARD[p]=1;stash();}
 function options(k){return k.btns?k.btns.map(function(b){return b[0];}):k.type==="sort"?["client","firm"]:null;}
-/* Nothing more to learn by guessing. */
-function spent(i,k){var t=tried(i,k),o=options(k);return t.length>2||t.length>1&&!!o&&o.every(function(x){return x===k.a||t.indexOf(x)>=0;});}
+/* Asking again would teach them nothing: they've had two tries, or the right answer is the only one left. */
+function spent(i,k){var t=tried(i,k),o=options(k);return t.length>1||!!o&&t.length>o.length-2;}
 function retry(i){if(spent(i,CUR))showHow(i);else showTask(i);}
-/* Two ways to get help, once they have had a fair try. */
-function help(i,k,p){if(tried(i,k).length<(newOne(i,k)?1:2))return;var d=el("div","help");d.appendChild(btn("Show me how","psmall",function(){showHow(i);}));
+/* Two ways to get help, once they have had a try. */
+function help(i,k,p){if(!tried(i,k).length)return;var d=el("div","help");d.appendChild(btn("Show me how","psmall",function(){showHow(i);}));
   d.appendChild(btn("Watch that part again","psmall",function(){seekTo(ST[i],true);}));p.say.appendChild(d);}
 /* Alice works it through, with the same picture as a right answer. It is saved first, so closing the page can't trap anybody here. */
-function showHow(i){var k=CUR,p;quiet();k.drop=function(){};accepted(i,k);p=lay(i,k,false);pose(k,false);p.body.innerHTML="";p.how.hidden=true;
+function showHow(i){var k=CUR,p;quiet();k.drop=function(){};accepted(i,k);p=lay(i,k,false);p.body.innerHTML="";p.how.hidden=true;unhint();
   if(k.show){var full=el("p","full",k.before+" ");full.appendChild(el("b",null,k.show));full.appendChild(document.createTextNode("."));p.body.appendChild(full);}
-  reply(p,null,TIP.how);ui();
-  recap(TIP.how,function(){pose(k,true);reply(p,null,k.work);recap(k.work,function(){later(350,function(){onward(i);});});});}
+  pose(k);reply(p,null,k.work);ui();recap(k.work,function(){later(350,function(){onward(i);});});}
 /* Say once that a hard point will come back, then carry on. */
 function comeBack(p,go){if(HARD[p]!==1||REDO){go();return;}HARD[p]=2;stash();recap(TIP.later,go);}
 /* Trying a point again from the deck page: that clip plays, asks only what they got wrong, then goes back to the deck. */
@@ -219,7 +219,11 @@ function question(i,q,line,t){var on=V.atQ===i&&CUR,k=on?CUR:QS[i].tasks[0],now=
   function cue(w,d,j){if(!has(w))return 0;var b=at(w,j);return P(s,b,b+(d||0.5));}
   var told=!on?function(w,d,j){return q.p(line,w,d,j);}:ph===""?cue:one;
   var st={phase:ph,it:now+(on?0:t),ask:ph==="ask",right:ph==="right",why:ph==="why",pick:ph==="right"||ph==="why"?ACT.pick:null,n:ACT.n,z:now-ACT.at,s:s,p:ph==="right"||ph==="why"?cue:function(){return 0;},at:at,over:OVER,zones:{}};
-  k.pic(st,told);if(on)ZONES=st.zones;}
+  k.pic(st,told);if(!on)return;ZONES=st.zones;if(ph==="ask"&&k.type==="choice")Object.keys(ZONES).filter(gone).forEach(function(id){greyed(ZONES[id]);});}
+/* A place they've already tried is greyed out with a cross in it, and can't be chosen again. */
+function gone(id){return V.atQ>=0&&!!CUR&&tried(V.atQ,CUR).indexOf(id)>=0;}
+function greyed(b){var x=b[0]+b[2]/2,y=b[1]+b[3]/2;X.save();X.fillStyle="rgba(84,92,112,0.42)";rr(b[0]+4,b[1]+4,b[2]-8,b[3]-10,10);X.fill();
+  X.fillStyle="#f4f5f8";dot(x,y,25);X.strokeStyle="#545c70";X.lineWidth=7;X.lineCap="round";seg(x-9,y-9,x+9,y+9);seg(x+9,y-9,x-9,y+9);X.restore();}
 /* small arrows that show the amount can be dragged upwards */
 function nudge(x,y){for(var n=0;n<3;n++){var f=(IDLE*0.7+n/3)%1;X.save();X.globalAlpha*=Math.sin(f*PI)*0.85;X.strokeStyle="#2b3a67";X.lineWidth=6;X.lineCap="round";X.lineJoin="round";X.translate(x,y-f*44);X.beginPath();X.moveTo(-12,6);X.lineTo(0,-5);X.lineTo(12,6);X.stroke();X.restore();}}
 /* The same, for amounts that are dragged onto a place in the picture. CARD is the one being dragged: which one, where it is, and where it's sliding back from. */
@@ -229,7 +233,7 @@ function placing(i,q,line,t){var on=V.atQ===i&&CUR,k=on?CUR:QS[i].tasks[0],now=I
   function cue(w,d,j){if(!n)return 0;var b=at(w,j);return P(s,b,b+(d||0.5));}
   var told=!on?function(w,d,j){return q.p(line,w,d,j);}:ph===""?cue:one,w=ph==="why"&&k.type!=="amount"?k.wrong[ACT.pick]:null,back=w?cue(w.back,0.7):0,land=lin(z,0.42,0.55);
   var st={phase:ph,t:on?0:t,n:ACT.n,p:cue,at:ph==="right"||ph==="why"?ACT.pick:null,f:ph==="right"||ph==="why"?land*(1-lin(back,0,0.3)):0,go:0,since:-1,over:CARD.over,zones:{},cells:{},
-    lit:function(id){var a=ph==="ask"?(CARD.over===id?0.6:0.2+0.06*Math.sin(now*3)):ph==="right"&&ACT.pick===id?0.5:0;return a?[id==="cash"?K.bank:K.client,a]:null;},
+    lit:function(id){var a=ph==="ask"?gone(id)?0:(CARD.over===id?0.6:0.2+0.06*Math.sin(now*3)):ph==="right"&&ACT.pick===id?0.5:0;return a?[id==="cash"?K.bank:K.client,a]:null;},
     zone:function(g,m){Object.keys(m).forEach(function(id){st.zones[id]=g.col(m[id][0]);st.cells[id]=g.mid(m[id][0],m[id][1]);});}};
   st.place=k.type==="place";
   if(ph==="right")st.go=k.type==="amount"?1:k.blank||!k.goes?0:cue(k.goes,0.8);
@@ -237,7 +241,7 @@ function placing(i,q,line,t){var on=V.atQ===i&&CUR,k=on?CUR:QS[i].tasks[0],now=I
   k.pic(st,told);if(on)ZONES=st.zones;
   if(k.type==="amount")return;
   var free=ph==="ask"&&CARD.i<0&&!CARD.from;
-  if(ph==="ask"){Object.keys(st.zones).forEach(function(id){var b=st.zones[id],hot=CARD.over===id;X.save();X.strokeStyle=hot?"#2b3a67":"#6d7fae";X.lineWidth=hot?6:3;if(!hot)X.setLineDash([12,9]);rr(b[0]+4,b[1]+4,b[2]-8,b[3]-10,10);X.stroke();X.restore();});
+  if(ph==="ask"){Object.keys(st.zones).forEach(function(id){var b=st.zones[id],hot=CARD.over===id;if(gone(id)){greyed(b);return;}X.save();X.strokeStyle=hot?"#2b3a67":"#6d7fae";X.lineWidth=hot?6:3;if(!hot)X.setLineDash([12,9]);rr(b[0]+4,b[1]+4,b[2]-8,b[3]-10,10);X.stroke();X.restore();});
     if(free)k.home.forEach(function(h){nudge(h[0],h[1]-66);});}
   k.cards.forEach(function(c,j){var h=k.home[j],x=h[0],y=h[1],size=1,col=null;
     if(ph==="")size=told(k.when[j],0.4);
@@ -248,30 +252,33 @@ function placing(i,q,line,t){var on=V.atQ===i&&CUR,k=on?CUR:QS[i].tasks[0],now=I
 function openQ(i){var k=dueTask(i);V.atQ=i;TASK=Math.floor(V.rt||0);V.rt=0;V.part=upTo(STOPS[MIDS.length+i],QS[i].tasks[TASK].first);wake();begin(i,k);}
 /* Save a right answer before Alice explains it, so closing the page while she talks cannot lose it. */
 function accepted(i,k){V.next=k.missed&&k.alt?TASK+0.5:TASK+1;if(V.next===QS[i].tasks.length){V.solved[i]=true;if(V.first[i]===null)V.first[i]=!MISSES[QS[i].id];if(i===QS.length-1)lessonCards();}stash();}
-/* The picture for working a question through: on is false while Alice says so, then it shows the right answer. */
-function pose(k,on){if(!on)return;var sum=k.type==="amount";act("right",sum?null:k.a,sum?k.a:0);ACT.line=k.work;ACT.lineAt=IDLE;}
+/* The picture for working a question through shows the right answer. */
+function pose(k){var sum=k.type==="amount";act("right",sum?null:k.a,sum?k.a:0);ACT.line=k.work;ACT.lineAt=IDLE;}
 /* Start a question. If it wasn't already told at the end of the clip, Alice tells it first. */
-function begin(i,k){CUR=k;k.missed=!!(k.alt&&MISSES[point(i,k)]&&(!REDO||REDO.miss[point(i,k)]));V.next=TASK+(QS[i].tasks[TASK]===k?0:0.5);stash();
+function begin(i,k){CUR=k;if(!tried(i,k).length)k.open=false;k.missed=!!(k.alt&&MISSES[point(i,k)]&&(!REDO||REDO.miss[point(i,k)]));V.next=TASK+(QS[i].tasks[TASK]===k?0:0.5);stash();
   if(!k.say){showTask(i);return;}
   act("");lay(i,k,false);view();speak(k.say,function(){showTask(i);});}
 /* The next task or the next clip. Nobody has to press a button to carry on. */
 function onward(i){if(CUR.missed&&CUR.alt){begin(i,CUR.alt);return;}
+  var on=QS[i].tasks[TASK+1];if(on&&point(i,on)===point(i,CUR)){TASK++;begin(i,on);return;}
   comeBack(point(i,CUR),function(){
-    if(TASK+1<QS[i].tasks.length){TASK++;begin(i,QS[i].tasks[TASK]);return;}
+    if(on){TASK++;begin(i,on);return;}
     if(REDO){doneRedo();return;}
     closeQ();V.g=ST[i+1];unload();play();stash();});}
-/* A hint fades once somebody is getting things right. The first question has one, and after that it's only for somebody who got this question or the one before wrong. */
-function nudged(i){return !i||V.first[i-1]===false||QS[i].tasks.some(function(k){return MISSES[point(i,k)];});}
+/* A hint is only there for somebody who asks for it. Once it's open, it stays open for that question. */
+function hint(k,p){var d=el("div","help hinted");function open(){d.innerHTML="";d.appendChild(el("p","hint nudge","Hint: "+k.nudge));}
+  if(k.open)open();else d.appendChild(btn("Show a hint","psmall",function(){k.open=true;open();}));p.say.parentNode.insertBefore(d,p.say);}
+function unhint(){var d=document.querySelector("#qpanel .hinted");if(d)d.remove();}
 /* Set out a question in writing. ready is false while Alice is still telling it: the answers are there to read, but wait for her. */
 function lay(i,k,ready){var p=panel(whichOne(i,k),k.facts,k.ask,ready?k.how:WAIT,k.btns&&k.btns.map(function(b){return b[1];}));
-  if(k.nudge&&nudged(i))p.how.parentNode.insertBefore(el("p","hint nudge","Hint: "+k.nudge),p.how);
+  if(k.nudge)hint(k,p);
   if(k.type==="amount")amount(i,k,p,ready);else if(k.type==="blank")blank(i,k,p,ready);else k.btns.forEach(function(b){var x=btn(b[1],"chipb",function(){k.drop(b[0]);});var no=tried(i,k).indexOf(b[0])>=0;x.disabled=!ready||no;if(no)x.classList.add("no");p.body.appendChild(x);});return p;}
 /* Alice has finished telling the question, so the student can answer it. */
-function showTask(i){var k=CUR,p;act("ask");OVER=null;CARD={i:-1,x:0,y:0,over:null,from:null,at:0};
+function showTask(i){var k=CUR,p;if(spent(i,k)){showHow(i);return;}act("ask");OVER=null;CARD={i:-1,x:0,y:0,over:null,from:null,at:0};
   k.drop=function(id,start){if(ACT.phase!=="ask")return;quiet();V.tries[i]++;var ok=id===k.a;act(ok?"right":"why",id);ACT.start=start;
     if(ok){accepted(i,k);explain(p,true,k.right);later(500,function(){speak(k.right,function(){later(350,function(){onward(i);});});});}
     else{var w=k.wrong[id];k.why=w.why;k.because=w.because;miss(i,k,id);explain(p,false,w.why);later(500,function(){speak(w.why,function(){retry(i);});});}};
-  p=lay(i,k,true);if(k.type!=="amount"&&k.type!=="blank"){tip(k.missed||tried(i,k).length?TIP.again:k.tip||TOLD&&TIP.next||TIP.ask);TOLD=true;}help(i,k,p);ui();view();}
+  p=lay(i,k,true);if(k.type!=="amount"&&k.type!=="blank"){if(!tried(i,k).length)tip(k.tip||TOLD&&TIP.next||TIP.ask);TOLD=true;}help(i,k,p);ui();view();}
 /* Read an amount such as 250, £1,800 or 12.50. Anything that could be read two ways, such as 6,50, gives null, so the student is asked to check it. */
 function pounds(s){s=s.trim().replace(/^£\s*/,"");return /^(\d+|\d{1,3}((,\s?|\s)\d{3})+)(\.\d{1,2})?$/.test(s)?+s.replace(/[,\s]/g,""):null;}
 /* A box for the amount. Each kind of wrong answer has its own explanation, then the student tries again. */
@@ -282,18 +289,18 @@ function amount(i,k,p,ready){var f=el("form","blank amt"),lab=el("label",null,"�
     if(v===k.a){accepted(i,k);explain(p,true,k.right);act("right",null,v);speak(k.right,function(){later(350,function(){onward(i);});});return;}
     var w=k.wrong.filter(function(x){return x.n===v||x.n==null;})[0];k.why=w.why;k.because=w.because;
     miss(i,k,v);explain(p,false,w.why);act("why",null,v);ACT.w=w;speak(w.why,function(){retry(i);});};
-  tip(k.missed||tried(i,k).length?TIP.again:TIP.amount);inp.focus({preventScroll:true});}
+  if(!tried(i,k).length)tip(TIP.amount);inp.focus({preventScroll:true});}
 /* A sentence with one word missing. */
 function blank(i,k,p,ready){var f=el("form","blank"),inp=el("input"),go=el("button","btn","Check");inp.setAttribute("aria-label","Missing word");inp.autocomplete="off";inp.autocapitalize="none";inp.spellcheck=false;
   f.appendChild(el("span",null,k.before+" "));f.appendChild(inp);f.appendChild(el("span",null,"."));f.appendChild(go);p.body.className="task long";p.body.appendChild(f);f.onsubmit=function(e){e.preventDefault();};if(!ready){inp.disabled=go.disabled=true;return;}
   f.onsubmit=function(e){e.preventDefault();var v=inp.value.toLowerCase().replace(/[^a-z ]/g,"").replace(/^(a|the) /,"").trim();if(!v||inp.disabled)return;quiet();V.tries[i]++;
     if(k.a.indexOf(v)>=0||k.near.indexOf(v)>=0){accepted(i,k);explain(p,true,k.right);act("right");speak(k.right,function(){later(350,function(){onward(i);});});}
     else{miss(i,k,v);explain(p,false,k.why);act("why");speak(k.why,function(){retry(i);});}};
-  tip(k.missed||tried(i,k).length?TIP.again:TIP.type);inp.focus({preventScroll:true});}
+  if(!tried(i,k).length)tip(TIP.type);inp.focus({preventScroll:true});}
 /* Some questions can be answered by clicking a place in the picture. */
 (function(){var tap=null;
   function live(){return V.atQ>=0&&CUR&&CUR.type==="choice"&&ACT.phase==="ask"&&MID<0;}
-  function zone(e){var r=vc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;return live()&&Object.keys(ZONES).filter(function(id){var b=ZONES[id];return x>b[0]&&x<b[0]+b[2]&&y>b[1]&&y<b[1]+b[3];})[0]||null;}
+  function zone(e){var r=vc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;return live()&&Object.keys(ZONES).filter(function(id){var b=ZONES[id];return !gone(id)&&x>b[0]&&x<b[0]+b[2]&&y>b[1]&&y<b[1]+b[3];})[0]||null;}
   vc.addEventListener("pointerdown",function(e){tap=zone(e);});
   vc.addEventListener("pointermove",function(e){OVER=zone(e);vc.style.cursor=OVER?"pointer":"";});
   vc.addEventListener("pointerleave",function(){OVER=null;});
@@ -302,7 +309,7 @@ function blank(i,k,p,ready){var f=el("form","blank"),inp=el("input"),go=el("butt
 (function(){var at=function(e){var r=vc.getBoundingClientRect();return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];},tap=null;
   function live(){return V.atQ>=0&&CUR&&CUR.home&&ACT.phase==="ask"&&MID<0;}
   function on(p){var n=-1;CUR.home.forEach(function(h,j){if(Math.abs(p[0]-h[0])<(CUR.wide||150)&&Math.abs(p[1]-h[1])<80)n=j;});return n;}
-  function zone(p){return Object.keys(ZONES).filter(function(id){var b=ZONES[id];return p[0]>b[0]&&p[0]<b[0]+b[2]&&p[1]>b[1]-20&&p[1]<b[1]+b[3]+20;})[0]||null;}
+  function zone(p){return Object.keys(ZONES).filter(function(id){var b=ZONES[id];return !gone(id)&&p[0]>b[0]&&p[0]<b[0]+b[2]&&p[1]>b[1]-20&&p[1]<b[1]+b[3]+20;})[0]||null;}
   /* the debit and the credit always go to different records, so placing one places the other */
   function placed(id,j){return j?Object.keys(ZONES).filter(function(z){return z!==id;})[0]:id;}
   vc.addEventListener("pointerdown",function(e){if(!live())return;var p=at(e),j=on(p);if(j<0){tap=CUR.type!=="pair"?zone(p):null;return;}tap=null;CARD={i:j,x:p[0],y:p[1],over:null,from:null,at:0};vc.setPointerCapture(e.pointerId);e.preventDefault();});
@@ -323,7 +330,7 @@ function panel(top,facts,ask,how,labels){var p=$("qpanel"),fs=el("ul","facts"),o
   if(p.hidden){p.hidden=false;$("st-watch").classList.add("ask");view();}return o;}
 function shut(){WRIT=-1;var p=$("qpanel");if(p.hidden)return;p.hidden=true;p.innerHTML="";$("st-watch").classList.remove("ask");}
 /* Everything Alice says about an answer is written out too. The picture shows it at the same time, so bring it back into view on a small screen. */
-function explain(p,ok,n){p.body.innerHTML="";p.how.hidden=true;reply(p,ok,n);}
+function explain(p,ok,n){p.body.innerHTML="";p.how.hidden=true;unhint();reply(p,ok,n);}
 function reply(p,ok,n){p.say.innerHTML="";p.say.appendChild(el("div","verdict "+(ok?"good":ok===null?"":"bad"),RECAP[n-1]));view(p.say);}
 /* Which question this is. An example that isn't in the list is the new one, asked after a mistake. */
 function whichOne(i,k){var n=QS[i].tasks.indexOf(k),all=QS[i].tasks.length,s=i===QS.length-1?"Last question":"Your turn";return n<0?"A new example":all>1?s+", part "+(n+1)+" of "+all:s;}
@@ -337,22 +344,25 @@ function openMid(n){V.atQ=MIDS[n].clip;MID=n;V.part=0;MST={phase:"",at:IDLE};wak
 /* Set out Theo's moment in writing. ready is false while Alice is still telling it. */
 function choice(ready,pick){var m=MIDS[MID],p=panel("Stop and think",m.facts,m.q,ready?"Click one of the buttons.":WAIT);
   p.bs=(m.btns||[["stop","No, stop him"],["go","Yes, let him"]]).map(function(c){var b=btn(c[1],"chipb "+c[0],function(){pick(p,c[0]);});var no=had("m"+MID,c[0]);b.disabled=!ready||no;if(no)b.classList.add("no");p.body.appendChild(b);return b;});return p;}
-function missMid(what){var t=WRONG["m"+MID]||(WRONG["m"+MID]=[]);t.push(what);slipped("m"+MID,t.length>1);}
-function askMid(again){var m=MIDS[MID];MST.phase="";
+function missMid(what,last){var t=WRONG["m"+MID]||(WRONG["m"+MID]=[]);t.push(what);slipped("m"+MID,last);}
+function askMid(){var m=MIDS[MID];MST.phase="";
   choice(true,function(p,c){quiet();
-    if(c!==m.ok){MST={phase:"why",at:IDLE};missMid(c);explain(p,false,m.why);recap(m.why,function(){askMid(true);});}
+    if(c!==m.ok){MST={phase:"why",at:IDLE};V.mid[MID]=true;missMid(c,true);explain(p,false,m.why);midEnd(m.why);}
     else if(m.reasons){MST.q=true;reasons(false);view();recap(m.ask,askWhy);}
-    else midDone(p);});tip(again?TIP.again:m.btns?TIP.choose:TIP.stop);ui();}
-function midDone(p){var m=MIDS[MID];V.mid[MID]=true;stash();MST={phase:"right",at:IDLE};explain(p,true,m.right);recap(m.right,function(){later(350,function(){comeBack("m"+MID,midOver);});});}
+    else midDone(p);});tip(m.btns?TIP.choose:TIP.stop);ui();}
+function midDone(p){var m=MIDS[MID];V.mid[MID]=true;stash();MST={phase:"right",at:IDLE};explain(p,true,m.right);midEnd(m.right);}
+/* Alice explains, and then the lesson carries on. There are only two buttons, so somebody who picked the wrong one isn't asked again. */
+function midEnd(n){recap(n,function(){later(350,function(){comeBack("m"+MID,midOver);});});}
 /* Carry on from there, or go back to the deck page if that was all they came for. */
 function midOver(){V.mid[MID]=true;if(REDO&&!REDO.ask&&REDO.keys.every(function(k){return V.mid[+k.slice(1)];})){doneRedo();return;}
   var x=midTime(MID)+0.05;closeQ();V.g=x;unload();play();stash();}
-/* Stopping Theo could be a lucky guess, so the student also picks the reason. */
+/* Stopping Theo could be a lucky guess, so the student also picks the reason. When only the right reason is left, Alice gives it. */
 function reasons(ready,pick){var m=MIDS[MID],p=panel("Stop and think",m.facts,m.askKey.replace(/\*/g,""),ready?"Click the right reason.":WAIT);p.body.className="task long why";
   p.bs=m.reasons.map(function(r){var b=btn(r[0],"chipb",function(){pick(p,b,r[1]);});var no=had("m"+MID,r[0]);b.disabled=!ready||no;if(no)b.classList.add("no");p.body.appendChild(b);return b;});return p;}
-function askWhy(){reasons(true,function(p,b,why){quiet();p.bs.forEach(function(x){x.disabled=true;});
+function askWhy(){var m=MIDS[MID];reasons(true,function(p,b,why){quiet();p.bs.forEach(function(x){x.disabled=true;});
     if(!why){b.classList.add("yes");p.say.innerHTML="";later(600,function(){midDone(p);});return;}
-    b.classList.add("no");missMid(b.textContent);reply(p,false,why);recap(why,function(){p.bs.forEach(function(x){x.disabled=x.classList.contains("no");});tip(TIP.again);});});
+    b.classList.add("no");var left=p.bs.filter(function(x){return !x.classList.contains("no");}),last=left.length<2;if(last)V.mid[MID]=true;missMid(b.textContent,last);reply(p,false,why);
+    recap(why,function(){if(!last){left.forEach(function(x){x.disabled=false;});return;}left[0].classList.add("yes");reply(p,null,m.why);midEnd(m.why);});});
   tip(TIP.why);ui();}
 /* ---------- a new example, in writing ----------
    When somebody comes back to a point from the deck page, a question can have a new example ready, so that nobody passes by repeating what Alice said.
@@ -365,11 +375,13 @@ function openNew(i){V.atQ=i;V.part=0;wake();written(newOnes(i),doneRedo);}
 function written(list,done){var key=list[0][0],x=NEWQ=list[0][1],n=0,p=panel("A new example",x.facts,x.ask,x.how,x.btns&&x.btns.map(function(b){return b[1];}));act("ask");view();
   function say(ok,s){p.say.innerHTML="";p.say.appendChild(el("div","verdict "+(ok?"good":ok===null?"":"bad"),s));view(p.say);}
   /* Long enough to read it, then carry on. */
-  function over(ok){act("right");p.body.innerHTML="";p.how.hidden=true;say(ok,x.good);later(2000+x.good.split(" ").length*330,function(){if(list.length>1)written(list.slice(1),done);else done();});}
+  function reading(t){return 2000+t.split(" ").length*330;}
+  function over(ok){act("right");p.body.innerHTML="";p.how.hidden=true;say(ok,x.good);later(reading(x.good),function(){if(list.length>1)written(list.slice(1),done);else done();});}
   function bad(s){n++;slipped(key,false);act("why");say(false,s);}
-  if(x.btns){x.btns.forEach(function(b){var c=btn(b[1],"chipb",function(){if(b[0]===x.a){over(true);return;}c.disabled=true;c.classList.add("no");bad(x.wrong);});p.body.appendChild(c);});return;}
+  if(x.btns){var bs=x.btns.map(function(b){var c=btn(b[1],"chipb",function(){if(b[0]===x.a){over(true);return;}c.disabled=true;c.classList.add("no");bad(x.wrong);
+    if(n>x.btns.length-2){bs.forEach(function(q){q.disabled=true;});later(reading(x.wrong),function(){over(null);});}});p.body.appendChild(c);return c;});return;}
   var f=el("form","blank amt"),lab=el("label",null,"£"),inp=el("input");inp.setAttribute("aria-label","Amount in pounds");inp.inputMode="decimal";inp.autocomplete="off";lab.appendChild(inp);f.appendChild(lab);f.appendChild(el("button","btn","Check"));p.body.appendChild(f);
-  f.onsubmit=function(e){e.preventDefault();var v=pounds(inp.value);if(!inp.value.trim())return;if(v===x.a)over(true);else if(v!==null&&n>1){slipped(key,false);over(null);}else if(v===null)say(null,"Type a number, such as 250. Use a full stop for pence, such as 12.50.");else bad(x.wrong);};}
+  f.onsubmit=function(e){e.preventDefault();var v=pounds(inp.value);if(!inp.value.trim())return;if(v===x.a)over(true);else if(v!==null&&n){slipped(key,false);over(null);}else if(v===null)say(null,"Type a number, such as 250. Use a full stop for pence, such as 12.50.");else bad(x.wrong);};}
 /* ---------- build chapter list + checkpoints ---------- */
 (function(){var h="";CHS.forEach(function(c,i){h+='<li><button data-i="'+i+'"><span class="n">'+c.n+'</span><span class="t">'+c.title+'</span><span class="s"></span></button></li>';});
   $("chapters").innerHTML=h;

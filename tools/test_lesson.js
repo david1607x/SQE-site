@@ -6,7 +6,7 @@
    They cannot check Safari on an iPad: try that by hand. */
 const { test } = require("node:test");
 const assert = require("node:assert");
-const { open, heard, saved, waitHeard, press, amount, word, decide, reason, written, inOrder, blockSound, LINES, PROGRESS, DECK, devices } = require("./play_lesson.js")("flk2-client-account");
+const { open, heard, saved, waitHeard, press, amount, word, decide, reason, written, surprise, inOrder, blockSound, LINES, PROGRESS, DECK, devices } = require("./play_lesson.js")("flk2-client-account");
 const choose = (page, account) => press(page, (account === "client" ? "Client" : "Business") + " account");
 
 test("the lesson", { concurrency: 4 }, async (t) => {
@@ -51,49 +51,26 @@ test("the lesson", { concurrency: 4 }, async (t) => {
   });
 
   for (const [n, plan] of [
-    { lead: 28, wrong: "go", ok: "stop", why: 30, ask: "recap-35", bad: [[0, 36], [2, 37]], good: 1, right: "recap-29", next: "c2-13" },
-    { lead: 12, wrong: "go", ok: "stop", why: 32, ask: "recap-38", bad: [[0, 39], [1, 40]], good: 2, right: "recap-31", next: "c3-11" },
-    { lead: 53, wrong: "stop", ok: "go", why: 34, right: "recap-33", next: "c4-9" },
-  ].entries()) add(`surprise question ${n + 1}: every wrong choice is explained, then asked again`, async () => {
-    const page = await open({ rate: 4, device: { ...devices["iPhone 13"], defaultBrowserType: undefined } });
-    await page.evaluate((k) => window.__vid.toMid(k), n);
-    await decide(page, plan.wrong);
-    await written(page, plan.why);
-    await decide(page, plan.ok);
-    for (const [b, why] of plan.bad || []) {
-      await reason(page, b);
-      await written(page, why);
-      assert.equal(await page.locator(".why .chipb.no:disabled").count() > 0, true);
-    }
-    if (plan.bad) {
-      const cut = await page.$$eval(".why .chipb", (bs) => bs.some((b) => b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight));
-      assert.equal(cut, false, "a reason does not fit on a phone");
-      await reason(page, plan.good);
-    }
-    await waitHeard(page, plan.next);
-    inOrder(await heard(page), [`recap-${plan.lead}`, `recap-${plan.why}`, ...(plan.bad ? [plan.ask, ...plan.bad.map((b) => `recap-${b[1]}`)] : []), plan.right, plan.next]);
-    const p = await saved(page);
-    assert.equal(p.mid[n], true);
-    assert.equal(p.misses["m" + n], true);
-    assert.deepEqual(page.errors, []);
-  });
+    { lead: 28, wrong: "go", ok: "stop", why: 30, ask: 35, bad: [[0, 36], [2, 37]], good: 1, right: 29, next: "c2-13" },
+    { lead: 12, wrong: "go", ok: "stop", why: 32, ask: 38, bad: [[0, 39], [1, 40]], good: 2, right: 31, next: "c3-11" },
+    { lead: 53, wrong: "stop", ok: "go", why: 34, right: 33, next: "c4-9" },
+  ].entries()) add(`surprise question ${n + 1}: every wrong choice is explained, and nobody is asked again with one button left`, () => surprise(n, plan, { ...devices["iPhone 13"], defaultBrowserType: undefined }));
 
   for (const [i, q] of [
-    { a: "client", b: "firm", why: 5, right: 1, say: 13, altWhy: 15, altRight: 14 },
-    { a: "client", b: "firm", why: 4, right: 3, say: 16, altWhy: 18, altRight: 17, next: "c3-1" },
-    { a: "firm", b: "client", why: 9, right: 8, say: 19, altWhy: 21, altRight: 20, next: "c4-1" },
-    { a: "firm", b: "client", why: 11, right: 10, say: 22, altWhy: 24, altRight: 23, next: "recap-25" },
-  ].entries()) add(`question ${i + 1}: a wrong answer is explained, then tested on a new example`, async () => {
+    { b: "firm", why: 5, work: 54, say: 13, altWhy: 15, altRight: 14, altWork: 55 },
+    { b: "firm", why: 4, work: 57, say: 16, altWhy: 18, altRight: 17, altWork: 58, next: "c3-1" },
+    { b: "client", why: 9, work: 59, say: 19, altWhy: 21, altRight: 20, altWork: 60, next: "c4-1" },
+    { b: "client", why: 11, work: 61, say: 22, altWhy: 24, altRight: 23, altWork: 62, next: "recap-25" },
+  ].entries()) add(`question ${i + 1}: a wrong answer is explained, then tested on a new example`, () => Promise.all([true, false].map(async (ok) => {
     const page = await open({ rate: 4 });
     await page.evaluate((k) => window.__vid.jump(k), i);
     await choose(page, q.b);
     await written(page, q.why);
-    await choose(page, q.a);
+    await written(page, q.work);
     await waitHeard(page, `recap-${q.say}`);
-    await choose(page, "firm");
-    await written(page, q.altWhy);
-    await choose(page, "client");
-    await waitHeard(page, `recap-${q.altRight}`);
+    await choose(page, ok ? "client" : "firm");
+    if (!ok) { await written(page, q.altWhy); await written(page, q.altWork); }
+    else await waitHeard(page, `recap-${q.altRight}`);
     if (i === 0) {
       await word(page, "money");
       await written(page, 7);
@@ -105,9 +82,11 @@ test("the lesson", { concurrency: 4 }, async (t) => {
       await word(page, "bill");
     }
     await waitHeard(page, q.next || "c2-1");
-    assert.equal((await saved(page)).misses["q" + (i + 1)], true);
+    const p = await saved(page);
+    assert.equal(p.misses["q" + (i + 1)], true);
+    assert.equal(p.hard["q" + (i + 1)], ok ? undefined : 2, "it only comes back if they never got it right");
     assert.deepEqual(page.errors, []);
-  });
+  })));
 
   add("every line of every clip has a finished picture behind it", async () => {
     const page = await open();
@@ -138,10 +117,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     assert.match(await page.evaluate(() => window.__vid.recaps[40]), /^Drag the money .* click one of the buttons/);
     await choose(page, "firm");
     await waitHeard(page, "recap-5");
-    await waitHeard(page, "recap-43");
-    await choose(page, "client");
-    await waitHeard(page, "recap-1");
-    await quietAfter("recap-43");
+    await quietAfter("recap-41");
     await waitHeard(page, "recap-42");
     await choose(page, "client");
     await waitHeard(page, "recap-14");
@@ -154,7 +130,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await waitHeard(page, "recap-46");
     await reason(page, 1);
     await waitHeard(page, "c2-13");
-    inOrder(await heard(page), ["recap-41", "recap-5", "recap-43", "recap-1", "recap-13", "recap-42", "recap-14", "recap-6", "recap-44", "recap-2", "c2-1", "recap-28", "recap-45", "recap-35", "recap-46", "recap-29", "c2-13"]);
+    inOrder(await heard(page), ["recap-41", "recap-5", "recap-54", "recap-13", "recap-42", "recap-14", "recap-6", "recap-44", "recap-2", "c2-1", "recap-28", "recap-45", "recap-35", "recap-46", "recap-29", "c2-13"]);
     assert.deepEqual(page.errors, []);
   });
 
@@ -404,22 +380,30 @@ test("the lesson", { concurrency: 4 }, async (t) => {
       assert.match(await page.innerText(".amt .hint"), /Type a number.*full stop for pence/, typo);
     }
     assert.deepEqual((await saved(page)).misses, {}, "that was a slip, not a wrong answer");
-    for (const [typed, why] of [["700", 49], ["£300.00", 50]]) {
-      await amount(page, typed);
-      await written(page, why);
-    }
+    await amount(page, "700");
+    await written(page, 49);
     await page.waitForSelector(".amt input:enabled", { timeout: 45000 });
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.evaluate(() => window.__vid.rate(4));
     await page.click("#p-play");
-    /* the third wrong amount is explained, then Alice works it through. The two from before the reload still count. */
+    /* the second wrong amount is explained, then Alice works it through. The one from before the reload still counts. */
     await amount(page, "1,000");
     await written(page, 51);
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
-    inOrder(await heard(page), ["recap-47", "recap-51", "recap-65", "recap-64", "recap-66", "c5-1", "c5-6"]);
+    inOrder(await heard(page), ["recap-47", "recap-51", "recap-64", "recap-66", "c5-1", "c5-6"]);
     assert.deepEqual((await saved(page)).misses, { amount: true });
     assert.ok((await saved(page, DECK)).extra10, "an extra card on the point they missed");
     assert.match(await page.innerText("#cd-more"), /few times client money can stay out/);
+    const other = await open({ rate: 4 });
+    await other.evaluate(() => window.__vid.jump(3));
+    await choose(other, "firm");
+    await waitHeard(other, "recap-25");
+    await choose(other, "client");
+    await amount(other, "£300.00");
+    await written(other, 50);
+    await amount(other, "400");
+    await waitHeard(other, "c5-1");
+    assert.deepEqual([(await saved(other)).misses, (await saved(other)).hard], [{ amount: true }, {}]);
     assert.deepEqual(page.errors, []);
   });
 

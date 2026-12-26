@@ -7,7 +7,7 @@
    They cannot check Safari on an iPad: try that by hand. */
 const { test } = require("node:test");
 const assert = require("node:assert");
-const { open, heard, saved, waitHeard, press, amount, decide, reason, written, inOrder, LINES, PROGRESS, DECK, devices } = require("./play_lesson.js")("flk2-money-coming-in");
+const { open, heard, saved, waitHeard, press, amount, decide, reason, written, surprise, inOrder, LINES, PROGRESS, DECK, devices } = require("./play_lesson.js")("flk2-money-coming-in");
 
 const MOVE = "Move it to the client account immediately", NOTE = "Leave it there, and write down whose it is";
 const NEXT = "Lock it away, and pay it in on Tuesday morning", FRIDAY = "Lock it away, and pay it in on Friday with everything else";
@@ -57,27 +57,26 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
   });
 
   for (const [i, q] of [
-    { a: MOVE, bad: [[NOTE, 2]], right: 1, say: 3, alt: "£200", altA: NEXT, altB: FRIDAY, altWhy: 5, altRight: 4, next: "c2-1" },
+    { a: MOVE, bad: [[NOTE, 2]], work: 56, say: 3, alt: "£200", altA: NEXT, altB: FRIDAY, altWhy: 5, altRight: 4, altWork: 57, next: "c2-1" },
     null,
-    { a: AID, bad: [[FEES, 15], [DEPOSIT, 16]], right: 14, work: 60, say: 17, alt: "£50,000", altA: "Yes", altB: "No", altWhy: 19, altRight: 18, next: "c4-1" },
-  ].entries()) if (q) add(`question ${i + 1}: every wrong answer is explained, then tested on a new example, on a phone`, async () => {
+    { a: AID, bad: [[FEES, 15], [DEPOSIT, 16]], work: 60, say: 17, alt: "£50,000", altA: "Yes", altB: "No", altWhy: 19, altRight: 18, altWork: 61, next: "c4-1" },
+  ].entries()) if (q) add(`question ${i + 1}: every wrong answer is explained, then tested on a new example, on a phone`, () => Promise.all([true, false].map(async (ok) => {
     const page = await open({ rate: 4, device: phone });
     await page.evaluate((k) => window.__vid.jump(k), i);
-    for (const [words, why] of q.bad) { await press(page, words); await written(page, why); }
-    /* once every wrong answer has been tried, Alice works it through instead of asking again */
-    if (q.work) await waitHeard(page, "recap-" + q.work); else await press(page, q.a);
+    for (const [words, why] of ok ? q.bad : [...q.bad].reverse()) { await press(page, words); await written(page, why); }
+    /* once every wrong answer has been tried, Alice gives the answer instead of asking again */
+    await written(page, q.work);
     await asked(page, q.alt);
-    await press(page, q.altB);
-    await written(page, q.altWhy);
-    await press(page, q.altA);
+    await press(page, ok ? q.altA : q.altB);
     await waitHeard(page, q.next);
-    inOrder(await heard(page), [...q.bad.map((b) => `recap-${b[1]}`), `recap-${q.work || q.right}`, `recap-${q.say}`, `recap-${q.altWhy}`, `recap-${q.altRight}`, q.next]);
-    assert.deepEqual((await saved(page)).misses, { ["q" + (i + 1)]: true });
+    inOrder(await heard(page), [`recap-${q.work}`, `recap-${q.say}`, ...(ok ? [`recap-${q.altRight}`] : [`recap-${q.altWhy}`, `recap-${q.altWork}`, "recap-66"]), q.next]);
+    const p = await saved(page);
+    assert.deepEqual([p.misses, p.hard], [{ ["q" + (i + 1)]: true }, ok ? {} : { ["q" + (i + 1)]: 2 }]);
     assert.deepEqual(page.errors, []);
-  });
+  })));
 
   add("question 2: each kind of wrong amount has its own explanation, then new figures", async () => {
-    await Promise.all([[["£350", 7], ["1,000", 8]], [["1350.00", 9], ["77", 10]]].map(async (wrongs) => {
+    await Promise.all([[["£350", 7], ["1,000", 8]], [["1350.00", 9], ["77", 10]], [["£350", 7]]].map(async (wrongs) => {
       const page = await open({ rate: 4, device: phone });
       await page.evaluate(() => window.__vid.jump(1));
       for (const typo of ["lots", "6,50", "6£50", "1,00,000", "12.345"]) {
@@ -89,14 +88,15 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
         await amount(page, typed);
         await written(page, why);
       }
-      await amount(page, "650");
-      await waitHeard(page, "recap-6");
+      const then = wrongs.length > 1 ? 58 : 6;
+      if (then === 6) await amount(page, "650");
+      await waitHeard(page, "recap-" + then);
       await asked(page, "£420");
       await amount(page, "420");
       await written(page, 13);
       await amount(page, "280");
       await waitHeard(page, "c3-1");
-      inOrder(await heard(page), [...wrongs.map((w) => "recap-" + w[1]), "recap-6", "recap-11", "recap-13", "recap-12", "c3-1"]);
+      inOrder(await heard(page), [...wrongs.map((w) => "recap-" + w[1]), "recap-" + then, "recap-11", "recap-13", "recap-12", "c3-1"]);
       assert.deepEqual((await saved(page)).misses, { q2: true });
       assert.deepEqual(page.errors, []);
     }));
@@ -117,13 +117,13 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
       };
       await press(page, ALL);
       await written(page, 21);
-      await press(page, SPLIT);
+      await written(page, 62);
       await asked(page, "in the business account?");
       for (const [typed, why] of plan.f2) await wrong(typed, why);
-      await amount(page, "500");
+      await written(page, 63);
       await asked(page, "in the client account?");
       for (const [typed, why] of plan.f3) await wrong(typed, why);
-      await amount(page, "1500");
+      if (plan.f3.length) await written(page, 64); else await amount(page, "1500");
       await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
       assert.deepEqual((await saved(page)).misses, n < 2 ? { q4: true, f2: true, f3: true } : { q4: true, f2: true });
       const deck = await saved(page, DECK);
@@ -137,21 +137,7 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
     { lead: 32, wrong: "go", ok: "stop", why: 37, ask: 33, bad: [[0, 35], [1, 36]], good: 2, right: 34, next: "c1-4" },
     { lead: 38, wrong: "stop", ok: "go", why: 43, ask: 39, bad: [[1, 41], [2, 42]], good: 0, right: 40, next: "c2-10" },
     { lead: 44, wrong: "go", ok: "stop", why: 49, ask: 45, bad: [[0, 47], [2, 48]], good: 1, right: 46, next: "c3-10" },
-  ].entries()) add(`surprise question ${n + 1}: every wrong choice is explained, then asked again`, async () => {
-    const page = await open({ rate: 4, device: phone });
-    await page.evaluate((k) => window.__vid.toMid(k), n);
-    await decide(page, plan.wrong);
-    await written(page, plan.why);
-    await decide(page, plan.ok);
-    for (const [b, why] of plan.bad) { await reason(page, b); await written(page, why); }
-    const cut = await page.$$eval(".why .chipb", (bs) => bs.some((b) => b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight));
-    assert.equal(cut, false, "a reason does not fit on a phone");
-    await reason(page, plan.good);
-    await waitHeard(page, plan.next);
-    inOrder(await heard(page), [`recap-${plan.lead}`, `recap-${plan.why}`, `recap-${plan.ask}`, ...plan.bad.map((b) => `recap-${b[1]}`), `recap-${plan.right}`, plan.next]);
-    assert.deepEqual((await saved(page)).misses, { ["m" + n]: true });
-    assert.deepEqual(page.errors, []);
-  });
+  ].entries()) add(`surprise question ${n + 1}: every wrong choice is explained, and nobody is asked again with one button left`, () => surprise(n, plan, phone));
 
   add("a payment can be chosen by clicking it in the picture, and nothing else in the picture is an answer", async () => {
     const page = await open({ rate: 4, device: { viewport: { width: 1280, height: 900 } } });
@@ -170,6 +156,10 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
     await tap(page, 240, 220);
     await waitHeard(page, "recap-15");
     await asked(page, "£15,000");
+    await page.waitForTimeout(400);
+    await tap(page, 240, 220);
+    await page.waitForTimeout(500);
+    assert.deepEqual([await page.locator(".chipb:enabled").count(), (await saved(page)).wrong["q3-0"].length], [2, 1], "the one they tried is greyed out in the picture too");
     await tap(page, 584, 220);
     await waitHeard(page, "recap-14");
     assert.deepEqual((await saved(page)).misses, { q3: true });

@@ -1,6 +1,14 @@
 # Design brief for Astra
 
-**You're in charge of how the site looks.** The owner decided this on 26 December 2026. They think everything around the cartoons looks like a website an AI made, and they want you to change that. The cartoons are fine.
+**This brief was for Astra, and its design is set aside.** The owner found it too tame, and asked Claude to do the look with them instead, on 26 December 2026. What they've said since:
+
+- It shouldn't look like a library's or the government's website, or like an AI made it. It also shouldn't look childlike. Few colours, and the cartoons bring the rest.
+- Say very little. No descriptions, no advice nobody asked for, and nothing that needs a lesson to make sense, such as a character's name.
+- Anything that can be tapped looks like it, and each lesson is on the home page once.
+- Flashcard buttons show when the card comes back.
+- Nobody's mouth moves unless we can hear them, and nothing covers a face.
+
+The rest of this page is the original brief. The parts about what must stay still hold.
 
 **The owner starts you with one line:** "Read `plan/design-brief.md` on `main`, and do the design."
 

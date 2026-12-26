@@ -57,12 +57,14 @@ Don't read a whole lesson page. Each one is 200 to 250 KB. Search for the part y
 - Before finishing, bring the board, your log and this file up to date, so the next chat starts with everything it needs. Then ask the owner whether to merge into `main`, because a new chat starts from there.
 - Collect their comments and do them in one go.
 - Change only what's needed. `tools/narrate.py` records only lines whose words have changed.
+- **How words are said:** `said()` in `tools/narrate.py` spells out amounts, dates, CR, DR and VAT for the voice. Add to it when a word comes out wrong, and check that word on its own with the speech checker.
+- **Recordings nobody hears any more:** the lines for "Have another go" and "Let's work through this one together" are still in lessons 1 to 5, because the recordings are numbered in order. Don't write them into new lessons.
 - **Voice credit:** the owner added more on 25 December 2026. There were 132,764 characters, none of them used, and the count resets on 25 January 2027. Lesson 3 used 14,557 of them, and lesson 5 about 15,700, which was more than its script said. So about 102,000 are left. Lessons 6 to 10 come to about 60,000 by their scripts, and might use a third more. So there's room for all of them, with some left for second takes. Still get the words right first. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
 - **The helper agents** are in `.claude/agents/`. The two checkers are the only ones to start without being asked, once each for a script. The market researcher runs when the owner asks for research, and writes in `plan/research/`. In the chat where an agent was first written, it may not be offered as a type, so give a general one the file to follow. Don't reread files you have already read.
 
 ## How the site fits together
 
-**Astra is in charge of the look.** Until its design is in `main`, use the shared files but don't change the ones listed in `plan/design-brief.md`. After that, match it.
+**Claude designs the look, with the owner.** `plan/design-brief.md` starts with what they've said about it.
 
 Everything is plain files in `prototype/`, with nothing to build. Open `prototype/index.html` in a browser and it works.
 

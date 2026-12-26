@@ -3,7 +3,8 @@
 
 Alice teaches. Theo, the trainee, has the second voice: the lines marked 1 in the
 CAPS table. Amounts are sent to the voice in words ("five thousand pounds"), because it read
-"£5,000" as dollars. So are dates ("the third of March"), and CR and DR are spelt out. tools/listen.py then checks what each recording really says.
+"£5,000" as dollars. So are dates ("the third of March"), and CR, DR and VAT are
+spelt out: sent as VAT, the letters came out rushed or as "vat". tools/listen.py then checks what each recording really says.
 
 The captions are read from the lesson page, so the wording lives in one place.
 A line is only sent again if its wording or voice has changed. A line that has
@@ -85,6 +86,7 @@ def said(text):
         if word.isdigit() and re.sub(r"\W", "", "".join(words[i + 1:i + 2])) in MONTHS:
             word = f"the {ordinal(int(word))} of"
         word = re.sub(r"\b([CD])R\b", r"\1 R", word)
+        word = re.sub(r"\bVAT\b", "V A T", word)
         out.append(re.sub(r"£([\d,]*\d)", lambda m: in_words(int(m[1].replace(",", ""))) + " pounds", word))
     return out
 

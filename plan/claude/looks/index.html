@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>New look</title>
+<meta name="claude:search" content="A home page design for an SQE revision site: a law firm drawn as a building, with a lesson in every room. Tap a room for a lesson page, or the ground floor for flashcards. Two earlier versions are kept for comparison. Each uses the site's own cartoon characters, with bright flat colour. Also called a design comparison or home page mock-ups.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Instrument+Sans:wght@400;500;600;700&family=Londrina+Solid:wght@400;900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700;800&family=Outfit:wght@400;600;700&display=swap">
+<!-- Sketches of the new look, for the owner to choose from. The first is the one they are shaping. Not part of the site. The characters and rooms are the lessons' own, from shared/draw.js.
+     The words, dates and progress are samples: this student has finished lessons 1 and 2. -->
+<style>
+:root{color-scheme:light;--ink:#17132b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;background:#17132b}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button,a.b{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #17132b;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+canvas{display:block}
+.pick{position:sticky;top:0;z-index:50;display:flex;background:#17132b;color:#fff;padding:8px max(4vw,12px);gap:6px;font:600 15px/1.2 "Instrument Sans",sans-serif}
+.pick button{min-height:44px;padding:6px 16px;border-radius:6px;color:#cfc9e6}
+.pick button[aria-pressed=true]{background:#fff;color:#17132b}
+.pick :focus-visible{outline-color:#fff;box-shadow:none}
+.pad{padding-inline:max(4vw,18px)}
+.draft{font-size:14px;padding-block:22px}
+
+/* ---------- 1. The series ---------- */
+.series{background:#ff5b3e}
+.series h1,.series h2,.series .mark{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;letter-spacing:-.01em}
+.series .top{display:flex;align-items:center;gap:22px;padding-top:20px;position:relative;z-index:3}
+.series .mark{font-size:24px;line-height:.95}
+.series .top .links{margin-left:auto;display:flex;gap:22px;font-weight:600}
+.series .top button{min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:min(74vh,640px)}
+.hero .say{align-self:center;padding-block:34px 60px;position:relative;z-index:2}
+.hero h1{font-size:clamp(38px,5.5vw,82px);line-height:.98;text-wrap:balance}
+.hero p{font-size:19px;margin-top:20px;max-width:27em;font-weight:500}
+.hero .cast{position:relative;align-self:end;height:100%;min-height:340px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.big{display:inline-flex;align-items:center;min-height:62px;padding:10px 26px;margin-top:26px;font-weight:700;font-size:19px;background:#17132b;color:#fff;border-radius:4px;transition:transform .16s}
+.big:hover{transform:translateY(-3px) rotate(-.6deg)}.big:active{transform:translateY(1px)}
+.alt{display:inline-block;margin:26px 0 0 20px;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.strip{position:relative;display:block;width:100%;min-height:112px;margin-top:0;background:var(--c);color:var(--t,#17132b)}
+.strip>.in{position:relative;z-index:2;display:flex;align-items:center;gap:26px;min-height:112px;padding-block:14px;padding-right:calc(max(4vw,18px) + var(--room,270px))}
+.strip h2{font-size:clamp(22px,2.7vw,38px);line-height:1.02}
+.strip .in>span{flex:1}
+.strip .hook{display:block;font-weight:500;font-size:17px;margin-top:3px}
+.strip .do{flex:none;font-weight:700;white-space:nowrap;border-bottom:3px solid;padding-bottom:2px}
+.strip .peek{position:absolute;right:max(3vw,10px);bottom:0;width:250px;height:172px;overflow:hidden;z-index:3;pointer-events:none}
+.strip .peek canvas{position:absolute;left:0;top:0;width:250px;height:250px;transform:translateY(var(--hide,46px));transition:transform .38s cubic-bezier(.2,1.5,.4,1)}
+.strip.later .peek canvas{--hide:92px}
+button.strip:hover .peek canvas,button.strip:focus-visible .peek canvas{transform:translateY(4px)}
+.wrongs{background:#fff;padding-block:52px 58px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 6vw}
+.wrongs h2{font-size:clamp(28px,3.6vw,50px);line-height:1}
+.wrongs li{display:flex;gap:18px;align-items:baseline;justify-content:space-between;font-size:20px;font-weight:600;padding:16px 0;border-bottom:3px solid #17132b}
+.wrongs li button{flex:none;font-weight:700;color:#c02a10;min-height:44px}
+.wrongs .deckpile{align-self:end;background:#ffd0e2;padding:26px;transform:rotate(-1.4deg);transition:transform .2s}
+.wrongs .deckpile:hover{transform:none}
+.wrongs .deckpile b{font:400 54px/1 "Bowlby One",sans-serif;display:block}
+
+/* ---------- 2. The building ---------- */
+.building{background:linear-gradient(#ffb99a,#ffe1c4 62%);font-family:"Hanken Grotesk",system-ui,sans-serif;position:relative;overflow:hidden}
+.building h1,.building h2,.building .plate,.building .sign{font-family:"Londrina Solid","Arial Narrow",sans-serif;font-weight:900}
+.street{display:grid;grid-template-columns:minmax(260px,.62fr) minmax(0,1fr);gap:0 5vw;align-items:end;position:relative;z-index:2;padding-top:26px}
+.street .say{align-self:start;padding-top:5vh;position:sticky;top:90px;padding-bottom:80px}
+.street h1{font-size:clamp(46px,6vw,88px);line-height:.92;color:#4a1024;text-wrap:balance}
+.street .say p{font-size:19px;margin-top:18px;font-weight:500;max-width:24em}
+.go2{display:block;margin-top:24px;background:#4a1024;color:#fff;font-weight:700;font-size:19px;min-height:60px;padding:12px 24px;border-radius:30px 30px 6px 30px}
+.go2+.go2{background:#fff;color:#4a1024;margin-top:12px}
+.go2:hover{background:#6d1c38}.go2+.go2:hover{background:#ffeef0}
+.roof{display:flex;align-items:flex-end;justify-content:center;height:112px;position:relative;margin:0 4%}
+.roof svg{position:absolute;inset:0;width:100%;height:100%}
+.sign{position:relative;display:flex;gap:.06em;font-size:clamp(46px,7vw,84px);line-height:.8;color:#fff;text-shadow:0 5px 0 #a82c37;padding-bottom:22px}
+.floors{background:#c2444a;border:16px solid #a93840;border-bottom:0;padding:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 14px;background-image:linear-gradient(#0000 11px,#a9384055 11px 13px,#0000 13px);background-size:100% 13px}
+.room{position:relative;grid-column:span 3;aspect-ratio:1.5;overflow:visible;border:7px solid #fff4e4;background:#241a3a;transition:transform .2s;display:block;width:100%}
+.room canvas{width:100%;height:100%}
+.room.now{grid-column:span 6;aspect-ratio:2.25}
+.room.dark::after{content:"";position:absolute;inset:0;background:#1d1a5acc;transition:opacity .3s}
+.room.dark:hover::after{opacity:.15}
+.room:hover{transform:scale(1.015);z-index:4}
+.plate{position:absolute;left:12px;bottom:-19px;background:#1f3f8f;color:#fff;font-size:21px;line-height:1;padding:8px 13px 7px;border:3px solid #fff;border-radius:5px;box-shadow:0 0 0 2px #1f3f8f;z-index:3;text-align:left}
+.room .state{position:absolute;z-index:2;right:12px;top:12px;background:#fff;color:#17132b;font-weight:700;font-size:14px;padding:3px 10px;border-radius:3px}
+.room.now .plate{background:#d92b4b;box-shadow:0 0 0 2px #d92b4b;font-size:28px}
+.shopfront{background:#4a1024;margin:0 -1.5%;padding:18px;display:grid;grid-template-columns:1fr 1.45fr;gap:16px;border-top:18px solid #f6dcc0;position:relative}
+.shopfront button{background:#fff4e4;padding:18px 18px 16px;min-height:112px;transition:background .2s}
+.shopfront button:hover{background:#ffd3dd}
+.shopfront h2{font-size:30px;line-height:1}
+.pave{background:#4e4660;color:#fff;position:relative;z-index:3;border-top:16px solid #bfb2c4}
+.pave .in{padding-block:34px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 5vw}
+.pave h2{font-size:30px;line-height:1}
+.pave p{margin-top:8px;color:#ece6f4}
+.walkers{position:absolute;z-index:3;left:0;bottom:0;width:36%;height:300px;pointer-events:none}
+.far{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;z-index:0}
+
+/* ---------- 1 and 2 together ---------- */
+.both{--sky:#8cc0ff;--brick:#ff5b3e;--dark:#d63f26;--trim:#fff3e2;background:var(--sky)}
+.both h1,.both h2,.both .plate,.both .sign{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;letter-spacing:-.01em}
+.view{display:grid;grid-template-columns:minmax(290px,.66fr) minmax(0,1fr);gap:0 4vw;height:calc(100svh - 60px);min-height:940px;max-height:1060px;position:relative;overflow:hidden}
+.view .words{padding-top:clamp(24px,7vh,84px);position:relative;z-index:3}
+.view h1{font-size:clamp(40px,5.1vw,76px);line-height:.98;text-wrap:balance}
+.view .words p{font-size:19px;font-weight:500;margin-top:16px;max-width:22em}
+.act{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:10px 26px;background:var(--ink);color:#fff;font-weight:700;font-size:19px;border-radius:6px;box-shadow:0 6px 0 #0006;transition:transform .12s,box-shadow .12s}
+.act:hover{transform:translateY(-2px);box-shadow:0 8px 0 #0006}.act:active{transform:translateY(6px);box-shadow:none}
+.act.w{background:#fff;color:var(--ink)}
+.act svg{width:16px;height:18px;flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:16px 14px;margin-top:26px}
+.how{position:absolute;right:max(4vw,18px);top:10px;z-index:6;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.walk{position:absolute;left:0;bottom:0;width:40%;height:min(33vh,290px);z-index:2;pointer-events:none}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.firm{display:flex;flex-direction:column;position:relative;z-index:3;padding-top:12px;min-height:0}
+.firm .sign{display:flex;justify-content:center;gap:.1em;font-size:clamp(34px,4.6vw,60px);line-height:.86;color:#fff;-webkit-text-stroke:0;text-shadow:0 4px 0 var(--dark)}
+.firm .ledge{height:16px;background:var(--trim);margin:0 -14px;flex:none}
+.flat{flex:1;min-height:0;background:var(--brick);padding:14px 16px 22px;display:grid;gap:26px 16px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.7fr 1fr;box-shadow:inset 12px 0 0 #0000001a}
+.win{position:relative;display:block;width:100%;height:100%;min-height:0;border:6px solid var(--trim);background:var(--c);transition:transform .18s}
+.win canvas{position:absolute;inset:0;width:100%;height:100%}
+.win.next{grid-column:span 2}
+.win:hover{transform:translateY(-4px)}
+.both .plate{left:-14px;bottom:-22px;background:var(--ink);color:#fff;border:0;box-shadow:none;border-radius:4px;font-size:clamp(14px,1.45vw,20px);padding:10px 14px;z-index:4;max-width:calc(100% + 20px)}
+.win.next .plate{font-size:clamp(18px,2.1vw,29px);padding:12px 18px}
+.go{position:absolute;right:10px;top:10px;z-index:4;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 #0004}
+.win.next .go{width:66px;height:66px}
+.go svg{width:36%;height:42%;margin-left:3px}
+.tag{position:absolute;left:10px;top:10px;z-index:4;background:#fff;font-weight:700;font-size:14px;line-height:1.2;padding:6px 10px;border-radius:4px}
+.street0{flex:none;background:var(--ink);margin:0 -14px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:14px solid var(--trim)}
+.door{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;background:var(--trim);padding:12px 14px;font-weight:700;font-size:18px;line-height:1.15;border-radius:4px 4px 0 0;transition:background .15s}
+.door:hover{background:#fff}
+.door span{flex:none;background:var(--brick);color:var(--ink);min-height:44px;display:inline-flex;align-items:center;padding:6px 16px;border-radius:6px;box-shadow:0 4px 0 var(--dark)}
+.kerb{background:#4a4468;color:#fff;position:relative;z-index:3}
+.back{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+/* a card */
+.cardpage{background:#ffb3cf;min-height:calc(100svh - 60px);padding-block:18px 60px}
+.q{position:relative;background:#fff;border:6px solid var(--ink);padding:clamp(22px,4vw,44px);width:min(780px,100%);min-height:380px;margin:170px auto 0;display:flex;flex-direction:column}
+.q.flip{animation:flip .34s}
+@keyframes flip{0%{transform:none}40%{transform:translateY(-14px) rotate(-2.2deg)}100%{transform:none}}
+.q .from{font-weight:600;color:#5b5674;font-size:15px}
+.q h3{margin:10px 0 0;font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.015em;text-wrap:pretty}
+.q .ans{margin-top:20px;padding-top:18px;border-top:6px solid #ffb3cf;font-size:20px;font-weight:600}
+.q .row{margin-top:auto;padding-top:26px;display:flex;flex-wrap:wrap;gap:12px}.q .row .act{flex:1 1 120px}
+.g .act{background:#ffd3e2;color:var(--ink);box-shadow:0 6px 0 #e58fb1}.g .act:nth-child(3){background:#8fd98c;box-shadow:0 6px 0 #559c52}
+.over{position:absolute;left:50%;bottom:100%;width:330px;height:170px;margin-left:-165px}
+/* a lesson */
+.lessonpage{background:var(--brick);min-height:calc(100svh - 60px);padding-block:14px 40px}
+.lessonpage h2{font-size:clamp(26px,3.4vw,46px);line-height:1;margin:6px 0 18px}
+.stagebox{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);border:6px solid var(--ink);background:#fff}
+.stagebox .pic{position:relative;min-height:440px}.stagebox canvas{position:absolute;inset:0;width:100%;height:100%}
+.ask{padding:22px 24px;display:flex;flex-direction:column}
+.ask h3{margin:12px 0 16px;font-size:25px;line-height:1.2;letter-spacing:-.01em}.ask li{padding:3px 0 3px 18px;position:relative}.ask li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;background:var(--brick)}
+.ask .act{width:100%;margin-top:12px}
+.say2{margin-top:18px;font-weight:600;background:#d9f3d6;padding:14px}.say2.no{background:#ffe0d9}
+
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;min-height:0}.hero .say{padding-block:24px 0}.hero .cast{height:330px;min-height:0;margin-inline:-6px}
+ .strip>.in{padding-right:148px;flex-wrap:wrap;gap:6px 18px}.strip .in>span{flex:1 1 100%}
+ .strip .peek{width:150px;height:150px;right:0}.strip .peek canvas{width:170px;height:170px}
+ .strip.later .peek canvas{--hide:66px}
+ .wrongs{grid-template-columns:1fr}
+ .street{grid-template-columns:1fr;padding-inline:0;row-gap:8px}.street .say{position:static;padding:10px 18px 10px}
+ .walkers,.walk{display:none}.floors{border-width:9px;padding:9px}.room.now{aspect-ratio:1.5}.pave .in,.zz{}
+}
+@media(max-width:820px){
+ .view{grid-template-columns:1fr;height:auto;max-height:none;overflow:visible;padding-inline:0}.view .words{padding:44px 18px 26px}.how{top:4px}
+ .firm{margin-inline:14px}.flat{grid-template-rows:none;gap:32px 16px}.win{height:clamp(170px,28vw,240px)}.win.next{height:clamp(240px,50vw,410px)}.sky{display:none}
+ .stagebox{grid-template-columns:1fr}.stagebox .pic{min-height:0;aspect-ratio:16/10}
+}
+@media(max-width:560px){
+ .flat{grid-template-columns:1fr}.win{height:196px}.win.next{grid-column:auto;height:240px}.win .plate,.win.next .plate{font-size:20px}.street0{grid-template-columns:1fr}.acts .act{flex:1 1 100%}
+ .pick{justify-content:space-between;padding-inline:8px}.pick button{padding:6px 9px;font-size:14px}
+ .series .top .links{gap:14px;font-size:15px}
+ .alt{margin:12px 0 0;display:block}
+ .room{grid-column:span 6}.room{aspect-ratio:1.65}.shopfront{padding:12px;gap:10px;grid-template-columns:1fr 1fr}.shopfront h2{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="pick" aria-label="Choose a look">
+  <button data-look="both" aria-pressed="true">1 and 2 together</button>
+  <button data-look="series" aria-pressed="false">1</button>
+  <button data-look="building" aria-pressed="false">2</button>
+</nav>
+
+<main id="look-both" class="both">
+  <section id="v-home">
+    <div class="view pad">
+      <canvas class="sky" data-draw="clouds" aria-hidden="true"></canvas>
+      <canvas class="walk" data-draw="walk" aria-hidden="true"></canvas>
+      <button class="how">How this works</button>
+      <div class="words">
+        <h1>Money Going Out</h1>
+        <p>When a law firm can pay out a client's money, and when it can't.</p>
+        <div class="acts"><button class="act" data-to="lesson"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8L1 17z" fill="currentColor"/></svg>Watch the lesson</button><button class="act w" data-to="cards">Today's cards</button></div>
+      </div>
+      <div class="firm">
+        <div class="sign" aria-hidden="true"><span>S</span><span>Q</span><span>E</span></div><div class="ledge"></div>
+        <div class="flat" id="flat"></div>
+        <div class="street0"><button class="door" data-to="cards">Today's cards<span>Start</span></button><button class="door" data-to="cards">All my cards<span>Open</span></button></div>
+      </div>
+    </div>
+    <div class="kerb pad draft">Draft. Not yet checked by a qualified solicitor.</div>
+  </section>
+  <section id="v-cards" class="cardpage pad" hidden>
+    <button class="back" data-to="home">Back to the building</button>
+    <div class="q" id="q"><canvas class="over" data-draw="over" aria-hidden="true"></canvas><p class="from" id="q-from"></p><h3 id="q-front"></h3><div class="ans" id="q-ans" hidden></div>
+      <div class="row" id="q-show"><button class="act">Show the answer</button></div><div class="row g" id="q-grade" hidden><button class="act">Again</button><button class="act">Hard</button><button class="act">Good</button><button class="act">Easy</button></div></div>
+  </section>
+  <section id="v-lesson" class="lessonpage pad" hidden>
+    <button class="back" data-to="home">Back to the building</button>
+    <h2>Money Going Out</h2>
+    <div class="stagebox"><div class="pic"><canvas data-draw="film" role="img" aria-label="Theo holding parcels, asking Omar for £60"></canvas></div>
+      <div class="ask"><ul><li>Omar sent the firm £60 towards his own legal fees.</li><li>Theo wants to use it to post the firm's parcels.</li></ul><h3>Should you stop him?</h3><button class="act" id="a-stop">Yes, stop him</button><button class="act w" id="a-go">No, let him</button><div class="say2" id="a-say" role="status" hidden></div></div></div>
+  </section>
+</main>
+
+<main id="look-series" class="series" hidden>
+  <div class="pad top"><div class="mark">SQE<br>revision</div><div class="links"><button>My cards</button><button>How this works</button></div></div>
+  <div class="hero pad">
+    <div class="say">
+      <h1>Can Omar's £60 pay for Theo's parcels?</h1>
+      <p>Theo thinks so. Omar hasn't been asked. That's Money Going Out, about 10 minutes.</p>
+      <button class="big">Do 10 minutes of cards first</button><button class="alt">Go straight to the lesson</button>
+    </div>
+    <div class="cast"><canvas data-draw="parcels" role="img" aria-label="Theo holding a pile of parcels, with Omar looking at him"></canvas></div>
+  </div>
+  <div id="strips"></div>
+  <div class="wrongs pad">
+    <div><h2>Theo got these past you</h2>
+      <ul style="margin-top:20px"><li><span>Moving £3,800 when the bill was for £500</span><button>Catch him</button></li><li><span>Leaving Ruth's cheque in a drawer</span><button>Catch him</button></li></ul></div>
+    <button class="deckpile"><b>41</b>cards from the lessons you've finished. Find one, change one or throw one out.</button>
+  </div>
+  <div class="pad draft" style="background:#fff">Draft. Not yet checked by a qualified solicitor.</div>
+</main>
+
+<main id="look-building" class="building" hidden>
+  <svg class="far" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#ffa98d" d="M0 330h90v-70h120v110h70v-170h150v210h90v-90h110v130h140v-240h120v170h90v-90h130v120h90v290H0z"/><path fill="#f79080" d="M0 470h130v-60h90v90h160v-120h70v170h200v-90h130v60h140v-130h110v90h170v220H0z"/></svg>
+  <div class="street pad"><canvas class="walkers" data-draw="walkers" aria-hidden="true"></canvas>
+    <div class="say">
+      <h1>Omar's waiting on the second floor</h1>
+      <p>Theo's up there too, and he wants to spend Omar's £60 on parcels.</p>
+      <button class="go2">Front desk first: 10 minutes of cards</button><button class="go2">Go straight up to Omar</button>
+    </div>
+    <div>
+      <div class="roof"><svg viewBox="0 0 600 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 112V84h600v28z" fill="#f6dcc0"/><path d="M60 84V40h46v44zM498 84V22h34v62z" fill="#a93840"/><path d="M54 40h58v10H54zM492 22h46v10h-46z" fill="#f6dcc0"/></svg><div class="sign" aria-hidden="true"><span>S</span><span>Q</span><span>E</span></div></div>
+      <div class="floors" id="rooms"></div>
+      <div class="shopfront"><button><h2>Front desk</h2>Today's cards, about 10 minutes</button><button><h2>Filing room</h2>All 41 of your cards, and two moments worth another look</button></div>
+    </div>
+  </div>
+  <div class="pave"><div class="pad in"><div><h2>Next door: Property</h2><p>The builders are still in. It opens when this building's finished.</p></div><div><h2>Your time</h2><p>10 minutes of cards a day, with Sundays off.</p></div><div><h2>New here?</h2><p>A three-minute tour shows how the lessons and cards work.</p></div></div>
+  <div class="pad draft">Draft. Not yet checked by a qualified solicitor.</div></div>
+</main>
+
+<script src="../../../prototype/shared/draw.js"></script>
+<script>
+"use strict";
+{
+/* ---------- drawing ----------
+   Each canvas names a drawing. A drawing is [the part of the scene to show, how to fit it, what to draw]. The scene is the lessons' own 1280 by 612. */
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const parcel=(x,y,w,h,c)=>{blob(x,y,w,h,4,c);box(x+w/2-7,y,14,h,"rgba(255,255,255,.5)");box(x,y+h-9,w,9,"rgba(60,30,10,.18)");};
+const boxes=(x,y,s)=>{X.save();X.translate(x,y);X.scale(s,s);parcel(-62,-44,124,62,"#c98a52");parcel(-46,-92,88,50,"#e0a86d");parcel(-26,-128,58,38,"#b77743");X.restore();};
+/* A room in one flat colour: a wall, a floor, a window and a shelf, all in shades of it. */
+const room=(c,dk,lt)=>{box(0,0,W,LOW,c);box(0,500,W,112,dk);box(0,492,W,10,lt);blob(70,70,230,210,6,lt);box(180,70,10,210,c);box(70,170,230,10,c);
+ blob(980,60,240,330,6,dk);[0,1,2].forEach(i=>{box(994,74+i*106,212,92,c);for(let k=0;k<7;k++)blob(1002+k*28,84+i*106+rnd(k+i*9)*22,20,82-rnd(k+i*9)*22,2,k%3?lt:dk);});};
+const theoPose=t=>{const h=person(410,{who:"theo",dir:1,s:2.35,y:700,t,seed:1,armF:1.05,armB:.35});boxes(548,560,1.35);return h;},omarPose=t=>{const h=person(860,{who:"omar",dir:-1,s:2.35,y:700,t,seed:3,face:"flat",armF:1.5,armB:-.2});X.save();X.translate(h.f.x-14,h.f.y-22);X.rotate(-.12);cash(0,0,.72,"£60");X.restore();};
+const bust=(who,o)=>[[-66,-226,132,132],"meet",t=>person(0,Object.assign({who,y:0,t,seed:who.length,dir:1},o))];
+const D={
+ parcels:[[60,0,600,580],"foot",t=>{person(520,{who:"omar",dir:-1,s:2.5,y:640,t,seed:3,face:"think",armF:.2,armB:.5});
+   person(235,{who:"theo",dir:1,s:2.6,y:650,t,seed:1,armF:1.15,armB:-.9});boxes(318,430,1.55);
+   X.save();X.translate(418,66);X.rotate(.09);cash(0,0,.95,"£60");X.restore();}],
+ f1:[[200,40,860,520],"fill",t=>{room("#5f93ff","#3f6fd8","#a9c6ff");person(480,{who:"nadia",dir:1,s:2,y:650,t,seed:2,armF:1.3});person(850,{who:"leo",dir:-1,s:2,y:650,t,seed:1,armF:.3});cash(660,400,.95,"£5,000");}],
+ f2:[[200,40,860,520],"fill",t=>{room("#ff9dc2","#de6f9b","#ffd0e2");person(480,{who:"ruth",dir:1,s:2,y:650,t,seed:5,armF:1.3});person(860,{who:"theo",dir:-1,s:2,y:650,t,seed:1,armF:.4});X.save();X.translate(672,404);X.rotate(-.06);blob(-92,-46,184,92,4,"#f3fbef");txt("Cheque",-20,-16,24,700,INKY);txt("£900",40,18,26,700,INKY);X.restore();}],
+ f3:[[60,30,1160,560],"fill",t=>{room("#ffe0b8","#e5b583","#fff4e2");omarPose(t);theoPose(t);}],
+ film:[[60,0,1160,612],"fill",t=>{room("#ffe0b8","#e5b583","#fff4e2");omarPose(t);theoPose(t);}],
+ f4:[[200,40,860,520],"fill",t=>{room("#86d483","#55a953","#c5efc3");person(430,{who:"ben",dir:1,s:2,y:650,t,seed:4,armF:1.2});paper(790,330,360,330,null);txt("Ben",790,196,34,700,INKY);box(618,222,344,4,INKY);box(850,222,4,260,"#c9c4b8");[["Out","In"],["","£800"],["£200",""]].forEach((q,i)=>{fit(q[0],765,254+i*62,28,i?600:700,INKY,"center",140);fit(q[1],912,254+i*62,28,i?600:700,INKY,"center",140);});}],
+ f5:[[200,40,860,520],"fill",t=>{room("#b796ff","#8763d6","#dccbff");person(470,{who:"leo",dir:1,s:2,y:650,t,seed:1,armF:1.3});person(880,{who:"grace",dir:-1,s:2,y:650,t,seed:4,armF:.2,face:"think"});bill(676,390,.98,"Bill","£240");}],
+ clouds:[[0,0,1280,612],"fill",t=>{const d=still?0:t*5;X.fillStyle="#fff";[[430,372,1.05],[700,120,1],[1180,250,1.1]].forEach(c=>{const x=(c[0]+d)%1500-110;[[0,0,26],[30,-14,34],[66,-4,28]].forEach(q=>dot(x+q[0]*c[2],c[1]+q[1]*c[2],q[2]*c[2]));blob(x-26*c[2],c[1]-6*c[2],120*c[2],32*c[2],16*c[2],"#fff");});}],
+ walk:[[0,0,460,300],"foot",t=>{const k=(t*24)%900;box(-900,292,2400,20,"#4a4468");tree(316,294,1.3);person(k-120,{who:"ruth",dir:1,s:.95,y:292,walk:still?null:t*5,t,seed:2});person(640-(t*17)%860,{who:"helen",dir:-1,s:.95,y:292,walk:still?null:t*4.2,t,seed:5});}],
+ over:[[-116,-238,232,130],"foot",t=>person(0,{who:"theo",y:0,t,seed:1,armF:.1,armB:-.1})],
+ walkers:[[0,0,460,300],"foot",t=>{const k=(t*26)%900;box(60,86,9,214,"#4a1024");blob(38,60,53,34,14,"#4a1024");X.fillStyle="#fff1c9";X.beginPath();X.arc(64.5,92,18,0,PI);X.fill();tree(400,302,1.5);
+   person(k-120,{who:"ben",dir:1,s:.92,y:297,walk:still?null:t*5,t,seed:2});person(620-(t*19)%840,{who:"helen",dir:-1,s:.92,y:299,walk:still?null:t*4.3,t,seed:5});}],
+ r1:[[330,60,700,467],"fill",t=>{place("office",paintOffice);leoDesk(t,{f:.7});visitor(t,"nadia",1.3,{x:420,face:"smile"});cash(540,380,.8,"£5,000");}],
+ r2:[[230,60,820,547],"fill",t=>{place("room",paintRoom);person(420,{who:"ruth",dir:1,s:1.6,y:604,t,seed:2,armF:1.2});person(860,{who:"theo",dir:-1,s:1.6,y:604,t,seed:1,armF:.7,face:"o"});X.save();X.translate(600,420);X.rotate(-.05);blob(-75,-36,150,72,4,"#e9f3e4");txt("Cheque",-10,-12,20,700,INKY);txt("£900",30,16,22,700,INKY);X.restore();}],
+ r3:[[60,70,1180,524],"fill",t=>{place("office2",()=>{paintOffice();});person(760,{who:"omar",dir:-1,s:1.75,y:604,t,seed:3,face:"think",armF:.3});person(400,{who:"theo",dir:1,s:1.75,y:604,t,seed:1,armF:1.2,armB:-.8});boxes(470,450,1.05);X.save();X.translate(640,300);cash(0,0,.72,"£60");X.restore();}],
+ r4:[[110,20,860,573],"fill",t=>{place("wall",paintWall);person(300,{who:"nadia",dir:1,s:1.6,y:604,t,seed:2,armF:1.6});}],
+ r5:[[330,60,700,467],"fill",t=>{place("meeting",paintMeeting);person(470,{who:"leo",dir:1,s:1.6,y:604,t,seed:1,armF:1.2});person(860,{who:"grace",dir:-1,s:1.6,y:604,t,seed:4,armF:.4});bill(645,420,.8,"Bill","£240");}],
+};
+["nadia","ruth","omar","theo","grace"].forEach(w=>{D["b-"+w]=bust(w,{});D["w-"+w]=[[-110,-232,220,220],"meet",t=>person(0,{who:w,y:0,t,seed:w.length,dir:-1,armF:2.5+Math.sin(t*5)*.22,armB:-.3})];});
+const live=new Set();
+const paint=(cv,t)=>{const d=D[cv.dataset.draw],w=cv.clientWidth,h=cv.clientHeight;if(!d||!w)return;const r=Math.min(devicePixelRatio||1,2),v=d[0];
+ if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);}
+ X=cv.getContext("2d");X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,cv.width,cv.height);
+ const k=(d[1]==="fill"?Math.max:Math.min)(w/v[2],h/v[3]),x=(w-v[2]*k)/2,y=d[1]==="foot"?h-v[3]*k:(h-v[3]*k)/2;
+ X.setTransform(k*r,0,0,k*r,(x-v[0]*k)*r,(y-v[1]*k)*r);BIG=1;FOCUS=null;d[2](t);};
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){live.add(e.target);paint(e.target,1);}else live.delete(e.target);}),{rootMargin:"500px"});
+
+/* ---------- what's on the pages ---------- */
+const L=[["The Client Account","nadia","Nadia sends £5,000. Whose money is it now?","#7fb2ff","done"],["Money Coming In","ruth","Theo puts Ruth's cheque in a drawer.","#ffb3cf","done"],
+ ["Money Going Out","omar","","#ff5b3e","now"],["The Ledger","theo","Why write every pound down twice?","#8fd98c","later"],["Bills and VAT","grace","Grace hasn't paid. What do you write down?","#c3a7ff","later"]];
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e;},pic=(n,c)=>{const e=el("canvas",c);e.dataset.draw=n;e.setAttribute("aria-hidden","true");return e;},$=i=>document.getElementById(i);
+[3,4,0,1].forEach(i=>{const l=L[i],b=el("button","strip "+l[4]),n=el("div","in pad"),s=el("span"),p=el("div","peek");b.style.setProperty("--c",l[3]);
+ s.append(el("h2",null,l[0]),el("span","hook",l[2]));n.append(s,el("b","do",l[4]==="done"?"Watch again":i===3?"After Omar's":"Then this"));p.append(pic("w-"+l[1]));b.append(p,n);$("strips").append(b);});
+[4,3,2,0,1].forEach(i=>{const l=L[i],b=el("button","room "+(l[4]==="later"?"dark":l[4]));b.append(pic("r"+(i+1)),el("span","plate",l[0]),el("span","state",l[4]==="done"?"Finished":l[4]==="now"?"Lights on: about 10 minutes":"Not open yet"));$("rooms").append(b);});
+const PLAY='<svg viewBox="0 0 16 18"><path d="M1 1l14 8L1 17z" fill="#17132b"/></svg>',TAG=["Watched","2 questions to try again"];
+[3,4,2,0,1].forEach(i=>{const l=L[i],b=el("button","win "+(l[4]==="now"?"next":l[4]==="later"?"off":"on")),g=el("span","go");g.innerHTML=PLAY;b.dataset.to="lesson";b.append(pic("f"+(i+1)),el("span","plate",l[0]),g);if(TAG[i])b.append(el("span","tag",TAG[i]));$("flat").append(b);});
+const go=v=>{["home","cards","lesson"].forEach(x=>{$("v-"+x).hidden=x!==v;});scrollTo(0,0);all(1);};
+$("look-both").onclick=e=>{const b=e.target.closest("[data-to]");if(b)go(b.dataset.to);};
+[["a-stop","","That's right. Omar sent it towards his own legal fees. The parcels are the firm's, so the firm pays for them with its own money."],["a-go"," no","It's only £60, but it's Omar's £60. He sent it towards his fees, and nobody has asked him about parcels. So Theo needs stopping."]].forEach(a=>{$(a[0]).onclick=()=>{$("a-say").textContent=a[2];$("a-say").className="say2"+a[1];$("a-say").hidden=false;$("a-stop").disabled=$("a-go").disabled=true;$("a-go").style.opacity=.4;$("a-go").style.textDecoration="line-through";};});
+const Q=[["Giving back what's left","A client's case is finished, and £250 of their money is left in the client account. What does the law firm have to do?","Return it promptly. There's no longer a proper reason to hold it."],
+ ["Looking after other people's money","Can a law firm borrow client money to pay its rent, if it puts it back tomorrow?","No, not even for a day. The firm pays its own costs with its own money."],
+ ["The bill is the switch","A client pays money towards a law firm's fees. What do you check, to know whether it's client money?","Which came first, the money or the bill. Money first means client money. Bill first means the firm's own money."]];
+let n=0;const ask=()=>{const q=Q[n%3];$("q-from").textContent=q[0];$("q-front").textContent=q[1];$("q-ans").textContent=q[2];$("q-ans").hidden=$("q-grade").hidden=true;$("q-show").hidden=false;};
+$("q-show").onclick=()=>{$("q-ans").hidden=$("q-grade").hidden=false;$("q-show").hidden=true;};
+$("q-grade").onclick=e=>{if(e.target.tagName!=="BUTTON")return;n++;ask();const q=$("q");q.classList.remove("flip");void q.offsetWidth;q.classList.add("flip");};
+ask();
+
+const all=t=>live.forEach(c=>paint(c,t));
+/* ---------- which look ---------- */
+const looks=["both","series","building"],show=k=>{if(!looks.includes(k))k="both";looks.forEach(l=>{$("look-"+l).hidden=l!==k;});document.querySelectorAll(".pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===k));scrollTo(0,0);};
+document.querySelectorAll(".pick button").forEach(b=>{b.onclick=()=>{location.hash=b.dataset.look;show(b.dataset.look);};});addEventListener("hashchange",()=>show(location.hash.slice(1)));
+document.querySelectorAll("canvas").forEach(c=>seen.observe(c));show(location.hash.slice(1));
+if(document.fonts&&document.fonts.load)document.fonts.load("700 20px Outfit").then(()=>all(1),()=>{});
+let last=0;const run=now=>{if(now-last>40){last=now;all(now/1000);}requestAnimationFrame(run);};
+if(still)addEventListener("resize",()=>all(1));else requestAnimationFrame(run);
+}
+</script>
+</body>
+</html>

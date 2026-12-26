@@ -175,9 +175,9 @@ function leftPic(kind){return function(st,p){place("desktop",paintDesktop);var r
     if(f>0){X.save();X.globalAlpha*=f;ring(900,300,356,326,e);ticks(900,300,330,300,"On the file",[["Phone number",cl(t*2)],["Email address",cl(t*2-1)]]);X.restore();}if(w&&pk==="firm")tag(585,410,"Still not the firm's",{bg:ALERT,fg:"#fff",size:28,padX:36,a:sp("isn't",0.4)});}};}
 /* The last question. Step 1 is at the gate. The rest is the bill: a draft, then sent, then paid. */
 function gracePic(step){return step===1?function(st,p){var r=st.right,w=st.why,sp=st.p,a=p("£2,000",0.5),c=p("£1,700",0.5),all=p("£30,000",0.4);
-    /* the words on the checks are a hint, so they're only there for somebody who needs them */
+    /* the words on the checks are part of the hint, so they're only there once it's open */
     var u=r?[sp("for",0.4),sp("enough",0.4),sp("Grace's",0.3),sp("own",0.3)]:w?[sp("court",0.4),sp("£2,000",0.4),sp("approved",0.4),sp("So",0.4)]:[0,0,0,0],T=r?sp("own",1.9):0,op=r?cl(T*4-0.6):w?sp("can",0.5):0,go=r?eio((T-0.35)/0.65):w?sp("pay",1):0;
-    gate({open:op,bolts:u.map(function(x){return [1,x];}),dim:!r&&!w&&!nudged(3)});court(1070,520,1.32,1);
+    gate({open:op,bolts:u.map(function(x){return [1,x];}),dim:!r&&!w&&!(CUR&&CUR.open)});court(1070,520,1.32,1);
     tag(224,232,"£30,000 altogether",{bg:"#fdfbf5",fg:INKY,size:25/BIG*Math.min(BIG,1.12),padX:26,a:all});chit(224,L(560,310,a),0.98*a,"£2,000","Grace's",K.clientDk);tag(1070,214,"£1,700 to pay",{bg:"#2b3a67",fg:"#fff",size:30,padX:38,a:c*(1-go)});
     if(go>0)out(go,0.8,"£1,700","for the court",{y:424,to:1060});}
   :function(st,p){if(step===4)plain();else place("desktop",paintDesktop);var r=st.right,w=st.why,sp=st.p,pk=st.pick,two=step===2,three=step===3,four=step===4,mv=three&&r?sp("moves",1.1):0,paid=four||mv>0.95,have=paid?180:300;
@@ -498,7 +498,7 @@ var KEYS=[
  ["The firm's name, and the word *client*","But the firm *isn't a bank*","One reason: *hiding where money came from*","Every payment goes with *legal work*","Pay *Omar's rent and phone bill*?","Nadia's £20,000 went with *legal work*","*Which job* does the money go with?","No legal work? *Not in, and not out*","£1,700 for the court. *Can the firm pay it?*"],
  ["*A quick summary*","Is there *a good reason*?","Is there *enough of that client's money*?","*Approved*? And with *some legal work*?","Paying itself? *Tell the client in writing first*","No reason to hold it? *Give it back promptly*","*That's the lesson*"]];
 /* Alice says how to answer each question. The student can answer straight away, which cuts her short. */
-var TIP={how:72,later:73,ask:67,choose:67,again:68,stop:69,why:70,amount:71};
+var TIP={later:73,ask:67,choose:67,stop:69,why:70,amount:71};
 </script>
 <script src="shared/page.js"></script>
 <script src="shared/deck.js"></script>

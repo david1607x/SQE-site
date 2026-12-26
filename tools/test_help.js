@@ -8,18 +8,18 @@ const { test } = require("node:test");
 const assert = require("node:assert");
 const play = require("./play_lesson.js");
 
-/* For each lesson: a question with an amount or a choice, answered wrongly until Alice steps in. how and later are the two shared lines.
-   first and second are [wrong answers, the recording that works it through]. next is where the lesson carries on. */
+/* For each lesson: a question with an amount or a choice, answered wrongly until Alice steps in. first is what they get wrong, and work is the
+   recording that works through the question and then its new example. later is the line that says it will come back. next is where the lesson carries on. */
 const LESSONS = {
-  "flk2-client-account": { clip: 1, key: "q2", how: 65, later: 66, type: "choice", first: "Business account", good: "Client account", work: 58, next: "c3-1", point: "Money held for other people",
+  "flk2-client-account": { clip: 1, key: "q2", later: 66, type: "choice", first: "Business account", good: "Client account", work: [57, 58], next: "c3-1", point: "Money held for other people",
     lists: ["core10", "core11"], steps: "Collect the person's money", src: "c2-1" },
-  "flk2-money-coming-in": { clip: 1, key: "q2", how: 65, later: 66, type: "amount", first: ["7", "8", "9"], good: "650", work: 59, next: "c3-1", point: "Splitting a payment that's for two things",
+  "flk2-money-coming-in": { clip: 1, key: "q2", later: 66, type: "amount", first: ["7", "8"], good: "650", work: [58, 59], next: "c3-1", point: "Splitting a payment that's for two things",
     lists: ["core10", "core9"], steps: "Work out how much of it pays the bill", src: "c2-1" },
-  "flk2-money-going-out": { clip: 1, key: "q2", how: 72, later: 73, type: "amount", first: ["7", "8", "9"], good: "2500", work: 78, next: "c3-1", point: "Spending no more than the firm holds for that client",
+  "flk2-money-going-out": { clip: 1, key: "q2", later: 73, type: "amount", first: ["7", "8"], good: "2500", work: [77, 78], next: "c3-1", point: "Spending no more than the firm holds for that client",
     lists: ["core5", "core1"], steps: "Try to return the money, with reasonable steps to find the client", src: "c3-1" },
-  "flk2-ledger": { clip: 0, key: "q1", how: 64, later: 65, type: "amount", first: ["7", "8", "9"], good: "600", work: 56, next: "c2-1", point: "What the pages should add up to",
+  "flk2-ledger": { clip: 0, key: "q1", later: 65, type: "amount", first: ["7", "8"], good: "600", work: [55, 56], next: "c2-1", point: "What the pages should add up to",
     lists: ["core13", "core12"], steps: "Decide whose money it is. That picks the client side or the business side", src: "c4-1" },
-  "flk2-bills-and-vat": { clip: 0, key: "q1", how: 65, later: 66, type: "amount", first: ["7", "8", "9"], good: "360", work: 67, next: "c2-1", point: "Working out a bill with VAT",
+  "flk2-bills-and-vat": { clip: 0, key: "q1", later: 66, type: "amount", first: ["7", "8"], good: "360", work: [67, 68], next: "c2-1", point: "Working out a bill with VAT",
     lists: ["core6", "core4"], steps: "Send the client the bill with VAT added, or tell them in writing what the work came to", src: "c3-1" },
 };
 const kits = Object.fromEntries(Object.keys(LESSONS).map((l) => [l, play(l)]));
@@ -28,7 +28,7 @@ const DONE = { g: 0, far: 9999, started: true, solved: [true, true, true, true, 
 test("help when somebody is stuck, and list cards", { concurrency: 3 }, async (t) => {
   const jobs = [], only = process.env.ONLY && new RegExp(process.env.ONLY);
   for (const [name, L] of Object.entries(LESSONS)) {
-    const { open, heard, saved, waitHeard, press, amount, inOrder, PROGRESS, DECK } = kits[name];
+    const { open, heard, saved, waitHeard, press, amount, word, inOrder, PROGRESS, DECK } = kits[name];
     const add = (what, fn) => { if (!only || only.test(name + " " + what)) jobs.push(t.test(`${name}: ${what}`, { timeout: 170000 }, fn)); };
     /* Open a finished lesson, with these cards due and the rest resting. */
     const finished = (over, due, extra = {}) => open({ rate: 6, init: ([p, d, prog, ids, ex]) => {
@@ -46,22 +46,17 @@ test("help when somebody is stuck, and list cards", { concurrency: 3 }, async (t
       const button = async (words) => { await page.waitForSelector(".help .psmall", { timeout: 45000 }); await page.click(`.help .psmall:text-is("${words}")`); };
       await page.evaluate((k) => window.__vid.jump(k), L.clip);
       if (L.type === "amount") {
-        assert.equal(await page.locator(".help").count(), 0, "no help before they've tried");
+        assert.equal(await page.locator(".help:not(.hinted)").count(), 0, "no help before they've tried");
         for (const n of L.first) await amount(page, n);
-        await waitHeard(page, "recap-" + L.how);
       } else {
         await press(page, L.first);
-        await page.waitForSelector(".chipb.no:disabled", { timeout: 45000 });
-        assert.equal(await page.innerText(".chipb.no"), L.first, "the answer they tried is crossed out");
-        await press(page, L.good);
       }
-      /* the new example goes wrong too, so they ask to be shown */
+      await waitHeard(page, "recap-" + L.work[0]);
+      /* the new example goes wrong too. With an amount they can ask to be shown. With two buttons, there's nothing left to ask. */
       await page.waitForFunction(() => /^A new example/.test(document.querySelector("#qpanel").textContent) && document.querySelector(".chipb:enabled, .amt input:enabled"), null, { timeout: 45000 });
-      if (L.type === "amount") await amount(page, "7"); else await press(page, L.first);
-      await button("Show me how");
-      await waitHeard(page, "recap-" + L.work);
+      if (L.type === "amount") { await amount(page, "7"); await button("Show me how"); } else await press(page, L.first);
       await waitHeard(page, L.next);
-      inOrder(await heard(page), ["recap-" + L.how, "recap-" + L.work, "recap-" + L.later, L.next]);
+      inOrder(await heard(page), ["recap-" + L.work[0], "recap-" + L.work[1], "recap-" + L.later, L.next]);
       const p = await saved(page);
       assert.deepEqual([p.misses, p.hard], [{ [L.key]: true }, { [L.key]: 2 }]);
       assert.deepEqual(page.errors, []);
@@ -69,20 +64,17 @@ test("help when somebody is stuck, and list cards", { concurrency: 3 }, async (t
 
     add("watching that part again comes back to the same question, with what they tried", async () => {
       const page = await open({ rate: 6 });
-      await page.evaluate((k) => window.__vid.jump(k), L.clip);
-      for (let n = 0; n < 2; n++) {
-        if (L.type === "amount") { await amount(page, L.first[n]); continue; }
-        if (n) await page.waitForFunction(() => /^A new example/.test(document.querySelector("#qpanel").textContent), null, { timeout: 45000 });
-        await press(page, L.first);
-        if (!n) await press(page, L.good);
-      }
+      /* in the first lesson, the only question with more than two answers here is the missing word */
+      const clip = L.type === "amount" ? L.clip : 0;
+      await page.evaluate((k) => window.__vid.jump(k), clip);
+      if (L.type === "amount") await amount(page, L.first[0]); else { await press(page, L.good); await word(page, "money"); }
       await page.waitForSelector(".help .psmall", { timeout: 45000 });
       const facts = await page.innerText(".facts");
       await page.click('.help .psmall:text-is("Watch that part again")');
-      await waitHeard(page, `c${L.clip + 1}-1`);
+      await waitHeard(page, `c${clip + 1}-1`);
       assert.equal(await page.isVisible("#qpanel"), false, "the question waits while they watch");
       await page.evaluate(() => window.__vid.rate(16));
-      await page.waitForSelector(".help .psmall", { timeout: 60000 });
+      await page.waitForSelector('.help .psmall:text-is("Show me how")', { timeout: 60000 });
       assert.equal(await page.innerText(".facts"), facts, "the same question, with the help still there");
       assert.deepEqual(page.errors, []);
     });
