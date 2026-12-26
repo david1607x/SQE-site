@@ -45,4 +45,4 @@ There's a row of buttons for the same things, because `->` is slow to type on a 
 
 ## The catch
 
-Everything is saved in one browser on one device. A note written on a phone won't be on the iPad, and clearing the browser deletes it. Safari can also delete what a site has saved if nobody opens it for a week. "Save a copy" covers the start. Notes that people rely on need accounts, which need somewhere to keep people's data. That's the owner's decision, and `AGENTS.md` rules out hosted storage for now.
+Everything is saved in one browser on one device. A note written on a phone won't be on the iPad, and clearing the browser deletes it. Safari also deletes what a site has saved after seven days of using Safari without opening that site ([Apple's WebKit team](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). A site added to the home screen is treated separately. So this already affects flashcard progress, not just notes. "Save a copy" covers the start. Notes that people rely on need accounts, which need somewhere to keep people's data. That's the owner's decision, and `AGENTS.md` rules out hosted storage for now.

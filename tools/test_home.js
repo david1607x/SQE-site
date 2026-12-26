@@ -91,6 +91,7 @@ test("the home page", { concurrency: 4 }, async (t) => {
     assert.equal((await read(page, "sqe-study")).minutes, 20);
     assert.match(await page.innerText("#pl-week button >> nth=0"), /Mon\s+20 min/, "the week shows what they chose");
     await page.click("#home");
+    await page.waitForSelector("#hm-head:visible");
     assert.equal(await page.innerText("#hm-head"), "It's your day off.");
   });
 
@@ -194,6 +195,7 @@ test("the home page", { concurrency: 4 }, async (t) => {
     await page.click("#hm-plan");
     await page.click("#pl-week button >> nth=0");
     await page.click("#home");
+    await page.waitForSelector("#hm-head:visible");
     assert.equal(await page.locator("#p-unsaved").isVisible(), true);
   });
 
@@ -238,12 +240,13 @@ test("the home page", { concurrency: 4 }, async (t) => {
   add("the plan shows how much of the course is done, and Back leaves it", async () => {
     const page = await open({ [L1 + "-progress"]: finished(), [L4 + "-progress"]: finished({ g: 5, solved: [true, true, false, false, false] }) });
     await page.click("#hm-plan");
+    await page.waitForSelector("#pl-pc:visible");
     assert.equal(await page.innerText("#pl-pc"), "30%");
     assert.equal(await page.innerText("#pl-of"), "1 of 5 lessons done");
     assert.deepEqual(await page.locator("#pl-bar i").evaluateAll((l) => l.map((x) => x.style.width)), ["100%", "0%", "0%", "50%", "0%"]);
     assert.equal(await page.locator("#st-home").isVisible(), false);
     await page.goBack();
-    assert.equal(await page.locator("#st-home").isVisible(), true);
+    await page.waitForSelector("#st-home:visible");
     assert.equal(await page.locator("#hm-plan").isVisible(), true);
     assert.deepEqual(page.errors, []);
   });
