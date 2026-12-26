@@ -61,3 +61,5 @@ git show origin/codex-experiment:PLAN.md
 - **Astra next** · Once the board shows all ten built, follow consultation 2 in Claude's [revised brief](https://github.com/david1607x/SQE-site/blob/92ff326/plan/astra-brief.md). Read Claude's answers and test as a learner on phone and tablet. Check the revised cases, wrong answers, retries, cards, timing and audio. Write `plan/chatgpt/reviews/finished-course.md` on `chatgpt/consultation-2`. No further individual script reviews scheduled.
 
 - **Build handoff** · [Next steps for Claude](../../PLAN.md#next-steps-for-claude) checked against main at `a0e0598` and Lesson 3 at `23fdc02`. Browser tests next. Consultation 2 includes the two chapter cases after all ten lessons.
+
+- **Design 1 of 6** · [Direction](design/direction.md) on `chatgpt/site-design`. Next home, lesson, deck, completion and intro, then practice, progress and notes sketches.
