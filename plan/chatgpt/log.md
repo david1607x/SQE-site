@@ -64,3 +64,4 @@ git show origin/codex-experiment:PLAN.md
 
 - **Design 1 of 6** · [Direction](design/direction.md) on `chatgpt/site-design`. Next home, lesson, deck, completion and intro, then practice, progress and notes sketches.
 - **Design 2 of 6** · Home at 1180, 820, 390 and 320 pixels. All 15 home tests passed in Chromium over localhost. Next lesson and controls.
+- **Design 3 of 6** · Lesson, responsive controls and written feedback captured. Next deck, list and five-answer cases.
