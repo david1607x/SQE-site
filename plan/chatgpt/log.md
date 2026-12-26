@@ -63,3 +63,4 @@ git show origin/codex-experiment:PLAN.md
 - **Build handoff** · [Next steps for Claude](../../PLAN.md#next-steps-for-claude) checked against main at `a0e0598` and Lesson 3 at `23fdc02`. Browser tests next. Consultation 2 includes the two chapter cases after all ten lessons.
 
 - **Design 1 of 6** · [Direction](design/direction.md) on `chatgpt/site-design`. Next home, lesson, deck, completion and intro, then practice, progress and notes sketches.
+- **Design 2 of 6** · Home at 1180, 820, 390 and 320 pixels. All 15 home tests passed in Chromium over localhost. Next lesson and controls.
