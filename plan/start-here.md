@@ -113,6 +113,7 @@ This is how Claude's lessons are built. Astra's own version of lesson 1 has its 
 ## Showing it to the owner
 
 - **The whole site is one page,** called "SQE revision": https://claude.ai/artifact/E92skpuLHdMiRsVakeH6KP. **The owner made it public on 26 December 2026,** and their friends use it. A change reaches them straight away and reloads the page for anybody who has it open. So test everything first, and save changes up. `python3 tools/site.py FOLDER` makes the copy to send. Send at most 60 MB at a time, so do it in two goes, and update that page instead of making another. Everything somebody saves there stays with that page.
+- **A private copy to look at first:** "New look", https://claude.ai/artifact/G777amKCNyEyWpaae9rJpQ. Only the owner can open it. `python3 tools/site.py FOLDER --sample` makes it, with three lessons marked as watched so there are flashcards to see. Never send a `--sample` copy to the public page.
 - The single pages from before, "The Client Account", "Money Coming In", "Money Going Out", "The Ledger", "Review: The Ledger" and "How this works", still open. They don't share a deck, so give the owner the one link. `PAGE=yourname python3 -B tools/bundle.py COPY.html` still makes one file with the sound inside, for a review copy or an email. `node tools/hear.js COPY.html` checks that it makes a sound.
 - Keep the storage names and the card ids the same when you update a lesson, or they lose their place and their cards.
 

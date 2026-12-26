@@ -189,6 +189,11 @@ From the second time a card comes up, its figures are new. The rule stays the sa
 | Card | The second version | Rules |
 |---|---|---|
 | q3 | £500 or less is left over, and reasonable steps have been taken to find the client | 5.1(c); SRA statement of prescribed circumstances |
-| extra8 | The client has had a bill for the amount | 4.3(a) |
-| case1 | The court charges less than the firm holds for the client | 2.1(d), 4.2, 5.3 |
-| case2 | More than £500 is left over | 4.1, 6.1, 5.1(c) |
+| extra8 | The client has had a bill for the amount | 4.3(a) to 4.3(c), 2.5 |
+| case1 | The court charges less than the firm holds for the client | 2.1(d), 4.2, 5.1(a), 5.2, 5.3 |
+| case2 | More than £500 is left over | 4.1, 6.1, 5.1(c); SRA statement of prescribed circumstances |
+
+Two questions for the solicitor, from the check on 26 December 2026:
+
+- extra8: once the bill is paid, what should a student be told about the money left over, when the card doesn't say whether the case is finished?
+- q3: the SRA's statement also asks for a central register, the charity's receipts, and records of the steps taken, kept for at least six years. Is "keep a record of what it did" enough for SQE1?
