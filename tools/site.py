@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Make a copy of the whole site in a folder, for sharing as one private page.
 
-Usage: python3 tools/site.py FOLDER
+Usage: python3 tools/site.py FOLDER [--sample]
+--sample is for a private copy that somebody only wants to look at: tools/sample.js marks a few lessons as watched, so there are flashcards to see. Never use it for the real site.
 The lessons, the home page and the introduction, exactly as they are in prototype/. The recordings are packed into one
 file for each clip, and a few for the answers, because sharing hundreds of small files is slow. The first clip loads before the page does, so the
 first press of play has its sound ready. The others load while the student watches. Don't edit the copy.
@@ -40,9 +41,10 @@ def pack(name, page, out):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = [a for a in sys.argv[1:] if a != "--sample"]
+    if len(args) != 1:
         sys.exit(__doc__)
-    out = pathlib.Path(sys.argv[1])
+    out, sample = pathlib.Path(args[0]), "--sample" in sys.argv
     if out.exists() and any(out.iterdir()):
         sys.exit(f"{out} isn't empty. Choose a new folder.")
     for name in FILES:
@@ -57,6 +59,9 @@ def main():
         page = (ROOT / "prototype" / file).read_text()
         if name == "home":
             page = page.replace("</title>", f'</title>\n<meta name="claude:search" content="{html.escape(ABOUT)}">', 1)
+            if sample:
+                shutil.copy(ROOT / "tools" / "sample.js", out / "shared" / "sample.js")
+                page = page.replace("<body>\n", '<body>\n<script src="shared/sample.js"></script>\n', 1)
         else:
             page = pack(name, page, out)
         (out / file).write_text(page)

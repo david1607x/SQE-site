@@ -70,7 +70,7 @@ Everything is plain files in `prototype/`, with nothing to build. Open `prototyp
 
 | File | What's in it |
 |---|---|
-| `index.html`, `shared/home.js` | The home page: today's flashcards, a panel for each lesson, points to try again, every card, minutes a day and days off |
+| `index.html`, `shared/home.js` | The home page: today's flashcards, a panel for each lesson, points to try again and every card. "Your plan" is on it too, at `#plan`: progress through the course, minutes a day and days off |
 | `shared/topics.js` | The picture on each lesson's panel, a small one and a wide one. It shows what the lesson is about |
 | `shared/site.css`, `shared/theme.js` | How everything looks, and the dark mode button. Use the colours named at the top of `site.css`, so both modes work |
 | `flk2-*.html` | One lesson each: its words, scenes and questions, and nothing else |
@@ -100,6 +100,7 @@ This is how Claude's lessons are built. Astra's own version of lesson 1 has its 
    - for the help: `work` on each question (the recording that works it through), and `pose` (the picture while it's worked through)
    - `nudge` on a question is its hint. The player decides who sees it. `again` on a moment or on a step of the last question is the written example that comes back later. `btns` on a moment changes its two buttons, for when "Stop him" would be unclear
    - its flashcards, in a new file in `cards/`. `clip` is where a card comes from. `list` is `"set"` or `"steps"`, with one item on each line of the answer. `needs` is the mistake that adds an extra card, and `later` holds a card back for some days. A question with five answers has `options`, each with its reason, and `a`, the right one counting from 0. It's marked by itself. A wrong answer brings it back the next day, and a right one in a week
+   - **a card with figures in it changes each time.** Write names in the words, such as `{fee}`, and give the figures to choose from in `sums`, with the written one first. `work` works out the rest. `ask` is the amount the student types, and `slips` says what each likely mistake is. `also` is a second version with the deciding fact changed. "Cards that change" in `shared/deck.js` explains it. Add each sum to `WORKED` in `tools/test_cards.js`, which works it out again on its own and tries every set of figures
 
    Then add the cards file to `prototype/index.html`, and the lesson's picture to `prototype/shared/topics.js`, and the lesson appears on the home page by itself. The home page's panels are in one row on a wide screen, so with more than about six lessons they need a second row. The home page has the lessons in the order of `no`.
 5. **Write the citations file** beside the page: one row for each spoken line, with the words matching exactly.
