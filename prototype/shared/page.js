@@ -60,7 +60,6 @@ if(window.LESSON){var TITLE=CARDS[LESSON.key];document.body.insertAdjacentHTML("
     <p class="sr" id="live" role="status"></p>
     <div class="script" id="script" hidden></div>
     <ul class="chapters" id="chapters"></ul>
-    <p class="draft">Draft. Not yet checked by a qualified solicitor.</p>
   </section>
 
   <!-- DECK -->
@@ -100,6 +99,7 @@ if(window.LESSON){var TITLE=CARDS[LESSON.key];document.body.insertAdjacentHTML("
     <p class="count" id="fb-status" role="status"></p>
     <div class="field" id="fb-out" hidden><label for="fb-copy">What to paste</label><textarea id="fb-copy" readonly></textarea></div>
   </section>
+    <p class="draft">Draft. Not yet checked by a qualified solicitor.</p>
 </div>
 `);
 /* A lesson that's shared as one file has no home page to go back to. */
