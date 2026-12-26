@@ -186,10 +186,7 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await none("dropped on the floor, so nothing was answered");
     await drag(page, [640, 500], [920, 200]);
     await waitHeard(page, "recap-10");
-    await asked(page, "£150");
-    await page.waitForTimeout(700);
-    await drag(page, [640, 500], [722, 300]);
-    await waitHeard(page, "recap-9");
+    await waitHeard(page, "recap-57");
     await asked(page, "£900");
     await page.waitForTimeout(700);
     const b = await page.locator("#vc").boundingBox();
@@ -278,8 +275,7 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     await page.evaluate(() => window.__vid.jump(1));
     await press(page, "Credit");
     await waitHeard(page, "recap-10");
-    await press(page, "Debit");
-    await waitHeard(page, "recap-9");
+    await waitHeard(page, "recap-57");
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.evaluate(() => window.__vid.rate(4));
     await page.click("#p-play");

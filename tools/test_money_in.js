@@ -244,8 +244,7 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
     await page.evaluate(() => window.__vid.jump(0));
     await press(page, NOTE);
     await waitHeard(page, "recap-2");
-    await press(page, MOVE);
-    await waitHeard(page, "recap-1");
+    await waitHeard(page, "recap-56");
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.evaluate(() => window.__vid.rate(4));
     await page.click("#p-play");

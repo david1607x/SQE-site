@@ -456,8 +456,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await page.evaluate(() => window.__vid.jump(1));
     await choose(page, "firm");
     await waitHeard(page, "recap-4");
-    await choose(page, "client");
-    await waitHeard(page, "recap-3");
+    await waitHeard(page, "recap-57");
     await back();
     await waitHeard(page, "recap-16");
     await choose(page, "client");
@@ -489,7 +488,6 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await waitHeard(page, "recap-25");
     await choose(page, "firm");
     await waitHeard(page, "recap-27");
-    await choose(page, "client");
     await amount(page, "400");
     await waitHeard(page, "recap-48");
     await page.reload({ waitUntil: "domcontentloaded" });
