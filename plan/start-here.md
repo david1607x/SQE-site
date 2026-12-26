@@ -12,7 +12,7 @@ Claude builds, Astra is consulted twice, and the owner decides. `AGENTS.md` has 
 
 1. Run `git fetch`. Make a branch from `main` named after you and the job, such as `claude/lesson-5`.
 2. **Look for reviews.** Astra's are in `plan/chatgpt/reviews/`, on `main` or on a branch that starts with `chatgpt/`. Answer any that haven't been answered in `plan/claude/answers/`, and make the changes you agree with. If there aren't any, carry on.
-3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. Lessons 1 to 4 are built. Astra's report on lessons 5 to 10 has been answered, and the scripts have been changed. Neither checker has read the new versions. The shared player and deck, job 7 in `plan/ten-phases.md`, come before lesson 5.
+3. **The script.** All ten are written, in `plan/claude/`. Before recording, run the two checkers in `.claude/agents/` on it, side by side, and make the changes you agree with. The owner asked for them. Note what they found in your log. If a checker isn't offered as an agent type, give a general one the file to follow. Lessons 1 to 4 are built. Astra's report on lessons 5 to 10 has been answered, and the scripts have been changed. The checkers read each new version just before it's recorded. The shared player, the deck and the home page are finished, and "How the site fits together" below explains them.
 4. **The phases.** Look in `plan/ten-phases.md` for anything that belongs in this lesson.
 5. **Build it,** all the way to a page the owner can open on their iPad.
 
@@ -60,35 +60,53 @@ Don't read a whole lesson page. Each one is 200 to 250 KB. Search for the part y
 - **Voice credit:** the owner added more on 25 December 2026. There were 132,764 characters, none of them used, and the count resets on 25 January 2027. Lesson 3 used 14,557 of them. Each script says how much it needs, and lessons 5 to 10 come to about 70,500 altogether. So there's room for all of them, with some left for second takes. Still get the words right first. Recorded once and reused for free: "Let's work through this one together", "We'll come back to this one at the end", the first line of the summary, and the lines that say how to answer.
 - **The helper agents** are in `.claude/agents/`. The two checkers are the only ones to start without being asked, once each for a script. The market researcher runs when the owner asks for research, and writes in `plan/research/`. In the chat where an agent was first written, it may not be offered as a type, so give a general one the file to follow. Don't reread files you have already read.
 
+## How the site fits together
+
+Everything is plain files in `prototype/`, with nothing to build. Open `prototype/index.html` in a browser and it works.
+
+| File | What's in it |
+|---|---|
+| `index.html`, `shared/home.js` | The home page, "Today": minutes of cards, the next lesson, points to look at again, every card, minutes a day and days off |
+| `flk2-*.html` | One lesson each: its words, scenes and questions, and nothing else |
+| `cards/*.js` | One lesson's flashcards. The only copy of their wording. Never change or reuse an `id`, because that's what somebody's saved progress is filed under |
+| `shared/base.js` | Small helpers, and saving |
+| `shared/draw.js` | Every character, place and ledger page that more than one lesson uses. When a second lesson wants a drawing, move it here |
+| `shared/page.js` | The parts of the page that every lesson has |
+| `shared/deck.js` | The cards: when each one is due, showing them, grading, editing, deleting. Lessons and the home page both use it |
+| `shared/player.js`, `shared/after.js` | The film, the questions, the help, the saved place, and what comes after the lesson |
+
+Fix a fault in the shared file and every lesson has the fix. The files share one set of names, so `tools/check.py` stops if a page uses the same name twice. A shared file changes every lesson, so run every lesson's tests after touching one.
+
+`index.html#...` isn't used, but a lesson can be opened at a clip (`flk2-ledger.html#clip-3`) or at a point somebody got wrong (`#try-2`).
+
 ## Building a lesson
 
 This is how Claude's lessons are built. Astra's own version of lesson 1 has its page and tools in `office/`.
 
 1. **Set up:** `sh tools/setup.sh`.
 2. **Copy the closest page.** `prototype/flk2-money-going-out.html` is the newest, and has everything the scripts now ask for: questions in several steps, a bill to check, hints, new examples for Theo's moments, and cards that wait a week. `prototype/flk2-money-coming-in.html` has the two accounts, a payment that splits, Theo's whiteboard and drawer, and clicking a payment in the picture. Dragging a payment to an account is in `prototype/flk2-client-account.html`. For 5 and 6 it's `prototype/flk2-ledger.html`, which has the client's page, the cash book, and typing an amount.
-3. **Name it** in `tools/which.py`: a line in `FILES`, one in `LESSONS`, and one in `SEARCH`. Then `PAGE=yourname` points every tool at it.
+3. **Name it** in `tools/which.py`: a line in `FILES` and one in `SEARCH`. Then `PAGE=yourname` points every tool at it.
 4. **Change only what belongs to the lesson:**
-   - the title, `brand`, heading and introduction at the top, and the note about the next lesson on the deck page
+   - `LESSON`: its key, the question it asks, the introduction, and the note about what comes next
    - the scenes, `MIDS` and its pictures, and the clip functions `ch1` to `ch5`
    - `CAPS` (every spoken line), `RECAP` (answers and explanations), `KEYS` (short captions), `CHS` (clip titles)
-   - `QS` (questions), `BEAT` (pauses), `TIP` (which line says "click" or "drag"), `SOUNDS`, `COVER`
-   - `POINTS`, `CORE`, `EXTRA` and `TOPIC` (flashcards), and the three storage names that start with `flk2-`
-   - for the help: `work` on each question (the recording that works it through), `TIP.how` and `TIP.later` (the two shared lines), and `pose` (the picture while it's worked through)
-   - `nudge` on a question is its hint. The player decides who sees it. `again` on a moment or on a step of the last question is the written example that comes back from the deck page. `CASES` are the cards that wait a week. `btns` on a moment changes its two buttons, for when "Stop him" would be unclear
-   - in `CORE`, the fourth item is the clip a card comes from. A fifth, `"set"` or `"steps"`, makes it a list, with one item on each line of the answer
+   - `QS` (questions), `BREATH` (pauses), `TIP` (the lines that say how to answer), `SOUNDS`, `START`
+   - for the help: `work` on each question (the recording that works it through), and `pose` (the picture while it's worked through)
+   - `nudge` on a question is its hint. The player decides who sees it. `again` on a moment or on a step of the last question is the written example that comes back later. `btns` on a moment changes its two buttons, for when "Stop him" would be unclear
+   - its flashcards, in a new file in `cards/`. `clip` is where a card comes from. `list` is `"set"` or `"steps"`, with one item on each line of the answer. `needs` is the mistake that adds an extra card, and `later` holds a card back for some days
 
-   The player is shared. `tools/check.py` fails if a shared function differs between lessons, so fix it in every page.
+   Then add the cards file to `prototype/index.html`, and the lesson appears on the home page by itself. The home page has the lessons in the order of `no`.
 5. **Write the citations file** beside the page: one row for each spoken line, with the words matching exactly.
 6. **Record:** `PAGE=yourname python3 -B tools/narrate.py`. It doesn't pay twice. A line that another lesson already has is copied. A line that's the end of another one is cut out of it, which is how the `work` lines are made: they're the right answer without "That's right". In Claude's environment the key is added on the way out, so no file or command holds it. Never ask for it in chat, and never print it. If your environment has no key, build everything else and leave the recording for one that has.
 7. **Listen:** `PAGE=yourname /tmp/listen/bin/python -B tools/listen.py`. Wrong amounts and "dollars" fail.
 8. **Check:** `PAGE=yourname python3 -B tools/check.py`. Real words it doesn't know go in `tools/allowed-words.txt`.
 9. **Look at it.** `node tools/look.js` takes a picture of every question on each screen size. Look at every clip too: check that nothing overlaps, and that each picture moves with the words.
-10. **Test it.** Copy `tools/test_money_out.js`, which covers the most, and change the answers. Add the lesson to `tools/test_help.js`, which checks that nobody can get stuck. Run one lesson's tests at a time, because the timing checks fail when the machine is busy. Run a few tests at a time with `ONLY="pattern"`, because the full set takes over a minute.
+10. **Test it.** Copy `tools/test_money_out.js`, which covers the most, and change the answers. Add the lesson to `tools/test_help.js`, which checks that nobody can get stuck. Run a few tests at a time with `ONLY="pattern"`, because a full set takes two or three minutes. `node --test tools/test_home.js` covers the home page and the shared deck.
 
 ## Showing it to the owner
 
-- `PAGE=yourname python3 -B tools/bundle.py COPY.html` makes one file with the sound inside. `node tools/hear.js COPY.html` checks that it makes a sound.
-- Put it up as a private artifact, and give them the link. Before making a new one, list the artifacts. "The Client Account", "Money Coming In", "Money Going Out", "The Ledger", "Review: The Ledger" and "How this works" (the film) already exist, so update those instead of making copies.
+- **The whole site is one private page,** called "SQE revision": https://claude.ai/artifact/E92skpuLHdMiRsVakeH6KP. `python3 tools/site.py FOLDER` makes the copy to send. Send at most 60 MB at a time, so do it in two goes, and update that page instead of making another. Everything somebody saves there stays with that page.
+- The single pages from before, "The Client Account", "Money Coming In", "Money Going Out", "The Ledger", "Review: The Ledger" and "How this works", still open. They don't share a deck, so give the owner the one link. `PAGE=yourname python3 -B tools/bundle.py COPY.html` still makes one file with the sound inside, for a review copy or an email. `node tools/hear.js COPY.html` checks that it makes a sound.
 - Keep the storage names and the card ids the same when you update a lesson, or they lose their place and their cards.
 
 ## The review copy: showing only what changed
