@@ -62,6 +62,8 @@ Don't read a whole lesson page. Each one is 200 to 250 KB. Search for the part y
 
 ## How the site fits together
 
+**Astra is in charge of the look.** Until its design is in `main`, use the shared files but don't change the ones listed in `plan/design-brief.md`. After that, match it.
+
 Everything is plain files in `prototype/`, with nothing to build. Open `prototype/index.html` in a browser and it works.
 
 | File | What's in it |

@@ -17,12 +17,14 @@ Standing rules for everybody who works here. Astra (ChatGPT) reads this file by 
 
 Nobody waits. Astra has a usage limit, so Claude carries on and picks up its reviews when they arrive.
 
-**If the owner asks Astra to build something,** or asks for both versions of a lesson, Astra builds its own in its own folders. The two are then compared, and each borrows the other's best ideas.
+**Astra is in charge of how the site looks,** apart from the cartoons. The owner decided this on 26 December 2026. `plan/design-brief.md` has the job and the files it covers. Astra changes those files on the branch `chatgpt/site-design`, even though they're in Claude's folder. Claude leaves them alone until the design is in `main`, and matches it from then on.
+
+**If the owner asks Astra to build something else,** or asks for both versions of a lesson, Astra builds its own in its own folders. The two are then compared, and each borrows the other's best ideas.
 
 - **To read each other's latest work,** run `git fetch`, then look at `main` and at the other's branches with `git branch -r`. You don't need permission.
 - **Your own folders.** Claude's scripts, answers and log are in `plan/claude/`, and its lessons and tools are in `prototype/` and `tools/`. Astra's reviews, scripts and log are in `plan/chatgpt/`, and its lessons and tools are in `office/` and `review/`. `PLAN.md`, this file, and the pages directly inside `plan/` are shared.
 - **Start from `main`,** on a branch named after you and the job: `claude/lesson-3` and `chatgpt/consultation-1`.
-- **Never change the other tool's files,** branches or log. Copy ideas into your own.
+- **Never change the other tool's files,** branches or log. The one exception is the design work above. Copy ideas into your own.
 - **Work goes into `main` when the owner says so.**
 - **Before you finish,** update your column on the board, your log, and `plan/start-here.md` or `plan/ten-phases.md` if something in them has changed.
 
