@@ -161,3 +161,14 @@ Three cards have a picture with one part covered, three have a blank and two are
 | Extra: a client pays a bill already sent | 2.1(d), 4.1, 8.1(a)(ii) |
 | Extra: £650 before any bill | 2.1(d), 8.1(a)(i) |
 | Extra, picture: £1,000 in, £350 out | 8.1(a)(i), bookkeeping practice |
+
+## Cards that change
+
+From the second time a card comes up, its figures are new. The rule stays the same, so the rules in the table above still cover it. Some cards also have a second version, with the fact that decides the answer changed. These are the rules for those.
+
+| Card | The second version | Rules |
+|---|---|---|
+| Expert's £200, paid out of client money (q2) | Money for fees comes in, before a bill | 2.1(d), 8.1(a)(i), bookkeeping practice |
+| Expert's £450, paid with the firm's own money (core8) | It's paid out of the client's money | 8.1(a)(i), bookkeeping practice |
+| Extra: £900, less a £200 payment to the court (extra3) | The client sends more money towards fees, before a bill | 2.1(d), 8.1(a)(i), bookkeeping practice |
+| Extra: £650 before any bill (extra9) | The client pays a bill they've been sent | 2.1(d), 4.1, 8.1(a)(ii), bookkeeping practice |

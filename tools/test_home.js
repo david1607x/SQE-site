@@ -21,7 +21,8 @@ test("the home page", { concurrency: 4 }, async (t) => {
     page.on("pageerror", (e) => page.errors.push(e.message));
     await page.route(/fonts\./, (r) => r.abort());
     await page.clock.install({ time: new Date(o.now || NOW) });
-    await page.addInitScript((s) => { if (localStorage.getItem("once")) return; localStorage.setItem("once", "1"); for (const k in s) localStorage.setItem(k, typeof s[k] === "string" ? s[k] : JSON.stringify(s[k])); }, saved);
+    /* This setup reads storage before the page does, and then the browser sometimes loses what one page saves for the next. So a test that moves between pages passes null instead. */
+    if (saved) await page.addInitScript((s) => { if (localStorage.getItem("once")) return; localStorage.setItem("once", "1"); for (const k in s) localStorage.setItem(k, typeof s[k] === "string" ? s[k] : JSON.stringify(s[k])); }, saved);
     await page.goto(SITE + (o.page || "index.html"), { waitUntil: "domcontentloaded" });
     return page;
   }
@@ -82,12 +83,15 @@ test("the home page", { concurrency: 4 }, async (t) => {
   add("a day off is respected, and saved", async () => {
     const page = await open(both(13));
     assert.match(await page.innerText("#hm-head"), /^\d+ cards, about \d+ minutes$/);
-    await page.click("#hm-set summary");
-    await page.click('#hm-off button:text-is("Tue")');
-    assert.equal(await page.innerText("#hm-head"), "It's your day off.");
+    await page.click("#hm-plan");
+    await page.click("#pl-week button >> nth=1");
+    assert.match(await page.innerText("#pl-week button >> nth=1"), /Tue\s+Off/);
     assert.deepEqual((await read(page, "sqe-study")).off, [2]);
-    await page.selectOption("#hm-min", "20");
+    await page.click("#pl-min button >> nth=3");
     assert.equal((await read(page, "sqe-study")).minutes, 20);
+    assert.match(await page.innerText("#pl-week button >> nth=0"), /Mon\s+20 min/, "the week shows what they chose");
+    await page.click("#home");
+    assert.equal(await page.innerText("#hm-head"), "It's your day off.");
   });
 
   add("a point they got wrong links to that part of its lesson, ready to try again", async () => {
@@ -114,17 +118,19 @@ test("the home page", { concurrency: 4 }, async (t) => {
     assert.equal(await page.innerText(".fwhy b"), "Not quite. It's C.");
     assert.match(await page.innerText(".fwhy"), /B: That's the new fee on its own.*\n+C: The fee is £1,200 now/);
     assert.deepEqual([await page.innerText(".five .wrong b"), await page.innerText(".five .right b"), await page.locator(".five button:enabled").count()], ["B", "C", 0]);
+    assert.match(await page.innerText("#rv-grades button:visible"), /Next card\s+1 day/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "it fits a phone");
-    await page.click('.fwhy button:text-is("Next card")');
+    await page.click("#rv-grades button:visible");
     const wait = Math.round(((await mine()).due - NOW) / DAY);
     assert.equal(wait, 1, "it comes back tomorrow, when they can't just remember the letter");
     await page.clock.setFixedTime(new Date(NOW + 1.2 * DAY));
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.click("#hm-go");
-    await page.click(".five button >> nth=2");
+    const right = await page.evaluate(() => card(S.queue[0]).a);
+    await page.click(`.five button >> nth=${right}`);
     assert.equal(await page.innerText(".fwhy b"), "That's right.");
     assert.equal(await page.locator(".fwhy p").count(), 1, "only the answer they gave is explained");
-    await page.click('.fwhy button:text-is("Next card")');
+    await page.click("#rv-grades button:visible");
     assert.equal(Math.round(((await mine()).due - NOW) / DAY), 8, "and then in a week");
     assert.deepEqual(page.errors, []);
   });
@@ -185,8 +191,9 @@ test("the home page", { concurrency: 4 }, async (t) => {
     assert.equal((await read(page, L1 + "-deck")).q1.state, "new");
     assert.equal(await page.evaluate((k) => localStorage.getItem(k), L4 + "-deck-damaged"), "{broken");
     await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error("full"); }; });
-    await page.click("#hm-set summary");
-    await page.click('#hm-off button:text-is("Mon")');
+    await page.click("#hm-plan");
+    await page.click("#pl-week button >> nth=0");
+    await page.click("#home");
     assert.equal(await page.locator("#p-unsaved").isVisible(), true);
   });
 
@@ -208,7 +215,7 @@ test("the home page", { concurrency: 4 }, async (t) => {
   });
 
   add("dark mode is one press, on every page, and is remembered", async () => {
-    const page = await open(both(13)), paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const page = await open(null), paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const light = await paper();
     assert.equal(await page.innerText("#theme"), "Dark mode");
     await page.click("#theme");
@@ -225,6 +232,19 @@ test("the home page", { concurrency: 4 }, async (t) => {
     await page.click("#theme");
     await page.reload({ waitUntil: "domcontentloaded" });
     assert.equal(await paper(), light, "and back again");
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("the plan shows how much of the course is done, and Back leaves it", async () => {
+    const page = await open({ [L1 + "-progress"]: finished(), [L4 + "-progress"]: finished({ g: 5, solved: [true, true, false, false, false] }) });
+    await page.click("#hm-plan");
+    assert.equal(await page.innerText("#pl-pc"), "30%");
+    assert.equal(await page.innerText("#pl-of"), "1 of 5 lessons done");
+    assert.deepEqual(await page.locator("#pl-bar i").evaluateAll((l) => l.map((x) => x.style.width)), ["100%", "0%", "0%", "50%", "0%"]);
+    assert.equal(await page.locator("#st-home").isVisible(), false);
+    await page.goBack();
+    assert.equal(await page.locator("#st-home").isVisible(), true);
+    assert.equal(await page.locator("#hm-plan").isVisible(), true);
     assert.deepEqual(page.errors, []);
   });
 

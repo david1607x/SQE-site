@@ -152,3 +152,13 @@ These are said around the questions, in the order of the RECAP list in the page.
 | extra9 | 2.2 |
 | extra10 | 2.1(d), 4.1, 4.2 |
 | extra11 | 2.1(d), 4.1 |
+
+## Cards that change
+
+From the second time a card comes up, its figures are new. The rule stays the same, so the rules in the table above still cover it. Some cards also have a second version, with the fact that decides the answer changed. These are the rules for those.
+
+| Card | The second version | Rules |
+|---|---|---|
+| q4 | The firm paid the court last week, with its own money | 2.1(d), 4.1 |
+| extra10 | The firm has already paid the court fee with its own money, so all of the payment is the firm's | 2.1(d), 4.1 |
+| extra11 | The court fee is due next week, and there's no bill | 2.1(d), 2.3 |

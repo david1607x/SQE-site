@@ -181,3 +181,14 @@ For somebody who comes back to that point from the deck page. Nothing is read ou
 | extra8 | 4.3(a) |
 | case1 (about a week later) | 2.1(d), 4.2, 5.3 |
 | case2 (about a week later) | 4.1, 6.1, 5.1(c). The firm would also have breached rule 4.1 by moving it |
+
+## Cards that change
+
+From the second time a card comes up, its figures are new. The rule stays the same, so the rules in the table above still cover it. Some cards also have a second version, with the fact that decides the answer changed. These are the rules for those.
+
+| Card | The second version | Rules |
+|---|---|---|
+| q3 | £500 or less is left over, and reasonable steps have been taken to find the client | 5.1(c); SRA statement of prescribed circumstances |
+| extra8 | The client has had a bill for the amount | 4.3(a) |
+| case1 | The court charges less than the firm holds for the client | 2.1(d), 4.2, 5.3 |
+| case2 | More than £500 is left over | 4.1, 6.1, 5.1(c) |

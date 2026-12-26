@@ -25,9 +25,30 @@ function keep(names){var by={},ok=true;(names||Object.keys(BANK)).forEach(functi
   Object.keys(by).forEach(function(lesson){var key=saveName(lesson,"deck"),b=null;try{b=JSON.parse(localStorage.getItem(key));}catch(e){}
     if(!b||typeof b!=="object"||Array.isArray(b))b={};Object.keys(by[lesson]).forEach(function(id){b[id]=by[lesson][id];});ok=store(key,b)&&ok;});return ok;}
 function built(){return Object.keys(BANK).length>0;}
-function card(id){var o=FIND[id],m=BANK[id];
-  return {id:id,lesson:o.lesson,pic:o.pic,clip:o.clip,list:o.list,options:o.options,a:o.a,mode:o.list&&(m.mode||(o.list==="steps"?"one":"all")),front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
-/* A card never comes back before the time on its button. soon: also count cards still being learned that are due within 20 minutes. */
+/* ---------- cards that change ----------
+   Somebody who meets the same figures every time remembers the answer, and not how to work it out. So the first time a card comes up it's as written, and after that it changes.
+   sums: the figures to choose from, for each name in the wording, such as {fee}. The first of each is the one that's written. work: the figures that follow from those.
+   also: the same card with the fact that decides it changed. ask: the amount the student types, or a list of them, each with its label. slips: what a wrong amount means, by its name.
+   Which figures come up depends only on the card and how many times it's been answered, so it's the same card wherever it's shown. */
+function changes(o){return !!(o.sums||o.also);}
+function mixed(s){var h=2166136261;for(var i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h=Math.imul(h^(h>>>13),1540483477);return (h^(h>>>15))>>>0;}
+function dealt(o,n){var v={},all=[o].concat(o.also||[]);
+  Object.keys(o.sums||{}).forEach(function(k){var l=o.sums[k],at=0;for(var i=1;i<=n;i++)at=(at+1+mixed(o.name+"/"+k+i)%(l.length-1))%l.length;v[k]=l[at];});
+  return worded(o,all[n?mixed(o.name+"/"+n)%all.length:0],v,n);}
+/* Put the figures into the words. w: which version of the card. */
+function worded(o,w,v,n){v.none=0;if(o.work)o.work(v);
+  function say(t){return changes(o)&&t?t.replace(/\{(\w+)\}/g,function(all,k){return k in v?money(v[k]):all;}):t;}
+  var c={front:say(w.front),back:say(w.back),v:v},ask=w.ask||o.ask,slips=w.slips||o.slips||{};
+  if(ask)c.ask=(typeof ask==="string"?[["",ask]]:ask).map(function(a){return {label:a[0],n:v[a[1]]};});
+  if(ask)c.slips=Object.keys(slips).map(function(k){return {n:k.split("/").map(function(x){return v[x];}),why:say(slips[k])};});
+  /* The five answers change places too, so nobody can learn the letter. */
+  if(o.options){c.options=o.options.map(function(x,i){return [say(x[0]),say(x[1]),i===o.a,n?mixed(o.name+"/"+i+"/"+n):i];}).sort(function(a,b){return a[3]-b[3];});c.a=c.options.findIndex(function(x){return x[2];});}
+  return c;}
+/* Cards somebody had already studied before this began count as seen once. */
+function seen(m){return m.seen>=0?Math.floor(m.seen)%200:m.state==="new"?0:1;}
+/* One card as it's shown now. If the student has reworded it, it stays as they wrote it. */
+function card(id){var o=FIND[id],m=BANK[id],own=m.front!=null||m.back!=null,t=dealt(o,own?0:seen(m));
+  return {id:id,lesson:o.lesson,pic:o.pic,v:t.v,clip:o.clip,list:o.list,options:t.options,a:t.a,ask:own?null:t.ask,slips:t.slips,mode:o.list&&(m.mode||(o.list==="steps"?"one":"all")),front:m.front!=null?m.front:t.front,back:m.back!=null?m.back:t.back,edited:own,missed:!!m.missed};}
 /* A deleted card stays in the bank, marked as gone, so it can be put back and doesn't return by itself. */
 function has(id){return BANK[id]&&!BANK[id].gone?BANK[id]:null;}
 /* The cards that are due now. soon: also count cards still being learned that are due within 20 minutes, because a card never comes back before the time on its button. */
@@ -90,8 +111,8 @@ function line(cls,text){$("rv-card").appendChild(el("div",cls,text));}
 var BLANK=/\{\{(.+?)\}\}/g;
 function face(c,open){var d=el("div","front");c.front.split(BLANK).forEach(function(s,i){d.appendChild(i%2?el("mark",open?"on":"",open?s:"[...]"):document.createTextNode(s));});return d;}
 /* A picture with one part covered. The cover comes off when the answer is shown. */
-function picture(p,open){var cv=el("canvas"),was=[X,BIG],small=Math.min(560,window.innerWidth-60)<420;cv.width=1280;cv.height=p.h*2;cv.setAttribute("role","img");cv.setAttribute("aria-label",open?p.shown:p.alt);
-  X=cv.getContext("2d");X.scale(2,2);BIG=small?1.2:1;p.draw(open);X=was[0];BIG=was[1];return cv;}
+function picture(p,open,v){var cv=el("canvas"),was=[X,BIG],small=Math.min(560,window.innerWidth-60)<420;cv.width=1280;cv.height=p.h*2;cv.setAttribute("role","img");cv.setAttribute("aria-label",(open?p.shown:p.alt).replace(/\{(\w+)\}/g,function(all,k){return money(v[k]);}));
+  X=cv.getContext("2d");X.scale(2,2);BIG=small?1.2:1;p.draw(open,v);X=was[0];BIG=was[1];return cv;}
 function cover(x,y,w,h,open){X.save();if(open){X.strokeStyle="#2f8a5b";X.lineWidth=4;rr(x+2,y+2,w-4,h-4,10);X.stroke();}else{blob(x,y,w,h,10,"#2b3a67");txt("?",x+w/2,y+h/2+2,Math.min(44,h*0.62),700,"#ffffff");}X.restore();}
 /* How the session is going. A new card comes back a few minutes later, so it isn't done the first time it is graded. */
 function tally(){var seen={},n=[0,0,0];S.log.forEach(function(x){if(has(x.id))seen[x.id]=true;});S.queue.forEach(function(id){n[seen[id]?1:0]++;});Object.keys(seen).forEach(function(id){if(S.queue.indexOf(id)<0)n[2]++;});return n;}
@@ -104,8 +125,8 @@ function rest(){clearTimeout(REST);if($("st-review").hidden||!S.rest)return;
   REST=setTimeout(rest,500);}
 function renderCard(){clearTimeout(REST);if(!S.queue.length)return finish();var c=card(S.queue[0]);S.shown=false;S.since=Date.now();S.rest=BANK[S.queue[0]].due>Date.now();$("rv-rest").hidden=!S.rest;$("rv-foot").hidden=S.rest;
   progress();
-  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",CARDS[c.lesson].name);$("rv-card").appendChild(face(c));S.open=0;S.got=[];if(c.list&&!S.rest)$("rv-card").appendChild(listed(c));$("rv-show").textContent=c.list?nextItem(c):"Show answer";$("rv-mode").hidden=!c.list||S.rest;$("rv-mode").textContent=c.mode==="one"?"All at once instead":"One at a time instead";if(c.pic&&!S.rest)$("rv-card").appendChild(picture(c.pic));
-  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=!!c.options;if(c.options&&!S.rest)$("rv-card").appendChild(five(c));$("rv-keys").textContent=c.options?"Keys A to E choose an answer.":"Space shows the answer. Keys 1 to 4 choose a button.";$("rv-edit").hidden=!!c.options;$("rv-drop").hidden=$("rv-src").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
+  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",CARDS[c.lesson].name);$("rv-card").appendChild(face(c));S.open=0;S.got=[];if(c.list&&!S.rest)$("rv-card").appendChild(listed(c));$("rv-show").textContent=c.list?nextItem(c):"Show answer";$("rv-mode").hidden=!c.list||S.rest;$("rv-mode").textContent=c.mode==="one"?"All at once instead":"One at a time instead";if(c.pic&&!S.rest)$("rv-card").appendChild(picture(c.pic,false,c.v));
+  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=!!c.options;$("rv-show").className=c.ask?"psmall":"btn";buttons([0,1,2,3]);if(c.options&&!S.rest)$("rv-card").appendChild(five(c));if(c.ask&&!S.rest)$("rv-card").appendChild(typed(c));$("rv-keys").textContent=c.options?"Keys A to E choose an answer.":c.ask?"Enter checks your answer.":"Space shows the answer. Keys 1 to 4 choose a button.";$("rv-edit").hidden=!!c.options;$("rv-drop").hidden=$("rv-src").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
 /* Show the answer: fill in a blank, uncover a picture, or write it underneath. A long answer has its first sentence in bold. */
 /* ---------- questions with five answers, like the exam's ----------
    options are [answer, why it's right or wrong], in the order they're shown, and a is the right one. The student picks one before they see any of the reasons. */
@@ -113,7 +134,26 @@ function five(c){var d=el("div","five");c.options.forEach(function(o,i){var b=bt
 function pickFive(i){if(S.shown||S.rest)return;S.shown=true;var c=card(S.queue[0]),ok=i===c.a,box=$("rv-card"),bs=box.querySelectorAll(".five button");
   Array.prototype.forEach.call(bs,function(b,n){b.disabled=true;if(n===i)b.className=ok?"right":"wrong";else if(n===c.a)b.className="right";});
   var why=el("div","fwhy");why.setAttribute("role","status");why.appendChild(el("b",null,ok?"That's right.":"Not quite. It's "+String.fromCharCode(65+c.a)+"."));if(!ok)why.appendChild(el("p",null,String.fromCharCode(65+i)+": "+c.options[i][1]));why.appendChild(el("p",null,(ok?"":String.fromCharCode(65+c.a)+": ")+c.options[c.a][1]));box.appendChild(why);
-  var go=btn("Next card","btn",function(){grade(ok?2:0);});why.appendChild(go);go.focus({preventScroll:true});go.scrollIntoView({block:"nearest"});}
+  buttons([ok?2:0],"Next card");times();}
+/* ---------- cards that want an amount ----------
+   The student types it and it's marked. If it's wrong, the card says what that amount was, and comes back with new figures. If it's right, they say how they found it. */
+function typed(c){var f=el("form","sum"),say=el("p","hint"),boxes=c.ask.map(function(a){var lab=el("label"),row=el("span"),inp=el("input");if(a.label)lab.appendChild(document.createTextNode(a.label));else inp.setAttribute("aria-label","Amount in pounds");
+    inp.inputMode="decimal";inp.autocomplete="off";row.appendChild(document.createTextNode("£"));row.appendChild(inp);row.appendChild(el("i"));lab.appendChild(row);f.appendChild(lab);return inp;});
+  say.setAttribute("role","status");f.appendChild(say);f.appendChild(el("button","btn","Check"));
+  f.onsubmit=function(e){e.preventDefault();if(S.shown)return;var empty=boxes.filter(function(b){return !b.value.trim();})[0],got=boxes.map(function(b){return pounds(b.value);});
+    if(empty){empty.focus();return;}if(got.indexOf(null)>=0){say.textContent="Type a number, such as 250, or 0 for nothing.";return;}
+    say.textContent="";var ok=true;boxes.forEach(function(b,i){var y=got[i]===c.ask[i].n;ok=ok&&y;b.disabled=true;b.className=y?"right":"wrong";b.nextSibling.textContent=y?"\u2713":"\u2717";b.nextSibling.setAttribute("aria-label",y?"Right":"Wrong");});
+    f.querySelector(".btn").hidden=true;marked(c,ok,got);};
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches)setTimeout(function(){if(boxes[0].isConnected)boxes[0].focus({preventScroll:true});},0);return f;}
+function marked(c,ok,got){S.shown=true;var why=el("div","fwhy"),slip=c.slips.filter(function(s){return s.n.length===got.length&&s.n.every(function(n,i){return n===got[i];});})[0];why.setAttribute("role","status");
+  why.appendChild(el("b",null,ok?"That's right.":"Not quite."));if(!ok&&slip)why.appendChild(el("p",null,slip.why));$("rv-card").appendChild(why);answer(c);buttons(ok?[1,2,3]:[0],ok?"":"Next card");times();}
+/* Which of the four buttons to offer. After an answer that's been marked wrong there's only one, and it takes them on. */
+function buttons(which,label){var box=$("rv-grades"),one=which.length===1;box.className="grades"+(one?" one":which.length===3?" three":"");
+  Array.prototype.forEach.call(box.querySelectorAll("button"),function(b,i){b.hidden=which.indexOf(i)<0;b.classList.remove("rec");b.querySelector(".g").textContent=one?label:["Forgot","Hard","OK","Easy"][i];});}
+/* Show them, each with when the card would come back. */
+function times(){var id=S.queue[0],box=$("rv-grades"),quiz=!!FIND[id].options;$("rv-showrow").hidden=true;box.hidden=false;
+  Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){var g=+b.dataset.g;b.querySelector(".iv").textContent=span((quiz?tested(BANK[id],g>1):next(BANK[id],g)).wait);});
+  var go=box.classList.contains("one")&&box.querySelector("button:not([hidden])");if(go)go.focus({preventScroll:true});box.scrollIntoView({block:"nearest"});}
 /* ---------- list cards ----------
    The answer has one item on each line. A set can be remembered in any order, so it is shown all at once. Steps have an order, so they come one at a time.
    The student can swap between the two. Once an item is showing, they can tick it if they remembered it, and the ticks suggest a grade. */
@@ -129,22 +169,25 @@ function relist(){var c=card(S.queue[0]),its=itemsOf(c),n=S.got.filter(Boolean).
 function swapMode(){var id=S.queue[0],c=card(id);BANK[id].mode=c.mode==="one"?"all":"one";keep([id]);renderCard();}
 function reveal(){if(S.shown||S.rest)return;var lc=card(S.queue[0]);if(lc.options)return;
   if(lc.list){$("rv-mode").hidden=true;S.open=lc.mode==="one"?S.open+1:itemsOf(lc).length;S.shown=S.open>=itemsOf(lc).length;relist();$("rv-show").textContent=nextItem(lc);if(!S.shown)return;}
-  S.shown=true;var id=S.queue[0],c=card(id),bk=c.back,cutAt=bk.search(/[.?] /),box=$("rv-card"),old=box.querySelector("canvas");
+  S.shown=true;var form=$("rv-card").querySelector(".sum");if(form)form.remove();answer(card(S.queue[0]));times();}
+/* Write the answer underneath, fill in a blank, or uncover a picture. */
+function answer(c){var bk=c.back,cutAt=bk.search(/[.?] /),box=$("rv-card"),old=box.querySelector("canvas");
   if(c.list){}else if(c.front.search(BLANK)>=0){box.replaceChild(face(c,true),box.querySelector(".front"));if(bk)line("note",bk);}
   else{line("back",cutAt>0&&cutAt<62?bk.slice(0,cutAt+1):bk);if(cutAt>0&&cutAt<62)line("why",bk.slice(cutAt+2));}
-  if(old)box.replaceChild(picture(c.pic,true),old);$("rv-showrow").hidden=true;$("rv-grades").hidden=false;
-  Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.querySelector(".iv").textContent=span(next(BANK[id],+b.dataset.g).wait);});}
+  if(old)box.replaceChild(picture(c.pic,true,c.v),old);}
 /* Delete the card on the screen. Undo puts it back where it was. */
 var CUTID=null;
 function dropCard(){CUTID=S.queue.shift();BANK[CUTID].gone=true;keep([CUTID]);renderCard();$("rv-gone").hidden=false;}
 function undoDrop(){delete BANK[CUTID].gone;keep([CUTID]);S.queue.unshift(CUTID);$("rv-gone").hidden=true;renderCard();}
-function grade(g){$("rv-gone").hidden=true;var id=S.queue.shift(),m=BANK[id],quiz=!!FIND[id].options,n=quiz?tested(m,g>1):next(m,g);
-  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;m.again=n.again;keep([id]);spent1(Math.min(quiz?180:60,Math.max(1,(Date.now()-S.since)/1000)));S.log.push({id:id,g:g});if(n.rests)S.tired.push(id);$("rv-stuck").hidden=!n.rests;S.stuck=id;
+function grade(g){$("rv-gone").hidden=true;var id=S.queue.shift(),m=BANK[id],quiz=!!FIND[id].options,was={seen:m.seen,state:m.state},n=quiz?tested(m,g>1):next(m,g);
+  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;m.again=n.again;m.seen=seen(was)+1;keep([id]);spent1(Math.min(quiz||FIND[id].ask?180:60,Math.max(1,(Date.now()-S.since)/1000)));S.log.push({id:id,g:g});if(n.rests)S.tired.push(id);$("rv-stuck").hidden=!n.rests;S.stuck=id;
   if(n.wait<=20*MIN)S.queue.push(id);dueIds().forEach(function(d){if(S.queue.indexOf(d)<0&&(!S.few||BANK[d].state==="learn"))S.queue.push(d);});sortQueue();renderCard();}
-function editCard(){var c=card(S.queue[0]);$("rv-gone").hidden=true;$("rv-tip").hidden=!c.list&&c.front.search(BLANK)<0;$("rv-tip").textContent=c.list?"Put each item of the answer on its own line.":"The words inside {{ }} are hidden until you show the answer.";$("rv-front").value=c.front;$("rv-back").value=c.back;
+function editCard(){var c=card(S.queue[0]);$("rv-gone").hidden=true;$("rv-tip").hidden=!c.list&&c.front.search(BLANK)<0&&!changes(FIND[c.id]);$("rv-tip").textContent=changes(FIND[c.id])?"If you change this card, it stays as you write it. Its figures won't change any more.":c.list?"Put each item of the answer on its own line.":"The words inside {{ }} are hidden until you show the answer.";$("rv-front").value=c.front;$("rv-back").value=c.back;
   $("rv-editor").hidden=false;$("rv-card").hidden=true;$("rv-showrow").hidden=true;$("rv-grades").hidden=true;$("rv-edit").hidden=$("rv-drop").hidden=$("rv-src").hidden=$("rv-mode").hidden=true;}
-function saveCard(){var id=S.queue[0],o=FIND[id],f=$("rv-front").value.trim(),b=$("rv-back").value.trim();
-  if(!f||!b&&f.search(BLANK)<0)return;if(f===o.front)delete BANK[id].front;else BANK[id].front=f;if(b===o.back)delete BANK[id].back;else BANK[id].back=b;keep([id]);renderCard();}
+function saveCard(){var id=S.queue[0],o=FIND[id],was=card(id),f=$("rv-front").value.trim(),b=$("rv-back").value.trim();
+  if(!f||!b&&f.search(BLANK)<0)return;
+  if(changes(o)){if(f!==was.front||b!==was.back){BANK[id].front=f;BANK[id].back=b;}keep([id]);renderCard();return;}
+  if(f===o.front)delete BANK[id].front;else BANK[id].front=f;if(b===o.back)delete BANK[id].back;else BANK[id].back=b;keep([id]);renderCard();}
 function restoreCard(){var id=S.queue[0],m=BANK[id];delete m.front;delete m.back;keep([id]);renderCard();}
 function finish(){show("st-done");window.scrollTo({top:0,behavior:"smooth"});ended();watchDeck();}
 /* Cards the student has deleted, with a way back. */
@@ -152,9 +195,9 @@ function bin(){var old=ALL.filter(function(c){return BANK[c.name]&&BANK[c.name].
   old.forEach(function(c){var li=el("li");li.appendChild(el("span",null,card(c.name).front.replace(BLANK,"[...]")));li.appendChild(btn("Put back","psmall",function(){delete BANK[c.name].gone;keep([c.name]);deckChanged();}));ul.appendChild(li);});}
 $("rv-later").onclick=function(){S.rest=false;finish();};$("rv-show").onclick=reveal;
 $("rv-edit").onclick=editCard;$("rv-mode").onclick=swapMode;$("rv-src").onclick=function(){watchClip(S.queue[0]);};$("rv-look").onclick=function(){watchClip(S.stuck);};$("rv-drop").onclick=dropCard;$("rv-undo").onclick=undoDrop;$("rv-save").onclick=saveCard;$("rv-cancel").onclick=renderCard;$("rv-restore").onclick=restoreCard;
-document.addEventListener("keydown",function(e){if($("st-review").hidden||!$("rv-editor").hidden)return;
+document.addEventListener("keydown",function(e){if($("st-review").hidden||!$("rv-editor").hidden||e.target.tagName==="INPUT")return;
   if(e.target.closest&&e.target.closest(".lst")&&(e.key===" "||e.key==="Enter"))return;
   var fc=S.queue.length&&FIND[S.queue[0]];if(fc&&fc.options){var k="abcde".indexOf(e.key.toLowerCase());if(k>=0&&e.key.length===1&&!e.metaKey&&!e.ctrlKey)pickFive(k);return;}
-  if(e.key===" "&&!S.shown){e.preventDefault();reveal();}else if(S.shown&&e.key>="1"&&e.key<="4"){grade(+e.key-1);}});
+  if(e.key===" "&&!S.shown){e.preventDefault();reveal();}else if(S.shown&&e.key>="1"&&e.key<="4"&&!$("rv-grades").children[+e.key-1].hidden){grade(+e.key-1);}});
 Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.addEventListener("click",function(){grade(parseInt(b.dataset.g,10));});});
 readBank();

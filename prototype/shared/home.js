@@ -35,7 +35,7 @@ function renderHome(){var s=study(),left=s.minutes*60-doneToday(),due=dueIds(),o
   $("hm-head").textContent=when;$("hm-go").hidden=!go;$("hm-go").textContent=go;$("hm-go").parentNode.hidden=!any;
   /* The first card is there to see, so it's clear what starting means. */
   $("hm-peek").hidden=!go;$("hm-fc").classList.toggle("plain",!go);if(go){var c=card(TODAY[0]);$("hm-from").textContent=CARDS[c.lesson].name;$("hm-q").textContent=c.front.replace(BLANK,"[...]");}
-  lessons();points();$("hm-deck").hidden=!any;if(any){list();bin();settings(s);}}
+  lessons();points();$("hm-deck").hidden=!any;if(any){list();bin();}}
 /* What they got wrong in a lesson and haven't put right since. */
 function points(){var ul=$("hm-points"),n=0;ul.innerHTML="";LESSONS.forEach(function(l){var p=PLACE[l.key];if(!p.done)return;l.points.forEach(function(q,i){
     if(n>=4||!q[1].some(function(k){return p.misses[k]&&p.hard[k]!=="got";}))return;n++;
@@ -71,8 +71,20 @@ var EDITING=null;
 function browse(name){EDITING=name;S.queue=[name];S.shown=false;S.rest=false;show("st-review");$("rv-count").textContent="";$("rv-done").style.width=$("rv-back2").style.width="0";$("rv-rest").hidden=true;$("rv-gone").hidden=$("rv-stuck").hidden=true;$("rv-foot").hidden=true;editCard();window.scrollTo(0,0);}
 ["rv-save","rv-cancel","rv-restore"].forEach(function(id){var was=$(id).onclick;$(id).onclick=function(){if(!EDITING){was();return;}
   if(id==="rv-save"&&!$("rv-front").value.trim())return;if(id!=="rv-cancel")was();OPEN=EDITING;EDITING=null;$("rv-foot").hidden=false;home();var x=document.querySelector('[data-c="'+OPEN+'"]');if(x)x.scrollIntoView({block:"center"});};});
-function settings(s){$("hm-min").value=String(s.minutes);var box=$("hm-off");box.innerHTML="";["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(d,i){var n=(i+1)%7,on=s.off.indexOf(n)>=0,b=btn(d,on?"on":"",function(){var s2=study();s2.off=on?s2.off.filter(function(x){return x!==n;}):s2.off.concat(n);store(STUDY_KEY,s2);renderHome();$("hm-off").children[i].focus();});b.setAttribute("aria-pressed",String(on));box.appendChild(b);});}
-$("hm-min").onchange=function(){var s=study();s.minutes=+this.value;store(STUDY_KEY,s);renderHome();};
+/* ---------- the plan ----------
+   How much of the course they've done, one stretch of the bar for each lesson, then how long they want each day and which days they have off. */
+function plan(){var s=study(),done=0,part=0,bar=$("pl-bar");bar.innerHTML="";
+  LESSONS.forEach(function(l){var p=PLACE[l.key],k=p.done?1:p.parts/(l.clips.length-1),d=el("div"),b=el("span"),i=el("i");part+=k;if(p.done)done++;i.style.width=k*100+"%";b.appendChild(i);d.appendChild(b);d.appendChild(el("em",null,String(l.no)));bar.appendChild(d);});
+  $("pl-pc").textContent=Math.floor(part/LESSONS.length*100)+"%";$("pl-of").textContent=done+" of "+LESSONS.length+" lessons done";
+  choices($("pl-min"),[5,10,15,20,30].map(function(n){return {big:String(n),small:"min",on:n===s.minutes,say:n+" minutes a day",set:function(x){x.minutes=n;}};}));
+  choices($("pl-week"),["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(function(d,i){var n=(i+1)%7,off=s.off.indexOf(n)>=0;
+    return {big:d.slice(0,3),small:off?"Off":s.minutes+" min",on:!off,say:d+", "+(off?"day off":s.minutes+" minutes"),set:function(x){x.off=off?x.off.filter(function(y){return y!==n;}):x.off.concat(n);}};}));}
+function choices(box,all){box.innerHTML="";all.forEach(function(c,i){var b=btn("",c.on?"on":"",function(){var s=study();c.set(s);store(STUDY_KEY,s);plan();box.children[i].focus();});
+  b.appendChild(el("b",null,c.big));b.appendChild(el("span",null,c.small));b.setAttribute("aria-pressed",String(c.on));b.setAttribute("aria-label",c.say);box.appendChild(b);});}
+/* The plan has its own address, so the browser's Back button leaves it. */
+function where(){var on=location.hash==="#plan",was=!$("st-plan").hidden;if(on){readPlaces();plan();show("st-plan");window.scrollTo(0,0);}else if(was)home();
+  $("hm-top").hidden=on;$("home").hidden=!on;$("hm-plan").hidden=on;}
+window.addEventListener("hashchange",where);
 $("hm-go").onclick=function(){if(TODAY.length)startReview(TODAY.slice());else renderHome();};
 function home(){show("st-home");renderHome();window.scrollTo(0,0);}
 $("dn-home").onclick=home;
@@ -84,7 +96,7 @@ function ended(){var n=S.log.length,left=choose(5*60).length,les=nextLesson(),a=
   a.hidden=!les;if(les){a.href=les.page;a.textContent=(PLACE[les.key].started?"Carry on with ":"Watch ")+les.name;}
   box.innerHTML="";box.hidden=!S.tired.length;if(S.tired.length){box.appendChild(el("p",null,(S.tired.length===1?"One card kept catching you out, so it's":S.tired.length+" cards kept catching you out, so they're")+" resting until tomorrow. Watching that part again might help."));
     S.tired.filter(function(x,i,all){return all.findIndex(function(y){return FIND[y].lesson===FIND[x].lesson&&FIND[y].clip===FIND[x].clip;})===i;}).forEach(function(x){var c=FIND[x];box.appendChild(btn("Watch: "+CARDS[c.lesson].clips[c.clip],"psmall",function(){watchClip(x);}));});}}
-readPlaces();home();watchDeck();
+readPlaces();home();where();watchDeck();
 $("rv-out").onclick=function(){EDITING=null;$("rv-foot").hidden=false;home();};$("hm-peek").onclick=function(){$("hm-go").click();};
 /* They're also drawn again when the page goes dark, and when the lettering arrives. */
 new MutationObserver(pictures).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});

@@ -393,7 +393,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     inOrder(await heard(page), ["recap-47", "recap-51", "recap-64", "recap-66", "c5-1", "c5-6"]);
     assert.deepEqual((await saved(page)).misses, { amount: true });
     assert.ok((await saved(page, DECK)).extra10, "an extra card on the point they missed");
-    assert.match(await page.innerText("#cd-more"), /few times client money can stay out/);
+    assert.match(await page.textContent("#cd-more"), /few times client money can stay out/);
     const other = await open({ rate: 4 });
     await other.evaluate(() => window.__vid.jump(3));
     await choose(other, "firm");

@@ -184,6 +184,10 @@ For somebody who comes back to that point from the deck page. Nothing is read ou
 | exam1 (five answers, about a week later) | 4.3(a) to 4.3(c), 5.1(a), 5.2; Value Added Tax Act 1994, s 2(1); VAT Notice 700, para 18.2.1 |
 | exam2 (five answers, about a week later) | 8.1(a)(ii), 8.1(c); VAT Notice 700, para 18.2; bookkeeping practice |
 
+## Cards that change
+
+From the second time a card comes up, its figures are new, and the five answers of an exam question are in a new order. The rule stays the same, so the rules in the table above still cover it.
+
 ## Questions for the solicitor
 
 - Rule 4.3(c) says that the money paid must be for the specific sum in the bill or the other written notification of costs. When the fee comes down, is a credit note that says what's left to pay enough, or does the client need a new bill?

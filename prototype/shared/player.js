@@ -279,8 +279,6 @@ function showTask(i){var k=CUR,p;if(spent(i,k)){showHow(i);return;}act("ask");OV
     if(ok){accepted(i,k);explain(p,true,k.right);later(500,function(){speak(k.right,function(){later(350,function(){onward(i);});});});}
     else{var w=k.wrong[id];k.why=w.why;k.because=w.because;miss(i,k,id);explain(p,false,w.why);later(500,function(){speak(w.why,function(){retry(i);});});}};
   p=lay(i,k,true);if(k.type!=="amount"&&k.type!=="blank"){if(!tried(i,k).length)tip(k.tip||TOLD&&TIP.next||TIP.ask);TOLD=true;}help(i,k,p);ui();view();}
-/* Read an amount such as 250, £1,800 or 12.50. Anything that could be read two ways, such as 6,50, gives null, so the student is asked to check it. */
-function pounds(s){s=s.trim().replace(/^£\s*/,"");return /^(\d+|\d{1,3}((,\s?|\s)\d{3})+)(\.\d{1,2})?$/.test(s)?+s.replace(/[,\s]/g,""):null;}
 /* A box for the amount. Each kind of wrong answer has its own explanation, then the student tries again. */
 function amount(i,k,p,ready){var f=el("form","blank amt"),lab=el("label",null,"£"),inp=el("input"),go=el("button","btn",k.go||"Check"),say=el("span","hint");say.setAttribute("role","status");
   inp.setAttribute("aria-label","Amount in pounds");inp.inputMode="decimal";inp.autocomplete="off";lab.appendChild(inp);f.appendChild(lab);f.appendChild(go);f.appendChild(say);p.body.appendChild(f);f.onsubmit=function(e){e.preventDefault();};if(!ready){inp.disabled=go.disabled=true;return;}

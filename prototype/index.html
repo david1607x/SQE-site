@@ -12,7 +12,7 @@
      To add a lesson, add its cards file here and its picture there. -->
 <body>
 <div class="wrap home">
-  <header class="site"><b>SQE revision</b><a class="to-end" href="intro.html">How it works</a></header>
+  <header class="site"><b id="hm-top">SQE revision</b><a id="home" href="#" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5 4 8l5.5 5.5M4 8h11" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Home</a><a class="to-end" id="hm-plan" href="#plan">Your plan</a><a href="intro.html">How it works</a></header>
   <p class="kept warn" id="p-unsaved" role="alert" hidden>This browser isn't saving your progress. If you close this page, you'll lose your place and your flashcards. Private browsing or full storage can cause this.</p>
   <p class="kept warn" id="p-lost" role="alert" hidden></p>
 
@@ -33,11 +33,16 @@
       <p class="count" id="hm-count"></p>
       <div id="hm-cards"></div>
       <details class="all" id="cd-bin" hidden><summary id="cd-binned"></summary><ul id="cd-old"></ul></details>
-      <details class="all" id="hm-set"><summary>Daily time and days off</summary>
-        <div class="field"><label for="hm-min">Minutes of cards a day</label><select id="hm-min"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div>
-        <div class="field"><span class="flabel">Days off</span><div class="pills" id="hm-off"></div></div></details>
     </div>
     <p class="draft">Draft. Not yet checked by a qualified solicitor.</p>
+  </section>
+
+  <!-- How much of the course is done, and when they want flashcards. -->
+  <section id="st-plan" hidden>
+    <h1>Your plan</h1>
+    <div class="card course"><h2>Solicitors Accounts</h2><p><b id="pl-pc"></b> <span id="pl-of"></span></p><div class="cbar" id="pl-bar"></div></div>
+    <div class="card"><h2 id="pl-min-h">Flashcards a day</h2><div class="mins" id="pl-min" role="group" aria-labelledby="pl-min-h"></div>
+      <h2 id="pl-week-h">Your week</h2><p class="count">Tap a day to take it off.</p><div class="week" id="pl-week" role="group" aria-labelledby="pl-week-h"></div></div>
   </section>
 
   <section id="st-done" class="card" hidden><h2 id="dn-head"></h2><p class="lede" id="dn-text"></p><div class="tired" id="dn-tired" hidden></div>

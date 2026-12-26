@@ -170,6 +170,20 @@ Rule numbers are not shown to students. They are recorded here for the solicitor
 
 A list card comes in one of two ways. Steps are recalled one at a time, in order. A set is recalled all at once. The student can swap between the two.
 
+## Cards that change
+
+From the second time a card comes up, its figures are new. The rule stays the same, so the rules in the table above still cover it. Some cards also have a second version, with the fact that decides the answer changed. These are the rules for those.
+
+| Card | The second version | Rules |
+|---|---|---|
+| £5,000 towards fees before a bill (q1) | The bill was sent last week, and the client pays it today | 2.1(d), 4.1 |
+| £800 paid after the bill (q3) | The money comes on Tuesday, and the bill on Thursday | 2.1(d), 2.3, 4.1 |
+| Court fee the firm already paid (q4) | The court hasn't been paid yet, and there's no bill | 2.1(d), 2.3 |
+| Expert's fee not yet paid (core5) | The firm has already paid the expert with its own money | 2.1(d), 4.1 |
+| Extra: Omar's £900 (extra1) | The bill is sent on Monday, and paid on Friday | 2.1(d), 4.1 |
+| Extra: Grace pays before the bill, Omar after (extra6) | The other way round | 2.1(d), 2.3, 4.1 |
+| Extra: Ben's court fee paid, Ruth's not (extra8) | The other way round | 2.1(d), 2.3, 4.1 |
+
 ## Not yet covered by this lesson
 
 The exceptions for holding client money outside a client account (2.2 and 2.3) are taught in lesson 2.
