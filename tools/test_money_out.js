@@ -210,7 +210,11 @@ test("the money going out lesson", { concurrency: 4 }, async (t) => {
   });
 
   add("the two new cases turn up a week after the lesson, and not before", async () => {
-    const page = await open({ rate: 8, clock: true, init: ([p, prog]) => { if (!localStorage.getItem(p)) localStorage.setItem(p, JSON.stringify(prog)); }, arg: [PROGRESS, { ...DONE, g: 1e6, solved: [true, true, true, true, false] }] });
+    /* Saved from the page itself, not before it loads. Otherwise the browser sometimes loses what the page saves next, and this test loads it twice. */
+    const page = await open({ rate: 8, clock: true });
+    await page.evaluate(([p, prog]) => localStorage.setItem(p, JSON.stringify(prog)), [PROGRESS, { ...DONE, g: 1e6, solved: [true, true, true, true, false] }]);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => window.__vid);
     await page.evaluate(() => window.__vid.jump(4));
     await page.waitForSelector("#cd-go:visible", { timeout: 45000 });
     const deck = await saved(page, DECK);
