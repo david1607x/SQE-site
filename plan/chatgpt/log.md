@@ -67,3 +67,4 @@ git show origin/codex-experiment:PLAN.md
 - **Design 3 of 6** · Lesson, responsive controls and written feedback captured. Next deck, list and five-answer cases.
 - **Design 4 of 6** · Revision slip, answer, list, deck and both five-choice cases checked with stored sample progress. Next feedback, dark mode and introduction.
 - **Design 5 of 6** · Shared styling for introduction, completion and dark mode, with screenshots. Next the three practice, progress and notes sketches and handoff checks.
+- **Design 6 of 6** · [Practice](design/practice.html), [progress](design/progress.html) and [notes](design/notes.html) sketches ready. No saved student data used. Next finish browser checks, review Lessons 3 and 5, and package comparisons.

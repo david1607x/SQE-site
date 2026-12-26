@@ -1,0 +1,31 @@
+.study{max-width:1000px;padding:0 20px 48px;margin:auto}
+.study nav{display:flex;border-bottom:1px solid var(--rule);gap:clamp(12px,4vw,36px)}
+.study nav a{display:flex;align-items:center;min-height:54px;font-weight:550;color:var(--ink-soft);text-decoration:none;font-size:clamp(15px,2vw,18px)}
+.study nav [aria-current]{box-shadow:inset 0 -3px var(--accent);color:var(--accent)}
+.study h1{font-size:clamp(32px,5vw,46px);margin:24px 0 10px}
+.study h2{font-size:23px;margin:0 0 12px}
+.study .work{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(210px,1fr);gap:36px;margin-top:24px}
+.study aside,.study article{border-top:3px double var(--ink);padding:16px 0;min-width:0}
+.study aside p{margin-bottom:14px}
+.study a{color:var(--accent);text-underline-offset:4px}
+.study .small,.study time{color:var(--ink-soft);font-size:16px}
+.study .small{margin-bottom:14px}
+.study .question{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:52ch}
+.study .five{max-width:none}
+.study details{border-bottom:1px solid var(--rule);padding-block:6px}
+.study details p{padding:6px 0 18px}
+.study summary{cursor:pointer;padding:10px 0;font-weight:550}
+.study .dots{display:flex;gap:5px;margin-block:12px 6px}
+.study .dots span{display:grid;place-items:center;width:clamp(20px,6vw,34px);height:28px;font-size:16px;border-bottom:2px solid var(--rule);color:var(--ink-soft)}
+.study .dots .hit{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.study .dots .miss{border-color:var(--accent);color:var(--accent);font-weight:bold;background:var(--surface-2)}
+.study .case{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.study .entry{background:var(--surface);border-left:3px double var(--accent);padding:16px 20px;margin-bottom:18px;overflow-wrap:anywhere}
+.study .entry p{margin-top:10px}
+.study .entry button{padding-left:0}
+.study .draft{margin:26px 0}
+.study .field{margin:0 0 18px}
+.study .btn:disabled{opacity:1;background:var(--surface-2);color:var(--ink-soft)}
+.study .call{padding:20px;background:#432135;color:#fff;margin-top:20px}
+.study .call a{display:inline-flex;align-items:center;min-height:44px;color:white}
+@media(max-width:740px){.study .work{display:block}.study{padding-inline:16px}.study aside{margin-top:18px}.study nav{justify-content:space-between}.study .dots{gap:3px}}
