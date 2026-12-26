@@ -88,6 +88,7 @@ if(window.LESSON){var TITLE=CARDS[LESSON.key];document.body.insertAdjacentHTML("
     <p class="count" id="dn-next"></p>
     <div class="btnrow"><button class="btn ghost" id="dn-deck">Your flashcards</button><button class="btn ghost" id="dn-watch">Back to the lesson</button></div>
     <h3 style="font-size:17px;margin-top:26px">Three quick questions</h3>
+    <p class="count">Your answers stay in this browser. The button copies them, so you can paste them into a message to whoever sent you the link.</p>
     <div class="field"><label for="fb-course">How are you preparing at the moment</label>
       <select id="fb-course"><option value="">Choose one</option><option>ULaw</option><option>BPP</option><option>BARBRI</option><option>Self-study</option><option>Not sitting the SQE</option><option>None of the above</option></select></div>
     <div class="field" id="fb-more" hidden><label for="fb-other">Tell us what you're using</label><input id="fb-other" type="text" maxlength="200" autocomplete="off"></div>
@@ -95,8 +96,9 @@ if(window.LESSON){var TITLE=CARDS[LESSON.key];document.body.insertAdjacentHTML("
       <div class="pills" id="fb-use"><button data-v="yes">Yes</button><button data-v="maybe">Maybe</button><button data-v="no">No</button></div></div>
     <div class="field"><label for="fb-text">What was weakest about it</label>
       <textarea id="fb-text" placeholder="The part that did not work, or the thing you wanted that was missing."></textarea></div>
-    <div class="btnrow"><button class="btn" id="fb-send">Send feedback</button></div>
-    <p class="saved" id="fb-status"></p>
+    <div class="btnrow"><button class="btn" id="fb-send">Copy my feedback</button></div>
+    <p class="count" id="fb-status" role="status"></p>
+    <div class="field" id="fb-out" hidden><label for="fb-copy">What to paste</label><textarea id="fb-copy" readonly></textarea></div>
   </section>
 </div>
 `);

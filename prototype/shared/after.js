@@ -39,7 +39,7 @@ function payload(extra){var o={completedAt:new Date().toISOString(),
   checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:V.first[i]===true,attempts:V.tries[i]};}),missed:Object.keys(MISSES),hard:Object.keys(HARD),
   grades:S.log.map(function(x){return {id:FIND[x.id].id,g:x.g};})};
   if(extra){for(var k in extra)o[k]=extra[k];}return o;}
-/* TEMPORARY: feedback is kept in this browser's localStorage only, so nothing reaches us yet.
+/* TEMPORARY: feedback is kept in this browser's localStorage only, so nothing reaches us by itself. The button copies it, for the student to paste into a message.
    This will move to a real database later. Each save appends one run to the stored list. */
 var FB_KEY=saveName(LESSON.key,"feedback");
 function save(extra,done){var ok=false;
@@ -51,10 +51,13 @@ $("deck-open").onclick=$("dn-deck").onclick=showDeck;$("cd-watch").onclick=$("dn
 Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(b){b.addEventListener("click",function(){S.use=b.dataset.v;
   Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(x){x.classList.remove("on");});b.classList.add("on");});});
 $("fb-course").onchange=function(){var on=this.value==="None of the above";$("fb-more").hidden=!on;if(on)$("fb-other").focus();};
-$("fb-send").onclick=function(){var st=$("fb-status");st.className="saved";st.textContent="Saving...";
-  save({course:$("fb-course").value||null,courseOther:$("fb-more").hidden?null:$("fb-other").value.trim()||null,wouldUse:S.use,comment:$("fb-text").value.slice(0,2000)},function(ok){
-    if(ok){st.className="saved ok";st.textContent="Saved in this browser. Thank you, that is the useful part.";$("fb-send").disabled=true;}
-    else{st.className="saved";st.textContent="Could not save in this browser.";}});};
+/* The feedback as a message. It's shown as well as copied, because some browsers refuse to copy. */
+function feedbackText(o){var known=POINTS.filter(function(p){return !p[1].some(function(k){return MISSES[k];});}).length;
+  return ["My feedback on "+CARDS[LESSON.key].name,"Preparing with: "+(o.courseOther||o.course||"I didn't say"),"Would use it weekly: "+(o.wouldUse||"I didn't say"),"The weakest part: "+(o.comment.trim()||"I didn't say"),"Points I knew: "+known+" of "+POINTS.length].join("\n");}
+$("fb-send").onclick=function(){var o={course:$("fb-course").value||null,courseOther:$("fb-more").hidden?null:$("fb-other").value.trim()||null,wouldUse:S.use,comment:$("fb-text").value.slice(0,2000)},box=$("fb-copy"),say=function(ok){
+    $("fb-status").textContent=ok?"Copied. Now paste it into a message to whoever sent you the link.":"Your browser didn't let us copy it. Copy the words below, and paste them into a message to whoever sent you the link.";if(!ok){box.focus();box.select();}};
+  save(o);box.value=feedbackText(o);$("fb-out").hidden=false;box.style.height="auto";box.style.height=box.scrollHeight+4+"px";
+  try{navigator.clipboard.writeText(box.value).then(function(){say(true);},function(){say(false);});}catch(e){say(false);}};
 /* Cards added since somebody finished the lesson join their deck. */
 if(built()&&firstUnsolved()<0)addCards(LESSON.key,V.first,MISSES);
 offerDeck();watchDeck();

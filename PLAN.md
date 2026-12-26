@@ -12,7 +12,7 @@ Claude builds, Astra is consulted twice, and the owner decides. Fill in your own
 | 2 Money coming in | Built: `prototype/flk2-money-coming-in.html`, from [this script](plan/claude/lesson-2-money-coming-in-script.html) | Reviewed as built, and [all six points answered](plan/claude/answers/lesson-2-built.md). In consultation 2 | Really good. Basically done, and merged with the changes they asked for |
 | 3 Money going out | Built: `prototype/flk2-money-going-out.html`, from [this script](plan/claude/lesson-3-money-going-out-script.html) | [Script reviewed](plan/chatgpt/reviews/lesson-3-script.md), and [all nine points answered](plan/claude/answers/lesson-3-script.md). In consultation 2 | |
 | 4 The Ledger | Built: `prototype/flk2-ledger.html`, from [this first script](plan/claude/lesson-4-ledger-script.html) | In consultation 2 | Much better after the changes, on a brief look |
-| 5 Bills and VAT | [Script](plan/claude/lesson-5-bills-and-vat-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-5), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
+| 5 Bills and VAT | Built: `prototype/flk2-bills-and-vat.html`, from [this script](plan/claude/lesson-5-bills-and-vat-script.html) | [Consultation 1](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-5) and the separate review are both [answered](plan/claude/answers/lesson-5-script.md). In consultation 2 | |
 | 6 Paying other people | [Script](plan/claude/lesson-6-paying-other-people-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-6), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
 | 7 Interest | [Script](plan/claude/lesson-7-interest-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-7), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
 | 8 When it goes wrong | [Script](plan/claude/lesson-8-when-it-goes-wrong-script.html) | [Consultation 1 done](plan/chatgpt/reviews/scripts-5-to-10.md#lesson-8), and [every point answered](plan/claude/answers/scripts-5-to-10.md) | |
@@ -25,10 +25,10 @@ All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude 
 
 ## Next steps for Claude
 
-1. **Lesson 3 is finished** and on `main`. The owner still has to watch it.
+1. **Lessons 3 and 5 are finished** and on `main`. The owner still has to watch both. Collect their comments, and make the changes in one go.
 2. **The scripts for 5 to 10 are revised.** [Claude's answers](plan/claude/answers/scripts-5-to-10.md) cover all 35 of [Astra's points](plan/chatgpt/reviews/scripts-5-to-10.md). The two checkers read each one just before it's recorded.
 3. **The shared player, the deck and the home page are finished.** The [instructions for students trying lesson 1](plan/claude/lesson-1-trial.md) are ready for when the owner finds volunteers.
-4. **Build 5 to 10 in order.** Run the learning and law checks on each script before recording. After each build, save the test results, update the board and log, and name the next unfinished job.
+4. **Build 6 to 10 in order.** Lesson 6 is next. Run the learning and law checks on each script before recording. After each build, save the test results, update the board and log, and name the next unfinished job.
 5. **Finish the chapter.** Shorten and link the introduction, then build the house purchase and estate cases. Hand the complete course to Astra for consultation 2. A solicitor's review can start earlier.
 
 The [full build order](plan/ten-phases.md) says who does what, and what the owner decides.
@@ -66,6 +66,7 @@ Added whenever the owner questions something or suggests something new. They app
 | 25 December 2026 | What share of SQE1 would somebody have covered after this chapter? And is the topic finished after ten lessons? | Roughly 3 to 5%, or 10 to 15 questions out of 340. That's an estimate from one training site, which gives accounts 6 to 9% of the second paper. The SRA counts accounts inside property and wills, and its exam site can't be opened from here. After the ten lessons, the chapter finish and a solicitor's check are left | Answered. The chapter finish wasn't in the ten phases or Astra's brief, and now it's in both. Check the share against the SRA's own table before it's used in any advert |
 | 25 December 2026 | There has to be a place to keep the flashcard deck. The lessons and the cards have to work well together, and that's probably the hardest part | One deck for every lesson, with its own place in the navigation, always one tap away. Decide how it looks with the website | Built: `prototype/index.html`, with one deck for every lesson. The owner hasn't seen it yet. One thing is left for them to decide: cards are saved in one browser, so a phone and an iPad don't share them, and that needs accounts. The owner has offered to show their RemNote deck, and to ask medical students what they like about Anki |
 | 25 December 2026 | How do people really learn and revise for the SQE? What works, what doesn't, and what are the pain points? | A market researcher with a standing brief, `.claude/agents/market-researcher.md`. Its findings go in `plan/research/` | Done: `plan/research/how-people-study-for-the-sqe.md`. The home page follows it |
+| 26 December 2026 | They want a link to give their friends | One link for the whole site, which the owner has made public. The feedback button has to work for somebody who isn't here, so it copies their answers for a message. Every change to that page now reaches real people, so test it first, and don't change it often | Done. The [trial for lesson 1](plan/claude/lesson-1-trial.md) has what to send, and the question for the next day |
 | 25 December 2026 | The introduction might be a series of short videos, all of them skippable | Decide from the research, before anybody shortens the film | Open |
 
 ## The lesson pattern
@@ -103,9 +104,7 @@ The states are for Claude's version of lesson 1. Use the same list for every les
 ## Later
 
 - Come back to the introduction film (`prototype/intro.html`). The owner likes parts of it. Its examples are now from across the SQE, but the lesson pages still don't link to it.
-- Get feedback answers to the owner. They are only saved in the student's own browser.
-- Move the player into one shared file. For now each lesson carries its own copy, and the page check keeps the copies the same.
-- One deck for all the lessons. Each lesson has its own for now.
+- Get feedback answers to the owner by themselves. For now, the button copies them, and the student pastes them into a message.
 - The ten-lesson list is in `plan/solicitors-accounts-lessons.html`.
 
 ## The logs

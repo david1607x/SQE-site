@@ -212,7 +212,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     assert.deepEqual(page.errors, []);
   });
 
-  add("feedback has a box for anybody not on the list", async () => {
+  add("feedback has a box for anybody not on the list, and can be copied into a message", async () => {
     const page = await open({ init: () => localStorage.setItem("flk2-client-account-deck", JSON.stringify({ q1: { state: "new", due: 1 } })) });
     await page.click("#deck-open");
     await page.click("#cd-go");
@@ -224,6 +224,19 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await page.click("#fb-send");
     const list = await saved(page, "flk2-client-account-feedback");
     assert.deepEqual([list[list.length - 1].course, list[list.length - 1].courseOther], ["None of the above", "A tutor"]);
+    const words = await page.inputValue("#fb-copy");
+    assert.match(words, /^My feedback on The Client Account\nPreparing with: A tutor\nWould use it weekly: I didn't say\nThe weakest part: I didn't say\nPoints I knew: \d of \d$/);
+    await page.waitForFunction(() => document.querySelector("#fb-status").textContent);
+    assert.match(await page.innerText("#fb-status"), /paste (it|them) into a message/, "it says what to do next, whether or not the browser let it copy");
+    /* a browser that allows it, and then one that has no way to copy at all */
+    for (const [how, said] of [["allow", /^Copied/], ["none", /didn't let us copy/]]) {
+      await page.evaluate((h) => { window.pasted = null; Object.defineProperty(navigator, "clipboard", { configurable: true, value: h === "allow" ? { writeText: async (t) => { window.pasted = t; } } : undefined }); document.querySelector("#fb-status").textContent = ""; }, how);
+      await page.fill("#fb-text", "The sound " + how);
+      await page.click("#fb-send");
+      await page.waitForFunction(() => document.querySelector("#fb-status").textContent);
+      assert.match(await page.innerText("#fb-status"), said);
+      assert.match(how === "allow" ? await page.evaluate(() => window.pasted) : await page.inputValue("#fb-copy"), new RegExp("The weakest part: The sound " + how));
+    }
     await page.selectOption("#fb-course", "BPP");
     assert.equal(await page.isVisible("#fb-other"), false);
     assert.deepEqual(page.errors, []);
