@@ -42,7 +42,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:3px;padding:11px 18px;font-weight:500;cursor:pointer;transition:filter .15s}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]{opacity:1;background:var(--surface-2);color:var(--ink-soft);cursor:not-allowed}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
 
 /* player */
@@ -58,7 +58,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ptime{font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
 .psmall{background:transparent;border:1px solid var(--rule);border-radius:3px;padding:7px 11px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;cursor:pointer;color:var(--ink-soft)}
 .psmall:hover{border-color:var(--accent);color:var(--accent)}
-.psmall.off{opacity:.55}
+.psmall.off{opacity:1}
 .spacer{flex:1}
 
 .chapters{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--rule)}
@@ -230,7 +230,7 @@ a.btn,a.psmall{text-decoration:none}
 }
 body{font-size:17px;font-variant-numeric:tabular-nums}
 :focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-button,select,summary,a.btn,a.psmall,.rows .psmall{min-height:44px}
+button,select,summary,input,a.btn,a.psmall,.rows .psmall{min-height:44px}
 button.btn,a.btn,.psmall,a.psmall,.pills button,input,select,textarea{border-radius:5px;box-shadow:none;letter-spacing:normal}
 .btn,a.btn{font-size:16px;font-weight:600;padding:12px 20px}
 h1,h2,h3{letter-spacing:-.035em}
@@ -291,7 +291,7 @@ h1,h2,h3{letter-spacing:-.035em}
  .today h1{margin:10px 0}.today .btnrow{margin-top:16px}
  .today .btn{padding:12px}
  .lessons li>div{display:block}.lessons .bar{margin-top:6px}
- .then a{display:inline}
+ .then a{display:inline-flex;min-height:44px}
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
  --paper:#1b181f;--surface:#26222b;--surface-2:#392c38;--ink:#fffafa;--ink-soft:#d0c3cc;--rule:#61535e;--accent:#ffb2c6;--on-accent:#371327;--ok:#94e1a2;--bad:#ffb1ad
@@ -302,7 +302,8 @@ h1,h2,h3{letter-spacing:-.035em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* Lesson, evidence and controls */
 .stages{gap:0}
-.stages li{font:500 15px/1.35 var(--font-body);border:0;border-bottom:1px solid var(--rule);padding:10px 0}
+.stages{flex-wrap:wrap}
+.stages li{flex:1 1 4.9em;white-space:normal;overflow:visible;font:500 15px/1.35 var(--font-body);border:0;border-bottom:1px solid var(--rule);padding:10px 0}
 .stages li.on{font-weight:700;border-bottom:3px solid var(--accent)}
 #st-watch{margin-top:12px}
 .top h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em}
@@ -312,7 +313,7 @@ h1,h2,h3{letter-spacing:-.035em}
 .pbar{height:5px;margin:16px 0;border-radius:0}
 .pctl{margin:0;gap:4px;border-bottom:1px solid var(--rule);padding:2px 0 9px}
 .pctl .psmall,.psmall{font:500 15px/1.3 var(--font-body);text-transform:none;color:var(--ink);padding:8px 10px;white-space:normal}
-.pctl .psmall{background:transparent}
+.pctl .psmall{background:transparent;min-width:0;overflow-wrap:anywhere}
 .pctl select.psmall{background:var(--surface-2);max-width:100%}
 .ptime{font-size:14px;margin:0 6px}
 .pplay{width:44px;height:44px}
@@ -321,13 +322,13 @@ h1,h2,h3{letter-spacing:-.035em}
  .pctl{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:3px}
  .spacer{display:none}.ptime{grid-column:2/4}
  #p-speed{grid-column:4/-1;justify-self:end;grid-row:1}
- #p-replay{grid-column:1/3}.pctl .psmall{font-size:14px;padding:6px 3px}
+ #p-replay,#p-skip{grid-column:1/3}.pctl .psmall{font-size:14px;padding:6px 3px}
  #p-nope{grid-column:1/-1}
 }
 @container(max-width:540px){
  .pctl{grid-template-columns:44px repeat(5,minmax(0,1fr))}
- .ptime{font-size:13px;grid-column:2/5;margin:0}
- #p-speed{grid-column:5/7}
+ .ptime{font-size:13px;grid-column:2/4;margin:0}
+ #p-speed{grid-column:4/-1}
  #p-narr,#p-full{grid-column:span 2}
  #p-script,#p-big{grid-column:span 3}
  .pctl .psmall{background:var(--surface-2)}
@@ -357,12 +358,6 @@ h1,h2,h3{letter-spacing:-.035em}
  .ask .duo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 14px}
 }
 @media(orientation:portrait) and (max-aspect-ratio:1/1){.ask .screen{box-shadow:0 0 0 5px var(--paper)}}
-.psmall.off{opacity:1}
-#p-replay,#p-skip{grid-column:1/3}
-@container(max-width:540px){
- #p-speed{grid-column:4/-1}
- .ptime{grid-column:2/4;font-size:13px}
-}
 @container(max-width:370px){
  .ptime{font-size:12px;line-height:1.3}
 }
@@ -414,6 +409,9 @@ h1,h2,h3{letter-spacing:-.035em}
 .wrap,.rail,.card,.btnrow,.brand,.top,.pctl,.foot,.stat,.all li,.five button span{min-width:0;overflow-wrap:anywhere}
 .btn,.psmall,.btnrow a,select{max-width:100%;white-space:normal}
 .btn.ghost{border:1px solid var(--ink-soft)}
+#st-review .front mark{white-space:normal}
+#rv-keys{font:14px var(--font-body);color:var(--ink-soft)}
+.kept button{min-height:44px}
 .today .btn.ghost{border-color:#fff}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .today :focus-visible{outline-color:white}
