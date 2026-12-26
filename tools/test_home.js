@@ -6,7 +6,7 @@ const path = require("node:path");
 const { chromium, devices } = require("playwright");
 const SITE = "file://" + path.join(__dirname, "..", "prototype") + "/";
 const DAY = 864e5, NOW = Date.parse("2027-01-05T10:00:00Z");
-const L1 = "flk2-client-account", L2 = "flk2-money-coming-in", L4 = "flk2-ledger";
+const L1 = "flk2-client-account", L2 = "flk2-money-coming-in", L4 = "flk2-ledger", L5 = "flk2-bills-and-vat";
 
 /* A finished lesson, and a deck of cards that are due. */
 const finished = (more = {}) => ({ g: 1, far: 9999, started: true, solved: [true, true, true, true, true], first: [true, true, true, true], tries: [1, 1, 1, 1], mid: [true, true, true], misses: {}, hard: {}, wrong: {}, ...more });
@@ -34,7 +34,7 @@ test("the home page", { concurrency: 4 }, async (t) => {
     assert.match(await page.innerText("#hm-head"), /short story/);
     assert.equal(await page.getAttribute("#hm-lesson", "href"), L1 + ".html");
     for (const id of ["#hm-go", "#hm-deck", "#hm-set", "#hm-again"]) assert.equal(await page.locator(id).isVisible(), false, id);
-    assert.equal(await page.locator("#hm-lessons li").count(), 4);
+    assert.equal(await page.locator("#hm-lessons li").count(), 5);
     assert.deepEqual(page.errors, []);
   });
 
@@ -96,6 +96,33 @@ test("the home page", { concurrency: 4 }, async (t) => {
     assert.equal(await page.evaluate(() => !!REDO && !V.playing), true, "it waits for them to press play");
     await page.click("#home");
     await page.waitForSelector("#hm-head");
+  });
+
+  add("a question with five answers says why, and a wrong answer brings it back", async () => {
+    const page = await open({ [L5 + "-progress"]: finished(), [L5 + "-deck"]: { ...Object.fromEntries(Object.keys(deck(13)).concat("core10", "case1", "case2", "exam2").map((id) => [id, { state: "review", due: NOW + 9 * DAY, ivl: 9 }])), exam1: { state: "new", due: 1 } } }, { device: { ...devices["iPhone 13"], defaultBrowserType: undefined } });
+    const mine = async () => (await read(page, L5 + "-deck")).exam1;
+    await page.click("#hm-go");
+    assert.equal(await page.locator(".five button").count(), 5);
+    assert.equal(await page.locator("#rv-show").isVisible(), false, "there's nothing to show until they choose");
+    await page.keyboard.press("Space");
+    assert.equal(await page.locator(".fwhy").count(), 0, "a stray key doesn't give the answer away");
+    await page.keyboard.press("b");
+    assert.equal(await page.innerText(".fwhy b"), "Not quite. It's C.");
+    assert.match(await page.innerText(".fwhy"), /B: That's the new fee on its own.*\n+C: The fee is £1,200 now/);
+    assert.deepEqual([await page.innerText(".five .wrong b"), await page.innerText(".five .right b"), await page.locator(".five button:enabled").count()], ["B", "C", 0]);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "it fits a phone");
+    await page.click('.fwhy button:text-is("Next card")');
+    const wait = Math.round(((await mine()).due - NOW) / DAY);
+    assert.equal(wait, 1, "it comes back tomorrow, when they can't just remember the letter");
+    await page.clock.setFixedTime(new Date(NOW + 1.2 * DAY));
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.click("#hm-go");
+    await page.click(".five button >> nth=2");
+    assert.equal(await page.innerText(".fwhy b"), "That's right.");
+    assert.equal(await page.locator(".fwhy p").count(), 1, "only the answer they gave is explained");
+    await page.click('.fwhy button:text-is("Next card")');
+    assert.equal(Math.round(((await mine()).due - NOW) / DAY), 8, "and then in a week");
+    assert.deepEqual(page.errors, []);
   });
 
   add("a card can be found, reworded, deleted and put back", async () => {

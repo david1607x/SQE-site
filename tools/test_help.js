@@ -19,6 +19,8 @@ const LESSONS = {
     lists: ["core5", "core1"], steps: "Try to return the money, with reasonable steps to find the client", src: "c3-1" },
   "flk2-ledger": { clip: 0, key: "q1", how: 64, later: 65, type: "amount", first: ["7", "8", "9"], good: "600", work: 56, next: "c2-1", point: "What the pages should add up to",
     lists: ["core13", "core12"], steps: "Decide whose money it is. That picks the client side or the business side", src: "c4-1" },
+  "flk2-bills-and-vat": { clip: 0, key: "q1", how: 65, later: 66, type: "amount", first: ["7", "8", "9"], good: "360", work: 67, next: "c2-1", point: "Working out a bill with VAT",
+    lists: ["core6", "core4"], steps: "Send the client the bill with VAT added, or tell them in writing what the work came to", src: "c3-1" },
 };
 const kits = Object.fromEntries(Object.keys(LESSONS).map((l) => [l, play(l)]));
 const DONE = { g: 0, far: 9999, started: true, solved: [true, true, true, true, true], first: [true, true, true, true], tries: [1, 1, 1, 1], mid: [true, true, true, true], task: 0, misses: {}, captions: false, narration: true };

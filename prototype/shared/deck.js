@@ -26,7 +26,7 @@ function keep(names){var by={},ok=true;(names||Object.keys(BANK)).forEach(functi
     if(!b||typeof b!=="object"||Array.isArray(b))b={};Object.keys(by[lesson]).forEach(function(id){b[id]=by[lesson][id];});ok=store(key,b)&&ok;});return ok;}
 function built(){return Object.keys(BANK).length>0;}
 function card(id){var o=FIND[id],m=BANK[id];
-  return {id:id,lesson:o.lesson,pic:o.pic,clip:o.clip,list:o.list,mode:o.list&&(m.mode||(o.list==="steps"?"one":"all")),front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
+  return {id:id,lesson:o.lesson,pic:o.pic,clip:o.clip,list:o.list,options:o.options,a:o.a,mode:o.list&&(m.mode||(o.list==="steps"?"one":"all")),front:m.front!=null?m.front:o.front,back:m.back!=null?m.back:o.back,edited:m.front!=null||m.back!=null,missed:!!m.missed};}
 /* A card never comes back before the time on its button. soon: also count cards still being learned that are due within 20 minutes. */
 /* A deleted card stays in the bank, marked as gone, so it can be put back and doesn't return by itself. */
 function has(id){return BANK[id]&&!BANK[id].gone?BANK[id]:null;}
@@ -48,6 +48,8 @@ function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease|
     else{n.ivl=Math.max(v+3,Math.round(v*n.ease*1.3));n.ease+=0.15;}}
   if(n.again>3){n.state="learn";n.step=n.again=0;n.rests=true;wait=DAY;}
   if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
+/* A question with five answers has been marked already, so nobody grades it themselves. A right one comes back in a week or more, and a wrong one tomorrow. */
+function tested(m,ok){var v=m.ivl||0,n={state:"review",step:0,ivl:ok?Math.max(7,Math.round(v*2.5)):1,ease:m.ease||2.5,again:0};n.wait=n.ivl*DAY;n.due=Date.now()+n.wait;return n;}
 function span(ms){return ms<59.5*MIN?Math.max(1,Math.round(ms/MIN))+"m":ms<DAY?Math.max(1,Math.round(ms/MIN/60))+"h":Math.round(ms/DAY)+"d";}
 /* Put a lesson's cards in the deck, once it's finished. first: whether each question was right first time. misses: the points they got wrong.
    New cards on those points come first. A card they are already studying keeps the time on its button. */
@@ -102,8 +104,15 @@ function rest(){clearTimeout(REST);if($("st-review").hidden||!S.rest)return;
 function renderCard(){clearTimeout(REST);if(!S.queue.length)return finish();var c=card(S.queue[0]);S.shown=false;S.since=Date.now();S.rest=BANK[S.queue[0]].due>Date.now();$("rv-rest").hidden=!S.rest;$("rv-foot").hidden=S.rest;
   progress();
   $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",CARDS[c.lesson].topic);$("rv-card").appendChild(face(c));S.open=0;S.got=[];if(c.list&&!S.rest)$("rv-card").appendChild(listed(c));$("rv-show").textContent=c.list?nextItem(c):"Show answer";$("rv-mode").hidden=!c.list||S.rest;$("rv-mode").textContent=c.mode==="one"?"All at once instead":"One at a time instead";if(c.pic&&!S.rest)$("rv-card").appendChild(picture(c.pic));
-  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=false;$("rv-edit").hidden=$("rv-drop").hidden=$("rv-src").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
+  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=!!c.options;if(c.options&&!S.rest)$("rv-card").appendChild(five(c));$("rv-keys").textContent=c.options?"Keys A to E choose an answer.":"Space shows the answer. Keys 1 to 4 grade it.";$("rv-edit").hidden=!!c.options;$("rv-drop").hidden=$("rv-src").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
 /* Show the answer: fill in a blank, uncover a picture, or write it underneath. A long answer has its first sentence in bold. */
+/* ---------- questions with five answers, like the exam's ----------
+   options are [answer, why it's right or wrong], in the order they're shown, and a is the right one. The student picks one before they see any of the reasons. */
+function five(c){var d=el("div","five");c.options.forEach(function(o,i){var b=btn("","",function(){pickFive(i);});b.appendChild(el("b",null,String.fromCharCode(65+i)));b.appendChild(el("span",null,o[0]));d.appendChild(b);});return d;}
+function pickFive(i){if(S.shown||S.rest)return;S.shown=true;var c=card(S.queue[0]),ok=i===c.a,box=$("rv-card"),bs=box.querySelectorAll(".five button");
+  Array.prototype.forEach.call(bs,function(b,n){b.disabled=true;if(n===i)b.className=ok?"right":"wrong";else if(n===c.a)b.className="right";});
+  var why=el("div","fwhy");why.setAttribute("role","status");why.appendChild(el("b",null,ok?"That's right.":"Not quite. It's "+String.fromCharCode(65+c.a)+"."));if(!ok)why.appendChild(el("p",null,String.fromCharCode(65+i)+": "+c.options[i][1]));why.appendChild(el("p",null,(ok?"":String.fromCharCode(65+c.a)+": ")+c.options[c.a][1]));box.appendChild(why);
+  var go=btn("Next card","btn",function(){grade(ok?2:0);});why.appendChild(go);go.focus({preventScroll:true});go.scrollIntoView({block:"nearest"});}
 /* ---------- list cards ----------
    The answer has one item on each line. A set can be remembered in any order, so it is shown all at once. Steps have an order, so they come one at a time.
    The student can swap between the two. Once an item is showing, they can tick it if they remembered it, and the ticks suggest a grade. */
@@ -117,7 +126,7 @@ function relist(){var c=card(S.queue[0]),its=itemsOf(c),n=S.got.filter(Boolean).
   $("rv-card").replaceChild(listed(c),$("rv-card").querySelector(".lst"));if(at>=0)$("rv-card").querySelectorAll(".lst button")[at].focus();
   var g=!S.shown||!n?-1:n===its.length?2:n*2>=its.length?1:0;Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.classList.toggle("rec",+b.dataset.g===g);});}
 function swapMode(){var id=S.queue[0],c=card(id);BANK[id].mode=c.mode==="one"?"all":"one";keep([id]);renderCard();}
-function reveal(){if(S.shown||S.rest)return;var lc=card(S.queue[0]);
+function reveal(){if(S.shown||S.rest)return;var lc=card(S.queue[0]);if(lc.options)return;
   if(lc.list){$("rv-mode").hidden=true;S.open=lc.mode==="one"?S.open+1:itemsOf(lc).length;S.shown=S.open>=itemsOf(lc).length;relist();$("rv-show").textContent=nextItem(lc);if(!S.shown)return;}
   S.shown=true;var id=S.queue[0],c=card(id),bk=c.back,cutAt=bk.search(/[.?] /),box=$("rv-card"),old=box.querySelector("canvas");
   if(c.list){}else if(c.front.search(BLANK)>=0){box.replaceChild(face(c,true),box.querySelector(".front"));if(bk)line("note",bk);}
@@ -128,8 +137,8 @@ function reveal(){if(S.shown||S.rest)return;var lc=card(S.queue[0]);
 var CUTID=null;
 function dropCard(){CUTID=S.queue.shift();BANK[CUTID].gone=true;keep([CUTID]);renderCard();$("rv-gone").hidden=false;}
 function undoDrop(){delete BANK[CUTID].gone;keep([CUTID]);S.queue.unshift(CUTID);$("rv-gone").hidden=true;renderCard();}
-function grade(g){$("rv-gone").hidden=true;var id=S.queue.shift(),m=BANK[id],n=next(m,g);
-  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;m.again=n.again;keep([id]);spent1(Math.min(60,Math.max(1,(Date.now()-S.since)/1000)));S.log.push({id:id,g:g});if(n.rests)S.tired.push(id);$("rv-stuck").hidden=!n.rests;S.stuck=id;
+function grade(g){$("rv-gone").hidden=true;var id=S.queue.shift(),m=BANK[id],quiz=!!FIND[id].options,n=quiz?tested(m,g>1):next(m,g);
+  m.state=n.state;m.step=n.step;m.ivl=n.ivl;m.ease=n.ease;m.due=n.due;m.again=n.again;keep([id]);spent1(Math.min(quiz?180:60,Math.max(1,(Date.now()-S.since)/1000)));S.log.push({id:id,g:g});if(n.rests)S.tired.push(id);$("rv-stuck").hidden=!n.rests;S.stuck=id;
   if(n.wait<=20*MIN)S.queue.push(id);dueIds().forEach(function(d){if(S.queue.indexOf(d)<0&&(!S.few||BANK[d].state==="learn"))S.queue.push(d);});sortQueue();renderCard();}
 function editCard(){var c=card(S.queue[0]);$("rv-gone").hidden=true;$("rv-tip").hidden=!c.list&&c.front.search(BLANK)<0;$("rv-tip").textContent=c.list?"Put each item of the answer on its own line.":"The words inside {{ }} are hidden until you show the answer.";$("rv-front").value=c.front;$("rv-back").value=c.back;
   $("rv-editor").hidden=false;$("rv-card").hidden=true;$("rv-showrow").hidden=true;$("rv-grades").hidden=true;$("rv-edit").hidden=$("rv-drop").hidden=$("rv-src").hidden=$("rv-mode").hidden=true;}
@@ -144,6 +153,7 @@ $("rv-later").onclick=function(){S.rest=false;finish();};$("rv-show").onclick=re
 $("rv-edit").onclick=editCard;$("rv-mode").onclick=swapMode;$("rv-src").onclick=function(){watchClip(S.queue[0]);};$("rv-look").onclick=function(){watchClip(S.stuck);};$("rv-drop").onclick=dropCard;$("rv-undo").onclick=undoDrop;$("rv-save").onclick=saveCard;$("rv-cancel").onclick=renderCard;$("rv-restore").onclick=restoreCard;
 document.addEventListener("keydown",function(e){if($("st-review").hidden||!$("rv-editor").hidden)return;
   if(e.target.closest&&e.target.closest(".lst")&&(e.key===" "||e.key==="Enter"))return;
+  var fc=S.queue.length&&FIND[S.queue[0]];if(fc&&fc.options){var k="abcde".indexOf(e.key.toLowerCase());if(k>=0&&e.key.length===1&&!e.metaKey&&!e.ctrlKey)pickFive(k);return;}
   if(e.key===" "&&!S.shown){e.preventDefault();reveal();}else if(S.shown&&e.key>="1"&&e.key<="4"){grade(+e.key-1);}});
 Array.prototype.forEach.call($("rv-grades").querySelectorAll("button"),function(b){b.addEventListener("click",function(){grade(parseInt(b.dataset.g,10));});});
 readBank();

@@ -32,7 +32,7 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
   const add = (name, fn) => { if (!only || only.test(name)) jobs.push(t.test(name, { timeout: 170000 }, fn)); };
 
   add("the whole lesson plays in order, and all answers right makes a short deck", async () => {
-    const page = await open({ rate: 8 });
+    const page = await open({ rate: 14 });
     await page.click("#p-play");
     await decide(page, "stop");
     await reason(page, 2);

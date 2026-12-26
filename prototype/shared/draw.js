@@ -362,9 +362,9 @@ function record(o){var hh=o.hh||60,ch=o.ch||50,rh=o.rh||62,n=o.lines||o.rows.len
   fit(o.title,o.x+20,o.y+hh/2+1,30*Math.min(BIG,1.2),600,INKY,"left",o.w-(o.right?300:40));
   if(o.right)cell(o.right,o.x+o.w-20,o.y+hh/2+1,24,600,"right",270);
   return {mid:function(i,j){return [xs[i]+o.cols[i].w/2,o.y+hh+ch+(j+0.5)*rh];},col:function(i){return [xs[i],o.y+hh,o.cols[i].w,h-hh];},h:h};}
-/* The whole page, with both halves: client money on the left, the firm's own money on the right. open goes from 0 to 1 as the right half unfolds. */
+/* The whole page, with both halves: client money on the left, the firm's own money on the right. last is the heading of the last column. open goes from 0 to 1 as the right half unfolds. */
 var DUAL=[234,140,140,195,140,140,195];
-function dual(o){var x0=48,y0=o.y||36,w=1184,hh=50,sh=46,ch=44,rh=o.rh||56,n=o.lines||o.rows.length,op=o.open==null?1:o.open,h=hh+sh+ch+n*rh+8,xs=[],x=x0,half=DUAL[0]+DUAL[1]+DUAL[2]+DUAL[3],heads=["What happened","Debit","Credit","What's left","Debit","Credit","To come back"],show=o.names==null?1:o.names;
+function dual(o){var x0=48,y0=o.y||36,w=1184,hh=50,sh=46,ch=44,rh=o.rh||56,n=o.lines||o.rows.length,op=o.open==null?1:o.open,h=hh+sh+ch+n*rh+8,xs=[],x=x0,half=DUAL[0]+DUAL[1]+DUAL[2]+DUAL[3],heads=["What happened","Debit","Credit","What's left","Debit","Credit",o.last||"To come back"],show=o.names==null?1:o.names;
   DUAL.forEach(function(d){xs.push(x);x+=d;});
   function part(from,to){var px=xs[from],pw=(to<6?xs[to+1]:x0+w)-px;
     X.save();X.beginPath();X.rect(px-(from?0:20),y0-20,pw+(from?20:20),h+44);X.clip();X.shadowColor="rgba(20,28,50,0.35)";X.shadowBlur=16;X.shadowOffsetY=5;blob(from?px-30:px,y0,from?pw+30:pw+(op>0?30:0),h,10,"#fdfbf5");X.shadowColor="transparent";
@@ -404,5 +404,12 @@ function two(o){var s=o.small,w=s?396:570,y=o.y||(s?56:44),out=[];
   [o.l,o.r].forEach(function(r,i){if(!r||r.a<=0){out.push(null);return;}var x=s?(i?806:390):(i?662:48),cw=s?198:165,cs=r.c||[{},{}];X.save();X.globalAlpha*=r.a==null?1:cl(r.a);
     var cols=(s?[]:[{h:r.what||"What happened",w:w-2*cw,text:true}]).concat([{h:r.h?r.h[0]:"Debit",h2:"Debit",k:cs[0].k,w:cw,lit:cs[0].lit},{h:r.h?r.h[1]:"Credit",h2:"Credit",k:cs[1].k,w:cw,lit:cs[1].lit}]);
     out.push(record({x:x,y:y,w:w,title:r.t,tint:r.tint,cols:cols,rows:r.rows.map(function(q){return {a:q.a,c:s?q.c.slice(1):q.c};}),lines:o.lines,rh:o.rh,hh:s?56:60,even:true}));X.restore();});return out;}
+/* ---------- used by the ledger lesson and the bills lesson ---------- */
+function paintBoards(){X.fillStyle=gr(0,LOW,"#a06d45","#7d5031");X.fillRect(0,0,W,LOW);X.lineWidth=2;for(var i=0;i<46;i++){X.strokeStyle="rgba(60,32,14,"+(0.08+rnd(i)*0.14)+")";var y=i*14+rnd(i*3)*10;X.beginPath();X.moveTo(0,y);X.bezierCurveTo(400,y+rnd(i+50)*26-13,800,y+rnd(i+90)*26-13,W,y+rnd(i+7)*12);X.stroke();}glow(300,40,620,"255,232,180",0.28);}
+/* brass scales on Leo's desk. l and r are [words, amount, how far in]; the beam tips towards the heavier side. */
+function scales(l,r){var tip=0.13*(r[2]-l[2]),bx=640,by=128;shade(640,424,150,12,0.4);blob(560,402,160,24,8,"#a97f33");blob(576,390,128,16,6,"#c9a35c");box(632,140,16,254,"#c9a35c");box(632,140,5,254,"#e6c988");
+  X.save();X.translate(bx,by);X.rotate(tip);blob(-300,-8,600,16,8,"#c9a35c");blob(-300,-8,600,6,3,"#e6c988");X.restore();X.fillStyle="#a97f33";dot(bx,by,17);X.fillStyle="#e6c988";dot(bx-3,by-3,8);
+  [[-1,l],[1,r]].forEach(function(q){var ex=bx+q[0]*290*Math.cos(tip),ey=by+q[0]*290*Math.sin(tip),py=ey+196;X.strokeStyle="#8a6a30";X.lineWidth=3;seg(ex,ey,ex-110,py);seg(ex,ey,ex+110,py);X.fillStyle="#c9a35c";X.beginPath();X.ellipse(ex,py,128,18,0,0,PI);X.fill();X.fillStyle="#e6c988";X.beginPath();X.ellipse(ex,py,128,8,0,0,TAU);X.fill();
+    var k=q[1][2];if(k>0){X.save();X.globalAlpha*=cl(k*3);chit(ex,py-46-(1-k)*120,0.86,q[1][1],q[1][0],null);X.restore();}});}
 /* ---------- the pages used in this lesson ---------- */
 var MONEYCOLS=function(o){o=o||{};return [{h:"Date",w:182,text:true,a:o.date},{h:"What happened",w:392,text:true,a:o.what},{h:"Money out",h2:o.short?"Debit":"Debit (DR)",k:o.d,w:200,a:o.out,lit:o.litD},{h:"Money in",h2:o.short?"Credit":"Credit (CR)",k:o.c,w:200,a:o.in_,lit:o.litC},{h:"What's left",w:210,a:o.left,lit:o.litL}];};

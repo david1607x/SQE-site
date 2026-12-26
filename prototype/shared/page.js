@@ -18,7 +18,7 @@ var REVIEW=`<section id="st-review" class="card" hidden>
       <button data-g="3"><span class="g">Easy</span><span class="iv"></span></button>
     </div>
     <div class="btnrow" id="rv-rest" hidden><button class="btn ghost" id="rv-later">Finish for now</button></div>
-    <div class="btnrow foot" id="rv-foot"><span><button class="psmall" id="rv-edit">Edit card</button><button class="psmall" id="rv-drop">Delete card</button><button class="psmall" id="rv-src">Watch where this comes from</button></span><span class="saved keys">Space shows the answer. Keys 1 to 4 grade it.</span></div>
+    <div class="btnrow foot" id="rv-foot"><span><button class="psmall" id="rv-edit">Edit card</button><button class="psmall" id="rv-drop">Delete card</button><button class="psmall" id="rv-src">Watch where this comes from</button></span><span class="saved keys" id="rv-keys">Space shows the answer. Keys 1 to 4 grade it.</span></div>
     <p class="gone" id="rv-gone" role="status" hidden>Card deleted. <button class="psmall" id="rv-undo">Undo</button></p>
     <p class="gone" id="rv-stuck" role="status" hidden>That last card is resting until tomorrow, because it kept coming back. <button class="psmall" id="rv-look">Watch that part again</button></p>
   </section>`;

@@ -221,3 +221,9 @@ a.btn,a.psmall{text-decoration:none}
 .home .draft{margin-left:max(0px,calc((100% - 1008px)/2))}
 @media (max-width:460px){.brand span{display:none}}
 .rows .row[aria-expanded=true] span{white-space:normal;font-weight:500}#hm-off button.on{background:var(--accent);color:var(--on-accent)}
+/* a question with five answers */
+.five{width:100%;max-width:36em;margin-top:18px;display:grid;gap:8px;text-align:left}
+.five button{display:flex;gap:14px;align-items:center;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--rule);border-radius:12px;background:var(--surface);color:inherit;font:inherit;font-size:16px;line-height:1.4;text-align:left;cursor:pointer}
+.five button b{flex:0 0 1.2em;font-weight:600;color:var(--ink-soft)}.five button:disabled{cursor:default;color:var(--ink-soft)}@media (hover:hover){.five button:enabled:hover{border-color:var(--accent)}}
+.five button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ink)}.five button.wrong{border-color:#b8352f;background:color-mix(in srgb,#b8352f 8%,var(--surface));color:var(--ink)}
+.fwhy{width:100%;max-width:36em;margin-top:16px;text-align:left;font-size:16px;line-height:1.5}.fwhy>b{font-size:19px;font-weight:600}.fwhy p{margin-top:6px}.fwhy .btn{margin-top:16px}

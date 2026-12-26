@@ -1,0 +1,68 @@
+{
+ "status": "draft",
+ "text": "Have another go.",
+ "spoken": "Have another go.",
+ "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.75,
+  "speed": 0.95
+ },
+ "alignment": {
+  "characters": [
+   "H",
+   "a",
+   "v",
+   "e",
+   " ",
+   "a",
+   "n",
+   "o",
+   "t",
+   "h",
+   "e",
+   "r",
+   " ",
+   "g",
+   "o",
+   "."
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.116,
+   0.197,
+   0.244,
+   0.279,
+   0.313,
+   0.348,
+   0.418,
+   0.476,
+   0.534,
+   0.557,
+   0.592,
+   0.627,
+   0.697,
+   0.743,
+   0.964
+  ],
+  "character_end_times_seconds": [
+   0.116,
+   0.197,
+   0.244,
+   0.279,
+   0.313,
+   0.348,
+   0.418,
+   0.476,
+   0.534,
+   0.557,
+   0.592,
+   0.627,
+   0.697,
+   0.743,
+   0.964,
+   1.3
+  ]
+ }
+}

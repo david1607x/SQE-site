@@ -20,12 +20,12 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from narrate import OUT, captions, spoken
+from narrate import OUT, captions, in_words, spoken
 
 HEARD = OUT / "heard.json"
 AMOUNTS = set("""zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen
  sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million
- pound pounds dollar dollars euro euros cent cents pence penny""".split())
+ pound pounds dollar dollars euro euros cent cents percent pence penny""".split())
 
 
 def fingerprint(name):
@@ -33,6 +33,7 @@ def fingerprint(name):
 
 
 def words(text):
+    text = re.sub(r"(\d+)%", lambda m: in_words(int(m[1])) + " percent", text).replace("per cent", "percent")
     return re.findall(r"[a-z]+", text.lower().replace("'", "").replace("\u2019", ""))
 
 

@@ -16,7 +16,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
   const add = (name, fn) => { if (!only || only.test(name)) jobs.push(it(name, fn)); };
 
   add("the whole lesson plays in order, and all answers right makes a short deck", async () => {
-    const page = await open({ rate: 8 });
+    const page = await open({ rate: 14 });
     await page.evaluate(() => {
       window.clocks = [];
       const secs = (t) => t.split(":").reduce((m, x) => m * 60 + +x, 0);
