@@ -66,3 +66,4 @@ git show origin/codex-experiment:PLAN.md
 - **Design 2 of 6** · Home at 1180, 820, 390 and 320 pixels. All 15 home tests passed in Chromium over localhost. Next lesson and controls.
 - **Design 3 of 6** · Lesson, responsive controls and written feedback captured. Next deck, list and five-answer cases.
 - **Design 4 of 6** · Revision slip, answer, list, deck and both five-choice cases checked with stored sample progress. Next feedback, dark mode and introduction.
+- **Design 5 of 6** · Shared styling for introduction, completion and dark mode, with screenshots. Next the three practice, progress and notes sketches and handoff checks.

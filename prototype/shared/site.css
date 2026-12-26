@@ -402,3 +402,20 @@ h1,h2,h3{letter-spacing:-.035em}
  .brand span{display:block}.brand b{max-width:100%}
 }
 @media(max-width:355px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Close the session with a single statement of results. */
+#st-done .stats{display:flex;flex-wrap:wrap;border:0;border-block:3px double var(--ink);border-radius:0;background:transparent;gap:0;margin:20px 0}
+.stat{flex:1 1 95px;background:none;padding:14px 10px}
+.stat .k,.field label{font:500 16px var(--font-body);text-transform:none;letter-spacing:0}
+.stat .v{font:600 28px var(--font-body);color:var(--accent)}
+.field input,.field textarea,.field select{min-height:46px;font:16px var(--font-body);border-color:var(--ink-soft)}
+#st-done h3{font-size:22px!important;border-top:1px solid var(--rule);padding-top:20px}
+#st-done .pills button.on{background:var(--accent);color:var(--on-accent)}
+.pills button.on:after{content:" ✓"}
+.wrap,.rail,.card,.btnrow,.brand,.top,.pctl,.foot,.stat,.all li,.five button span{min-width:0;overflow-wrap:anywhere}
+.btn,.psmall,.btnrow a,select{max-width:100%;white-space:normal}
+.btn.ghost{border:1px solid var(--ink-soft)}
+.today .btn.ghost{border-color:#fff}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.today :focus-visible{outline-color:white}
+@media(min-width:681px){.chapters.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){.stat{flex:1 1 30%;padding-inline:3px}.stat .v{font-size:23px}.stat .k{font-size:15px}}
