@@ -37,3 +37,21 @@ Keep the proposed five per lesson as a writing target. Give each a different dec
 **One edit before recording or publishing the last question.** It stands alone a week later. Give the first client direct receipt and use of a separate report, specify the exact separately itemised reimbursement and make clear the qualifying disbursement conditions are met. The comparative totals then test just the intended distinction. Make clear the comparison is the cost to private clients. Keep this delayed case out of earlier practice or reserve a fresh parallel question so recognition cannot masquerade as learning.
 
 **Lessons 3 and 5.** Keep the distinction between money in the bank and money held for Ben. In the owner's first watch, notice whether the £9,000 and £2,500 are distinguishable before the voice helps. In Lesson 5, see whether the student can place the £240 without relying on the position of the right button. The two current five-choice cards both concern reductions. When filling the remaining three slots, use issuing a bill, settling it and a shortfall instead of three more credit notes.
+
+## Verification on the design branch
+
+The seven content checks passed for home, intro and lessons 1 to 5. Browser tests used Playwright with the installed Chromium over localhost because the cloud browser blocked direct file URLs. The runner used a local launch and URL adapter outside the repository. No tests were edited. The full site still needs Claude's combined release run.
+
+Checked 320, 390, 640, 820, 1024 and 1180 pixel layouts for home, intro, lesson 3 and lesson 5, including enlarged question text. Fixed clipped stage names and a 41 pixel amount input. Checked light and dark text colours in representative states. The visible feedback includes words or symbols. The small-screen checks used Chromium emulation. Actual Safari, VoiceOver and human listening are still outstanding.
+
+The sample tools passed navigation, answer, retry, search and add-note checks. Verify clipboard permissions in the eventual host and keep the manual fallback. First-attempt counters are local to the demonstration. The progress graph is independent sample data.
+
+| Browser run | Node tests passed, including parent tests |
+|---|---:|
+| Home | 15 |
+| Lesson 1, question, surprise and closing selection | 10 |
+| Introduction | 11 |
+| Lesson 3 | 25 |
+| Lesson 5 | 24 |
+
+The suites ran during design work. The final small CSS changes to tap targets, stage wrapping and card highlights were checked separately with layout and contrast checks. Both single-lesson downloads played audio in Chromium. Sampled starting levels peaked at 0.61 and 0.81 respectively. This confirms signal, not pronunciation.
