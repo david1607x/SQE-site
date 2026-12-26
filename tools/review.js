@@ -17,8 +17,8 @@ function span(p){var i,c,k,a,b;
   return [ST[i],i===CHS.length-1?TOTAL-0.002:ST[i+1]];}
 function leave(){stop();closeQ();unload();SEG=null;$("p-nope").hidden=true;}
 /* Play one change. go is the list's own number for it, or -1 for a whole clip. */
-function run(p,no,name){leave();NOW=no;free();stage(0);
-  if(p.cards){var names=p.cards.map(function(id){return LESSON.key+"/"+id;});BANK={};names.forEach(function(n){BANK[n]={state:"new",due:Date.now()-1};});keep();S.queue=names;S.log=[];stage(2);show("st-review");renderCard();done(no);base(name,true);$("st-review").scrollIntoView({block:"start",behavior:"smooth"});return;}
+function run(p,no,name){leave();NOW=no;free();
+  if(p.cards){var names=p.cards.map(function(id){return LESSON.key+"/"+id;});BANK={};names.forEach(function(n){BANK[n]={state:"new",due:Date.now()-1};});keep();S.queue=names;S.log=[];show("st-review");renderCard();done(no);base(name,true);$("st-review").scrollIntoView({block:"start",behavior:"smooth"});return;}
   show("st-watch");V.started=true;
   if(p.show){V.g=ST[1]+CAPS[1][0][0]+2;paint();$("p-nope").hidden=false;setTimeout(function(){$("p-nope").hidden=true;},5000);done(no);base(name,true);view();return;}
   var s=span(p);SEG={from:s[0],to:s[1],no:no,name:name};V.g=s[0]+0.001;paint();view();base(name,false);play(true);}
@@ -34,7 +34,7 @@ function base(name,over){var b=$("rvb");b.innerHTML="";b.hidden=false;
   b.appendChild(el("span",null,(NOW>=0?"Change "+(NOW+1)+" of "+ALL.length+": ":"")+name));
   if(over&&NOW>=0&&!ALL[NOW].play.show)b.appendChild(btn("Play it again","quiet",function(){RUN=false;go(NOW);}));
   if(NOW>=0&&NOW+1<ALL.length)b.appendChild(btn("Next change","",function(){go(NOW+1);}));
-  b.appendChild(btn("Back to the list","quiet",function(){RUN=false;leave();free();show("st-watch");stage(0);paint();b.hidden=true;$("rvw").scrollIntoView({block:"start",behavior:"smooth"});}));}
+  b.appendChild(btn("Back to the list","quiet",function(){RUN=false;leave();free();show("st-watch");paint();b.hidden=true;$("rvw").scrollIntoView({block:"start",behavior:"smooth"});}));}
 function list(){var box=$("rv-list"),n=0,open={};Array.prototype.forEach.call(box.querySelectorAll("details"),function(d){open[d.dataset.n]=d.open;});box.innerHTML="";
   REVIEW.groups.forEach(function(g){box.appendChild(el("h3",null,g.name));var ul=el("ul");box.appendChild(ul);
     g.items.forEach(function(x){var no=n++,li=el("li",no===NOW?"now":""),t=el("div"),h=el("b",null,x.title);if(SEEN[no])h.appendChild(el("span","seen","Seen"));t.appendChild(h);t.appendChild(el("p",null,x.what));li.appendChild(t);

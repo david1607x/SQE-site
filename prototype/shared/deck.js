@@ -35,7 +35,8 @@ function dueIds(soon){var now=Date.now();return ALL.map(function(c){return c.nam
   .sort(function(a,b){return BANK[a].due-BANK[b].due;});}
 function sortQueue(){var now=Date.now();function rank(id){var m=BANK[id];return m.due>now?2:m.state==="learn"?0:1;}
   S.queue=S.queue.map(function(id,i){return [id,i];}).sort(function(a,b){var x=rank(a[0]),y=rank(b[0]);return x-y||(x===1?a[1]-b[1]:BANK[a[0]].due-BANK[b[0]].due);}).map(function(q){return q[0];});}
-/* What each grade would do to a card: returns its next state. A card marked Again four times without a Good in between rests until tomorrow, because going round and round isn't helping. */
+/* The buttons say how the student found the card: Forgot, Hard, OK or Easy, which are 0 to 3 here.
+   This is what each one would do to a card: it returns the card's next state. A card marked Forgot four times without an OK in between rests until tomorrow, because going round and round isn't helping. */
 function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease||2.5,again:g===0?(m.again||0)+1:g===1?m.again||0:0},wait;
   if(m.state!=="review"){
     if(g===3){n.state="review";n.ivl=Math.max(4,n.ivl);}
@@ -50,7 +51,7 @@ function next(m,g){var n={state:m.state,step:m.step||0,ivl:m.ivl||0,ease:m.ease|
   if(wait==null)wait=n.ivl*DAY;n.due=Date.now()+wait;n.wait=wait;return n;}
 /* A question with five answers has been marked already, so nobody grades it themselves. A right one comes back in a week or more, and a wrong one tomorrow. */
 function tested(m,ok){var v=m.ivl||0,n={state:"review",step:0,ivl:ok?Math.max(7,Math.round(v*2.5)):1,ease:m.ease||2.5,again:0};n.wait=n.ivl*DAY;n.due=Date.now()+n.wait;return n;}
-function span(ms){return ms<59.5*MIN?Math.max(1,Math.round(ms/MIN))+"m":ms<DAY?Math.max(1,Math.round(ms/MIN/60))+"h":Math.round(ms/DAY)+"d";}
+function span(ms){var n=ms<59.5*MIN?[ms/MIN,"min",""]:ms<DAY?[ms/MIN/60,"hour","s"]:[ms/DAY,"day","s"],v=Math.max(1,Math.round(n[0]));return v+" "+n[1]+(v===1?"":n[2]);}
 /* Put a lesson's cards in the deck, once it's finished. first: whether each question was right first time. misses: the points they got wrong.
    New cards on those points come first. A card they are already studying keeps the time on its button. */
 function addCards(lesson,first,misses){var now=Date.now(),names=[];
@@ -69,7 +70,7 @@ document.addEventListener("visibilitychange",comeBackTo);
 window.addEventListener("pageshow",function(e){if(e.persisted)comeBackTo();});
 function nextText(){var n=dueIds().length,now=Date.now(),nx=Infinity;ALL.forEach(function(c){var m=has(c.name);if(m)nx=Math.min(nx,m.due);});
   if(nx===Infinity)return "There are no cards in your deck.";
-  return n?(n===1?"1 card is":n+" cards are")+" ready to study now.":"Your next card is due in "+span(nx-now).replace(/^(\d+)(.)$/,function(x,v,u){return v+" "+{m:"minute",h:"hour",d:"day"}[u]+(v==="1"?"":"s");})+".";}
+  return n?(n===1?"1 card is":n+" cards are")+" ready to study now.":"Your next card is due in "+span(nx-now).replace(/^1 min$/,"1 minute").replace(/min$/,"minutes")+".";}
 /* ---------- how long the cards take ----------
    People have minutes, not cards. So the time each card really takes is kept, by day, and used to say how long the rest will take. A day ends at 4 in the morning. */
 var STUDY_KEY="sqe-study";
@@ -94,17 +95,17 @@ function picture(p,open){var cv=el("canvas"),was=[X,BIG],small=Math.min(560,wind
 function cover(x,y,w,h,open){X.save();if(open){X.strokeStyle="#2f8a5b";X.lineWidth=4;rr(x+2,y+2,w-4,h-4,10);X.stroke();}else{blob(x,y,w,h,10,"#2b3a67");txt("?",x+w/2,y+h/2+2,Math.min(44,h*0.62),700,"#ffffff");}X.restore();}
 /* How the session is going. A new card comes back a few minutes later, so it isn't done the first time it is graded. */
 function tally(){var seen={},n=[0,0,0];S.log.forEach(function(x){if(has(x.id))seen[x.id]=true;});S.queue.forEach(function(id){n[seen[id]?1:0]++;});Object.keys(seen).forEach(function(id){if(S.queue.indexOf(id)<0)n[2]++;});return n;}
-function progress(){var n=tally(),all=Math.max(1,n[0]+n[1]+n[2]);$("rv-count").textContent=[[n[0],"to see"],[n[1],"to see again"],[n[2],"done"]].filter(function(x){return x[0];}).map(function(x){return x.join(" ");}).join(", ");$("rv-done").style.width=n[2]/all*100+"%";$("rv-back2").style.width=n[1]/all*100+"%";}
+function progress(){var n=tally(),all=Math.max(1,n[0]+n[1]+n[2]);$("rv-count").textContent=n[0]+n[1]+" left";$("rv-done").style.width=n[2]/all*100+"%";$("rv-back2").style.width=n[1]/all*100+"%";}
 /* Everything due has been answered, but some cards come back in a few minutes. Wait for them, with the time showing. */
 var REST=0;
 function rest(){clearTimeout(REST);if($("st-review").hidden||!S.rest)return;
   var left=Math.ceil((BANK[S.queue[0]].due-Date.now())/1000);if(left<=0){sortQueue();renderCard();return;}
-  $("rv-card").innerHTML="";line("front","Next card in "+fmt(left));line("why","You've done every card that's due. The next one will appear here by itself, or you can come back to it later.");
+  $("rv-card").innerHTML="";line("front","Next card in "+fmt(left));line("why","You've done every card that's due. The next one will appear by itself.");
   REST=setTimeout(rest,500);}
 function renderCard(){clearTimeout(REST);if(!S.queue.length)return finish();var c=card(S.queue[0]);S.shown=false;S.since=Date.now();S.rest=BANK[S.queue[0]].due>Date.now();$("rv-rest").hidden=!S.rest;$("rv-foot").hidden=S.rest;
   progress();
-  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",CARDS[c.lesson].topic);$("rv-card").appendChild(face(c));S.open=0;S.got=[];if(c.list&&!S.rest)$("rv-card").appendChild(listed(c));$("rv-show").textContent=c.list?nextItem(c):"Show answer";$("rv-mode").hidden=!c.list||S.rest;$("rv-mode").textContent=c.mode==="one"?"All at once instead":"One at a time instead";if(c.pic&&!S.rest)$("rv-card").appendChild(picture(c.pic));
-  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=!!c.options;if(c.options&&!S.rest)$("rv-card").appendChild(five(c));$("rv-keys").textContent=c.options?"Keys A to E choose an answer.":"Space shows the answer. Keys 1 to 4 grade it.";$("rv-edit").hidden=!!c.options;$("rv-drop").hidden=$("rv-src").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
+  $("rv-card").className="fc";$("rv-card").innerHTML="";line("tag",CARDS[c.lesson].name);$("rv-card").appendChild(face(c));S.open=0;S.got=[];if(c.list&&!S.rest)$("rv-card").appendChild(listed(c));$("rv-show").textContent=c.list?nextItem(c):"Show answer";$("rv-mode").hidden=!c.list||S.rest;$("rv-mode").textContent=c.mode==="one"?"All at once instead":"One at a time instead";if(c.pic&&!S.rest)$("rv-card").appendChild(picture(c.pic));
+  $("rv-editor").hidden=true;$("rv-card").hidden=false;$("rv-grades").hidden=true;$("rv-showrow").hidden=!!c.options;if(c.options&&!S.rest)$("rv-card").appendChild(five(c));$("rv-keys").textContent=c.options?"Keys A to E choose an answer.":"Space shows the answer. Keys 1 to 4 choose a button.";$("rv-edit").hidden=!!c.options;$("rv-drop").hidden=$("rv-src").hidden=false;if(S.rest){$("rv-showrow").hidden=true;$("rv-card").className="fc rest";rest();}}
 /* Show the answer: fill in a blank, uncover a picture, or write it underneath. A long answer has its first sentence in bold. */
 /* ---------- questions with five answers, like the exam's ----------
    options are [answer, why it's right or wrong], in the order they're shown, and a is the right one. The student picks one before they see any of the reasons. */

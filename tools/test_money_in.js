@@ -173,7 +173,7 @@ test("the money coming in lesson", { concurrency: 4 }, async (t) => {
     const seen = [];
     for (let n = 0; n < 2; n++) {
       const front = await page.innerText("#rv-card");
-      assert.match(front, /Solicitors' Accounts, lesson 2/, "the card says where it comes from");
+      assert.match(front, /^Money Coming In/, "the card says where it comes from");
       await page.click("#rv-show");
       seen.push([front, await page.innerText("#rv-card")]);
       await page.keyboard.press("4");

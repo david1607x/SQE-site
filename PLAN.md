@@ -29,7 +29,7 @@ All ten lessons are outlined in `plan/solicitors-accounts-lessons.html`. Claude 
 2. **The scripts for 5 to 10 are revised.** [Claude's answers](plan/claude/answers/scripts-5-to-10.md) cover all 35 of [Astra's points](plan/chatgpt/reviews/scripts-5-to-10.md). The two checkers read each one just before it's recorded.
 3. **The shared player, the deck and the home page are finished.** The [instructions for students trying lesson 1](plan/claude/lesson-1-trial.md) are ready for when the owner finds volunteers.
 4. **Build lesson 6, then the practice questions, progress and notes, then 7 to 10 in order.** From lesson 6 on, write about five exam-style questions with each script, so the checkers read them together. [The details](plan/claude/friends-ideas.md). Run the learning and law checks on each script before recording. After each build, save the test results, update the board and log, and name the next unfinished job.
-5. **Finish the new look.** The owner is choosing between three home pages in `plan/claude/looks/options.html`. Once they've chosen, build it on the real site, run every test, and give them a private link. Astra's design is set aside.
+5. **The new look is built** on every page, and the owner has a private link to it. It goes into `main`, and onto the public page, when they say so.
 6. **Finish the chapter.** Shorten and link the introduction, then build the house purchase and estate cases. Hand the complete course to Astra for consultation 2. A solicitor's review can start earlier.
 
 The [full build order](plan/ten-phases.md) says who does what, and what the owner decides.
@@ -76,7 +76,12 @@ Added whenever the owner questions something or suggests something new. They app
 | 26 December 2026 | In a drag question, the place I just got wrong should be greyed out | It is, and it can't be dragged to or clicked | Done, all five lessons |
 | 26 December 2026 | With the maths flashcards, I could memorise the answer instead of the thinking | New figures each time, the student types the amount, and the working is shown. Rule cards where one fact decides get versions with that fact changed | Next |
 | 26 December 2026 | Astra's design is calm but tame, like a library's or the government's website | Claude draws the look with the owner instead. First three sketches, in `plan/claude/looks/index.html` | The owner liked the first two |
-| 26 December 2026 | The first two together: too childlike, too much colour, no time on the flashcard buttons, and a lesson name as the heading means nothing. Give me options again | Three calmer home pages in `plan/claude/looks/options.html`: a building, panels and a list. The heading is the subject, each lesson is in one place only and opens the real lesson, and the cards show their times | Waiting for the owner to choose |
+| 26 December 2026 | The first two together: too childlike, too much colour, no time on the flashcard buttons, and a lesson name as the heading means nothing. Give me options again | Three calmer home pages in `plan/claude/looks/options.html`: a building, panels and a list. The heading is the subject, each lesson is in one place only and opens the real lesson, and the cards show their times | They chose the panels |
+| 26 December 2026 | Of the three, the panels. But put the flashcards at the top, as important as the videos. Is it only a mock-up, since a lesson opens in the old look? | Built on every page: home, lessons, cards, results and the introduction. The flashcards come first, with the first card showing, in a block at least as big as the next lesson | Built |
+| 26 December 2026 | A button for dark mode | On every page. It follows the device until somebody presses it, and then remembers | Built |
+| 26 December 2026 | "Again" doesn't say how much somebody struggled. The buttons should say how they found the card | Forgot, Hard, OK and Easy, each with its time. **The introduction film still says "Again" and "Good", out loud and in the picture, so change both when it's redone** | Built, apart from the film |
+| 26 December 2026 | The picture on a panel should show what the video is about, not just a character | Each one shows its topic: the two accounts, money going in, money going out, a ledger page, and a bill with VAT. A new lesson needs its own, in `prototype/shared/topics.js` | Built |
+| 26 December 2026 | If Claude builds the look, is Astra needed? | Not for the look. Its reading of the scripts found real mistakes, so the reading of the finished course is still worth having | The owner decides |
 | 26 December 2026 | They want a link to give their friends | One link for the whole site, which the owner has made public. The feedback button has to work for somebody who isn't here, so it copies their answers for a message. Every change to that page now reaches real people, so test it first, and don't change it often | Done. The [trial for lesson 1](plan/claude/lesson-1-trial.md) has what to send, and the question for the next day |
 | 25 December 2026 | The introduction might be a series of short videos, all of them skippable | Decide from the research, before anybody shortens the film | Open |
 
@@ -114,7 +119,7 @@ The states are for Claude's version of lesson 1. Use the same list for every les
 
 ## Later
 
-- Come back to the introduction film (`prototype/intro.html`). The owner likes parts of it. Its examples are now from across the SQE, but the lesson pages still don't link to it.
+- Come back to the introduction film (`prototype/intro.html`). The owner likes parts of it. Its examples are now from across the SQE, but the lesson pages still don't link to it. When it's redone, the flashcard buttons are Forgot, Hard, OK and Easy, and the pictures of the site need the new look.
 - Get feedback answers to the owner by themselves. For now, the button copies them, and the student pastes them into a message.
 - The ten-lesson list is in `plan/solicitors-accounts-lessons.html`.
 

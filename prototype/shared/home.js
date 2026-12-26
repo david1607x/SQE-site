@@ -1,5 +1,5 @@
 "use strict";
-/* The home page. It says how many minutes of cards there are today, then which lesson comes next.
+/* The home page. Today's cards come first, with how long they take, and then the lessons.
    People give up on flashcards when the pile gets too big, so it talks about minutes, stops at a daily limit, and never says how many are waiting. */
 var GAP=7;
 var LESSONS=Object.keys(CARDS).map(function(k){var c=CARDS[k];c.key=k;return c;}).sort(function(a,b){return a.no-b.no;});
@@ -25,29 +25,36 @@ function choose(sec){var rank={learn:0,review:1,"new":2},per=perCard(),t=0,last=
   while(pick.length){var i=pick.findIndex(function(n){return FIND[n].lesson!==last&&BANK[n].state===BANK[pick[0]].state;});out.push(pick.splice(Math.max(0,i),1)[0]);last=FIND[out[out.length-1]].lesson;}
   return out;}
 var TODAY=[];
-function renderHome(){var s=study(),used=doneToday(),left=s.minutes*60-used,due=dueIds(),les=nextLesson(),gap=away(),off=s.off.indexOf(new Date(Date.now()-4*60*MIN).getDay())>=0,any=built();
-  $("hm-date").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
-  TODAY=choose(left>=30?left:5*60);var len=minutes(secondsFor(TODAY)),head,text,go="",lesFirst=false;
-  if(!any){head=PLACE[LESSONS[0].key].started?"Carry on where you stopped":"Start with a short story";text="Each lesson is a cartoon of about ten minutes. It stops to ask you things, and getting them wrong is fine. Your flashcards appear here once you've finished one.";lesFirst=true;}
-  else if(!due.length){head="Nothing to go over today";text=nextText().replace("Your next card is due","Your cards come back");lesFirst=!!les;}
-  else if(left<30){head="That's your cards for today";text="You've done "+minutes(used)+". The rest can wait until tomorrow.";go="Do 5 more minutes";lesFirst=!!les;}
-  else if(gap>=GAP){head="Welcome back";text="You haven't lost anything. Here's about "+len+" to pick things up again. The rest will come back a little at a time.";go="Start the cards";}
-  else if(off){head="It's your day off";text="Your cards will wait until tomorrow. If you'd like to do some anyway, there's about "+len+".";go="Do them anyway";lesFirst=!!les;}
-  else{head="About "+len+" of cards";text=used>30?"You've already done "+minutes(used)+" today.":"Try to remember each answer before you look.";go="Start the cards";}
-  $("hm-head").textContent=head;$("hm-text").textContent=text;$("hm-go").hidden=!go;$("hm-go").textContent=go;$("hm-go").className="btn"+(lesFirst?" ghost":"");
-  var a=$("hm-lesson"),t=$("hm-then");a.hidden=!lesFirst||!les;t.hidden=lesFirst||!les;
-  if(les){var p=PLACE[les.key],what=(p.started?"Carry on with ":"Watch ")+les.name;a.href=les.page;a.textContent=what;t.innerHTML="";t.appendChild(document.createTextNode("Then, if you have time: "));var k=el("a",null,les.name);k.href=les.page;t.appendChild(k);t.appendChild(document.createTextNode(p.started?", from where you stopped.":", about "+les.minutes+" minutes."));}
-  if(go&&!lesFirst)$("hm-go").parentNode.insertBefore($("hm-go"),a);else $("hm-go").parentNode.insertBefore(a,$("hm-go"));
-  points();lessons();$("hm-deck").hidden=$("hm-set").hidden=!any;if(any){list();bin();settings(s);}}
+function renderHome(){var s=study(),left=s.minutes*60-doneToday(),due=dueIds(),off=s.off.indexOf(new Date(Date.now()-4*60*MIN).getDay())>=0,any=built(),go="",when;
+  TODAY=choose(left>=30?left:5*60);var many=TODAY.length+(TODAY.length===1?" card":" cards")+", about "+minutes(secondsFor(TODAY));
+  if(!any)when="Finish a lesson, and its cards go here.";
+  else if(!due.length)when=nextText();
+  else if(left<30){when="That's your cards for today.";go="Do 5 more minutes";}
+  else if(off){when="It's your day off.";go="Do some anyway";}
+  else{when=(away()>=GAP?"Welcome back. ":"")+many;go="Start";}
+  $("hm-head").textContent=when;$("hm-go").hidden=!go;$("hm-go").textContent=go;$("hm-go").parentNode.hidden=!any;
+  /* The first card is there to see, so it's clear what starting means. */
+  $("hm-peek").hidden=!go;$("hm-fc").classList.toggle("plain",!go);if(go){var c=card(TODAY[0]);$("hm-from").textContent=CARDS[c.lesson].name;$("hm-q").textContent=c.front.replace(BLANK,"[...]");}
+  lessons();points();$("hm-deck").hidden=!any;if(any){list();bin();settings(s);}}
 /* What they got wrong in a lesson and haven't put right since. */
 function points(){var ul=$("hm-points"),n=0;ul.innerHTML="";LESSONS.forEach(function(l){var p=PLACE[l.key];if(!p.done)return;l.points.forEach(function(q,i){
     if(n>=4||!q[1].some(function(k){return p.misses[k]&&p.hard[k]!=="got";}))return;n++;
-    var li=el("li"),d=el("div");d.appendChild(el("b",null,q[0]));d.appendChild(el("span",null,l.name));li.appendChild(d);var a=el("a","psmall","Watch and try again");a.href=l.page+"#try-"+(i+1);li.appendChild(a);ul.appendChild(li);});});
+    var li=el("li"),d=el("div");d.appendChild(el("b",null,q[0]));d.appendChild(el("span",null,l.name));li.appendChild(d);var a=el("a","psmall","Try again");a.href=l.page+"#try-"+(i+1);a.setAttribute("aria-label","Try again: "+q[0]);li.appendChild(a);ul.appendChild(li);});});
   $("hm-again").hidden=!n;}
-function lessons(){var ul=$("hm-lessons"),nx=nextLesson();ul.innerHTML="";LESSONS.forEach(function(l){var p=PLACE[l.key],li=el("li",nx===l?"next":""),d=el("div"),qs=l.clips.length-1;
-  d.appendChild(el("b",null,l.no+". "+l.name));d.appendChild(el("span",null,p.done?"Finished":p.started?"You've done "+p.parts+" of "+qs+" parts":"About "+l.minutes+" minutes"));
-  var bar=el("i","bar"),f=el("i");f.style.width=(p.done?100:p.parts/qs*100)+"%";bar.appendChild(f);bar.setAttribute("aria-hidden","true");d.appendChild(bar);li.appendChild(d);
-  var a=el("a","psmall",p.done?"Watch again":p.started?"Carry on":"Watch");a.href=l.page;a.setAttribute("aria-label",a.textContent+": "+l.name);li.appendChild(a);ul.appendChild(li);});}
+/* One panel for each lesson. The next one is wider, with a button. */
+var PLAY='<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8L0 16z" fill="currentColor"/></svg>',TICK='<svg viewBox="0 0 15 15" aria-hidden="true"><path d="M2 8l4 4 7-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+function lessons(){var box=$("hm-lessons"),nx=nextLesson();box.innerHTML="";box.style.setProperty("--cols",LESSONS.map(function(l){return "minmax(0,"+(l===nx?2.35:1)+"fr)";}).join(" "));
+  LESSONS.forEach(function(l){var p=PLACE[l.key],next=l===nx,d=el(next?"div":"a","panel"+(next?" next":"")),part=p.parts+" of "+(l.clips.length-1)+" parts done",st=el("span","st"),cv=el("canvas");
+    d.appendChild(el("span","no",String(l.no)));d.appendChild(el("h2",null,l.name));
+    if(next){if(p.parts){st.textContent=part;d.appendChild(st);}var a=el("a","btn");a.id="hm-lesson";a.href=l.page;a.innerHTML=PLAY;a.appendChild(document.createTextNode((p.started?"Carry on with":"Watch")+" lesson "+l.no));d.appendChild(a);}
+    else{d.href=l.page;st.innerHTML=p.done?TICK:PLAY;st.appendChild(document.createTextNode(p.done?"Watched":p.parts?part:l.minutes+" minutes"));d.appendChild(st);}
+    cv.setAttribute("aria-hidden","true");cv.dataset.key=l.key;d.appendChild(cv);box.appendChild(d);});
+  FRAMES.disconnect();eachPicture(function(cv){FRAMES.observe(cv);});}
+/* The pictures are drawn to fit their space, so each one is drawn again whenever that changes. */
+function eachPicture(f){Array.prototype.forEach.call($("hm-lessons").querySelectorAll("canvas"),f);}
+function picture1(cv){drawTopic(cv,cv.dataset.key,cv.parentNode.classList.contains("next"));}
+function pictures(){eachPicture(picture1);}
+var FRAMES=new ResizeObserver(function(all){all.forEach(function(e){picture1(e.target);});});
 /* Every card, by lesson. Opening one shows its answer, and lets them change it, delete it, or watch where it comes from. */
 var OPEN=null;
 function list(){var box=$("hm-cards"),q=$("hm-find").value.trim().toLowerCase(),n=0,all=0;box.innerHTML="";
@@ -77,7 +84,8 @@ function ended(){var n=S.log.length,left=choose(5*60).length,les=nextLesson(),a=
   a.hidden=!les;if(les){a.href=les.page;a.textContent=(PLACE[les.key].started?"Carry on with ":"Watch ")+les.name;}
   box.innerHTML="";box.hidden=!S.tired.length;if(S.tired.length){box.appendChild(el("p",null,(S.tired.length===1?"One card kept catching you out, so it's":S.tired.length+" cards kept catching you out, so they're")+" resting until tomorrow. Watching that part again might help."));
     S.tired.filter(function(x,i,all){return all.findIndex(function(y){return FIND[y].lesson===FIND[x].lesson&&FIND[y].clip===FIND[x].clip;})===i;}).forEach(function(x){var c=FIND[x];box.appendChild(btn("Watch: "+CARDS[c.lesson].clips[c.clip],"psmall",function(){watchClip(x);}));});}}
-/* The picture beside today's words. */
-function drawPic(){var cv=$("hm-pic");cv.height=LOW;X=cv.getContext("2d");X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,cv.width,cv.height);X.translate(-150,0);BIG=1;office();leoDesk(1.2,{face:"smile"});}
-readPlaces();home();drawPic();watchDeck();
-if(document.fonts&&document.fonts.load)document.fonts.load("600 20px Outfit").then(drawPic,function(){});
+readPlaces();home();watchDeck();
+$("rv-out").onclick=function(){EDITING=null;$("rv-foot").hidden=false;home();};$("hm-peek").onclick=function(){$("hm-go").click();};
+/* They're also drawn again when the page goes dark, and when the lettering arrives. */
+new MutationObserver(pictures).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+if(document.fonts&&document.fonts.load)Promise.all([600,700].map(function(w){return document.fonts.load(w+" 20px Outfit");})).then(pictures,function(){});

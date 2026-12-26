@@ -6,7 +6,13 @@
 - Say very little. No descriptions, no advice nobody asked for, and nothing that needs a lesson to make sense, such as a character's name.
 - Anything that can be tapped looks like it, and each lesson is on the home page once.
 - Flashcard buttons show when the card comes back.
+- The buttons say how the student found the card: Forgot, Hard, OK or Easy.
 - Nobody's mouth moves unless we can hear them, and nothing covers a face.
+- The flashcards matter as much as the videos, so they come first and are just as big.
+- A picture shows what the lesson is about, not just who's in it.
+- There's a button for dark mode.
+
+**What's built:** the owner chose the panels from `plan/claude/looks/options.html`. One blue in several shades, white or near-black pages, square corners, no shadows, and heavy narrow headings. Everything is in `prototype/shared/site.css`, and the panels' pictures are in `prototype/shared/topics.js`.
 
 The rest of this page is the original brief. The parts about what must stay still hold.
 

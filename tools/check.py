@@ -25,7 +25,7 @@ ALLOWED = ROOT / "tools" / "allowed-words.txt"
 AMERICAN = re.compile(r"\b((?!size|prize|seize|capsize)\w+(?:iz|yz)(?:e|es|ed|er|ing|ation|ations)|(?:col|fav|hon|lab|neighb|behavi)or\w*|"
                       r"cent(?:er|ers|ered)|theaters?|defense|offense|license[sd]?|catalog|program|gray|judgment|fulfill|enroll|"
                       r"toward|gotten|attorneys?|canceled|traveled|labeled|modeled|learned)\b", re.I)
-CODE = re.compile(r"rgba?\(|[{}=;]|^[#.\[]|^[a-z0-9-]+( [a-z0-9-]+)?$|https?:|\.html$|\.mp3|^\w+:|\w\.\w+\(|^\d+px|^M?\d|Segoe|^sev |png|^Dk$|^Arrow|^\\s*ok$")
+CODE = re.compile(r"^currentColor$|^DOMContentLoaded$|^\(prefers-|minmax\(|rgba?\(|[{}=;]|^[#.\[]|^[a-z0-9-]+( [a-z0-9-]+)?$|https?:|\.html$|\.mp3|^\w+:|\w\.\w+\(|^\d+px|^M?\d|Segoe|^sev |png|^Dk$|^Arrow|^\\s*ok$")
 
 
 def student_text():

@@ -31,27 +31,30 @@ test("the home page", { concurrency: 4 }, async (t) => {
 
   add("a new person is sent to the first lesson, and nothing about cards is in the way", async () => {
     const page = await open();
-    assert.match(await page.innerText("#hm-head"), /short story/);
+    assert.match(await page.innerText("#hm-fc"), /^Flashcards\s+Finish a lesson, and its cards go here\.$/, "it says what goes there, and offers nothing to press");
     assert.equal(await page.getAttribute("#hm-lesson", "href"), L1 + ".html");
-    for (const id of ["#hm-go", "#hm-deck", "#hm-set", "#hm-again"]) assert.equal(await page.locator(id).isVisible(), false, id);
-    assert.equal(await page.locator("#hm-lessons li").count(), 5);
+    for (const id of ["#hm-go", "#hm-all", "#hm-peek", "#hm-deck", "#hm-again"]) assert.equal(await page.locator(id).isVisible(), false, id);
+    assert.equal(await page.locator("#hm-lessons .panel").count(), 5);
+    assert.equal(await page.locator("#hm-lessons a").count(), 5, "each lesson is on the page once, with one way in");
     assert.deepEqual(page.errors, []);
   });
 
   add("a lesson that's been started is the one to carry on with", async () => {
     const page = await open({ [L2 + "-progress"]: finished({ solved: [true, false, false, false, false] }) });
-    assert.equal(await page.innerText("#hm-lesson"), "Carry on with Money Coming In");
-    assert.match(await page.innerText("#hm-lessons li.next"), /You've done 1 of 4 parts/);
+    assert.equal(await page.innerText("#hm-lesson"), "Carry on with lesson 2");
+    assert.match(await page.innerText("#hm-lessons .next"), /Money Coming In\s+1 of 4 parts done/);
   });
 
   add("one session mixes the lessons, keeps to the minutes chosen, and saves to each lesson's own deck", async () => {
     const page = await open({ ...both(13), "sqe-study": { minutes: 5, off: [], days: {} } });
-    assert.equal(await page.innerText("#hm-head"), "About 5 minutes of cards");
+    assert.equal(await page.innerText("#hm-head"), "15 cards, about 5 minutes");
+    const first = await page.innerText("#hm-q");
     await page.click("#hm-go");
+    assert.equal(await page.innerText(".fc .front"), first, "the card on the home page is the first one they get");
     const from = [];
-    while (await page.locator("#st-review").isVisible()) { from.push((await page.innerText(".fc .tag")).match(/lesson (\d)/)[1]); await page.clock.runFor(3000); await answer(page, 3); }
+    while (await page.locator("#st-review").isVisible()) { from.push(await page.innerText(".fc .tag")); await page.clock.runFor(3000); await answer(page, 3); }
     assert.equal(from.length, 15, "five minutes at 20 seconds a card, although 26 are due");
-    assert.ok(from.every((x, i) => !i || x !== from[i - 1]), "two cards from one lesson never come together: " + from.join(""));
+    assert.ok(from.every((x, i) => !i || x !== from[i - 1]), "two cards from one lesson never come together: " + from.join(", "));
     const a = await read(page, L1 + "-deck"), b = await read(page, L4 + "-deck");
     assert.equal([a, b].flatMap(Object.values).filter((m) => m.state === "review" && m.due > NOW + DAY).length, 15);
     assert.equal(Object.keys(a).some((k) => k.includes("/")), false, "the names cards are saved under haven't changed");
@@ -63,7 +66,7 @@ test("the home page", { concurrency: 4 }, async (t) => {
 
   add("the daily limit: once it's used up the lesson comes first, and more cards are only offered", async () => {
     const page = await open({ ...both(13), "sqe-study": { minutes: 10, off: [], days: { "2027-01-05": { cards: 30, seconds: 590 } } } });
-    assert.equal(await page.innerText("#hm-head"), "That's your cards for today");
+    assert.equal(await page.innerText("#hm-head"), "That's your cards for today.");
     assert.equal(await page.innerText("#hm-go"), "Do 5 more minutes");
     assert.equal(await page.locator("#hm-lesson").isVisible(), true);
     await page.click("#hm-go");
@@ -72,15 +75,16 @@ test("the home page", { concurrency: 4 }, async (t) => {
 
   add("after a gap it welcomes them back, and doesn't say how many are waiting", async () => {
     const page = await open({ ...both(13), "sqe-study": { minutes: 10, off: [], days: { "2026-12-20": { cards: 30, seconds: 600 } } } });
-    assert.equal(await page.innerText("#hm-head"), "Welcome back");
-    assert.doesNotMatch(await page.innerText(".today"), /\b26\b|overdue|late/);
+    assert.match(await page.innerText("#hm-head"), /^Welcome back\. /);
+    assert.doesNotMatch(await page.innerText("#hm-fc"), /\b26\b|overdue|\blate\b/);
   });
 
   add("a day off is respected, and saved", async () => {
     const page = await open(both(13));
-    assert.match(await page.innerText("#hm-head"), /minutes of cards/);
+    assert.match(await page.innerText("#hm-head"), /^\d+ cards, about \d+ minutes$/);
+    await page.click("#hm-set summary");
     await page.click('#hm-off button:text-is("Tue")');
-    assert.equal(await page.innerText("#hm-head"), "It's your day off");
+    assert.equal(await page.innerText("#hm-head"), "It's your day off.");
     assert.deepEqual((await read(page, "sqe-study")).off, [2]);
     await page.selectOption("#hm-min", "20");
     assert.equal((await read(page, "sqe-study")).minutes, 20);
@@ -95,7 +99,7 @@ test("the home page", { concurrency: 4 }, async (t) => {
     assert.equal(await page.evaluate(() => chAt(V.g)), 2);
     assert.equal(await page.evaluate(() => !!REDO && !V.playing), true, "it waits for them to press play");
     await page.click("#home");
-    await page.waitForSelector("#hm-head");
+    await page.waitForSelector("#hm-lessons .panel");
   });
 
   add("a question with five answers says why, and a wrong answer brings it back", async () => {
@@ -171,7 +175,7 @@ test("the home page", { concurrency: 4 }, async (t) => {
     assert.equal(d.q1.due, NOW + 5 * DAY);
     assert.ok(d.core1 && d.q4, "the rest have joined");
     assert.equal(Object.keys(d).some((k) => k.startsWith("extra")), true, "with an extra card for the point they got wrong");
-    assert.equal((await page.innerText("#hm-lessons li >> nth=0")).includes("Finished"), true);
+    assert.equal((await page.innerText("#hm-lessons .panel >> nth=0")).includes("Watched"), true);
     assert.equal(await read(page, L4 + "-deck"), null, "a lesson nobody has finished adds nothing");
   });
 
@@ -181,6 +185,7 @@ test("the home page", { concurrency: 4 }, async (t) => {
     assert.equal((await read(page, L1 + "-deck")).q1.state, "new");
     assert.equal(await page.evaluate((k) => localStorage.getItem(k), L4 + "-deck-damaged"), "{broken");
     await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error("full"); }; });
+    await page.click("#hm-set summary");
     await page.click('#hm-off button:text-is("Mon")');
     assert.equal(await page.locator("#p-unsaved").isVisible(), true);
   });
@@ -192,6 +197,54 @@ test("the home page", { concurrency: 4 }, async (t) => {
       const small = await page.evaluate(() => [...document.querySelectorAll("button,a.btn,a.psmall")].filter((b) => b.offsetParent && b.getBoundingClientRect().height < 36).map((b) => b.textContent));
       assert.deepEqual(small, [], name);
     }
+  });
+
+  add("the flashcards come first, and are at least as big as a lesson", async () => {
+    for (const device of [{ ...devices["iPhone 13"], defaultBrowserType: undefined }, undefined]) {
+      const page = await open({ ...both(13), [L4 + "-progress"]: finished({ solved: [] }) }, { device });
+      const [cards, next] = await page.evaluate(() => ["#hm-fc", "#hm-lessons .next"].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { top: r.top, size: r.width * r.height, words: parseFloat(getComputedStyle(document.querySelector(q + " h2")).fontSize) }; }));
+      assert.ok(cards.top < next.top && cards.size >= next.size && cards.words >= next.words, JSON.stringify([cards, next]));
+    }
+  });
+
+  add("dark mode is one press, on every page, and is remembered", async () => {
+    const page = await open(both(13)), paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const light = await paper();
+    assert.equal(await page.innerText("#theme"), "Dark mode");
+    await page.click("#theme");
+    const dark = await paper();
+    assert.notEqual(dark, light);
+    assert.equal(await page.innerText("#theme"), "Light mode");
+    for (const next of ["#hm-lesson", 'a[href="intro.html"]']) {
+      await page.click(next);
+      await page.waitForSelector("#home");
+      assert.equal(await paper(), dark, next);
+      await page.click("#home");
+      await page.waitForSelector("#hm-lessons .panel");
+    }
+    await page.click("#theme");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(await paper(), light, "and back again");
+    assert.deepEqual(page.errors, []);
+  });
+
+  add("every lesson has its own picture, and it's drawn", async () => {
+    const page = await open({ [L1 + "-progress"]: finished() });
+    await page.clock.runFor(500);
+    const seen = await page.evaluate(() => [...document.querySelectorAll("#hm-lessons canvas")].map((c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0, sum = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) { n++; sum = (sum * 31 + d[i - 1] + d[i - 2] + i) % 1e9; } return [n / (d.length / 4), sum]; }));
+    assert.equal(seen.length, 5);
+    assert.ok(seen.every((x) => x[0] > 0.08), JSON.stringify(seen));
+    assert.equal(new Set(seen.map((x) => x[1])).size, 5, "no two are the same");
+  });
+
+  add("somebody can leave the cards half way, and nothing is lost", async () => {
+    const page = await open(both(4));
+    const due = () => page.evaluate(() => dueIds().length), before = await due();
+    await page.click("#hm-go");
+    await answer(page, 3);
+    await page.click("#rv-out");
+    assert.equal(await page.locator("#hm-lessons").isVisible(), true);
+    assert.equal(await due(), before - 1);
   });
 
   await Promise.all(jobs);

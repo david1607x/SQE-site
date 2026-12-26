@@ -11,7 +11,7 @@ var PICS={
    ["Debit","Credit","Debit","Credit"].forEach(function(s,i){cell([s],155*i+150,146,24,600,"right",130);});box(319,60,3,136,"#9aa8c4");cover(322,61,307,52,open);}},
  balance:{h:262,alt:"The client side of a ledger. Paid in: a credit of £1,000, balance £1,000. Court fee: a debit of £350. The new balance is covered.",shown:"The client side of a ledger. Paid in: a credit of £1,000, balance £1,000. Court fee: a debit of £350, balance £650.",draw:function(open){
    record({x:10,y:8,w:620,title:"Client ledger: client side",tint:K.client,cols:[{h:"What happened",w:215,text:true},{h:"Debit",w:120},{h:"Credit",w:130},{h:"What's left",w:155}],rows:[{c:["Paid in","","£1,000","£1,000"]},{c:["Court fee","£350","","£650"]}]});cover(478,184,146,54,open);}}};
-CARDS["flk2-ledger"]={no:4,name:"The Ledger",page:"flk2-ledger.html",topic:"Solicitors' Accounts, lesson 4: the ledger",minutes:10,
+CARDS["flk2-ledger"]={no:4,name:"The Ledger",page:"flk2-ledger.html",minutes:10,
  clips:["Whose money is in there?", "Building Nadia's page", "Written down twice", "The other half of the page", "Summary"],
  /* What the lesson teaches, and the points in it that show whether a student knew it. */
  points:[

@@ -161,21 +161,21 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     const count = () => page.innerText("#rv-count"), card = () => page.innerText("#rv-card");
     await page.click("#deck-open");
     await page.click("#cd-go");
-    assert.equal(await count(), "4 to see");
+    assert.equal(await count(), "4 left");
     const first = await card();
     await page.click("#rv-drop");
-    assert.equal(await count(), "3 to see");
+    assert.equal(await count(), "3 left");
     assert.notEqual(await card(), first);
     await page.click("#rv-undo");
-    assert.deepEqual([await count(), await card()], ["4 to see", first], "undo puts it straight back");
+    assert.deepEqual([await count(), await card()], ["4 left", first], "undo puts it straight back");
     await page.click("#rv-drop");
     await page.click("#rv-show");
     await page.keyboard.press("3");
-    assert.equal(await count(), "2 to see, 1 to see again");
+    assert.equal(await count(), "3 left", "a card that comes back soon is still to do");
     assert.equal(await page.isVisible("#rv-gone"), false, "the message goes once the student moves on");
     await page.click("#rv-show");
     await page.keyboard.press("4");
-    assert.equal(await count(), "1 to see, 1 to see again, 1 done");
+    assert.equal(await count(), "2 left");
     /* it stays deleted, and can be restored from the deck */
     /* Chromium can give a reloaded page an old copy of its storage, so what was saved is carried over in the tab's name */
     await page.evaluate((k) => { window.name = localStorage.getItem(k); }, DECK);
@@ -316,7 +316,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
       for (const id of ["q3", "q4", "q1-1", "final", "extra9", ...Array.from({ length: 11 }, (_, i) => "core" + (i + 2))]) rest[id] = { state: "review", ivl: 30, due: now + 30 * 86400000 };
       localStorage.setItem(d, JSON.stringify({ ...rest, q1: { state: "new", due: now }, q2: { state: "review", ivl: 3, due: now + 2 * 3600000 }, core1: { state: "new", due: now, front: "My own words?" } }));
     }, arg: [PROGRESS, DECK] });
-    assert.equal(await page.innerText("#deck-open"), "Open your deck (2 due)");
+    assert.equal(await page.innerText("#deck-open"), "Flashcards: 2 due");
     await page.click("#deck-open");
     assert.equal(await page.innerText("#cd-go"), "Study 2 cards");
     await page.click("#cd-go");
@@ -336,12 +336,12 @@ test("the lesson", { concurrency: 4 }, async (t) => {
       await page.clock.runFor(3000);
       assert.equal(await page.isVisible("#rv-show"), true, "the card came back by itself");
     };
-    await grade("1", "1m");
-    await grade("4", "4d");
+    await grade("1", "1 min");
+    await grade("4", "4 days");
     await waits(1);
-    await grade("2", "6m");
+    await grade("2", "6 min");
     await waits(6);
-    await grade("3", "10m");
+    await grade("3", "10 min");
     /* leaving does not bring it back early either */
     await page.click("#rv-later");
     assert.equal(await page.innerText("#dn-next"), "Your next card is due in 10 minutes.");
@@ -351,7 +351,7 @@ test("the lesson", { concurrency: 4 }, async (t) => {
     await page.clock.runFor(10 * 60000 + 1000);
     assert.equal(await page.innerText("#cd-go"), "Study 1 card");
     await page.click("#cd-go");
-    await grade("3", "1d");
+    await grade("3", "1 day");
     assert.equal(await page.isVisible("#st-done"), true);
     assert.equal(await page.innerText("#dn-next"), "Your next card is due in 2 hours.");
     await page.click("#dn-deck");

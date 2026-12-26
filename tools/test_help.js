@@ -141,7 +141,7 @@ test("help when somebody is stuck, and list cards", { concurrency: 3 }, async (t
       assert.equal(await page.isVisible("#rv-grades"), true);
       for (let i = 0; i < slots; i++) await page.click(`.lst button >> nth=${i}`);
       assert.match(await page.innerText(".lst .hint"), new RegExp(`You remembered ${slots} of ${slots}`));
-      assert.equal(await page.innerText(".grades .rec .g"), "Good", "all of them suggests Good");
+      assert.equal(await page.innerText(".grades .rec .g"), "OK", "all of them suggests OK");
       await page.click(".lst button >> nth=0");
       assert.equal(await page.innerText(".grades .rec .g"), "Hard", "most of them suggests Hard");
       await page.keyboard.press("3");
@@ -169,7 +169,7 @@ test("help when somebody is stuck, and list cards", { concurrency: 3 }, async (t
       await page.click("#deck-open");
       await page.click("#cd-go");
       while (await page.isVisible("#rv-show")) await page.click("#rv-show");
-      assert.equal(await page.innerText("[data-g='0'] .iv"), "1d", "the button says so first");
+      assert.equal(await page.innerText("[data-g='0'] .iv"), "1 day", "the button says so first");
       await page.click("[data-g='0']");
       assert.equal(await page.isVisible("#rv-stuck"), true);
       const m = (await saved(page, DECK))[L.lists[0]];

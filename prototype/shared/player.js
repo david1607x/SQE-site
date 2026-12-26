@@ -15,9 +15,9 @@ var LINE=0;
 var COVER=cues(0,0).a(START[0],START[1])+(START[2]||0);
 function chAt(g){for(var i=CHS.length-1;i>=0;i--){if(g>=ST[i])return i;}return 0;}
 function capAt(i,lt){var cs=CAPS[i];for(var k=0;k<cs.length;k++){var c=cs[k];if(lt>=c[0]&&lt<=c[1])return {idx:k,txt:c[2],key:KEYS[i][k],a:Math.min(lin(lt,c[0],c[0]+0.25),1-lin(lt,c[1]-0.25,c[1]))};}return {idx:-1,txt:"",key:"",a:0};}
-function posterOverlay(){X.save();X.fillStyle="rgba(22,29,53,0.45)";X.fillRect(0,0,W,H);
-  X.fillStyle="#fff";X.beginPath();X.arc(W/2,H/2-20,66,0,TAU);X.fill();
-  X.fillStyle=K.night;X.beginPath();X.moveTo(W/2-20,H/2-56);X.lineTo(W/2+34,H/2-20);X.lineTo(W/2-20,H/2+16);X.closePath();X.fill();X.restore();}
+/* The play button sits low in the picture, so it never covers anybody's face. */
+function posterOverlay(){X.save();X.fillStyle="rgba(22,29,53,0.22)";X.fillRect(0,0,W,H);
+  blob(W/2-68,440,136,136,8,"#ffffff");poly("#131c3a",[[W/2-24,468],[W/2+36,508],[W/2-24,548]]);X.restore();}
 /* Draw one moment of the lesson, with its caption. A lesson can draw a written example itself, in againPic. */
 function drawFrame(g,o){o=o||{};var i=chAt(g),lt=g-ST[i];FOCUS=NEXTF;NEXTF=null;
   X.save();X.globalAlpha=1;X.lineCap="butt";X.lineJoin="miter";X.setLineDash([]);
@@ -198,7 +198,7 @@ function tryAgain(p,wait){var ks=shaky(p),c;if(!ks.length)return;endRedo();c=cli
   ks.forEach(function(k){if(/^m\d$/.test(k))V.mid[+k.slice(1)]=false;});toLesson();seekTo(ST[c],!wait);}
 function endRedo(){if(!REDO)return;REDO=null;V.mid=MIDS.map(function(m,n){return V.mid[n]||V.solved[m.clip];});}
 function doneRedo(){REDO.keys.forEach(function(k){if(!REDO.miss[k])HARD[k]="got";});endRedo();stash();closeQ();showDeck();}
-function toLesson(){stage(0);show("st-watch");offerDeck();size();}
+function toLesson(){show("st-watch");offerDeck();size();}
 var IDR=0;
 function idle(now){if(V.atQ<0)return;var dr=Math.min(0.1,Math.max(0,(now-V.last)/1000)),n=IDLE+dr*(V.line?RATE:1);if(!V.held)IDLE=V.line&&speaking()?follow(IDLE,n,V.lineAt+AU.currentTime,dr):n;V.last=now;paint();IDR=requestAnimationFrame(idle);}
 function wake(){cancelAnimationFrame(IDR);V.last=performance.now();IDR=requestAnimationFrame(idle);}

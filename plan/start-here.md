@@ -70,7 +70,9 @@ Everything is plain files in `prototype/`, with nothing to build. Open `prototyp
 
 | File | What's in it |
 |---|---|
-| `index.html`, `shared/home.js` | The home page, "Today": minutes of cards, the next lesson, points to look at again, every card, minutes a day and days off |
+| `index.html`, `shared/home.js` | The home page: today's flashcards, a panel for each lesson, points to try again, every card, minutes a day and days off |
+| `shared/topics.js` | The picture on each lesson's panel, a small one and a wide one. It shows what the lesson is about |
+| `shared/site.css`, `shared/theme.js` | How everything looks, and the dark mode button. Use the colours named at the top of `site.css`, so both modes work |
 | `flk2-*.html` | One lesson each: its words, scenes and questions, and nothing else |
 | `cards/*.js` | One lesson's flashcards. The only copy of their wording. Never change or reuse an `id`, because that's what somebody's saved progress is filed under |
 | `shared/base.js` | Small helpers, and saving |
@@ -91,7 +93,7 @@ This is how Claude's lessons are built. Astra's own version of lesson 1 has its 
 2. **Copy the closest page.** `prototype/flk2-bills-and-vat.html` is the newest, and the closest to lesson 6: bills with VAT, a credit note, both halves of the client's page, the pages for fees and VAT, the four entries when a bill is paid, and dragging an amount to one of four places. `prototype/flk2-money-going-out.html` has questions in several steps, a bill to check, hints, new examples for Theo's moments, and cards that wait a week. `prototype/flk2-money-coming-in.html` has the two accounts, a payment that splits, Theo's whiteboard and drawer, and clicking a payment in the picture. Dragging a payment to an account is in `prototype/flk2-client-account.html`. `prototype/flk2-ledger.html` has the client's page, the cash book, and typing an amount.
 3. **Name it** in `tools/which.py`: a line in `FILES` and one in `SEARCH`. Then `PAGE=yourname` points every tool at it.
 4. **Change only what belongs to the lesson:**
-   - `LESSON`: its key, the question it asks, the introduction, and the note about what comes next
+   - `LESSON`: its key, the question it asks, and the note about what comes next
    - the scenes, `MIDS` and its pictures, and the clip functions `ch1` to `ch5`
    - `CAPS` (every spoken line), `RECAP` (answers and explanations), `KEYS` (short captions), `CHS` (clip titles)
    - `QS` (questions), `BREATH` (pauses), `TIP` (the lines that say how to answer), `SOUNDS`, `START`
@@ -99,7 +101,7 @@ This is how Claude's lessons are built. Astra's own version of lesson 1 has its 
    - `nudge` on a question is its hint. The player decides who sees it. `again` on a moment or on a step of the last question is the written example that comes back later. `btns` on a moment changes its two buttons, for when "Stop him" would be unclear
    - its flashcards, in a new file in `cards/`. `clip` is where a card comes from. `list` is `"set"` or `"steps"`, with one item on each line of the answer. `needs` is the mistake that adds an extra card, and `later` holds a card back for some days. A question with five answers has `options`, each with its reason, and `a`, the right one counting from 0. It's marked by itself. A wrong answer brings it back the next day, and a right one in a week
 
-   Then add the cards file to `prototype/index.html`, and the lesson appears on the home page by itself. The home page has the lessons in the order of `no`.
+   Then add the cards file to `prototype/index.html`, and the lesson's picture to `prototype/shared/topics.js`, and the lesson appears on the home page by itself. The home page's panels are in one row on a wide screen, so with more than about six lessons they need a second row. The home page has the lessons in the order of `no`.
 5. **Write the citations file** beside the page: one row for each spoken line, with the words matching exactly.
 6. **Record:** `PAGE=yourname python3 -B tools/narrate.py`. It doesn't pay twice. A line that another lesson already has is copied. A line that's the end of another one is cut out of it, which is how the `work` lines are made: they're the right answer without "That's right". In Claude's environment the key is added on the way out, so no file or command holds it. Never ask for it in chat, and never print it. If your environment has no key, build everything else and leave the recording for one that has.
 7. **Listen:** `PAGE=yourname /tmp/listen/bin/python -B tools/listen.py`. Wrong amounts and "dollars" fail.

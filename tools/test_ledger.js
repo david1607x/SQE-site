@@ -160,7 +160,7 @@ test("the ledger lesson", { concurrency: 4 }, async (t) => {
     const seen = {};
     for (let n = 0; n < 3; n++) {
       const front = await page.innerText("#rv-card"), alt = await page.locator("#rv-card canvas").count() ? await page.getAttribute("#rv-card canvas", "aria-label") : null;
-      assert.match(front, /Solicitors' Accounts, lesson 4/, "the card says where it comes from");
+      assert.match(front, /^The Ledger/, "the card says where it comes from");
       await page.click("#rv-show");
       seen[alt ? alt.slice(0, 16) : "blank"] = [front, await page.innerText("#rv-card"), alt, alt && await page.getAttribute("#rv-card canvas", "aria-label")];
       await page.keyboard.press("4");

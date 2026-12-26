@@ -5,43 +5,43 @@
 <title>SQE revision</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="font" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<link id="font" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
 <link rel="stylesheet" href="shared/site.css">
-<!-- The home page: today's flashcards from every lesson, and the next lesson. What it does is in shared/home.js. To add a lesson, add its cards file here. -->
+<script src="shared/theme.js"></script>
+<!-- The home page: today's flashcards from every lesson, then the lessons, one panel each. What it does is in shared/home.js, and the panels' pictures are in shared/topics.js.
+     To add a lesson, add its cards file here and its picture there. -->
 <body>
 <div class="wrap home">
-  <div class="rail"><div class="brand"><b>SQE revision</b><span>FLK2 &middot; Solicitors' Accounts</span><a class="psmall" href="intro.html">How this works</a></div></div>
+  <header class="site"><b>SQE revision</b><a class="to-end" href="intro.html">How it works</a></header>
   <p class="kept warn" id="p-unsaved" role="alert" hidden>This browser isn't saving your progress. If you close this page, you'll lose your place and your flashcards. Private browsing or full storage can cause this.</p>
   <p class="kept warn" id="p-lost" role="alert" hidden></p>
 
   <section id="st-home">
-    <div class="today">
-      <div class="say"><p class="date" id="hm-date"></p><h1 id="hm-head"></h1><p class="lede" id="hm-text"></p>
-        <div class="btnrow"><button class="btn" id="hm-go" hidden></button><a class="btn" id="hm-lesson" hidden></a></div>
-        <p class="then" id="hm-then" hidden></p></div>
-      <canvas id="hm-pic" width="1040" height="720" role="img" aria-label="Leo, a solicitor, at his desk"></canvas>
+    <h1>Solicitors Accounts</h1>
+    <div class="fcs" id="hm-fc">
+      <div><h2>Flashcards</h2><p class="when" id="hm-head"></p></div>
+      <button class="peek" id="hm-peek" tabindex="-1" aria-hidden="true" hidden><i id="hm-from"></i><b id="hm-q"></b></button>
+      <div class="btnrow" hidden><button class="btn" id="hm-go" hidden></button><a class="btn ghost" id="hm-all" href="#hm-deck">All your cards</a></div>
     </div>
 
-    <div class="card" id="hm-again" hidden><h2>Worth another look</h2><p class="lede">You got these wrong in a lesson. Each one takes about two minutes to watch and try again.</p><ul class="rows" id="hm-points"></ul></div>
+    <div class="panels" id="hm-lessons"></div>
 
-    <div class="card"><h2>Lessons</h2><ul class="rows lessons" id="hm-lessons"></ul></div>
+    <div class="card" id="hm-again" hidden><h2>Try these again</h2><ul class="rows" id="hm-points"></ul></div>
 
     <div class="card" id="hm-deck" hidden><h2>All your cards</h2>
+      <div class="field"><label for="hm-find">Find a card</label><input id="hm-find" type="search" autocomplete="off"></div>
       <p class="count" id="hm-count"></p>
-      <div class="field"><label for="hm-find">Find a card</label><input id="hm-find" type="search" autocomplete="off" placeholder="Try deposit, or charity"></div>
       <div id="hm-cards"></div>
       <details class="all" id="cd-bin" hidden><summary id="cd-binned"></summary><ul id="cd-old"></ul></details>
-    </div>
-
-    <div class="card" id="hm-set" hidden><h2>Your time</h2>
-      <div class="field"><label for="hm-min">Minutes of cards a day</label><select id="hm-min"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div>
-      <div class="field"><span class="flabel">Days off</span><div class="pills" id="hm-off"></div></div>
+      <details class="all" id="hm-set"><summary>Daily time and days off</summary>
+        <div class="field"><label for="hm-min">Minutes of cards a day</label><select id="hm-min"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div>
+        <div class="field"><span class="flabel">Days off</span><div class="pills" id="hm-off"></div></div></details>
     </div>
     <p class="draft">Draft. Not yet checked by a qualified solicitor.</p>
   </section>
 
-  <section id="st-done" class="card" hidden><h2 class="big" id="dn-head"></h2><p class="lede" id="dn-text"></p><div class="tired" id="dn-tired" hidden></div>
-    <div class="btnrow"><button class="btn" id="dn-home">Back to today</button><a class="btn ghost" id="dn-lesson" hidden></a></div></section>
+  <section id="st-done" class="card" hidden><h2 id="dn-head"></h2><p class="lede" id="dn-text"></p><div class="tired" id="dn-tired" hidden></div>
+    <div class="btnrow"><button class="btn" id="dn-home">Home</button><a class="btn ghost" id="dn-lesson" hidden></a></div></section>
 </div>
 <script src="shared/base.js"></script>
 <script src="shared/draw.js"></script>
@@ -53,4 +53,5 @@
 <script src="shared/page.js"></script>
 <script>"use strict";$("st-done").insertAdjacentHTML("beforebegin",REVIEW);</script>
 <script src="shared/deck.js"></script>
+<script src="shared/topics.js"></script>
 <script src="shared/home.js"></script>

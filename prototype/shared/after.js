@@ -1,23 +1,22 @@
 "use strict";
 /* What comes after the film: the lesson's own flashcards page, how it went, and the feedback form. */
 var POINTS=CARDS[LESSON.key].points;
-function stage(n){var ls=$("stages").children;for(var i=0;i<ls.length;i++){ls[i].className=i<n?"done":(i===n?"on":"");}}
 function tile(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
 function gapsHtml(){return POINTS.map(function(p,n){var ok=!p[1].some(function(k){return MISSES[k];}),left=shaky(p),hard=left.some(function(k){return HARD[k];});
-  return '<li class="'+(ok||!left.length?"yes":"more")+'"><b>'+(ok?"You knew this":!left.length?"You've got this now":hard?"Worth another look":"Needs more work")+'</b>'+p[0]+(left.length?'<button class="psmall" data-p="'+n+'">Watch and try again</button>':"")+'</li>';}).join("");}
+  return '<li class="'+(ok||!left.length?"yes":"more")+'"><b>'+(ok?"You knew this":!left.length?"You've got this now":hard?"Worth another look":"Needs more work")+'</b>'+p[0]+(left.length?'<button class="psmall" data-p="'+n+'">Try again</button>':"")+'</li>';}).join("");}
 ["cd-sum","dn-gaps"].forEach(function(id){$(id).addEventListener("click",function(e){var b=e.target.closest("button[data-p]");if(b)tryAgain(POINTS[+b.dataset.p]);});});
 /* This lesson's cards join the deck when the last question is right. */
 function lessonCards(){addCards(LESSON.key,V.first,MISSES);offerDeck();}
 function deckStats(){var ids=ALL.filter(function(c){return !waiting(c);}).map(function(c){return c.name;}).filter(has),due=dueIds().length,fresh=ids.filter(function(id){return BANK[id].state==="new";}).length;
   return ids.length+(ids.length===1?" card, ":" cards, ")+due+" due now"+(fresh?", "+fresh+" new":"");}
-function showDeck(){stop();stage(1);show("st-cards");window.scrollTo({top:0,behavior:"smooth"});renderDeck();}
+function showDeck(){stop();show("st-cards");window.scrollTo({top:0,behavior:"smooth"});renderDeck();}
 /* Called whenever a count on the page may have changed. */
 function deckChanged(){if(!$("st-cards").hidden)renderDeck();if(!$("st-done").hidden)nextUp();offerDeck();}
 function nextUp(){$("dn-next").textContent=nextText();}
 function renderDeck(){watchDeck();
   var n=dueIds().length,all=QS.every(function(q,i){return V.solved[i];}),hard=POINTS.filter(function(p){return p[1].some(function(k){return MISSES[k];});}),extra=ALL.filter(function(c){return c.needs&&needed(c,MISSES)&&has(c.name);}).length;
-  $("cd-head").textContent=firstUnsolved()<0?"You've finished the lesson":"Your flashcards";$("cd-notes").hidden=!all;$("cd-sum").innerHTML=all?gapsHtml():"";$("cd-more").hidden=!all;
-  $("cd-lede").textContent=(all?(hard.length?(hard.length===1?"One point needs":hard.length+" points need")+" more work, so we've added "+extra+" extra card"+(extra===1?"":"s")+". ":"You got every question right first time. "):"")+"Try to remember each answer before you look. New cards usually come up twice, a few minutes apart.";
+  $("cd-how").textContent=all?"How you did":"This lesson's cards";$("cd-lede").hidden=!all;$("cd-notes").hidden=!all;$("cd-sum").innerHTML=all?gapsHtml():"";$("cd-more").hidden=!all;
+  $("cd-lede").textContent=(all?(hard.length?(hard.length===1?"One point needs":hard.length+" points need")+" more work, so we've added "+extra+" extra card"+(extra===1?"":"s")+".":"You got every question right first time."):"");
   var late=ALL.filter(waiting).length;$("cd-stats").textContent=deckStats()+(n?"":". "+nextText())+(late?(n?". ":" ")+(late===1?"A new case turns":late+" new cases turn")+" up here about a week after the lesson.":"");$("cd-gaps").innerHTML="";
   bin();
   ALL.forEach(function(c){if(!has(c.name)||waiting(c))return;var v=card(c.name),li=el("li"),ms=BANK[c.name].due-Date.now();li.appendChild(el("span",null,v.front.replace(BLANK,"[...]")));li.appendChild(el("em",ms<=0?"now":"",ms<=0?"Due":"In "+span(ms)));$("cd-gaps").appendChild(li);});
@@ -26,15 +25,15 @@ CAPS[CHS.length-1].slice(1,-1).forEach(function(c){var li=el("li");li.appendChil
 function buildDeck(){lessonCards();showDeck();}
 /* Watch the clip a card comes from. */
 function watchClip(name){endRedo();toLesson();seekTo(ST[FIND[name].clip],true);window.scrollTo({top:0,behavior:"smooth"});}
-function ended(){stage(3);
+function ended(){
   var again=S.log.filter(function(x){return x.g===0;}).length,right=POINTS.filter(function(p){return !p[1].some(function(k){return MISSES[k];});}).length;
-  $("dn-stats").innerHTML=tile("Points you knew",right+" / "+POINTS.length)+tile("Grades given",String(S.log.length))+tile("Marked Again",String(again));
+  $("dn-stats").innerHTML=tile("Points you knew",right+" of "+POINTS.length)+tile("Cards done",String(S.log.length))+tile("Forgot",String(again));
   $("dn-gaps").innerHTML=built()&&V.first[0]!==null?gapsHtml():"";
   var box=$("dn-tired"),cl=S.tired.map(function(id){return card(id).clip;}).filter(function(c,i,a){return a.indexOf(c)===i;});box.innerHTML="";box.hidden=!cl.length;
   if(cl.length){box.appendChild(el("p",null,(S.tired.length===1?"One card kept catching you out, so it's":S.tired.length+" cards kept catching you out, so they're")+" resting until tomorrow. Watching that part again might help."));
     cl.forEach(function(c){box.appendChild(btn("Watch: "+CHS[c].title,"psmall",function(){endRedo();toLesson();seekTo(ST[c],true);}));});}
   offerDeck();nextUp();save();}
-function offerDeck(){var b=$("deck-open");b.hidden=!built();if(built())b.textContent="Open your deck ("+dueIds().length+" due)";}
+function offerDeck(){var b=$("deck-open");b.hidden=!built();if(built())b.textContent="Flashcards: "+dueIds().length+" due";}
 function payload(extra){var o={completedAt:new Date().toISOString(),
   checkpoints:QS.map(function(q,i){return {id:q.id,topic:q.topic,firstTry:V.first[i]===true,attempts:V.tries[i]};}),missed:Object.keys(MISSES),hard:Object.keys(HARD),
   grades:S.log.map(function(x){return {id:FIND[x.id].id,g:x.g};})};
@@ -46,7 +45,8 @@ function save(extra,done){var ok=false;
   try{var list=JSON.parse(localStorage.getItem(FB_KEY)||"[]");if(!Array.isArray(list))list=[];
     list.push(payload(extra));ok=store(FB_KEY,list);}catch(e){}
   if(done)done(ok);}
-$("cd-go").onclick=function(){if(!dueIds().length)return;stage(2);startReview();};
+$("rv-out").onclick=showDeck;
+$("cd-go").onclick=function(){if(!dueIds().length)return;startReview();};
 $("deck-open").onclick=$("dn-deck").onclick=showDeck;$("cd-watch").onclick=$("dn-watch").onclick=function(){toLesson();};
 Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(b){b.addEventListener("click",function(){S.use=b.dataset.v;
   Array.prototype.forEach.call($("fb-use").querySelectorAll("button"),function(x){x.classList.remove("on");});b.classList.add("on");});});

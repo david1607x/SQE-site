@@ -7,7 +7,7 @@ var BILLPICS={
  paid:{h:204,alt:"A client ledger with two sides. A bill has been paid out of the client account. On the client side there's a debit of £600. The entry on the business side is covered.",shown:"A client ledger with two sides. On the client side there's a debit of £600, and on the business side there's a credit of £600.",draw:function(open){
    record({x:10,y:8,w:620,title:"Client ledger: a bill for £600 is paid",tint:"#dfe5f2",hh:48,ch:86,rh:56,cols:[{h:"",w:155},{h:"",w:155},{h:"",w:155},{h:"",w:155}],rows:[{c:["£600","","",open?"£600":""]}]});box(10,56,310,44,K.client);box(320,56,310,44,K.firm);cell(["Client side"],165,79,25,600,"center",280);cell(["Business side"],475,79,25,600,"center",280);
    ["Debit","Credit","Debit","Credit"].forEach(function(s,i){cell([s],155*i+150,122,22,600,"right",130);});box(319,56,3,142,"#9aa8c4");cover(open?476:323,144,open?152:305,52,open);}}};
-CARDS["flk2-bills-and-vat"]={no:5,name:"Bills and VAT",page:"flk2-bills-and-vat.html",topic:"Solicitors' Accounts, lesson 5: bills and VAT",minutes:10,
+CARDS["flk2-bills-and-vat"]={no:5,name:"Bills and VAT",page:"flk2-bills-and-vat.html",minutes:10,
  clips:["What's on a bill?", "Writing the bill down", "Moving the money", "Taking something off the bill", "Summary"],
  /* What the lesson teaches, and the points in it that show whether a student knew it. */
  points:[
